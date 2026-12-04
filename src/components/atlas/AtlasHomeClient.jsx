@@ -1,0 +1,368 @@
+"use client";
+import React from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Feather,
+  Layers,
+  Lock,
+  Search,
+  Shield,
+  Sparkles,
+  Unlock,
+} from "lucide-react";
+import { ENCYCLOPEDIA_WINGS, MASTERY_STAGES } from "../../lib/shelves";
+import { useWorkstation } from "../../context/WorkstationContext";
+import { getRungEntry } from "../../lib/rungs";
+
+const WING_ICONS = {
+  dojo: Compass,
+  pit: Shield,
+  sanctuary: Feather,
+  "power-dynamics": Layers,
+};
+
+const WING_STYLE = {
+  teal: "border-teal-200 hover:border-teal-300 dark:border-teal-900/60",
+  cobalt: "border-blue-200 hover:border-blue-300 dark:border-blue-900/60",
+  indigo: "border-indigo-200 hover:border-indigo-300 dark:border-indigo-900/60",
+  amber: "border-dashed border-slate-300 dark:border-slate-700",
+};
+
+const WING_BADGE = {
+  teal: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+  cobalt: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+  indigo: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+  amber: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+};
+
+export default function AtlasHomeClient({ telemetry }) {
+  const {
+    authenticated,
+    personalState,
+    setCommandOpen,
+    setPasscodeModalOpen,
+    openRungFocus,
+  } = useWorkstation();
+
+  const pinned = personalState?.pinnedSeed || {
+    belt: "white",
+    weekId: "W1",
+    partIndex: 0,
+    rungIndex: 0,
+  };
+
+  const pinnedEntry = getRungEntry(
+    pinned.belt || "white",
+    pinned.weekId || "W1",
+    pinned.partIndex ?? 0,
+    pinned.rungIndex ?? 0
+  );
+  const pinnedRung = pinnedEntry.rung;
+
+  const drillsCompleted = Object.values(
+    personalState?.completedDrills || {}
+  ).filter(Boolean).length;
+  const markersNoticed = Object.values(
+    personalState?.sanctuary?.markers || {}
+  ).filter(Boolean).length;
+  const rungsWritten = Object.values(personalState?.rungNotes || {}).filter(
+    (v) => v && v.trim().length > 0
+  ).length;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+      {/* HERO */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2 max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              <span>Personal Communication &amp; Human Dynamics Atlas</span>
+              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <span className="text-blue-600 dark:text-blue-400 tabular-nums">
+                {telemetry.modules} Modules · {telemetry.glossaryTerms} Terms · {telemetry.rungs} Rungs
+              </span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
+              Visual Mastery Across Pressure, Craft &amp; Presence
+            </h1>
+            <p className="text-base text-slate-600 leading-relaxed dark:text-slate-300">
+              An executive encyclopedia built for visual thinking: embodied communication
+              craft in <strong>The Dojo</strong>, corporate literacy and counter-play in{" "}
+              <strong>The Pit</strong>, and an I–Thou boundary firewall in{" "}
+              <strong>The Sanctuary</strong>.
+            </p>
+          </div>
+        </div>
+
+        {/* Search + Status Bar */}
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            className="flex flex-1 min-w-[260px] items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-500 shadow-sm hover:border-blue-300 transition dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+          >
+            <span className="flex items-center gap-2.5">
+              <Search className="h-4 w-4 text-slate-400" />
+              Search 12 Pit modules, 24 Dojo weeks (White–Black), 13 Sanctuary modules, Codex, or 81 glossary terms...
+            </span>
+            <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPasscodeModalOpen(true)}
+            className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition ${
+              authenticated
+                ? "border-teal-200 bg-teal-50 text-teal-900 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
+                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            }`}
+          >
+            {authenticated ? (
+              <>
+                <Unlock className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                <span>Personal Sync Active</span>
+              </>
+            ) : (
+              <>
+                <Lock className="h-4 w-4 text-slate-400" />
+                <span>Unlock Personal Notes</span>
+              </>
+            )}
+          </button>
+        </div>
+      </section>
+
+      {/* PINNED 9-RUNG PRACTICE SEED (Chanting / Meditation Companion) */}
+      <section className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/70 via-white to-teal-50/40 p-5 sm:p-6 shadow-sm dark:border-indigo-900/60 dark:from-indigo-950/30 dark:via-slate-900 dark:to-teal-950/20">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>
+                {authenticated ? "Pinned Contemplation Seed" : "Contemplation Practice Seed"} ·{" "}
+                {pinnedEntry.beltLabel} · {pinnedEntry.weekId} · Part {pinnedEntry.partIndex + 1} · Rung {pinnedEntry.rungIndex}
+              </span>
+            </div>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              {pinnedRung?.name || "Arrive (Rung 0)"} — {pinnedEntry.partTitle}
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+              {pinnedRung?.md}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openRungFocus(pinned)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 transition shadow-sm"
+            >
+              Open 9-Rung Focus Card
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+            <Link
+              href={`/dojo/${pinnedEntry.beltId}?week=${pinnedEntry.weekId}`}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              Read {pinnedEntry.weekId} Lesson
+            </Link>
+          </div>
+        </div>
+
+        {authenticated && (
+          <div className="mt-4 pt-3 border-t border-indigo-200/60 flex flex-wrap gap-6 font-mono text-xs text-slate-600 dark:border-indigo-900/50 dark:text-slate-300">
+            <div>
+              9-Rung Notes:{" "}
+              <strong className="text-indigo-700 tabular-nums dark:text-indigo-300">
+                {rungsWritten} / {telemetry.rungs}
+              </strong>
+            </div>
+            <div>
+              Pit Drills:{" "}
+              <strong className="text-blue-700 tabular-nums dark:text-blue-300">
+                {drillsCompleted} / {telemetry.modules}
+              </strong>
+            </div>
+            <div>
+              Sanctuary Markers:{" "}
+              <strong className="text-teal-700 tabular-nums dark:text-teal-300">
+                {markersNoticed} / {telemetry.sanctuaryModules}
+              </strong>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ENCYCLOPEDIA WINGS */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
+              Encyclopedia Architecture
+            </div>
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              Wings &amp; Future Shelves
+            </h2>
+          </div>
+          <Link
+            href="/glossary"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            Explore {telemetry.glossaryTerms} Canonical Terms →
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {ENCYCLOPEDIA_WINGS.map((wing) => {
+            const Icon = WING_ICONS[wing.id] || Compass;
+            const cardInner = (
+              <div
+                className={`h-full rounded-2xl border bg-white p-6 transition shadow-sm flex flex-col justify-between gap-4 dark:bg-slate-900 ${
+                  WING_STYLE[wing.accent]
+                } ${wing.href ? "hover:shadow-md" : "opacity-80"}`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                        WING_BADGE[wing.accent]
+                      }`}
+                    >
+                      {wing.badge}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                      {wing.name}
+                    </h3>
+                    <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {wing.subtitle}
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+                    {wing.description}
+                  </p>
+                </div>
+
+                {wing.href ? (
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                    Enter {wing.name} <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
+                ) : (
+                  <div className="font-mono text-[11px] text-slate-400">
+                    Add data shelf under src/lib/shelves.js when ready
+                  </div>
+                )}
+              </div>
+            );
+
+            return wing.href ? (
+              <Link key={wing.id} href={wing.href} className="block">
+                {cardInner}
+              </Link>
+            ) : (
+              <div key={wing.id}>{cardInner}</div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4-STAGE MASTERY MATRIX */}
+      <section className="space-y-4">
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
+            Cross-Wing Alignment
+          </div>
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            4-Stage Mastery Spine (Dojo ↔ Pit ↔ Sanctuary)
+          </h2>
+        </div>
+
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+                <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  Stage &amp; Belt
+                </th>
+                <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  Core Pocket Check
+                </th>
+                <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                  The Dojo (Craft)
+                </th>
+                <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                  The Pit (Ellipsis + 6MX)
+                </th>
+                <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+                  The Sanctuary (I–Thou)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {MASTERY_STAGES.map((stage) => (
+                <tr
+                  key={stage.id}
+                  className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
+                >
+                  <td className="px-4 py-3.5 align-top">
+                    <div className="font-mono text-[10px] text-slate-400">
+                      STAGE {stage.stageNumber}
+                    </div>
+                    <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      {stage.beltName}
+                    </div>
+                    <div className="text-slate-500">{stage.theme}</div>
+                  </td>
+                  <td className="px-4 py-3.5 align-top italic text-slate-600 dark:text-slate-300">
+                    “{stage.pocketQuestion}”
+                  </td>
+                  <td className="px-4 py-3.5 align-top">
+                    <Link
+                      href={stage.dojoHref}
+                      className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono font-medium text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
+                    >
+                      {stage.dojoStatus} →
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3.5 align-top space-y-1.5">
+                    <div className="font-medium text-slate-700 dark:text-slate-300">
+                      {stage.pitStageLabel}
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      {stage.pitModuleIds.map((mId) => (
+                        <Link
+                          key={mId}
+                          href={`/pit/${mId}`}
+                          className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
+                        >
+                          {mId}
+                        </Link>
+                      ))}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3.5 align-top">
+                    <Link
+                      href={`/sanctuary/${stage.sanctuaryLayerId}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-medium text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
+                    >
+                      {stage.sanctuaryLayerId}: {stage.sanctuaryTitle} →
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}

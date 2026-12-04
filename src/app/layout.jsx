@@ -1,15 +1,34 @@
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { WorkstationProvider } from "../context/WorkstationContext";
+import AppShell from "../components/shell/AppShell";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata = {
-  title: "Behavioral Intelligence Workstation (6MX + Ellipsis Manual)",
+  title: "Behavioral Intelligence & Communication Atlas",
   description:
-    "12-module syntopical behavioral intelligence curriculum with interactive simulators, calibration labs, and epistemic science drawers.",
+    "Personal executive communication encyclopedia: The Dojo, The Pit (6MX + Ellipsis Manual), and The Sanctuary (I–Thou).",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-slate-950 text-slate-100 antialiased">{children}</body>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <WorkstationProvider>
+          <AppShell>{children}</AppShell>
+        </WorkstationProvider>
+      </body>
     </html>
   );
 }

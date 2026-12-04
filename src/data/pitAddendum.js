@@ -4,10 +4,30 @@
 // Pure ES module — drop directly into /data/pitAddendum.js (zero external dependencies)
 
 export const PIT_STAGES = {
-  white: { id: "white", label: "Stage 1 · Telemetry & Authority", accent: "text-rose-400 border-rose-500/40 bg-rose-500/10" },
-  blue: { id: "blue", label: "Stage 2 · Profiling & Elicitation", accent: "text-amber-300 border-amber-500/40 bg-amber-500/10" },
-  brown: { id: "brown", label: "Stage 3 · Covert Syntax", accent: "text-lime-300 border-lime-500/40 bg-lime-500/10" },
-  black: { id: "black", label: "Stage 4 · Compliance Chains & Space", accent: "text-fuchsia-300 border-fuchsia-500/40 bg-fuchsia-500/10" },
+  white: {
+    id: "white",
+    label: "Stage 1 · Telemetry & Authority",
+    accent:
+      "text-slate-700 border-slate-300 bg-slate-100 dark:text-slate-200 dark:border-slate-700 dark:bg-slate-800",
+  },
+  blue: {
+    id: "blue",
+    label: "Stage 2 · Profiling & Elicitation",
+    accent:
+      "text-blue-700 border-blue-200 bg-blue-50 dark:text-blue-300 dark:border-blue-800 dark:bg-blue-950/60",
+  },
+  brown: {
+    id: "brown",
+    label: "Stage 3 · Covert Syntax",
+    accent:
+      "text-amber-800 border-amber-200 bg-amber-50 dark:text-amber-300 dark:border-amber-800 dark:bg-amber-950/60",
+  },
+  black: {
+    id: "black",
+    label: "Stage 4 · Compliance Chains & Space",
+    accent:
+      "text-rose-700 border-rose-200 bg-rose-50 dark:text-rose-300 dark:border-rose-800 dark:bg-rose-950/60",
+  },
 };
 
 export const PIT_MODULE_ADDENDA = {
@@ -833,6 +853,7 @@ export const INITIAL_PIT_CODEX = [
     range: "mild",
     sixFields: {
       context: "Opening minutes of interviews, negotiations, or bureaucratic windows.",
+      range: "Mild — Ubiquitous, mostly unconscious social reflexes; reversible within 2–3 seconds of deliberate pause.",
       harm: "Rapid nodding, vocal uptalk, fidgeting, and filling silence crack demeanor and invite harder anchoring.",
       remedy: "Hold physical stillness, drop terminal vocal pitch, and absorb 2–3 seconds of silence.",
       ethicalUse: "Projecting grounded, unhurried composure without theatrical dominance.",
@@ -846,6 +867,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Targeted questioning or high-stakes contract clauses.",
+      range: "Moderate — Diagnostic cluster signal; harmless noise if misread, high-leverage focus flag when verified.",
       harm: "Over-reading single gestures or cognitive load creates false-positive paranoia.",
       remedy: "Score only multi-cue shifts from verified baseline within 30s; treat 11+ as a focus flag, not a verdict.",
       ethicalUse: "Spotting friction points so you ask one cleaner diagnostic question.",
@@ -859,6 +881,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Elicitation probes planting wrong numbers, flawed summaries, or ego-baits.",
+      range: "Moderate — Targeted conversational trap exploiting precision reflexes to extract unguarded data.",
       harm: "Triggers an automatic reflex to correct the record and leak guarded leverage.",
       remedy: "Pause 1 breath, answer narrowly, or let non-material errors pass unchallenged.",
       ethicalUse: "Openly checking shared understanding without entrapment.",
@@ -872,6 +895,7 @@ export const INITIAL_PIT_CODEX = [
     range: "mild",
     sixFields: {
       context: "Pitching terms or navigating compliance/bureaucratic desks.",
+      range: "Mild — Structural framing misalignment; stalls momentum without hostile intent.",
       harm: "Using internal-agency logic on an external-locus gatekeeper stalls approval.",
       remedy: "Diagnose dominant filter + locus in the first 90 seconds and match evidence format.",
       ethicalUse: "Framing proposals in the listener's clearest comprehension channel.",
@@ -885,6 +909,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Persuasive pitches nesting action directives inside casual clauses.",
+      range: "Moderate — Subtle covert syntax; mild when rhythmic emphasis, manipulative when masking unagreed terms.",
       harm: "Nudges compliance beneath deliberate scrutiny.",
       remedy: "Break vocal rhythm and restate your own decision criteria in plain nouns.",
       ethicalUse: "Giving clear, direct proposals openly.",
@@ -898,6 +923,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Closing questions or binary choices baking in an unagreed premise.",
+      range: "Moderate — Funneling syntax; pushes premature commitment unless the hidden premise is named.",
       harm: "Funnels either answer toward premature commitment.",
       remedy: "Name the hidden premise aloud or step outside both binary options.",
       ethicalUse: "Offering two genuinely consented options after alignment.",
@@ -911,6 +937,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Mirroring sensory hot-words paired with rapid tempo or multi-part overload.",
+      range: "Moderate to Severe — Compresses scrutiny through cadence and bandwidth saturation.",
       harm: "Shifts attention from critical evaluation into hurried compliance.",
       remedy: "Serialize questions one by one and evaluate terms against written specs.",
       ethicalUse: "Moderate pacing to build natural conversational flow.",
@@ -924,6 +951,7 @@ export const INITIAL_PIT_CODEX = [
     range: "severe",
     sixFields: {
       context: "Combining seating/proxemics, pattern break, authority, pacing, syntax, and urgency.",
+      range: "Severe — Full-stack engineered pressure pipeline; becomes coercive once Steps 5–7 lock.",
       harm: "Compresses judgment and forces hurried commitment.",
       remedy: "Break the chain at steps 2–4 or execute a zero-reason walk-away.",
       ethicalUse: "Designing a clear, low-friction meeting structure.",
@@ -937,6 +965,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Senior stakeholder reviews, fee anchoring, and adversarial interviews.",
+      range: "Moderate — High-signal interpersonal friction; ranges from mild dismissal to silent deal-veto.",
       harm: "Unilateral lip raises assert covert status dominance; lip compression hides deal-killing objections behind a polite 'fine.'",
       remedy: "Never lecture against contempt—hand back a peer-level diagnostic question; surface lip compression neutrally without guessing the motive.",
       ethicalUse: "Spotting unspoken identity or structural friction early so you can address it cleanly.",
@@ -950,6 +979,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Scope creep, uncompensated favors, and deadline pushback.",
+      range: "Moderate — Relational leverage hook; mild when casual goodwill, costly when tied to unpriced concessions.",
       harm: "Timed flattery hooks intellect pride to drop critical scrutiny; Pity framing pressures you into subsidizing someone else's operational deficit.",
       remedy: "Accept praise in two dry words and sever it from the ask; acknowledge hardship once without moving your contract terms.",
       ethicalUse: "Recognizing genuine competence or constraints transparently with zero attached leverage play.",
@@ -963,6 +993,7 @@ export const INITIAL_PIT_CODEX = [
     range: "mild",
     sixFields: {
       context: "Opening minutes of negotiations, seating/scheduling shifts, and early rate discovery.",
+      range: "Mild to Moderate — Low-cost calibration probes designed to test compliance elasticity early.",
       harm: "Trivial early concessions calibrate you as compliant and trigger consistency pressure; extreme brackets bait you into revealing your true floor.",
       remedy: "Hold one relaxed, low-stakes boundary early to reset suggestibility; deflect extreme brackets back to concrete deliverables.",
       ethicalUse: "Testing mutual logistics and clarifying real market ranges openly.",
@@ -976,6 +1007,7 @@ export const INITIAL_PIT_CODEX = [
     range: "moderate",
     sixFields: {
       context: "Rapid-fire compound questions, multi-hour bargaining sessions, and 'one last minor clause' at minute 90.",
+      range: "Moderate to Severe — Degrades executive audit capacity late in meetings where high-consequence clauses slip through.",
       harm: "Depletes System 2 executive control so unfavorable terms feel acceptable just to close mental friction.",
       remedy: "Force serialization (one point at a time) and enforce a hard 90-minute no-new-commitments firewall.",
       ethicalUse: "Pacing complex agreements with scheduled breaks and written summaries.",
@@ -989,6 +1021,7 @@ export const INITIAL_PIT_CODEX = [
     range: "severe",
     sixFields: {
       context: "Rigged conference seating, backlighting/glare, standing-over-seated posture, and exploding same-day deadlines.",
+      range: "Severe — Asymmetric environmental and temporal squeeze engineered to bypass deliberate review.",
       harm: "Induces subtle autonomic discomfort and compresses deliberation time to force premature sign-off.",
       remedy: "Reclaim spatial parity casually (shift chair/camera angle) and deploy a zero-reason walk-away against artificial deadlines.",
       ethicalUse: "Setting comfortable, equal-footing room geometry and honest external deadlines.",
