@@ -1,23 +1,278 @@
 "use client";
 import React, { useMemo, useState } from "react";
-import { CheckCircle2, ChevronDown, Lock, ShieldAlert } from "lucide-react";
+import { CheckCircle2, Lock, ShieldAlert } from "lucide-react";
 import { useWorkstation } from "../../context/WorkstationContext";
-import { RichInline } from "../shared/RichMarkdown";
+import { ProseMarkdown, RichInline } from "../shared/RichMarkdown";
+import {
+  EditorialAccordion,
+  EditorialCallout,
+  EditorialTransfers,
+} from "./DojoWeekControls";
 import { ModuleSimulator } from "../simulators/SimulatorRegistry";
 import { loadDefaultCurriculum } from "../../data/loadCurriculum";
+import { VERDICT_STYLES } from "../../data/entityStyles";
 import {
   BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE,
   BLUE_BELT_INTEGRATION_PANEL,
   DOJO_WEEK_LAB_ENHANCEMENTS,
+  NEW_GLOSSARY_TERMS,
 } from "../../data/dojo/chaseHughesIntegration";
 
-const VERDICT_BADGE = {
+const EPISTEMIC_TIER_BADGE = {
   T1: "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300",
   T2: "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
   T3: "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300",
   MIXED:
     "border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300",
 };
+
+export function useMergedGlossaryTerms() {
+  return useMemo(() => {
+    const db = loadDefaultCurriculum();
+    return Object.values({
+      ...(db.masterGlossary || {}),
+      ...NEW_GLOSSARY_TERMS,
+    });
+  }, []);
+}
+
+export function SourceModuleReading({ moduleIds = [], glossaryTerms = null }) {
+  const curriculumDb = useMemo(() => loadDefaultCurriculum(), []);
+  const fallbackTerms = useMergedGlossaryTerms();
+  const terms = glossaryTerms || fallbackTerms;
+
+  const modules = useMemo(
+    () =>
+      (moduleIds || [])
+        .map((id) => curriculumDb.modules?.[id])
+        .filter(Boolean),
+    [moduleIds, curriculumDb]
+  );
+
+  if (modules.length === 0) return null;
+
+  return (
+    <div className="space-y-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+      {modules.map((mod) => {
+        const mm = mod.pass1?.mentalModel;
+        const chains = mod.pass1?.granularMechanics?.causalChainsMarkdown;
+        const loops = mod.pass1?.granularMechanics?.sensorToActuatorLoops || [];
+        const recon = mod.pass1?.crossTextReconciliation;
+        const drawers = Object.values(mod.pass2?.epistemicDrawers || {});
+
+        return (
+          <div key={mod.id} className="space-y-5">
+            {mm?.proseMarkdown && (
+              <section className="space-y-2.5">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                  Core Mental Model · {mod.title}
+                </div>
+                {mm.structuralMetaphorName && (
+                  <h4 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                    {mm.structuralMetaphorName}
+                  </h4>
+                )}
+                <ProseMarkdown markdown={mm.proseMarkdown} glossaryTerms={terms} />
+              </section>
+            )}
+
+            {(chains || loops.length > 0) && (
+              <EditorialAccordion
+                title={`Deep Mechanics & Causal Loops (${mod.title})`}
+                badge="Mechanics"
+                badgeClassName="border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
+              >
+                <div className="space-y-5">
+                  {chains && <ProseMarkdown markdown={chains} glossaryTerms={terms} />}
+                  {loops.length > 0 && (
+                    <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-800">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Live Sensor → Actuator Loops ({loops.length})
+                      </div>
+                      {loops.map((lp) => (
+                        <div
+                          key={lp.id}
+                          className="border-l-2 border-blue-500/70 pl-4 space-y-1.5 text-sm dark:border-blue-400/70"
+                        >
+                          <div className="font-semibold text-slate-900 dark:text-slate-100">
+                            {lp.title}
+                          </div>
+                          <div>
+                            <strong className="font-mono text-[11px] uppercase text-blue-700 dark:text-blue-300 mr-1.5">
+                              Sensor:
+                            </strong>
+                            <RichInline text={lp.sensorInput} glossaryTerms={terms} />
+                          </div>
+                          <div>
+                            <strong className="font-mono text-[11px] uppercase text-amber-700 dark:text-amber-300 mr-1.5">
+                              Interpreter:
+                            </strong>
+                            <RichInline text={lp.interpreterHypothesis} glossaryTerms={terms} />
+                          </div>
+                          <div>
+                            <strong className="font-mono text-[11px] uppercase text-teal-700 dark:text-teal-300 mr-1.5">
+                              Actuator:
+                            </strong>
+                            <RichInline text={lp.actuatorCalibration} glossaryTerms={terms} />
+                          </div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">
+                            <strong className="font-mono text-[10px] uppercase mr-1">
+                              Feedback:
+                            </strong>
+                            <RichInline text={lp.feedbackSignal} glossaryTerms={terms} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </EditorialAccordion>
+            )}
+
+            {recon && (
+              <EditorialAccordion
+                title="6MX ↔ Ellipsis Manual Cross-Text Reconciliation"
+                badge="Cross-Text"
+                badgeClassName="border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+              >
+                <div className="space-y-4 text-sm leading-relaxed">
+                  {(recon.sixMinuteXRayChapters?.length > 0 ||
+                    recon.ellipsisManualChapters?.length > 0) && (
+                    <div className="grid gap-3 sm:grid-cols-2 border-b border-slate-200 pb-3 text-xs dark:border-slate-800">
+                      {recon.sixMinuteXRayChapters?.length > 0 && (
+                        <div>
+                          <div className="font-mono text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300 mb-0.5">
+                            Six-Minute X-Ray
+                          </div>
+                          <div className="text-slate-600 dark:text-slate-300">
+                            {recon.sixMinuteXRayChapters.join(" · ")}
+                          </div>
+                        </div>
+                      )}
+                      {recon.ellipsisManualChapters?.length > 0 && (
+                        <div>
+                          <div className="font-mono text-[10px] font-bold uppercase text-teal-700 dark:text-teal-300 mb-0.5">
+                            The Ellipsis Manual
+                          </div>
+                          <div className="text-slate-600 dark:text-slate-300">
+                            {recon.ellipsisManualChapters.join(" · ")}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {recon.convergences?.length > 0 && (
+                    <EditorialCallout tone="teal" label="Convergences">
+                      <ul className="space-y-1.5">
+                        {recon.convergences.map((c, ci) => (
+                          <li key={ci}>
+                            <RichInline text={c} glossaryTerms={terms} />
+                          </li>
+                        ))}
+                      </ul>
+                    </EditorialCallout>
+                  )}
+
+                  {recon.extensions?.length > 0 && (
+                    <EditorialCallout tone="indigo" label="How They Extend Each Other">
+                      <ul className="space-y-1.5">
+                        {recon.extensions.map((ex, ei) => (
+                          <li key={ei}>
+                            <RichInline text={ex} glossaryTerms={terms} />
+                          </li>
+                        ))}
+                      </ul>
+                    </EditorialCallout>
+                  )}
+
+                  {recon.tensionsOrContradictions?.length > 0 && (
+                    <EditorialCallout tone="amber" label="Tensions & Resolutions">
+                      <ul className="space-y-1.5">
+                        {recon.tensionsOrContradictions.map((tc, ti) => (
+                          <li key={ti}>
+                            <RichInline text={tc} glossaryTerms={terms} />
+                          </li>
+                        ))}
+                      </ul>
+                    </EditorialCallout>
+                  )}
+
+                  {recon.synonymResolutions?.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="font-mono text-[10px] font-bold uppercase text-slate-500">
+                        Resolved Vocabulary Overlaps
+                      </div>
+                      <div className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                        {recon.synonymResolutions.map((sr, si) => (
+                          <div key={si}>
+                            <b>6MX:</b> {sr.sixMXLabel} · <b>EM:</b> {sr.ellipsisLabel}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </EditorialAccordion>
+            )}
+
+            {drawers.length > 0 && (
+              <EditorialAccordion
+                title={`Layer 3 · Empirical Science Audits (${drawers.length})`}
+                badge="Science Audit"
+              >
+                <div className="space-y-5">
+                  {drawers.map((d) => {
+                    const vst = VERDICT_STYLES[d.verdict] || VERDICT_STYLES.REINFORCES;
+                    return (
+                      <div
+                        key={d.hookId}
+                        className="border-l-2 border-indigo-400/80 pl-4 space-y-2 text-sm dark:border-indigo-500/70"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold text-slate-900 dark:text-slate-100">
+                            {d.topicTitle}
+                          </span>
+                          <span
+                            className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${vst.badge}`}
+                          >
+                            {vst.label}
+                          </span>
+                        </div>
+                        {d.externalScienceMarkdown && (
+                          <ProseMarkdown
+                            markdown={d.externalScienceMarkdown}
+                            glossaryTerms={terms}
+                          />
+                        )}
+                        {d.operationalTranslation && (
+                          <div className="text-xs text-teal-800 dark:text-teal-300">
+                            <strong className="font-mono uppercase mr-1.5">
+                              Operational Translation:
+                            </strong>
+                            <RichInline
+                              text={d.operationalTranslation}
+                              glossaryTerms={terms}
+                            />
+                          </div>
+                        )}
+                        {d.keyReferences?.length > 0 && (
+                          <div className="font-mono text-[10px] text-slate-400">
+                            Refs: {d.keyReferences.join(" · ")}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </EditorialAccordion>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function ExtendedPartView({ beltId, weekId, part }) {
   const {
@@ -26,6 +281,7 @@ export function ExtendedPartView({ beltId, weekId, part }) {
     updatePersonalState,
     setPasscodeModalOpen,
   } = useWorkstation();
+  const glossaryTerms = useMergedGlossaryTerms();
 
   if (!part) return null;
 
@@ -34,67 +290,64 @@ export function ExtendedPartView({ beltId, weekId, part }) {
 
   return (
     <div className="space-y-6">
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600 dark:text-blue-400">
               {part.dayLabel}
             </div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
               {part.title}
             </h3>
             <div className="mt-1 font-mono text-[11px] text-slate-500">
               Source: {part.source}
             </div>
           </div>
-          <span className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 font-mono text-[11px] font-semibold text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
+          <span className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
             Field Craft · 6MX &amp; Ellipsis
           </span>
         </div>
 
-        {/* Lead */}
+        {/* Lead Essay */}
         {part.lead && (
-          <p className="text-sm text-slate-700 leading-relaxed dark:text-slate-300">
-            <RichInline text={part.lead} />
+          <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+            <RichInline text={part.lead} glossaryTerms={glossaryTerms} />
           </p>
         )}
 
-        {/* Core Principles */}
+        {/* Flowing Editorial Subsections */}
         {Array.isArray(part.principles) && part.principles.length > 0 && (
-          <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed dark:text-slate-300">
+          <div className="space-y-5">
             {part.principles.map((pr, idx) => (
-              <li
-                key={idx}
-                className="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-3 space-y-1 dark:border-slate-800 dark:bg-slate-950/60"
-              >
-                <div className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+              <section key={idx} className="space-y-1.5">
+                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
                   {pr.heading}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed dark:text-slate-300">
-                  <RichInline text={pr.body} />
+                </h4>
+                <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                  <RichInline text={pr.body} glossaryTerms={glossaryTerms} />
                 </p>
-              </li>
+              </section>
             ))}
-          </ul>
+          </div>
         )}
 
-        {/* Optional Reference Table */}
+        {/* Clean Editorial Table */}
         {part.referenceTable && (
-          <div className="space-y-2">
+          <div className="space-y-2 pt-1">
             {part.referenceTable.caption && (
               <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 {part.referenceTable.caption}
               </div>
             )}
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-              <table className="w-full border-collapse text-left text-xs">
+            <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+              <table className="w-full border-collapse text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
                     {part.referenceTable.head.map((h, hi) => (
                       <th
                         key={hi}
-                        className="px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                        className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
                       >
                         {h}
                       </th>
@@ -107,13 +360,13 @@ export function ExtendedPartView({ beltId, weekId, part }) {
                       {row.map((cell, ci) => (
                         <td
                           key={ci}
-                          className={`px-3.5 py-2.5 align-top ${
+                          className={`px-3 py-2.5 align-top leading-relaxed ${
                             ci === 0
                               ? "font-semibold text-slate-900 dark:text-slate-100"
                               : "text-slate-600 dark:text-slate-300"
                           }`}
                         >
-                          <RichInline text={cell} />
+                          <RichInline text={cell} glossaryTerms={glossaryTerms} />
                         </td>
                       ))}
                     </tr>
@@ -124,70 +377,49 @@ export function ExtendedPartView({ beltId, weekId, part }) {
           </div>
         )}
 
+        {/* Reconnected Full Source Prose from tier1–tier6 */}
+        {Array.isArray(part.sourceModuleIds) && part.sourceModuleIds.length > 0 && (
+          <SourceModuleReading
+            moduleIds={part.sourceModuleIds}
+            glossaryTerms={glossaryTerms}
+          />
+        )}
+
         {/* Operational Rule */}
         {part.operationalRule && (
-          <div className="rounded-xl border-l-4 border border-teal-200 border-l-teal-600 bg-teal-50/60 px-4 py-3 text-xs text-teal-950 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-200">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-700 mb-1 dark:text-teal-400">
-              Operational Rule
-            </div>
-            <RichInline text={part.operationalRule} />
-          </div>
+          <EditorialCallout tone="teal" label="Operational Rule">
+            <RichInline text={part.operationalRule} glossaryTerms={glossaryTerms} />
+          </EditorialCallout>
         )}
 
         {/* Office & Personal Dojo Transfers */}
-        <div className="grid gap-3 md:grid-cols-2 text-xs">
-          {part.officeTransfer && (
-            <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 dark:border-blue-900 dark:bg-blue-950/30">
-              <div className="font-mono text-[10px] font-bold uppercase text-blue-700 mb-1 dark:text-blue-300">
-                Office Dojo Transfer
-              </div>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                <RichInline text={part.officeTransfer} />
-              </p>
-            </div>
-          )}
-          {part.personalTransfer && (
-            <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 dark:border-indigo-900 dark:bg-indigo-950/30">
-              <div className="font-mono text-[10px] font-bold uppercase text-indigo-700 mb-1 dark:text-indigo-300">
-                Personal Dojo Transfer
-              </div>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                <RichInline text={part.personalTransfer} />
-              </p>
-            </div>
-          )}
-        </div>
+        <EditorialTransfers
+          office={part.officeTransfer}
+          personal={part.personalTransfer}
+          officeLabel="Office Dojo Transfer"
+          personalLabel="Personal Dojo Transfer"
+          glossaryTerms={glossaryTerms}
+        />
 
         {/* Common Trap */}
         {part.commonTrap && (
-          <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3.5 text-xs text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">
-            <span className="font-mono text-[10px] font-bold uppercase text-rose-700 mr-2 dark:text-rose-300">
-              Common Trap / Non-Example:
-            </span>
-            <RichInline text={part.commonTrap} />
-          </div>
+          <EditorialCallout tone="rose" label="Common Trap / Non-Example">
+            <RichInline text={part.commonTrap} glossaryTerms={glossaryTerms} />
+          </EditorialCallout>
         )}
 
         {/* Collapsible Epistemic Note */}
         {part.epistemicNote && (
-          <details className="rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950">
-            <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-between gap-2">
-              <span className="flex items-center gap-2">
-                <span
-                  className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                    VERDICT_BADGE[part.epistemicNote.verdict] || VERDICT_BADGE.T2
-                  }`}
-                >
-                  {part.epistemicNote.verdict}
-                </span>
-                <span>{part.epistemicNote.title}</span>
-              </span>
-              <ChevronDown className="h-4 w-4 shrink-0" />
-            </summary>
-            <div className="border-t border-slate-200 px-4 py-3 text-xs text-slate-600 leading-relaxed dark:border-slate-800 dark:text-slate-300">
-              <RichInline text={part.epistemicNote.body} />
-            </div>
-          </details>
+          <EditorialAccordion
+            title={part.epistemicNote.title}
+            badge={part.epistemicNote.verdict}
+            badgeClassName={
+              EPISTEMIC_TIER_BADGE[part.epistemicNote.verdict] ||
+              EPISTEMIC_TIER_BADGE.T2
+            }
+          >
+            <RichInline text={part.epistemicNote.body} glossaryTerms={glossaryTerms} />
+          </EditorialAccordion>
         )}
 
         {/* Personal Part Note */}
@@ -277,16 +509,16 @@ function CalibrationLabCard({ lab }) {
           </div>
 
           {tab === "worked" ? (
-            <div className="space-y-2.5">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
+            <div className="space-y-3">
+              <div className="border-l-2 border-slate-300 pl-3 py-0.5 dark:border-slate-700">
                 <div className="font-mono text-[10px] text-slate-500 uppercase">
                   Setting: {lab.workedExample.setting}
                 </div>
-                <p className="mt-1 text-slate-800 leading-relaxed dark:text-slate-200">
+                <p className="mt-1 text-sm text-slate-800 leading-relaxed dark:text-slate-200">
                   {lab.workedExample.sceneMarkdown}
                 </p>
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 border-y border-slate-200 py-3 dark:border-slate-800">
                 {Object.entries({
                   Baseline: lab.workedExample.ctaLoop.baseline,
                   "Deviation / Cluster": lab.workedExample.ctaLoop.deviationOrCluster,
@@ -295,10 +527,7 @@ function CalibrationLabCard({ lab }) {
                   "Tactical Probe / Actuator":
                     lab.workedExample.ctaLoop.tacticalProbeOrActuator,
                 }).map(([k, v]) => (
-                  <div
-                    key={k}
-                    className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950"
-                  >
+                  <div key={k}>
                     <div className="font-mono text-[10px] font-bold text-teal-700 uppercase dark:text-teal-400">
                       {k}
                     </div>
@@ -308,27 +537,24 @@ function CalibrationLabCard({ lab }) {
                   </div>
                 ))}
               </div>
-              <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-2.5 dark:border-teal-800 dark:bg-teal-950/40">
-                <span className="font-mono text-[10px] font-bold text-teal-800 uppercase dark:text-teal-300">
-                  Feedback &amp; Next Move:{" "}
-                </span>
-                <span className="text-slate-800 dark:text-slate-200">
+              <EditorialCallout tone="teal" label="Feedback & Next Move">
+                <span className="text-xs text-slate-800 dark:text-slate-200">
                   {lab.workedExample.ctaLoop.observableFeedbackAndNextMove}
                 </span>
-              </div>
+              </EditorialCallout>
             </div>
           ) : (
-            <div className="space-y-2.5">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
+            <div className="space-y-3">
+              <div className="border-l-2 border-slate-300 pl-3 py-0.5 dark:border-slate-700">
                 <div className="font-mono text-[10px] text-slate-500 uppercase">
                   Setting: {lab.deceptiveNonExample.setting}
                 </div>
-                <p className="mt-1 text-slate-800 leading-relaxed dark:text-slate-200">
+                <p className="mt-1 text-sm text-slate-800 leading-relaxed dark:text-slate-200">
                   {lab.deceptiveNonExample.mirrorSceneMarkdown}
                 </p>
               </div>
-              <div className="grid gap-2 sm:grid-cols-3">
-                <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 dark:border-amber-900 dark:bg-amber-950/30">
+              <div className="grid gap-3 sm:grid-cols-3 border-t border-slate-200 pt-3 dark:border-slate-800">
+                <div>
                   <div className="font-mono text-[10px] font-bold text-amber-800 uppercase dark:text-amber-300">
                     Benign Root Cause
                   </div>
@@ -336,7 +562,7 @@ function CalibrationLabCard({ lab }) {
                     {lab.deceptiveNonExample.benignRootCause}
                   </div>
                 </div>
-                <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-2.5 dark:border-blue-900 dark:bg-blue-950/30">
+                <div>
                   <div className="font-mono text-[10px] font-bold text-blue-800 uppercase dark:text-blue-300">
                     Disconfirming Cue
                   </div>
@@ -344,7 +570,7 @@ function CalibrationLabCard({ lab }) {
                     {lab.deceptiveNonExample.disconfirmingCue}
                   </div>
                 </div>
-                <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-2.5 dark:border-rose-900 dark:bg-rose-950/30">
+                <div>
                   <div className="font-mono text-[10px] font-bold text-rose-700 uppercase dark:text-rose-300">
                     False Positive Cost
                   </div>
@@ -426,20 +652,20 @@ export function DojoLabEnhancementPanel({ weekId }) {
             </h4>
           </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {trainingPlannerDrills.map((drill) => {
               const done = Boolean(personalState?.completedDrills?.[drill.id]);
               return (
                 <div
                   key={drill.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2 text-xs dark:border-slate-800 dark:bg-slate-950"
+                  className="py-3.5 first:pt-0 last:pb-0 space-y-1.5 text-sm"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="font-mono text-[10px] text-slate-500">
                         {drill.source}
                       </div>
-                      <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                      <div className="font-semibold text-slate-900 dark:text-slate-100">
                         {drill.title}
                       </div>
                     </div>
@@ -449,7 +675,7 @@ export function DojoLabEnhancementPanel({ weekId }) {
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
                         done
                           ? "border-teal-400 bg-teal-600 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                          : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       }`}
                     >
                       {authenticated ? (
@@ -494,10 +720,11 @@ export function DojoLabEnhancementPanel({ weekId }) {
 
 export function BlueBeltQuadrantPanel() {
   const data = BLUE_BELT_INTEGRATION_PANEL;
+  const glossaryTerms = useMergedGlossaryTerms();
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-blue-200 bg-white p-6 space-y-5 shadow-sm dark:border-blue-900/60 dark:bg-slate-900">
+      <div className="rounded-2xl border border-blue-200 bg-white p-5 sm:p-8 space-y-6 shadow-sm dark:border-blue-900/60 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-blue-700 dark:text-blue-400">
             {data.subtitle}
@@ -505,26 +732,26 @@ export function BlueBeltQuadrantPanel() {
           <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
             {data.title}
           </h2>
-          <p className="mt-1.5 text-xs text-slate-600 leading-relaxed dark:text-slate-300">
-            {data.overview}
+          <p className="mt-2 text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+            <RichInline text={data.overview} glossaryTerms={glossaryTerms} />
           </p>
         </div>
 
-        {/* The Quadrant (2x2 Grid) */}
-        <div className="space-y-2.5">
-          <div className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+        {/* The Quadrant (2x2 Grid — genuine 2x2 spatial mnemonic) */}
+        <div className="space-y-2.5 border-t border-slate-200 pt-5 dark:border-slate-800">
+          <div className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
             {data.quadrant.heading}
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {data.quadrant.desc}
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 pt-1">
             {data.quadrant.cells.map((cell) => (
               <div
                 key={cell.code}
-                className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-xs space-y-1 dark:border-slate-800 dark:bg-slate-950"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm space-y-1 dark:border-slate-800 dark:bg-slate-950"
               >
-                <div className="flex items-center gap-2 font-mono">
+                <div className="flex items-center gap-2 font-mono text-xs">
                   <span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-bold text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
                     {cell.code}
                   </span>
@@ -541,46 +768,48 @@ export function BlueBeltQuadrantPanel() {
         </div>
 
         {/* The Behavior Compass */}
-        <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-          <div className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+        <div className="space-y-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+          <div className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
             {data.compass.heading}
           </div>
-          <div className="grid gap-2 sm:grid-cols-3 text-xs">
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-3 text-sm">
             {data.compass.items.map((it) => (
               <div
                 key={it.code}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950"
+                className="border-l-2 border-teal-500/70 pl-3 py-0.5 dark:border-teal-400/70"
               >
-                <span className="font-mono font-bold text-teal-700 dark:text-teal-300">
+                <span className="font-mono text-xs font-bold text-teal-700 dark:text-teal-300">
                   {it.code}
                 </span>
-                <div className="mt-0.5 text-slate-600 dark:text-slate-300">{it.desc}</div>
+                <div className="mt-0.5 text-slate-600 leading-relaxed dark:text-slate-300">
+                  {it.desc}
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* 4-Phase Training Plan */}
-        <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-          <div className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+        <div className="space-y-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+          <div className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
             {data.phases.heading}
           </div>
-          <div className="grid gap-2.5 sm:grid-cols-2 text-xs">
+          <div className="space-y-3 border-l-2 border-indigo-200 pl-4 dark:border-indigo-900">
             {data.phases.steps.map((st) => (
-              <div
-                key={st.phase}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1 dark:border-slate-800 dark:bg-slate-950"
-              >
-                <div className="font-mono font-bold text-indigo-700 dark:text-indigo-300">
+              <div key={st.phase} className="text-sm">
+                <div className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
                   {st.phase}
                 </div>
-                <p className="text-slate-600 leading-relaxed dark:text-slate-300">
+                <p className="text-slate-700 leading-relaxed dark:text-slate-300">
                   {st.detail}
                 </p>
               </div>
             ))}
           </div>
         </div>
+
+        {/* Reconnected M07 (Rapid Integration — Six-Minute Loop) Full Essay */}
+        <SourceModuleReading moduleIds={["M07"]} glossaryTerms={glossaryTerms} />
       </div>
 
       {/* Six-Minute Sonar Plot Simulator */}
@@ -591,74 +820,64 @@ export function BlueBeltQuadrantPanel() {
 
 export function BlackBeltEpistemicReference() {
   const ref = BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE;
+  const glossaryTerms = useMergedGlossaryTerms();
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-indigo-200 bg-white p-6 space-y-4 shadow-sm dark:border-indigo-900/60 dark:bg-slate-900">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-indigo-700 dark:text-indigo-400">
-              <ShieldAlert className="h-3.5 w-3.5" />
-              Epistemic Reference · Ellipsis Manual Extreme Claims Audit
-            </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              {ref.title}
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
-              {ref.subtitle}
-            </p>
+      <div className="rounded-2xl border border-indigo-200 bg-white p-5 sm:p-8 space-y-6 shadow-sm dark:border-indigo-900/60 dark:bg-slate-900">
+        <div className="border-b border-slate-200 pb-4 dark:border-slate-800">
+          <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-indigo-700 dark:text-indigo-400">
+            <ShieldAlert className="h-3.5 w-3.5" />
+            Epistemic Reference · Ellipsis Manual Extreme Claims Audit
           </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+            {ref.title}
+          </h2>
+          <p className="text-xs text-slate-600 mt-1 dark:text-slate-300">
+            {ref.subtitle}
+          </p>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed dark:text-slate-300">
-          {ref.intro}
+        <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+          <RichInline text={ref.intro} glossaryTerms={glossaryTerms} />
         </p>
 
-        <div className="space-y-4 pt-1">
+        <div className="space-y-6 divide-y divide-slate-200 dark:divide-slate-800">
           {ref.sections.map((sec) => (
-            <div
-              key={sec.id}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5 text-xs dark:border-slate-800 dark:bg-slate-950"
-            >
+            <div key={sec.id} className="pt-5 first:pt-0 space-y-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   {sec.heading}
                 </h3>
                 <span
                   className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${
-                    VERDICT_BADGE[sec.verdict] || VERDICT_BADGE.T3
+                    EPISTEMIC_TIER_BADGE[sec.verdict] || EPISTEMIC_TIER_BADGE.T3
                   }`}
                 >
                   {sec.verdictLabel}
                 </span>
               </div>
-              <div>
-                <span className="font-mono text-[10px] font-bold uppercase text-slate-500">
-                  What The Book Claims:{" "}
-                </span>
-                <span className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {sec.bookClaims}
-                </span>
+              <div className="leading-relaxed text-slate-700 dark:text-slate-300">
+                <strong className="font-mono text-[11px] uppercase text-slate-500 mr-1.5">
+                  What The Book Claims:
+                </strong>
+                {sec.bookClaims}
               </div>
-              <div className="rounded-lg border border-indigo-200 bg-white p-3 dark:border-indigo-900/60 dark:bg-slate-900">
-                <div className="font-mono text-[10px] font-bold uppercase text-indigo-700 mb-1 dark:text-indigo-300">
-                  Empirical &amp; Historical Audit
-                </div>
-                <p className="text-slate-700 leading-relaxed dark:text-slate-300">
-                  {sec.scientificAudit}
-                </p>
-              </div>
-              <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3 dark:border-teal-900 dark:bg-teal-950/40">
-                <div className="font-mono text-[10px] font-bold uppercase text-teal-800 mb-1 dark:text-teal-300">
-                  What Survives for Real-World Black Belt Guarding
-                </div>
-                <p className="text-teal-950 leading-relaxed dark:text-teal-200">
-                  {sec.whatSurvives}
-                </p>
-              </div>
+              <EditorialCallout tone="indigo" label="Empirical & Historical Audit">
+                {sec.scientificAudit}
+              </EditorialCallout>
+              <EditorialCallout
+                tone="teal"
+                label="What Survives for Real-World Black Belt Guarding"
+              >
+                {sec.whatSurvives}
+              </EditorialCallout>
             </div>
           ))}
         </div>
+
+        {/* Reconnected M11 (Dissociation, Trance & Extreme Claims) Full Essay */}
+        <SourceModuleReading moduleIds={["M11"]} glossaryTerms={glossaryTerms} />
       </div>
 
       {/* Aperture & Agency Spectrum Simulator */}

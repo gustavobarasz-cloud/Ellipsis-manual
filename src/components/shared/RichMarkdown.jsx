@@ -2,6 +2,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ENTITY_STYLES } from "../../data/entityStyles";
+import { LEGACY_MODULE_TO_DOJO_ROUTE } from "../../data/dojo/chaseHughesIntegration";
 
 function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -10,13 +11,17 @@ function escapeRegExp(str) {
 function InlineTermChip({ term }) {
   const [open, setOpen] = useState(false);
   const st = ENTITY_STYLES[term.entityType] || {};
+  const routeLabel =
+    term.dojoRoute?.label ||
+    LEGACY_MODULE_TO_DOJO_ROUTE[term.introducedInModule]?.label ||
+    term.introducedInModule;
 
   return (
     <span className="relative inline-block">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`inline border-b border-dotted border-blue-500/70 font-medium text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-300 transition`}
+        className="inline border-b border-dotted border-blue-500/70 font-medium text-slate-900 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-300 transition"
         title={`${term.canonicalTerm} (${term.entityType})`}
       >
         {term.canonicalTerm}
@@ -45,12 +50,12 @@ function InlineTermChip({ term }) {
             {term.definition}
           </span>
           <span className="mt-2 flex items-center justify-between border-t border-slate-100 pt-2 dark:border-slate-800">
-            <span className="font-mono text-[10px] text-slate-400">
-              {term.introducedInModule} · {term.source}
+            <span className="font-mono text-[10px] text-slate-400 truncate max-w-[175px]">
+              {routeLabel} · {term.source}
             </span>
             <Link
               href={`/glossary?q=${encodeURIComponent(term.canonicalTerm)}`}
-              className="font-mono text-[10px] font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              className="font-mono text-[10px] font-semibold text-blue-600 hover:underline shrink-0 dark:text-blue-400"
             >
               Open in Glossary →
             </Link>
@@ -78,9 +83,10 @@ export function RichInline({ text, glossaryTerms = null }) {
     if (!glossaryTerms || glossaryTerms.length === 0) {
       return { matcher: null, byLower: null };
     }
-    const sorted = [...glossaryTerms].sort(
-      (a, b) => b.canonicalTerm.length - a.canonicalTerm.length
-    );
+    const sorted = [...glossaryTerms]
+      .filter((t) => t?.canonicalTerm && t.canonicalTerm.trim().length >= 3)
+      .sort((a, b) => b.canonicalTerm.length - a.canonicalTerm.length);
+    if (sorted.length === 0) return { matcher: null, byLower: null };
     const map = new Map();
     for (const t of sorted) {
       map.set(t.canonicalTerm.toLowerCase(), t);
@@ -145,7 +151,120 @@ export function RichInline({ text, glossaryTerms = null }) {
   });
 }
 
-export function OrigBlockRenderer({ blocks }) {
+export function ProseMarkdown({ markdown, glossaryTerms = null }) {
+  if (!markdown) return null;
+
+  const blocks = [];
+  const lines = String(markdown).split(/\r?\n/);
+  let paraLines = [];
+  let listItems = [];
+  let listType = null; // "ol" | "ul"
+
+  const flushPara = () => {
+    if (paraLines.length > 0) {
+      blocks.push({ type: "p", text: paraLines.join(" ").trim() });
+      paraLines = [];
+    }
+  };
+
+  const flushList = () => {
+    if (listItems.length > 0) {
+      blocks.push({ type: listType || "ul", items: listItems });
+      listItems = [];
+      listType = null;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      flushPara();
+      flushList();
+      continue;
+    }
+    const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      flushPara();
+      flushList();
+      blocks.push({ type: "h", level: headingMatch[1].length, text: headingMatch[2].trim() });
+      continue;
+    }
+    const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+    if (olMatch) {
+      flushPara();
+      if (listType && listType !== "ol") flushList();
+      listType = "ol";
+      listItems.push(olMatch[1].trim());
+      continue;
+    }
+    const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+    if (ulMatch) {
+      flushPara();
+      if (listType && listType !== "ul") flushList();
+      listType = "ul";
+      listItems.push(ulMatch[1].trim());
+      continue;
+    }
+    if (listItems.length > 0) {
+      flushList();
+    }
+    paraLines.push(trimmed);
+  }
+  flushPara();
+  flushList();
+
+  return (
+    <div className="space-y-3.5">
+      {blocks.map((blk, idx) => {
+        if (blk.type === "h") {
+          return (
+            <h4
+              key={idx}
+              className="pt-2 text-[15px] font-bold tracking-tight text-slate-900 dark:text-slate-100"
+            >
+              <RichInline text={blk.text} glossaryTerms={glossaryTerms} />
+            </h4>
+          );
+        }
+        if (blk.type === "ol") {
+          return (
+            <ol
+              key={idx}
+              className="list-decimal pl-5 space-y-2 text-[15px] leading-7 text-slate-700 dark:text-slate-300 marker:font-mono marker:text-xs marker:font-semibold marker:text-blue-600 dark:marker:text-blue-400"
+            >
+              {blk.items.map((item, ii) => (
+                <li key={ii}>
+                  <RichInline text={item} glossaryTerms={glossaryTerms} />
+                </li>
+              ))}
+            </ol>
+          );
+        }
+        if (blk.type === "ul") {
+          return (
+            <ul
+              key={idx}
+              className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-slate-700 dark:text-slate-300 marker:text-teal-600 dark:marker:text-teal-400"
+            >
+              {blk.items.map((item, ii) => (
+                <li key={ii}>
+                  <RichInline text={item} glossaryTerms={glossaryTerms} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={idx} className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
+            <RichInline text={blk.text} glossaryTerms={glossaryTerms} />
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+export function OrigBlockRenderer({ blocks, glossaryTerms = null }) {
   if (!Array.isArray(blocks) || blocks.length === 0) return null;
 
   return (
@@ -153,8 +272,8 @@ export function OrigBlockRenderer({ blocks }) {
       {blocks.map((blk, i) => {
         if (typeof blk === "string") {
           return (
-            <p key={i} className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              <RichInline text={blk} />
+            <p key={i} className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
+              <RichInline text={blk} glossaryTerms={glossaryTerms} />
             </p>
           );
         }
@@ -162,7 +281,7 @@ export function OrigBlockRenderer({ blocks }) {
           return (
             <div
               key={i}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-xs leading-relaxed dark:border-slate-800 dark:bg-slate-950/60"
+              className="border-l-2 border-slate-200 pl-3.5 py-0.5 text-sm leading-relaxed dark:border-slate-700"
             >
               {blk.name && (
                 <span className="font-semibold text-slate-900 dark:text-slate-100 mr-1.5">
@@ -170,7 +289,7 @@ export function OrigBlockRenderer({ blocks }) {
                 </span>
               )}
               <span className="text-slate-700 dark:text-slate-300">
-                <RichInline text={blk.md} />
+                <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
               </span>
             </div>
           );
@@ -179,7 +298,7 @@ export function OrigBlockRenderer({ blocks }) {
           return (
             <h4
               key={i}
-              className="pt-2 text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100"
+              className="pt-3 text-base font-bold tracking-tight text-slate-900 dark:text-slate-100"
             >
               {blk.text}
             </h4>
@@ -187,8 +306,8 @@ export function OrigBlockRenderer({ blocks }) {
         }
         if (blk.t === "p") {
           return (
-            <p key={i} className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              <RichInline text={blk.md} />
+            <p key={i} className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
+              <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
             </p>
           );
         }
@@ -197,18 +316,24 @@ export function OrigBlockRenderer({ blocks }) {
           return (
             <div
               key={i}
-              className={`rounded-xl border-l-4 border px-4 py-3 text-xs leading-relaxed ${
+              className={
                 isSafety
-                  ? "border-rose-200 border-l-rose-500 bg-rose-50/60 text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200"
-                  : "border-slate-200 border-l-blue-600 bg-slate-50/80 text-slate-700 dark:border-slate-800 dark:border-l-blue-400 dark:bg-slate-950/60 dark:text-slate-300"
-              }`}
+                  ? "border-l-2 border-rose-500 bg-rose-50/40 pl-4 pr-3 py-2 text-sm leading-relaxed text-rose-900 dark:bg-rose-950/20 dark:text-rose-200"
+                  : "border-l-2 border-blue-500/70 pl-4 py-0.5 text-sm leading-relaxed text-slate-700 dark:border-blue-400/70 dark:text-slate-300"
+              }
             >
               {blk.label && (
-                <div className="mb-1 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div
+                  className={`mb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                    isSafety
+                      ? "text-rose-700 dark:text-rose-300"
+                      : "text-blue-700 dark:text-blue-300"
+                  }`}
+                >
                   {blk.label}
                 </div>
               )}
-              <RichInline text={blk.md} />
+              <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
             </div>
           );
         }
@@ -216,15 +341,15 @@ export function OrigBlockRenderer({ blocks }) {
           return (
             <div
               key={i}
-              className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
+              className="overflow-x-auto border-y border-slate-200 dark:border-slate-800"
             >
-              <table className="w-full border-collapse text-left text-xs">
+              <table className="w-full border-collapse text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
+                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/60">
                     {blk.head.map((h, hi) => (
                       <th
                         key={hi}
-                        className="px-3.5 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500"
+                        className="px-3 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500"
                       >
                         {h}
                       </th>
@@ -233,17 +358,17 @@ export function OrigBlockRenderer({ blocks }) {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {blk.rows.map((row, ri) => (
-                    <tr key={ri} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40">
+                    <tr key={ri} className="hover:bg-slate-50/60 dark:hover:bg-slate-900/30">
                       {row.map((cell, ci) => (
                         <td
                           key={ci}
-                          className={`px-3.5 py-2.5 align-top leading-relaxed ${
+                          className={`px-3 py-2.5 align-top leading-relaxed ${
                             ci === 0
                               ? "font-medium text-slate-900 dark:text-slate-100"
                               : "text-slate-600 dark:text-slate-300"
                           }`}
                         >
-                          <RichInline text={cell} />
+                          <RichInline text={cell} glossaryTerms={glossaryTerms} />
                         </td>
                       ))}
                     </tr>
@@ -255,19 +380,16 @@ export function OrigBlockRenderer({ blocks }) {
         }
         if (blk.t === "steps" && Array.isArray(blk.items)) {
           return (
-            <ol key={i} className="space-y-2.5">
+            <ol key={i} className="space-y-3 border-l border-slate-200 pl-4 dark:border-slate-800">
               {blk.items.map((it, si) => (
-                <li
-                  key={si}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-xs leading-relaxed dark:border-slate-800 dark:bg-slate-950/60"
-                >
+                <li key={si} className="text-sm leading-relaxed">
                   {it.name && (
                     <span className="font-semibold text-slate-900 dark:text-slate-100 mr-1.5">
                       {it.name}
                     </span>
                   )}
                   <span className="text-slate-700 dark:text-slate-300">
-                    <RichInline text={it.md} />
+                    <RichInline text={it.md} glossaryTerms={glossaryTerms} />
                   </span>
                 </li>
               ))}

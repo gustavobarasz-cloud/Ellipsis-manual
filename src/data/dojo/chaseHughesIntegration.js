@@ -138,6 +138,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (6MX Ch. 2)",
       title: "The Four Laws & The Four Lenses: Camera-Grade Pre-Triage",
       source: "Six-Minute X-Ray (Ch. 2: Seeing People in a Whole New Way)",
+      sourceModuleIds: ["M01"],
       assemblySummary:
         "Part 4 (6MX): Four Laws + Four Lenses (Broken → Different → Facts → Reasons) pre-triage",
       lead: "Before deciding whether someone's pushback is a conversational style difference (Tannen), an unexamined blind spot (Torbert), or a covert tactic (Simon), you must strip moral judgment out of your raw data using Hughes's Four Laws and Four Lenses.",
@@ -192,6 +193,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (EM Authoritative Presence)",
       title: "Authority Architecture: The Five Pillars & Calm Mass vs. Thrust",
       source: "The Ellipsis Manual (Authoritative Presence & Managing Behavior)",
+      sourceModuleIds: ["M02"],
       assemblySummary:
         "Part 4 (EM): 5 Authority Pillars (Control, Discipline, Leadership, Gratitude, Enjoyment) + Stillness",
       lead: "Saying a clean 'no' without apologizing (W5) fails when your body leaks subordinate hurry, uptalk, or tension. In The Ellipsis Manual, Hughes builds authority not from dominance or volume, but from five grounded habits that radiate low-threat mass.",
@@ -291,6 +293,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (6MX Ch. 3–6 & EM BToE)",
       title: "The Visual Telemetry Atlas: 123-Cell BToE, Eyes, Face & Body",
       source: "Six-Minute X-Ray (Ch. 3–6) + The Ellipsis Manual (BToE Key & Analysis)",
+      sourceModuleIds: ["M03", "M04"],
       assemblySummary:
         "Part 4 (6MX/EM): Full 123-Cell BToE Key (B/D/A, 6.0+ vs 11.0+), Eyes, Face & Body Atlas",
       lead: "Monday introduced Hughes's core rule—read clusters against a baseline, never isolated cues. Here is the complete visual hardware from The Ellipsis Manual and Six-Minute X-Ray so every indicator maps to its exact anatomical zone and scoring discipline.",
@@ -369,6 +372,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (6MX Ch. 9–11, EM Social Stability & FATE)",
       title: "Decision & Processing Architecture: Decision Map©, FATE, Locus & Sensory",
       source: "Six-Minute X-Ray (Ch. 9–11) + The Ellipsis Manual (Social Stability) + FATE Framework",
+      sourceModuleIds: ["M06"],
       assemblySummary:
         "Part 4 (6MX/EM): Decision Map© (6 Pillars), FATE Engine, Locus/Stability Scale & Sensory Channels",
       lead: "Most persuasion and connection failures aren't failures of logic—they are channel mismatches. Combining 6MX's Decision Map©, FATE, Locus of Control, EM's Social Stability Scale, and Sensory Preferences lets you map how a counterpart actually processes reality before presenting your case.",
@@ -425,6 +429,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (EM Profiling Strengths & 6MX Ch. 9)",
       title: "Outward Need Calibration: Conversational Gravity, Strengths & Impact Validation",
       source: "Six-Minute X-Ray (Ch. 9) + The Ellipsis Manual (Profiling Social Weakness & Strengths)",
+      sourceModuleIds: ["M05"],
       assemblySummary:
         "Part 4 (6MX/EM): Conversational Gravity, Dual-Need Collisions, Heat-to-Stakes & Impact Validation",
       lead: "On Wednesday you learned the six needs outward. This layer sharpens how to spot the true active need in messy corporate rooms—distinguishing genuine professional rigor from hidden insecurity, and answering a need without sounding sycophantic.",
@@ -614,6 +619,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (EM Autopilot, FIC & Gestural Markers)",
       title: "The Hidden 3rd Track (A): Hacking Autopilot, FIC & The 7 Gestural Markers",
       source: "The Ellipsis Manual (Hacking Autopilot, FIC & Gestural Markers)",
+      sourceModuleIds: ["M09"],
       assemblySummary:
         "Part 4 (EM): Autopilot interrupts, FIC (Focus/Interest/Curiosity) & 7 Gestural Markers (OP..GP)",
       lead: "Tannen and Watzlawick showed how every sentence carries a Content Message and a Relationship Metamessage. Hughes adds a Hidden 3rd Track underneath both: covert attentional capture (FIC) and directional hand gestures linking feelings directly to people or options.",
@@ -708,6 +714,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (6MX Ch. 8 & EM Social-Mask Removal / Regression)",
       title: "True Disclosure vs. Covert Elicitation, Masks & Controlled Regression",
       source: "Six-Minute X-Ray (Ch. 8) + The Ellipsis Manual (Social-Mask Removal & Regression)",
+      sourceModuleIds: ["M08"],
       assemblySummary:
         "Part 4 (6MX/EM): Hourglass Method, 6 Human Factors, 9 Elicitation Tactics & Controlled Regression",
       lead: "Monday through Wednesday taught voluntary, strategic self-disclosure (Torbert, Altman/Taylor). Now examine the mirror image: how HUMINT elicitation extracts guarded details without asking direct questions—so you can gather sensitive operational context gently AND protect yourself from leaking guarded leverage.",
@@ -767,6 +774,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (6MX Ch. 14 & EM Activation / Entrainment / Anchoring)",
       title: "Covert Escalation vs. Clean Steering: Compliance Ladders, Double Binds & Reactance",
       source: "Six-Minute X-Ray (Ch. 14) + The Ellipsis Manual (Activation, Entrainment & Anchoring)",
+      sourceModuleIds: ["M10"],
       assemblySummary:
         "Part 4 (6MX/EM): Physical→Mental Compliance, Compliance Ladder, Double Binds, Deficit Awareness & BYAF",
       lead: "Br5 pairs Fisher & Shapiro (Inform / Consult / Negotiate), Voss, and Galinsky under the ethic of 'Steering Out Loud.' Here is the covert activation engine from 6MX and The Ellipsis Manual—plus the exact autonomy safeguards that keep momentum clean.",
@@ -865,6 +873,7 @@ export const DOJO_EXTENDED_PARTS = {
       dayLabel: "Part 4 · Chase Hughes (EM Evergreen Rules & Handler's Code)",
       title: "Operational Longevity: The Evergreen Safeguard, Operator Drift & Stewardship",
       source: "The Ellipsis Manual (Ellipsis Evergreen Rules, Quick Rules & Handler's Code of Conduct)",
+      sourceModuleIds: ["M12"],
       assemblySummary:
         "Part 4 (EM): Evergreen Safeguard, Handler's Code stewardship, Paternalistic Override & Trust-Decay Lag",
       lead: "Across 24 weeks you have assembled sharp sensors, linguistic fluency, and systemic guardrails. At Black Belt's culmination, Hughes closes The Ellipsis Manual with the Evergreen Rules and Handler's Code—which we audit and anchor into long-term ethical stewardship so cleverness never cannibalizes trust.",

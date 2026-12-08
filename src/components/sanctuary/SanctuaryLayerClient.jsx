@@ -1,11 +1,16 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ChevronDown, Lock } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Lock } from "lucide-react";
 import { getStageForSanctuaryLayer } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { SanctuaryModel } from "../pictorial/SanctuaryModels";
 import { RichInline } from "../shared/RichMarkdown";
+import {
+  EditorialAccordion,
+  EditorialCallout,
+  EditorialTransfers,
+} from "../dojo/DojoWeekControls";
 
 export default function SanctuaryLayerClient({ layer }) {
   const {
@@ -36,7 +41,7 @@ export default function SanctuaryLayerClient({ layer }) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8 pb-16">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-6 sm:py-8 space-y-7 pb-16">
       {/* Header */}
       <div className="space-y-3 border-b border-slate-200 pb-6 dark:border-slate-800">
         <Link
@@ -65,7 +70,7 @@ export default function SanctuaryLayerClient({ layer }) {
         <p className="text-sm text-indigo-700 font-medium dark:text-indigo-300">
           {layer.shift}
         </p>
-        <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+        <p className="text-[15px] text-slate-600 leading-7 dark:text-slate-300">
           {layer.intro}
         </p>
       </div>
@@ -83,7 +88,7 @@ export default function SanctuaryLayerClient({ layer }) {
             <article
               key={mod.id}
               id={mod.id}
-              className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
                 <div>
@@ -114,7 +119,7 @@ export default function SanctuaryLayerClient({ layer }) {
                 </button>
               </div>
 
-              <div className="space-y-3 text-sm text-slate-700 leading-relaxed dark:text-slate-300">
+              <div className="space-y-3.5 text-[15px] text-slate-700 leading-7 dark:text-slate-300">
                 {paras.map((p, pi) => (
                   <p key={pi}>
                     <RichInline text={p} />
@@ -123,56 +128,46 @@ export default function SanctuaryLayerClient({ layer }) {
               </div>
 
               {mod.stanceRule && (
-                <div className="rounded-xl border-l-4 border border-indigo-200 border-l-indigo-600 bg-indigo-50/50 px-4 py-3 text-xs text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/30 dark:text-indigo-200">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-1 dark:text-indigo-300">
-                    Stance Rule
-                  </div>
+                <EditorialCallout tone="indigo" label="Stance Rule">
                   <RichInline text={mod.stanceRule} />
+                </EditorialCallout>
+              )}
+
+              {(mod.worked || mod.nonEx) && (
+                <div className="border-y border-slate-200 py-4 grid gap-5 md:grid-cols-2 md:divide-x md:divide-slate-200 dark:border-slate-800 dark:md:divide-slate-800">
+                  {mod.worked && (
+                    <div className="space-y-1">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                        I–Thou Presence (Worked)
+                      </div>
+                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                        <RichInline text={mod.worked} />
+                      </p>
+                    </div>
+                  )}
+                  {mod.nonEx && (
+                    <div className="space-y-1 md:pl-5">
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                        Tool-Brain Slip (Non-Example)
+                      </div>
+                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                        <RichInline text={mod.nonEx} />
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
-              <div className="grid gap-3 md:grid-cols-2 text-xs">
-                {mod.worked && (
-                  <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-4 dark:border-teal-900 dark:bg-teal-950/30">
-                    <div className="font-mono text-[10px] font-bold uppercase text-teal-800 mb-1 dark:text-teal-300">
-                      I–Thou Presence (Worked)
-                    </div>
-                    <p className="text-slate-700 leading-relaxed dark:text-slate-300">
-                      <RichInline text={mod.worked} />
-                    </p>
-                  </div>
-                )}
-                {mod.nonEx && (
-                  <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-4 dark:border-rose-900 dark:bg-rose-950/30">
-                    <div className="font-mono text-[10px] font-bold uppercase text-rose-700 mb-1 dark:text-rose-300">
-                      Tool-Brain Slip (Non-Example)
-                    </div>
-                    <p className="text-slate-700 leading-relaxed dark:text-slate-300">
-                      <RichInline text={mod.nonEx} />
-                    </p>
-                  </div>
-                )}
-              </div>
-
               {mod.marker && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
-                  <span className="font-mono text-[10px] font-bold uppercase text-slate-500 mr-2">
-                    Quiet Marker to Notice Afterward:
-                  </span>
+                <EditorialCallout tone="slate" label="Quiet Marker to Notice Afterward">
                   {mod.marker}
-                </div>
+                </EditorialCallout>
               )}
 
               {mod.deepTitle && (
-                <details className="rounded-xl border border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950">
-                  <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-between">
-                    <span>{mod.deepTitle}</span>
-                    <ChevronDown className="h-4 w-4" />
-                  </summary>
-                  <div className="border-t border-slate-200 px-4 py-3 text-xs text-slate-600 leading-relaxed dark:border-slate-800 dark:text-slate-300">
-                    <RichInline text={mod.deepBody} />
-                  </div>
-                </details>
+                <EditorialAccordion title={mod.deepTitle} badge="Layer 3">
+                  <RichInline text={mod.deepBody} />
+                </EditorialAccordion>
               )}
             </article>
           );
