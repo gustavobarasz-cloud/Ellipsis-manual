@@ -674,7 +674,7 @@ export function W4Model() {
       id: "ripple",
       step: "Ripple",
       label: "Matched Response",
-      caption: "Curiosity meets Style, direct boundary meets Blind Spot, Pit Codex meets repeated Tactic.",
+      caption: "Curiosity meets Style, direct boundary meets Blind Spot, Master Codex meets repeated Tactic.",
     },
   ];
 

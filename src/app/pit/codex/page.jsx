@@ -1,16 +1,5 @@
-import React, { Suspense } from "react";
-import PitCodexClient from "../../../components/pit/PitCodexClient";
+import { redirect } from "next/navigation";
 
-export default function PitCodexPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl p-8 font-mono text-xs text-slate-400">
-          Loading 6-Field Codex...
-        </div>
-      }
-    >
-      <PitCodexClient />
-    </Suspense>
-  );
+export default function PitCodexRedirect() {
+  redirect("/dojo/black?week=CODEX");
 }

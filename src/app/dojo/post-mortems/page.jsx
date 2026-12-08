@@ -1,0 +1,47 @@
+import React, { Suspense } from "react";
+import whiteBeltData from "../../../data/dojo/whiteBelt.json";
+import blueBeltData from "../../../data/dojo/blueBelt.json";
+import brownBeltData from "../../../data/dojo/brownBelt.json";
+import blackBeltData from "../../../data/dojo/blackBelt.json";
+import DojoPostMortemClient from "../../../components/dojo/DojoPostMortemClient";
+
+export default function DojoPostMortemsPage() {
+  const weekList = [
+    ...Object.entries(whiteBeltData.weeks || {}).map(([id, w]) => ({
+      id,
+      title: w.title,
+      beltId: "white",
+      beltLabel: "White Belt",
+    })),
+    ...(blueBeltData.weeks || []).map((w) => ({
+      id: w.id,
+      title: w.title,
+      beltId: "blue",
+      beltLabel: "Blue Belt",
+    })),
+    ...(brownBeltData.weeks || []).map((w) => ({
+      id: w.id,
+      title: w.title,
+      beltId: "brown",
+      beltLabel: "Brown Belt",
+    })),
+    ...(blackBeltData.weeks || []).map((w) => ({
+      id: w.id,
+      title: w.title.replace(/^Bk\d+\s*·\s*/, ""),
+      beltId: "black",
+      beltLabel: "Black Belt",
+    })),
+  ];
+
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-6xl p-8 font-mono text-xs text-slate-400">
+          Loading Field Post-Mortems...
+        </div>
+      }
+    >
+      <DojoPostMortemClient weekList={weekList} />
+    </Suspense>
+  );
+}

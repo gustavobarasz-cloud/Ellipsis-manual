@@ -9,7 +9,6 @@ import {
   Layers,
   Lock,
   Search,
-  Shield,
   Sparkles,
   Unlock,
 } from "lucide-react";
@@ -19,21 +18,18 @@ import { getRungEntry } from "../../lib/rungs";
 
 const WING_ICONS = {
   dojo: Compass,
-  pit: Shield,
   sanctuary: Feather,
   "power-dynamics": Layers,
 };
 
 const WING_STYLE = {
   teal: "border-teal-200 hover:border-teal-300 dark:border-teal-900/60",
-  cobalt: "border-blue-200 hover:border-blue-300 dark:border-blue-900/60",
   indigo: "border-indigo-200 hover:border-indigo-300 dark:border-indigo-900/60",
   amber: "border-dashed border-slate-300 dark:border-slate-700",
 };
 
 const WING_BADGE = {
   teal: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
-  cobalt: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
   indigo: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
   amber: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
 };
@@ -65,6 +61,7 @@ export default function AtlasHomeClient({ telemetry }) {
   const drillsCompleted = Object.values(
     personalState?.completedDrills || {}
   ).filter(Boolean).length;
+  const postMortemsCount = (personalState?.postMortems || []).length;
   const markersNoticed = Object.values(
     personalState?.sanctuary?.markers || {}
   ).filter(Boolean).length;
@@ -82,7 +79,7 @@ export default function AtlasHomeClient({ telemetry }) {
               <span>Personal Communication &amp; Human Dynamics Atlas</span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
               <span className="text-blue-600 dark:text-blue-400 tabular-nums">
-                {telemetry.modules} Modules · {telemetry.glossaryTerms} Terms · {telemetry.rungs} Rungs
+                {telemetry.weeks} Weeks · {telemetry.codexCount} Codex · {telemetry.glossaryTerms} Terms · {telemetry.rungs} Rungs
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -90,9 +87,9 @@ export default function AtlasHomeClient({ telemetry }) {
             </h1>
             <p className="text-base text-slate-600 leading-relaxed dark:text-slate-300">
               An executive encyclopedia built for visual thinking: embodied communication
-              craft in <strong>The Dojo</strong>, corporate literacy and counter-play in{" "}
-              <strong>The Pit</strong>, and an I–Thou boundary firewall in{" "}
-              <strong>The Sanctuary</strong>.
+              craft united with <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and{" "}
+              <em>Training Planner 1</em> inside <strong>The Dojo</strong>, alongside an
+              I–Thou boundary firewall in <strong>The Sanctuary</strong>.
             </p>
           </div>
         </div>
@@ -106,7 +103,7 @@ export default function AtlasHomeClient({ telemetry }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-4 w-4 text-slate-400" />
-              Search 12 Pit modules, 24 Dojo weeks (White–Black), 13 Sanctuary modules, Codex, or 81 glossary terms...
+              Search 24 Dojo weeks (White–Black + 6MX/Ellipsis), 13 Sanctuary modules, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
             </span>
             <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
               ⌘K
@@ -182,10 +179,19 @@ export default function AtlasHomeClient({ telemetry }) {
               </strong>
             </div>
             <div>
-              Pit Drills:{" "}
+              Field Drills:{" "}
               <strong className="text-blue-700 tabular-nums dark:text-blue-300">
-                {drillsCompleted} / {telemetry.modules}
+                {drillsCompleted}
               </strong>
+            </div>
+            <div>
+              Post-Mortems:{" "}
+              <Link
+                href="/dojo/post-mortems"
+                className="font-bold text-teal-700 tabular-nums hover:underline dark:text-teal-300"
+              >
+                {postMortemsCount}
+              </Link>
             </div>
             <div>
               Sanctuary Markers:{" "}
@@ -282,7 +288,7 @@ export default function AtlasHomeClient({ telemetry }) {
             Cross-Wing Alignment
           </div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            4-Stage Mastery Spine (Dojo ↔ Pit ↔ Sanctuary)
+            4-Stage Mastery Spine (Dojo ↔ Sanctuary)
           </h2>
         </div>
 
@@ -297,10 +303,7 @@ export default function AtlasHomeClient({ telemetry }) {
                   Core Pocket Check
                 </th>
                 <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                  The Dojo (Craft)
-                </th>
-                <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-blue-700 dark:text-blue-400">
-                  The Pit (Ellipsis + 6MX)
+                  The Dojo (Craft + 6MX &amp; Ellipsis)
                 </th>
                 <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
                   The Sanctuary (I–Thou)
@@ -325,27 +328,26 @@ export default function AtlasHomeClient({ telemetry }) {
                   <td className="px-4 py-3.5 align-top italic text-slate-600 dark:text-slate-300">
                     “{stage.pocketQuestion}”
                   </td>
-                  <td className="px-4 py-3.5 align-top">
+                  <td className="px-4 py-3.5 align-top space-y-2 max-w-md">
                     <Link
                       href={stage.dojoHref}
                       className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono font-medium text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
                     >
                       {stage.dojoStatus} →
                     </Link>
-                  </td>
-                  <td className="px-4 py-3.5 align-top space-y-1.5">
-                    <div className="font-medium text-slate-700 dark:text-slate-300">
-                      {stage.pitStageLabel}
-                    </div>
+                    {stage.integratedSummary && (
+                      <p className="text-slate-600 leading-relaxed dark:text-slate-400">
+                        {stage.integratedSummary}
+                      </p>
+                    )}
                     <div className="flex flex-wrap gap-1">
-                      {stage.pitModuleIds.map((mId) => (
-                        <Link
-                          key={mId}
-                          href={`/pit/${mId}`}
-                          className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
+                      {(stage.integratedTags || []).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
                         >
-                          {mId}
-                        </Link>
+                          {tag}
+                        </span>
                       ))}
                     </div>
                   </td>

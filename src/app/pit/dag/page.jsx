@@ -1,7 +1,5 @@
-import { loadDefaultCurriculum } from "../../../data/loadCurriculum";
-import PitDagClient from "../../../components/pit/PitDagClient";
+import { redirect } from "next/navigation";
 
-export default function PitDagPage() {
-  const db = loadDefaultCurriculum();
-  return <PitDagClient tiers={db.tiers} modules={db.modules} />;
+export default function PitDagRedirect() {
+  redirect("/dojo");
 }

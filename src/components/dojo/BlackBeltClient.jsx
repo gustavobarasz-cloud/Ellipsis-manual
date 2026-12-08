@@ -14,6 +14,12 @@ import {
   BlackDialectSwitcher,
   DropRopeTrainerWidget,
 } from "./BlackBeltLabs";
+import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
+import {
+  BlackBeltEpistemicReference,
+  DojoLabEnhancementPanel,
+  ExtendedPartView,
+} from "./ExtendedPartView";
 
 const TABS = [
   { id: "INTRO", label: "Overview" },
@@ -23,13 +29,14 @@ const TABS = [
   { id: "Bk4", label: "Bk4 · Frame Shift" },
   { id: "Bk5", label: "Bk5 · Drop Rope" },
   { id: "Bk6", label: "Bk6 · Deadlocks" },
-  { id: "CODEX", label: "Codex (20)" },
+  { id: "CODEX", label: "Master Codex (29)" },
   { id: "SEAMS", label: "Seams & Drop-Rope" },
+  { id: "EPISTEMIC", label: "Epistemic Audits" },
   { id: "GRID", label: "Steer & Guard Grid" },
   { id: "CAP", label: "Capstone Gauntlet" },
 ];
 
-const DAY_TABS = [
+const BASE_DAY_TABS = [
   { id: "P1", label: "Part 1" },
   { id: "P2", label: "Part 2" },
   { id: "P3", label: "Part 3" },
@@ -51,25 +58,30 @@ export default function BlackBeltClient() {
   const paramWeek = searchParams.get("week");
   const paramDay = searchParams.get("day");
 
+  const normalizeDay = (d) => {
+    if (d === "Mon") return "P1";
+    if (d === "Tue") return "P2";
+    if (d === "Wed") return "P3";
+    return d;
+  };
+  const isValidDay = (d) => {
+    const norm = normalizeDay(d);
+    return BASE_DAY_TABS.some((x) => x.id === norm) || /^P[45]$/.test(norm || "");
+  };
+
   const [activeTab, setActiveTab] = useState(
     paramWeek && TABS.some((t) => t.id === paramWeek) ? paramWeek : "Bk1"
   );
   const [activeDay, setActiveDay] = useState(
-    paramDay && DAY_TABS.some((d) => d.id === paramDay) ? paramDay : "P1"
+    paramDay && isValidDay(paramDay) ? normalizeDay(paramDay) : "P1"
   );
 
   useEffect(() => {
     if (paramWeek && TABS.some((t) => t.id === paramWeek)) {
       setActiveTab(paramWeek);
     }
-    if (paramDay && DAY_TABS.some((d) => d.id === paramDay)) {
-      setActiveDay(paramDay);
-    } else if (paramDay === "Mon") {
-      setActiveDay("P1");
-    } else if (paramDay === "Tue") {
-      setActiveDay("P2");
-    } else if (paramDay === "Wed") {
-      setActiveDay("P3");
+    if (paramDay && isValidDay(paramDay)) {
+      setActiveDay(normalizeDay(paramDay));
     }
   }, [paramWeek, paramDay]);
 
@@ -84,11 +96,25 @@ export default function BlackBeltClient() {
     ? (blackBeltData.weeks || []).find((w) => w.id === activeTab)
     : null;
   const pairing = isWeek ? BLACK_WEEK_PAIRINGS[activeTab] : null;
-  const partIndex = activeDay === "P2" ? 1 : activeDay === "P3" ? 2 : 0;
-  const isPartDay = ["P1", "P2", "P3"].includes(activeDay);
+
+  const extendedParts = isWeek ? DOJO_EXTENDED_PARTS[activeTab] || [] : [];
+  const dayTabs = [
+    ...BASE_DAY_TABS.slice(0, 3),
+    ...extendedParts.map((ep) => ({ id: ep.id, label: ep.tabLabel })),
+    ...BASE_DAY_TABS.slice(3),
+  ];
+  const activeExtendedPart =
+    extendedParts.find((ep) => ep.id === activeDay) || null;
+  const effectiveDay =
+    activeExtendedPart || BASE_DAY_TABS.some((d) => d.id === activeDay)
+      ? activeDay
+      : "P1";
+
+  const partIndex = effectiveDay === "P2" ? 1 : effectiveDay === "P3" ? 2 : 0;
+  const isPartDay = ["P1", "P2", "P3"].includes(effectiveDay);
   const currentPart = isPartDay ? weekData?.parts?.[partIndex] : null;
 
-  const partNoteKey = `black:${activeTab}:${activeDay}`;
+  const partNoteKey = `black:${activeTab}:${effectiveDay}`;
   const partNoteVal = personalState?.partNotes?.[partNoteKey] || "";
 
   return (
@@ -220,15 +246,6 @@ export default function BlackBeltClient() {
                   <span className="rounded border border-slate-300 bg-slate-900 px-2 py-0.5 font-semibold text-white dark:border-slate-700">
                     {weekData.id} · {weekData.short}
                   </span>
-                  {pairing?.pitIds?.map((mId) => (
-                    <Link
-                      key={mId}
-                      href={`/pit/${mId}`}
-                      className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
-                    >
-                      Pit {mId} ↗
-                    </Link>
-                  ))}
                   {pairing?.sanctuaryModule && (
                     <Link
                       href={`/sanctuary/${pairing.sanctuaryId}`}
@@ -236,6 +253,21 @@ export default function BlackBeltClient() {
                     >
                       Sanctuary {pairing.sanctuaryModule} ↗
                     </Link>
+                  )}
+                  <Link
+                    href={`/dojo/post-mortems?week=${activeTab}`}
+                    className="rounded border border-teal-200 bg-teal-50/70 px-2 py-0.5 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                  >
+                    + Log Post-Mortem ↗
+                  </Link>
+                  {activeTab === "Bk5" && (
+                    <button
+                      type="button"
+                      onClick={() => chooseTab("EPISTEMIC")}
+                      className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                    >
+                      Epistemic Audits (Extreme EM Claims) ↗
+                    </button>
                   )}
                 </div>
                 <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -256,10 +288,36 @@ export default function BlackBeltClient() {
               </div>
             )}
 
-            <div className="grid gap-2 sm:grid-cols-5">
-              {(weekData.assembly || []).map((a, idx) => (
+            <div className={`grid gap-2 ${extendedParts.length > 0 ? "sm:grid-cols-3 lg:grid-cols-6" : "sm:grid-cols-5"}`}>
+              {(weekData.assembly || []).slice(0, 3).map((a, idx) => (
                 <div
-                  key={idx}
+                  key={`base-${idx}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-950/60"
+                >
+                  <div className="font-mono font-bold text-blue-700 dark:text-blue-300">
+                    {a.day}
+                  </div>
+                  <div className="mt-0.5 text-slate-600 dark:text-slate-400 leading-snug">
+                    {a.task}
+                  </div>
+                </div>
+              ))}
+              {extendedParts.map((ep) => (
+                <div
+                  key={ep.id}
+                  className="rounded-xl border border-blue-200 bg-blue-50/50 p-2.5 text-[11px] dark:border-blue-900/60 dark:bg-blue-950/30"
+                >
+                  <div className="font-mono font-bold text-blue-800 dark:text-blue-300">
+                    {ep.tabLabel}
+                  </div>
+                  <div className="mt-0.5 text-slate-600 dark:text-slate-300 leading-snug">
+                    {ep.assemblySummary}
+                  </div>
+                </div>
+              ))}
+              {(weekData.assembly || []).slice(3).map((a, idx) => (
+                <div
+                  key={`tail-${idx}`}
                   className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-950/60"
                 >
                   <div className="font-mono font-bold text-blue-700 dark:text-blue-300">
@@ -277,13 +335,13 @@ export default function BlackBeltClient() {
 
           {/* Day Sub-Tabs */}
           <div className="flex flex-wrap gap-1.5">
-            {DAY_TABS.map((dt) => (
+            {dayTabs.map((dt) => (
               <button
                 key={dt.id}
                 type="button"
                 onClick={() => setActiveDay(dt.id)}
                 className={`rounded-xl border px-3.5 py-2 font-mono text-xs transition ${
-                  activeDay === dt.id
+                  effectiveDay === dt.id
                     ? "border-blue-600 bg-blue-600 font-semibold text-white"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
                 }`}
@@ -498,9 +556,22 @@ export default function BlackBeltClient() {
             </div>
           )}
 
-          {activeDay === "Lab" && <BlackBeltWeekLab weekData={weekData} />}
+          {activeExtendedPart && (
+            <ExtendedPartView
+              beltId="black"
+              weekId={activeTab}
+              part={activeExtendedPart}
+            />
+          )}
 
-          {activeDay === "Sat" && (
+          {effectiveDay === "Lab" && (
+            <div className="space-y-6">
+              <BlackBeltWeekLab weekData={weekData} />
+              <DojoLabEnhancementPanel weekId={activeTab} />
+            </div>
+          )}
+
+          {effectiveDay === "Sat" && (
             <div className="space-y-6">
               {weekData.connect && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
@@ -583,7 +654,7 @@ export default function BlackBeltClient() {
         </div>
       )}
 
-      {/* CODEX (20) */}
+      {/* MASTER CODEX (29) */}
       {activeTab === "CODEX" && <BlackBeltCodexExplorer />}
 
       {/* SEAMS & DROP-THE-ROPE */}
@@ -621,6 +692,9 @@ export default function BlackBeltClient() {
           <DropRopeTrainerWidget />
         </div>
       )}
+
+      {/* EPISTEMIC AUDITS (BLACK BELT EXTREME CHAPTERS) */}
+      {activeTab === "EPISTEMIC" && <BlackBeltEpistemicReference />}
 
       {/* STEER & GUARD GRID */}
       {activeTab === "GRID" && (

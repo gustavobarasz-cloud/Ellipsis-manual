@@ -1,7 +1,12 @@
 "use client";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Lock, Plus, RefreshCw, Search, Shield, Trash2 } from "lucide-react";
 import blackBeltData from "../../data/dojo/blackBelt.json";
+import {
+  BELT_STAGE_FOR_BLACK_CODEX_ID,
+  UNIFIED_CODEX_ADDITIONS,
+} from "../../data/dojo/chaseHughesIntegration";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { OrigBlockRenderer, RichInline } from "../shared/RichMarkdown";
 
@@ -316,7 +321,22 @@ export function BlackBeltWeekLab({ weekData }) {
   );
 }
 
+const BELT_STAGES = ["ALL", "White", "Blue", "Brown", "Black"];
+
+const capitalizeStage = (s) => {
+  if (!s) return "White";
+  const lower = String(s).trim().toLowerCase();
+  if (lower.includes("white")) return "White";
+  if (lower.includes("blue")) return "Blue";
+  if (lower.includes("brown")) return "Brown";
+  if (lower.includes("black")) return "Black";
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+};
+
 export function BlackBeltCodexExplorer() {
+  const searchParams = useSearchParams();
+  const paramQ = searchParams.get("q");
+
   const {
     authenticated,
     personalState,
@@ -324,12 +344,14 @@ export function BlackBeltCodexExplorer() {
     setPasscodeModalOpen,
   } = useWorkstation();
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(paramQ || "");
   const [tradition, setTradition] = useState("ALL");
+  const [beltStage, setBeltStage] = useState("ALL");
   const [formOpen, setFormOpen] = useState(false);
   const [draft, setDraft] = useState({
     name: "",
     tradition: "Corporate",
+    beltStage: "Black",
     context: "",
     range: "",
     harm: "",
@@ -338,8 +360,38 @@ export function BlackBeltCodexExplorer() {
     temptation: "",
   });
 
-  const seedCodex = blackBeltData.initialCodex || [];
-  const customCodex = authenticated ? personalState?.blackBelt?.customCodex || [] : [];
+  useEffect(() => {
+    if (paramQ !== null) setQuery(paramQ);
+  }, [paramQ]);
+
+  const seedCodex = useMemo(() => {
+    const base = (blackBeltData.initialCodex || []).map((c) => ({
+      ...c,
+      beltStage: c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
+    }));
+    return [...base, ...UNIFIED_CODEX_ADDITIONS];
+  }, []);
+
+  const customCodex = useMemo(() => {
+    if (!authenticated) return [];
+    const blackCustom = personalState?.blackBelt?.customCodex || [];
+    const legacyPit = (personalState?.pitCustomCodex || []).map((c) => ({
+      id: c.id,
+      name: c.name,
+      tradition: capitalizeStage(c.stage) || "Field",
+      beltStage: capitalizeStage(c.stage) || "White",
+      context: c.sixFields?.context || "",
+      range: c.range || c.sixFields?.range || "",
+      harm: c.sixFields?.harm || "",
+      remedy: c.sixFields?.remedy || "",
+      ethical: c.sixFields?.ethicalUse || "",
+      temptation: c.sixFields?.shadow || c.sixFields?.temptation || "",
+      isCustom: true,
+      isLegacyPit: true,
+    }));
+    return [...blackCustom, ...legacyPit];
+  }, [authenticated, personalState]);
+
   const allEntries = useMemo(() => [...customCodex, ...seedCodex], [customCodex, seedCodex]);
   const traditions = useMemo(
     () => ["ALL", ...new Set(allEntries.map((c) => c.tradition).filter(Boolean))],
@@ -347,9 +399,11 @@ export function BlackBeltCodexExplorer() {
   );
 
   const filtered = allEntries.filter((c) => {
+    const stageVal = c.beltStage || "Black";
+    if (beltStage !== "ALL" && stageVal !== beltStage) return false;
     if (tradition !== "ALL" && c.tradition !== tradition) return false;
     if (!query.trim()) return true;
-    const hay = `${c.name} ${c.tradition} ${c.context} ${c.range} ${c.harm} ${c.remedy} ${c.ethical} ${c.temptation}`.toLowerCase();
+    const hay = `${c.id || ""} ${c.name} ${c.tradition} ${stageVal} ${c.context} ${c.range} ${c.harm} ${c.remedy} ${c.ethical} ${c.temptation}`.toLowerCase();
     return hay.includes(query.toLowerCase());
   });
 
@@ -359,7 +413,7 @@ export function BlackBeltCodexExplorer() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
-              Black Belt 6-Field Systemic Codex ({filtered.length} / {allEntries.length})
+              Master 6-Field Systemic Codex ({filtered.length} / {allEntries.length})
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Covert Plays, Asymmetric Remedies &amp; Operator Shadows
@@ -382,13 +436,33 @@ export function BlackBeltCodexExplorer() {
           </button>
         </div>
 
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <span className="text-[10px] uppercase tracking-wider text-slate-400 mr-1">
+            Belt Stage:
+          </span>
+          {BELT_STAGES.map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setBeltStage(st)}
+              className={`rounded-lg border px-2.5 py-1 transition ${
+                beltStage === st
+                  ? "border-teal-700 bg-teal-700 text-white"
+                  : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+              }`}
+            >
+              {st === "ALL" ? "All Belts" : `${st} Belt`}
+            </button>
+          ))}
+        </div>
+
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
             <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-2.5" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search tactics, remedies, ethical counterparts..."
+              placeholder="Search tactics, remedies, belt stages, ethical counterparts..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-950"
             />
           </div>
@@ -419,12 +493,24 @@ export function BlackBeltCodexExplorer() {
                 placeholder="Pattern / Tactic Name"
                 className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 dark:border-slate-800 dark:bg-slate-900"
               />
-              <input
-                value={draft.tradition}
-                onChange={(e) => setDraft({ ...draft, tradition: e.target.value })}
-                placeholder="Tradition (e.g., Corporate, Simon, Negotiation)"
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 dark:border-slate-800 dark:bg-slate-900"
-              />
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  value={draft.tradition}
+                  onChange={(e) => setDraft({ ...draft, tradition: e.target.value })}
+                  placeholder="Tradition (e.g., Hughes, Corporate)"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 dark:border-slate-800 dark:bg-slate-900"
+                />
+                <select
+                  value={draft.beltStage}
+                  onChange={(e) => setDraft({ ...draft, beltStage: e.target.value })}
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <option value="White">White Belt</option>
+                  <option value="Blue">Blue Belt</option>
+                  <option value="Brown">Brown Belt</option>
+                  <option value="Black">Black Belt</option>
+                </select>
+              </div>
               <input
                 value={draft.context}
                 onChange={(e) => setDraft({ ...draft, context: e.target.value })}
@@ -479,6 +565,7 @@ export function BlackBeltCodexExplorer() {
                 setDraft({
                   name: "",
                   tradition: "Corporate",
+                  beltStage: "Black",
                   context: "",
                   range: "",
                   harm: "",
@@ -504,10 +591,17 @@ export function BlackBeltCodexExplorer() {
           >
             <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-slate-800">
               <div>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300">
-                  <Shield className="h-3 w-3" />
-                  {c.tradition}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300">
+                    <Shield className="h-3 w-3" />
+                    {c.tradition}
+                  </span>
+                  {c.beltStage && (
+                    <span className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+                      {c.beltStage} Belt
+                    </span>
+                  )}
+                </div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5">
                   {c.name}
                 </h3>
@@ -516,15 +610,24 @@ export function BlackBeltCodexExplorer() {
                 <button
                   type="button"
                   onClick={() =>
-                    updatePersonalState((prev) => ({
-                      ...prev,
-                      blackBelt: {
-                        ...prev.blackBelt,
-                        customCodex: (prev.blackBelt?.customCodex || []).filter(
-                          (x) => x.id !== c.id
-                        ),
-                      },
-                    }))
+                    updatePersonalState((prev) =>
+                      c.isLegacyPit
+                        ? {
+                            ...prev,
+                            pitCustomCodex: (prev.pitCustomCodex || []).filter(
+                              (x) => x.id !== c.id
+                            ),
+                          }
+                        : {
+                            ...prev,
+                            blackBelt: {
+                              ...prev.blackBelt,
+                              customCodex: (prev.blackBelt?.customCodex || []).filter(
+                                (x) => x.id !== c.id
+                              ),
+                            },
+                          }
+                    )
                   }
                   className="text-slate-400 hover:text-rose-600"
                 >

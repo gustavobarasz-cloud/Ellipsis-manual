@@ -13,6 +13,12 @@ import {
   BlueBeltThursdayLab,
   BlueDialectSwitcher,
 } from "./BlueBeltLabs";
+import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
+import {
+  BlueBeltQuadrantPanel,
+  DojoLabEnhancementPanel,
+  ExtendedPartView,
+} from "./ExtendedPartView";
 
 const TABS = [
   { id: "INTRO", label: "Overview" },
@@ -26,7 +32,7 @@ const TABS = [
   { id: "CAP", label: "Capstone" },
 ];
 
-const DAY_TABS = [
+const BASE_DAY_TABS = [
   { id: "Mon", label: "Part 1 · Mon" },
   { id: "Tue", label: "Part 2 · Tue" },
   { id: "Wed", label: "Part 3 · Wed" },
@@ -49,18 +55,21 @@ export default function BlueBeltClient() {
   const paramWeek = searchParams.get("week");
   const paramDay = searchParams.get("day");
 
+  const isValidDay = (d) =>
+    BASE_DAY_TABS.some((x) => x.id === d) || /^P[45]$/.test(d || "");
+
   const [activeTab, setActiveTab] = useState(
     paramWeek && TABS.some((t) => t.id === paramWeek) ? paramWeek : "B1"
   );
   const [activeDay, setActiveDay] = useState(
-    paramDay && DAY_TABS.some((d) => d.id === paramDay) ? paramDay : "Mon"
+    paramDay && isValidDay(paramDay) ? paramDay : "Mon"
   );
 
   useEffect(() => {
     if (paramWeek && TABS.some((t) => t.id === paramWeek)) {
       setActiveTab(paramWeek);
     }
-    if (paramDay && DAY_TABS.some((d) => d.id === paramDay)) {
+    if (paramDay && isValidDay(paramDay)) {
       setActiveDay(paramDay);
     }
   }, [paramWeek, paramDay]);
@@ -76,14 +85,28 @@ export default function BlueBeltClient() {
     ? (blueBeltData.weeks || []).find((w) => w.id === activeTab)
     : null;
   const pairing = isWeek ? BLUE_WEEK_PAIRINGS[activeTab] : null;
-  const partIndex = activeDay === "Tue" ? 1 : activeDay === "Wed" ? 2 : 0;
-  const isPartDay = ["Mon", "Tue", "Wed"].includes(activeDay);
+
+  const extendedParts = isWeek ? DOJO_EXTENDED_PARTS[activeTab] || [] : [];
+  const dayTabs = [
+    ...BASE_DAY_TABS.slice(0, 3),
+    ...extendedParts.map((ep) => ({ id: ep.id, label: ep.tabLabel })),
+    ...BASE_DAY_TABS.slice(3),
+  ];
+  const activeExtendedPart =
+    extendedParts.find((ep) => ep.id === activeDay) || null;
+  const effectiveDay =
+    activeExtendedPart || BASE_DAY_TABS.some((d) => d.id === activeDay)
+      ? activeDay
+      : "Mon";
+
+  const partIndex = effectiveDay === "Tue" ? 1 : effectiveDay === "Wed" ? 2 : 0;
+  const isPartDay = ["Mon", "Tue", "Wed"].includes(effectiveDay);
   const currentPart = isPartDay ? weekData?.parts?.[partIndex] : null;
   const origDeepPart = isPartDay
     ? weekData?.orig?.deepened?.parts?.[partIndex]
     : null;
 
-  const partNoteKey = `blue:${activeTab}:${activeDay}`;
+  const partNoteKey = `blue:${activeTab}:${effectiveDay}`;
   const partNoteVal = personalState?.partNotes?.[partNoteKey] || "";
 
   return (
@@ -182,15 +205,6 @@ export default function BlueBeltClient() {
                   <span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 font-semibold text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
                     {weekData.id} · Week {weekData.num}
                   </span>
-                  {pairing?.pitIds?.map((mId) => (
-                    <Link
-                      key={mId}
-                      href={`/pit/${mId}`}
-                      className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
-                    >
-                      Pit {mId} ↗
-                    </Link>
-                  ))}
                   {pairing?.sanctuaryModule && (
                     <Link
                       href={`/sanctuary/${pairing.sanctuaryId}`}
@@ -199,6 +213,12 @@ export default function BlueBeltClient() {
                       Sanctuary {pairing.sanctuaryModule} ↗
                     </Link>
                   )}
+                  <Link
+                    href={`/dojo/post-mortems?week=${activeTab}`}
+                    className="rounded border border-teal-200 bg-teal-50/70 px-2 py-0.5 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                  >
+                    + Log Post-Mortem ↗
+                  </Link>
                 </div>
                 <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
                   {weekData.title}
@@ -218,10 +238,42 @@ export default function BlueBeltClient() {
               </div>
             )}
 
-            <div className="grid gap-2 sm:grid-cols-5">
-              {(weekData.assembly || []).map((a, idx) => (
+            <div className={`grid gap-2 ${extendedParts.length > 0 ? "sm:grid-cols-3 lg:grid-cols-6" : "sm:grid-cols-5"}`}>
+              {(weekData.assembly || []).slice(0, 3).map((a, idx) => (
                 <div
-                  key={idx}
+                  key={`base-${idx}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-950/60"
+                >
+                  <div className="font-mono font-bold text-blue-700 dark:text-blue-300">
+                    {a.day}
+                  </div>
+                  <div className="font-medium text-slate-800 dark:text-slate-200 mt-0.5">
+                    {a.step}
+                  </div>
+                  <div className="mt-0.5 text-slate-600 dark:text-slate-400 leading-snug">
+                    {a.ingredient}
+                  </div>
+                </div>
+              ))}
+              {extendedParts.map((ep) => (
+                <div
+                  key={ep.id}
+                  className="rounded-xl border border-blue-200 bg-blue-50/50 p-2.5 text-[11px] dark:border-blue-900/60 dark:bg-blue-950/30"
+                >
+                  <div className="font-mono font-bold text-blue-800 dark:text-blue-300">
+                    {ep.tabLabel}
+                  </div>
+                  <div className="font-medium text-slate-800 dark:text-slate-200 mt-0.5">
+                    6MX &amp; Ellipsis
+                  </div>
+                  <div className="mt-0.5 text-slate-600 dark:text-slate-300 leading-snug">
+                    {ep.assemblySummary}
+                  </div>
+                </div>
+              ))}
+              {(weekData.assembly || []).slice(3).map((a, idx) => (
+                <div
+                  key={`tail-${idx}`}
                   className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-950/60"
                 >
                   <div className="font-mono font-bold text-blue-700 dark:text-blue-300">
@@ -242,13 +294,13 @@ export default function BlueBeltClient() {
 
           {/* Day Sub-Tabs */}
           <div className="flex flex-wrap gap-1.5">
-            {DAY_TABS.map((dt) => (
+            {dayTabs.map((dt) => (
               <button
                 key={dt.id}
                 type="button"
                 onClick={() => setActiveDay(dt.id)}
                 className={`rounded-xl border px-3.5 py-2 font-mono text-xs transition ${
-                  activeDay === dt.id
+                  effectiveDay === dt.id
                     ? "border-blue-600 bg-blue-600 font-semibold text-white"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
                 }`}
@@ -460,10 +512,23 @@ export default function BlueBeltClient() {
             </div>
           )}
 
-          {activeDay === "Thu" && <BlueBeltThursdayLab weekId={activeTab} />}
-          {activeDay === "Fri" && <BlueBeltFridayWorkshop weekId={activeTab} />}
+          {activeExtendedPart && (
+            <ExtendedPartView
+              beltId="blue"
+              weekId={activeTab}
+              part={activeExtendedPart}
+            />
+          )}
 
-          {activeDay === "Sat" && weekData.orig?.deepened && (
+          {effectiveDay === "Thu" && (
+            <div className="space-y-6">
+              <BlueBeltThursdayLab weekId={activeTab} />
+              <DojoLabEnhancementPanel weekId={activeTab} />
+            </div>
+          )}
+          {effectiveDay === "Fri" && <BlueBeltFridayWorkshop weekId={activeTab} />}
+
+          {effectiveDay === "Sat" && weekData.orig?.deepened && (
             <div className="space-y-6">
               {weekData.orig.deepened.connect && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
@@ -493,69 +558,73 @@ export default function BlueBeltClient() {
         </div>
       )}
 
-      {/* READ & BOND GRID */}
+      {/* READ & BOND GRID + 6MX QUADRANT & COMPASS */}
       {activeTab === "GRID" && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-          <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
-            Torbert Action Logics · Blue Belt Extension
-          </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-            Read &amp; Bond Developmental Grid
-          </h2>
-          {blueBeltData.gridUse && (
-            <p className="text-xs text-slate-600 dark:text-slate-300">
-              {blueBeltData.gridUse}
-            </p>
-          )}
-          <div className="grid gap-3 md:grid-cols-2">
-            {(blueBeltData.gridStages || []).map((st, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-950"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                    {st.n}
-                  </span>
-                  {st.edge && (
-                    <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
-                      Growing Edge
+        <div className="space-y-6">
+          <BlueBeltQuadrantPanel />
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
+              Torbert Action Logics · Blue Belt Extension
+            </div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+              Read &amp; Bond Developmental Grid
+            </h2>
+            {blueBeltData.gridUse && (
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                {blueBeltData.gridUse}
+              </p>
+            )}
+            <div className="grid gap-3 md:grid-cols-2">
+              {(blueBeltData.gridStages || []).map((st, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-950"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                      {st.n}
                     </span>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
-                  <span>Power: {st.pw}</span>
-                  <span>·</span>
-                  <span>Defense: {st.dm}</span>
-                </div>
-                <div className="grid gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-                  {Array.isArray(st.read) && (
-                    <div>
-                      <div className="font-mono text-[10px] font-bold text-blue-700 dark:text-blue-300">
-                        READ
+                    {st.edge && (
+                      <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+                        Growing Edge
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                    <span>Power: {st.pw}</span>
+                    <span>·</span>
+                    <span>Defense: {st.dm}</span>
+                  </div>
+                  <div className="grid gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                    {Array.isArray(st.read) && (
+                      <div>
+                        <div className="font-mono text-[10px] font-bold text-blue-700 dark:text-blue-300">
+                          READ
+                        </div>
+                        <ul className="space-y-0.5 text-slate-600 dark:text-slate-300">
+                          {st.read.map((r, ri) => (
+                            <li key={ri}>• {r}</li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className="space-y-0.5 text-slate-600 dark:text-slate-300">
-                        {st.read.map((r, ri) => (
-                          <li key={ri}>• {r}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {Array.isArray(st.bond) && (
-                    <div>
-                      <div className="font-mono text-[10px] font-bold text-teal-700 dark:text-teal-300">
-                        BOND
+                    )}
+                    {Array.isArray(st.bond) && (
+                      <div>
+                        <div className="font-mono text-[10px] font-bold text-teal-700 dark:text-teal-300">
+                          BOND
+                        </div>
+                        <ul className="space-y-0.5 text-slate-600 dark:text-slate-300">
+                          {st.bond.map((b, bi) => (
+                            <li key={bi}>• {b}</li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className="space-y-0.5 text-slate-600 dark:text-slate-300">
-                        {st.bond.map((b, bi) => (
-                          <li key={bi}>• {b}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       )}

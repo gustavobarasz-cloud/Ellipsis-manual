@@ -4,24 +4,13 @@ export const ENCYCLOPEDIA_WINGS = [
   {
     id: "dojo",
     name: "The Dojo",
-    subtitle: "Embodied Communication Mastery",
+    subtitle: "Embodied Craft + Six-Minute X-Ray & Ellipsis Manual",
     description:
-      "Four progressive belts (White to Black) training somatic poise, boundary grammar, linguistic framing, and systems navigation across Office and Personal dojos.",
+      "Four progressive belts (White to Black) uniting somatic poise, boundary grammar, linguistic framing, systems navigation, and the full 6MX / Ellipsis Manual / Training Planner 1 curriculum.",
     href: "/dojo",
     status: "active",
     accent: "teal",
-    badge: "4 Belts · 24 Weeks · 648 Rungs · Native v2",
-  },
-  {
-    id: "pit",
-    name: "The Pit",
-    subtitle: "Ellipsis Manual + 6MX Tactical Literacy",
-    description:
-      "12-module behavioral intelligence architecture: camera-grade telemetry, authority poise, FATE/6MX profiling, covert syntax defense, and asymmetric counter-play.",
-    href: "/pit",
-    status: "active",
-    accent: "cobalt",
-    badge: "12 Modules · 12 Simulators · 13 Codex",
+    badge: "4 Belts · 24 Weeks · 12 Simulators · 29 Codex · 648 Rungs",
   },
   {
     id: "sanctuary",
@@ -56,8 +45,9 @@ export const MASTERY_STAGES = [
     pocketQuestion: "Would I accept their no?",
     dojoHref: "/dojo/white",
     dojoStatus: "Native v2 (W1–W6)",
-    pitStageLabel: "Telemetry & Authority",
-    pitModuleIds: ["M01", "M02", "M03", "M04"],
+    integratedSummary:
+      "Nervous-system composure, baseline vs. cluster calibration, Hughes's Five Pillars of Authority, and Evergreen ethics.",
+    integratedTags: ["6MX Baseline", "5 Authority Pillars", "M01–M02 Sims", "TP1 W1–W6"],
     sanctuaryLayerId: "L1",
     sanctuaryTitle: "The Inner Sanctuary (S1.1–S1.3)",
   },
@@ -69,8 +59,9 @@ export const MASTERY_STAGES = [
     pocketQuestion: "Which conversation are they in?",
     dojoHref: "/dojo/blue",
     dojoStatus: "Native v2 (B1–B6)",
-    pitStageLabel: "Profiling & Elicitation",
-    pitModuleIds: ["M05", "M06", "M07", "M08"],
+    integratedSummary:
+      "123-Cell BToE (B/D/A & 11+ cluster), 15 Verbal Indicators, FATE + Decision Map© + Social Stability + Locus, 6MX Quadrant & Behavior Compass.",
+    integratedTags: ["123-Cell BToE", "Decision Map + FATE", "Quadrant & Compass", "M03–M07 Sims"],
     sanctuaryLayerId: "L2",
     sanctuaryTitle: "The I–Thou Encounter (S2.1–S2.3)",
   },
@@ -82,8 +73,9 @@ export const MASTERY_STAGES = [
     pocketQuestion: "Frame before you ask · Steer out loud",
     dojoHref: "/dojo/brown",
     dojoStatus: "Native v2 (Br1–Br6)",
-    pitStageLabel: "Covert Syntax",
-    pitModuleIds: ["M09", "M10"],
+    integratedSummary:
+      "Micro-compliance tuning, FIC, 7 Gestural Markers (OP/SP/EP/IP), Hourglass Method, 9 Elicitation Techniques, Deficit Awareness & Entrainment.",
+    integratedTags: ["Hourglass Elicitation", "Gestural Markers & FIC", "Covert Syntax", "M08–M10 Sims"],
     sanctuaryLayerId: "L3",
     sanctuaryTitle: "Poetics of Connection (S3.1–S3.4)",
   },
@@ -95,19 +87,13 @@ export const MASTERY_STAGES = [
     pocketQuestion: "Am I a bridge here, or a code-switcher?",
     dojoHref: "/dojo/black",
     dojoStatus: "Native v2 (Bk1–Bk6)",
-    pitStageLabel: "Compliance Chains & Space",
-    pitModuleIds: ["M11", "M12"],
+    integratedSummary:
+      "8-Step Ellipsis Chain defense, Spatial Room Engineering, 29-card Master Codex, Handler's Code, and Extreme Chapters Epistemic Audits.",
+    integratedTags: ["8-Step Chain Defense", "Spatial Control", "Epistemic Audits", "M11–M12 Sims"],
     sanctuaryLayerId: "L4",
     sanctuaryTitle: "The Relational Ecosystem (S4.1–S4.3)",
   },
 ];
-
-export function getStageForModule(moduleId) {
-  return (
-    MASTERY_STAGES.find((s) => s.pitModuleIds.includes(moduleId)) ||
-    MASTERY_STAGES[0]
-  );
-}
 
 export function getStageForBelt(beltId) {
   return MASTERY_STAGES.find((s) => s.id === beltId) || MASTERY_STAGES[0];
@@ -120,39 +106,39 @@ export function getStageForSanctuaryLayer(layerId) {
   );
 }
 
-// Week -> Paired Pit Modules & Sanctuary Module
+// Week -> Sanctuary Counterpart Pairing
 export const WHITE_WEEK_PAIRINGS = {
-  W1: { pitIds: ["M01", "M03"], sanctuaryId: "L1", sanctuaryModule: "S1.1" },
-  W2: { pitIds: ["M02", "M04"], sanctuaryId: "L1", sanctuaryModule: "S1.2" },
-  W3: { pitIds: ["M05", "M06"], sanctuaryId: "L1", sanctuaryModule: "S1.3" },
-  W4: { pitIds: ["M01", "M08"], sanctuaryId: "L1", sanctuaryModule: "S1.2" },
-  W5: { pitIds: ["M02", "M10"], sanctuaryId: "L1", sanctuaryModule: "S1.3" },
-  W6: { pitIds: ["M02", "M12"], sanctuaryId: "L1", sanctuaryModule: "S1.1" },
+  W1: { sanctuaryId: "L1", sanctuaryModule: "S1.1" },
+  W2: { sanctuaryId: "L1", sanctuaryModule: "S1.2" },
+  W3: { sanctuaryId: "L1", sanctuaryModule: "S1.3" },
+  W4: { sanctuaryId: "L1", sanctuaryModule: "S1.2" },
+  W5: { sanctuaryId: "L1", sanctuaryModule: "S1.3" },
+  W6: { sanctuaryId: "L1", sanctuaryModule: "S1.1" },
 };
 
 export const BLUE_WEEK_PAIRINGS = {
-  B1: { pitIds: ["M01", "M07"], sanctuaryId: "L2", sanctuaryModule: "S2.1" },
-  B2: { pitIds: ["M05", "M06"], sanctuaryId: "L2", sanctuaryModule: "S2.1" },
-  B3: { pitIds: ["M06", "M08"], sanctuaryId: "L2", sanctuaryModule: "S2.2" },
-  B4: { pitIds: ["M07", "M08"], sanctuaryId: "L2", sanctuaryModule: "S2.2" },
-  B5: { pitIds: ["M05", "M07"], sanctuaryId: "L2", sanctuaryModule: "S2.3" },
-  B6: { pitIds: ["M04", "M08"], sanctuaryId: "L2", sanctuaryModule: "S2.3" },
+  B1: { sanctuaryId: "L2", sanctuaryModule: "S2.1" },
+  B2: { sanctuaryId: "L2", sanctuaryModule: "S2.1" },
+  B3: { sanctuaryId: "L2", sanctuaryModule: "S2.2" },
+  B4: { sanctuaryId: "L2", sanctuaryModule: "S2.2" },
+  B5: { sanctuaryId: "L2", sanctuaryModule: "S2.3" },
+  B6: { sanctuaryId: "L2", sanctuaryModule: "S2.3" },
 };
 
 export const BROWN_WEEK_PAIRINGS = {
-  Br1: { pitIds: ["M09", "M10"], sanctuaryId: "L3", sanctuaryModule: "S3.1" },
-  Br2: { pitIds: ["M09", "M10"], sanctuaryId: "L3", sanctuaryModule: "S3.1" },
-  Br3: { pitIds: ["M07", "M09"], sanctuaryId: "L3", sanctuaryModule: "S3.2" },
-  Br4: { pitIds: ["M08", "M10"], sanctuaryId: "L3", sanctuaryModule: "S3.3" },
-  Br5: { pitIds: ["M09", "M11"], sanctuaryId: "L3", sanctuaryModule: "S3.3" },
-  Br6: { pitIds: ["M04", "M10"], sanctuaryId: "L3", sanctuaryModule: "S3.4" },
+  Br1: { sanctuaryId: "L3", sanctuaryModule: "S3.1" },
+  Br2: { sanctuaryId: "L3", sanctuaryModule: "S3.1" },
+  Br3: { sanctuaryId: "L3", sanctuaryModule: "S3.2" },
+  Br4: { sanctuaryId: "L3", sanctuaryModule: "S3.3" },
+  Br5: { sanctuaryId: "L3", sanctuaryModule: "S3.3" },
+  Br6: { sanctuaryId: "L3", sanctuaryModule: "S3.4" },
 };
 
 export const BLACK_WEEK_PAIRINGS = {
-  Bk1: { pitIds: ["M11", "M12"], sanctuaryId: "L4", sanctuaryModule: "S4.1" },
-  Bk2: { pitIds: ["M07", "M11"], sanctuaryId: "L4", sanctuaryModule: "S4.1" },
-  Bk3: { pitIds: ["M05", "M12"], sanctuaryId: "L4", sanctuaryModule: "S4.2" },
-  Bk4: { pitIds: ["M10", "M11"], sanctuaryId: "L4", sanctuaryModule: "S4.2" },
-  Bk5: { pitIds: ["M11", "M12"], sanctuaryId: "L4", sanctuaryModule: "S4.3" },
-  Bk6: { pitIds: ["M11", "M12"], sanctuaryId: "L4", sanctuaryModule: "S4.3" },
+  Bk1: { sanctuaryId: "L4", sanctuaryModule: "S4.1" },
+  Bk2: { sanctuaryId: "L4", sanctuaryModule: "S4.1" },
+  Bk3: { sanctuaryId: "L4", sanctuaryModule: "S4.2" },
+  Bk4: { sanctuaryId: "L4", sanctuaryModule: "S4.2" },
+  Bk5: { sanctuaryId: "L4", sanctuaryModule: "S4.3" },
+  Bk6: { sanctuaryId: "L4", sanctuaryModule: "S4.3" },
 };

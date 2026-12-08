@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookOpen, Search } from "lucide-react";
 import { ENTITY_STYLES } from "../../data/entityStyles";
+import { LEGACY_MODULE_TO_DOJO_ROUTE } from "../../data/dojo/chaseHughesIntegration";
 
 export default function GlossaryExplorerClient({ masterGlossary }) {
   const searchParams = useSearchParams();
@@ -15,6 +16,13 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
   useEffect(() => {
     if (paramQ !== null) setQuery(paramQ);
   }, [paramQ]);
+
+  const resolveRoute = (term) => {
+    if (term.dojoRoute) return term.dojoRoute;
+    const modRoute = LEGACY_MODULE_TO_DOJO_ROUTE[term.introducedInModule];
+    if (modRoute) return modRoute;
+    return { href: "/dojo", label: term.introducedInModule || "Dojo" };
+  };
 
   const terms = useMemo(() => Object.values(masterGlossary || {}), [masterGlossary]);
 
@@ -32,10 +40,12 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
       if (entityFilter !== "ALL" && term.entityType !== entityFilter) return false;
       if (!q) return true;
       const synText = (term.absorbedSynonyms || []).map((s) => s.term).join(" ");
+      const route = resolveRoute(term);
       return (
         term.canonicalTerm.toLowerCase().includes(q) ||
         term.definition.toLowerCase().includes(q) ||
         (term.introducedInModule || "").toLowerCase().includes(q) ||
+        (route.label || "").toLowerCase().includes(q) ||
         synText.toLowerCase().includes(q)
       );
     });
@@ -53,7 +63,7 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
             Canonical Glossary &amp; Concept Graph ({filtered.length} / {terms.length})
           </h1>
           <p className="text-xs text-slate-600 mt-1 dark:text-slate-400">
-            Every term maps to one pipeline role: Sensor → Interpreter → Bridge → Actuator → Audit. Click any related concept pill to traverse the graph.
+            Every term maps to one pipeline role: Sensor → Interpreter → Bridge → Actuator → Audit. Click any related concept pill to traverse the graph, or jump straight to its Dojo week.
           </p>
         </div>
 
@@ -63,7 +73,7 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search terms, synonyms, or M01–M12..."
+            placeholder="Search terms, synonyms, or W1–Bk6..."
             className="w-72 rounded-xl border border-slate-200 bg-white pl-8 pr-3 py-2 text-xs text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
         </div>
@@ -108,6 +118,7 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
       <div className="grid gap-4 md:grid-cols-2">
         {filtered.map((term) => {
           const st = ENTITY_STYLES[term.entityType] || {};
+          const route = resolveRoute(term);
           return (
             <div
               key={term.id}
@@ -134,10 +145,10 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
                 </div>
 
                 <Link
-                  href={`/pit/${term.introducedInModule}`}
+                  href={route.href}
                   className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
                 >
-                  {term.introducedInModule} · {term.source}
+                  {route.label} · {term.source}
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>

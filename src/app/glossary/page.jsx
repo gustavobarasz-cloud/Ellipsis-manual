@@ -1,9 +1,15 @@
 import React, { Suspense } from "react";
 import { loadDefaultCurriculum } from "../../data/loadCurriculum";
+import { NEW_GLOSSARY_TERMS } from "../../data/dojo/chaseHughesIntegration";
 import GlossaryExplorerClient from "../../components/glossary/GlossaryExplorerClient";
 
 export default function GlossaryPage() {
   const db = loadDefaultCurriculum();
+  const mergedGlossary = {
+    ...(db.masterGlossary || {}),
+    ...NEW_GLOSSARY_TERMS,
+  };
+
   return (
     <Suspense
       fallback={
@@ -12,7 +18,7 @@ export default function GlossaryPage() {
         </div>
       }
     >
-      <GlossaryExplorerClient masterGlossary={db.masterGlossary} />
+      <GlossaryExplorerClient masterGlossary={mergedGlossary} />
     </Suspense>
   );
 }

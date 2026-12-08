@@ -367,6 +367,7 @@ export function M03Simulator() {
   const [selected, setSelected] = useState(["lip", "neck", "torso"]);
   const [latency, setLatency] = useState(3.5);
   const [kinematicIndependent, setKinematicIndependent] = useState(true);
+  const [timeframe, setTimeframe] = useState("D");
 
   const toggleCue = (id) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -377,13 +378,14 @@ export function M03Simulator() {
   const inWindow = latency >= 0.5 && latency <= 5.0;
   const clusterValid =
     kinematicIndependent && inWindow && activeCues.length >= 3 && uniqueZones >= 2 && rawScore >= 6.0;
+  const highSignalGroup = clusterValid && rawScore >= 11.0;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">
-            M03 Interactive Lab · BToE Stress Telemetry
+            B1 Interactive Lab · BToE 123-Cell Stress Telemetry
           </span>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             The Distributed Load Telemetry Panel
@@ -391,13 +393,17 @@ export function M03Simulator() {
         </div>
         <span
           className={`rounded-full border px-3 py-1 text-xs font-mono font-semibold tabular-nums ${
-            clusterValid
+            highSignalGroup
+              ? "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
+              : clusterValid
               ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
               : "border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
           }`}
         >
-          {clusterValid
-            ? `CLUSTER CONFIRMED (${rawScore.toFixed(1)})`
+          {highSignalGroup
+            ? `HIGH-SIGNAL GROUP (EM 11+ · ${rawScore.toFixed(1)})`
+            : clusterValid
+            ? `SINGLE-PROMPT CLUSTER (6.0+ · ${rawScore.toFixed(1)})`
             : `BELOW THRESHOLD (${rawScore.toFixed(1)})`}
         </span>
       </div>
@@ -428,10 +434,10 @@ export function M03Simulator() {
         })}
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+      <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
         <div>
           <div className="flex justify-between font-mono text-slate-600 dark:text-slate-400">
-            <span>Latency Since Stimulus (Target: 0.5–5.0s)</span>
+            <span>Latency (0.5–5.0s)</span>
             <span className={`font-semibold tabular-nums ${inWindow ? "text-teal-700 dark:text-teal-300" : "text-rose-700 dark:text-rose-300"}`}>
               {latency.toFixed(1)}s
             </span>
@@ -449,28 +455,59 @@ export function M03Simulator() {
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="font-mono font-medium text-slate-800 dark:text-slate-200">
+              Timeframe (EM Key)
+            </div>
+            <div className="text-[11px] text-slate-500">
+              {timeframe === "B" ? "Before speech" : timeframe === "D" ? "During statement" : "After statement"}
+            </div>
+          </div>
+          <div className="flex gap-1 font-mono text-[11px]">
+            {["B", "D", "A"].map((tf) => (
+              <button
+                key={tf}
+                type="button"
+                onClick={() => setTimeframe(tf)}
+                className={`rounded-md border px-2 py-1 font-semibold ${
+                  timeframe === tf
+                    ? "border-blue-600 bg-blue-600 text-white"
+                    : "border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                }`}
+              >
+                {tf}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="font-mono font-medium text-slate-800 dark:text-slate-200">
               Kinematic Independence
             </div>
             <div className="text-[11px] text-slate-500">
-              {kinematicIndependent ? "Distinct autonomic vents" : "Single mechanical chair shift (invalid)"}
+              {kinematicIndependent ? "Distinct autonomic vents" : "Single mechanical shift (invalid)"}
             </div>
           </div>
           <button
             type="button"
             onClick={() => setKinematicIndependent((v) => !v)}
-            className={`rounded-md border px-3 py-1 font-mono text-xs font-semibold ${
+            className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold ${
               kinematicIndependent
                 ? "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
                 : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
             }`}
           >
-            {kinematicIndependent ? "INDEPENDENT" : "LINKED SHIFT"}
+            {kinematicIndependent ? "INDEPENDENT" : "LINKED"}
           </button>
         </div>
       </div>
 
+      <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[11px] font-mono text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+        Thresholds: <strong>6.0+</strong> (3+ independent cues, 2+ zones, 0.5–5.0s) = Single-Prompt Stress Cluster ·{" "}
+        <strong>11.0–12.0+</strong> = EM High-Signal Group (Ch. 3 p. 30–31).
+      </div>
+
       <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
-        <strong className="font-mono">OTHELLO ERROR GUARDRAIL:</strong> A confirmed BToE Stress Cluster maps{" "}
+        <strong className="font-mono">OTHELLO ERROR GUARDRAIL (STRESS ≠ DECEPTION):</strong> A confirmed BToE Stress Cluster maps{" "}
         <em>topic-linked autonomic load</em>—never standalone proof of deception. Truth-tellers under blame pressure emit identical clusters.
       </div>
     </div>

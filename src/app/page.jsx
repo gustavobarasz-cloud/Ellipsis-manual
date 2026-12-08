@@ -1,5 +1,7 @@
 import AtlasHomeClient from "../components/atlas/AtlasHomeClient";
 import { loadDefaultCurriculum } from "../data/loadCurriculum";
+import { NEW_GLOSSARY_TERMS, UNIFIED_CODEX_ADDITIONS } from "../data/dojo/chaseHughesIntegration";
+import blackBeltData from "../data/dojo/blackBelt.json";
 import sanctuaryData from "../data/sanctuary.json";
 import { getTotalRungsCount } from "../lib/rungs";
 
@@ -10,12 +12,20 @@ export default function HomePage() {
     (sum, l) => sum + (l.modules?.length || 0),
     0
   );
+  const glossaryTerms =
+    Object.keys(db.masterGlossary || {}).length +
+    Object.keys(NEW_GLOSSARY_TERMS || {}).length;
+  const codexCount =
+    (blackBeltData.initialCodex || []).length +
+    (UNIFIED_CODEX_ADDITIONS || []).length;
 
   return (
     <AtlasHomeClient
       telemetry={{
-        modules: Object.keys(db.modules || {}).length,
-        glossaryTerms: Object.keys(db.masterGlossary || {}).length,
+        weeks: 24,
+        simulators: Object.keys(db.modules || {}).length || 12,
+        codexCount,
+        glossaryTerms,
         rungs: totalRungs,
         sanctuaryModules,
         pictorialModels: 28,

@@ -9,6 +9,8 @@ import { useWorkstation } from "../../context/WorkstationContext";
 import { WhiteBeltModel } from "../pictorial/WhiteBeltModels";
 import { OrigBlockRenderer, RichInline } from "../shared/RichMarkdown";
 import { WhiteBeltFridayWorkshop, WhiteBeltThursdayLab } from "./WhiteBeltLabs";
+import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
+import { DojoLabEnhancementPanel, ExtendedPartView } from "./ExtendedPartView";
 
 const TABS = [
   { id: "INTRO", label: "Overview" },
@@ -22,7 +24,7 @@ const TABS = [
   { id: "CAP", label: "Capstone" },
 ];
 
-const DAY_TABS = [
+const BASE_DAY_TABS = [
   { id: "Mon", label: "Part 1 · Mon" },
   { id: "Tue", label: "Part 2 · Tue" },
   { id: "Wed", label: "Part 3 · Wed" },
@@ -45,18 +47,21 @@ export default function WhiteBeltClient() {
   const paramWeek = searchParams.get("week");
   const paramDay = searchParams.get("day");
 
+  const isValidDay = (d) =>
+    BASE_DAY_TABS.some((x) => x.id === d) || /^P[45]$/.test(d || "");
+
   const [activeTab, setActiveTab] = useState(
     paramWeek && TABS.some((t) => t.id === paramWeek) ? paramWeek : "W1"
   );
   const [activeDay, setActiveDay] = useState(
-    paramDay && DAY_TABS.some((d) => d.id === paramDay) ? paramDay : "Mon"
+    paramDay && isValidDay(paramDay) ? paramDay : "Mon"
   );
 
   useEffect(() => {
     if (paramWeek && TABS.some((t) => t.id === paramWeek)) {
       setActiveTab(paramWeek);
     }
-    if (paramDay && DAY_TABS.some((d) => d.id === paramDay)) {
+    if (paramDay && isValidDay(paramDay)) {
       setActiveDay(paramDay);
     }
   }, [paramWeek, paramDay]);
@@ -74,8 +79,21 @@ export default function WhiteBeltClient() {
   const origWeek = isWeek ? orig.modules?.[activeTab] : null;
   const pairing = isWeek ? WHITE_WEEK_PAIRINGS[activeTab] : null;
 
-  const partIndex = activeDay === "Tue" ? 1 : activeDay === "Wed" ? 2 : 0;
-  const currentPart = weekData?.parts?.[activeDay];
+  const extendedParts = isWeek ? DOJO_EXTENDED_PARTS[activeTab] || [] : [];
+  const dayTabs = [
+    ...BASE_DAY_TABS.slice(0, 3),
+    ...extendedParts.map((ep) => ({ id: ep.id, label: ep.tabLabel })),
+    ...BASE_DAY_TABS.slice(3),
+  ];
+  const activeExtendedPart =
+    extendedParts.find((ep) => ep.id === activeDay) || null;
+  const effectiveDay =
+    activeExtendedPart || BASE_DAY_TABS.some((d) => d.id === activeDay)
+      ? activeDay
+      : "Mon";
+
+  const partIndex = effectiveDay === "Tue" ? 1 : effectiveDay === "Wed" ? 2 : 0;
+  const currentPart = weekData?.parts?.[effectiveDay];
   const origPart = origWeek?.deepened?.parts?.[partIndex];
 
   return (
@@ -213,15 +231,6 @@ export default function WhiteBeltClient() {
                   <span className="rounded border border-teal-200 bg-teal-50 px-2 py-0.5 font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
                     {weekData.code}
                   </span>
-                  {pairing?.pitIds?.map((mId) => (
-                    <Link
-                      key={mId}
-                      href={`/pit/${mId}`}
-                      className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-blue-700 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
-                    >
-                      Pit {mId} ↗
-                    </Link>
-                  ))}
                   {pairing?.sanctuaryModule && (
                     <Link
                       href={`/sanctuary/${pairing.sanctuaryId}`}
@@ -230,6 +239,12 @@ export default function WhiteBeltClient() {
                       Sanctuary {pairing.sanctuaryModule} ↗
                     </Link>
                   )}
+                  <Link
+                    href={`/dojo/post-mortems?week=${activeTab}`}
+                    className="rounded border border-teal-200 bg-teal-50/70 px-2 py-0.5 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                  >
+                    + Log Post-Mortem ↗
+                  </Link>
                 </div>
                 <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
                   {weekData.title}
@@ -247,11 +262,37 @@ export default function WhiteBeltClient() {
               {weekData.deliverable}
             </div>
 
-            {/* 5-Day Assembly Strip */}
-            <div className="grid gap-2 sm:grid-cols-5">
-              {(weekData.assembly || []).map((a, idx) => (
+            {/* Assembly Strip */}
+            <div className={`grid gap-2 ${extendedParts.length > 0 ? "sm:grid-cols-3 lg:grid-cols-6" : "sm:grid-cols-5"}`}>
+              {(weekData.assembly || []).slice(0, 3).map((a, idx) => (
                 <div
-                  key={idx}
+                  key={`base-${idx}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-950/60"
+                >
+                  <div className="font-mono font-bold text-blue-700 dark:text-blue-300">
+                    {a.day}
+                  </div>
+                  <div className="mt-0.5 text-slate-600 dark:text-slate-400 leading-snug">
+                    {a.txt}
+                  </div>
+                </div>
+              ))}
+              {extendedParts.map((ep) => (
+                <div
+                  key={ep.id}
+                  className="rounded-xl border border-blue-200 bg-blue-50/50 p-2.5 text-[11px] dark:border-blue-900/60 dark:bg-blue-950/30"
+                >
+                  <div className="font-mono font-bold text-blue-800 dark:text-blue-300">
+                    {ep.tabLabel}
+                  </div>
+                  <div className="mt-0.5 text-slate-600 dark:text-slate-300 leading-snug">
+                    {ep.assemblySummary}
+                  </div>
+                </div>
+              ))}
+              {(weekData.assembly || []).slice(3).map((a, idx) => (
+                <div
+                  key={`tail-${idx}`}
                   className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-950/60"
                 >
                   <div className="font-mono font-bold text-blue-700 dark:text-blue-300">
@@ -270,13 +311,13 @@ export default function WhiteBeltClient() {
 
           {/* Day / Section Sub-Tabs */}
           <div className="flex flex-wrap gap-1.5">
-            {DAY_TABS.map((dt) => (
+            {dayTabs.map((dt) => (
               <button
                 key={dt.id}
                 type="button"
                 onClick={() => setActiveDay(dt.id)}
                 className={`rounded-xl border px-3.5 py-2 font-mono text-xs transition ${
-                  activeDay === dt.id
+                  effectiveDay === dt.id
                     ? "border-blue-600 bg-blue-600 font-semibold text-white"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
                 }`}
@@ -438,10 +479,23 @@ export default function WhiteBeltClient() {
             </div>
           )}
 
-          {activeDay === "Thu" && <WhiteBeltThursdayLab weekId={activeTab} />}
-          {activeDay === "Fri" && <WhiteBeltFridayWorkshop weekId={activeTab} />}
+          {activeExtendedPart && (
+            <ExtendedPartView
+              beltId="white"
+              weekId={activeTab}
+              part={activeExtendedPart}
+            />
+          )}
 
-          {activeDay === "Sat" && origWeek?.deepened && (
+          {effectiveDay === "Thu" && (
+            <div className="space-y-6">
+              <WhiteBeltThursdayLab weekId={activeTab} />
+              <DojoLabEnhancementPanel weekId={activeTab} />
+            </div>
+          )}
+          {effectiveDay === "Fri" && <WhiteBeltFridayWorkshop weekId={activeTab} />}
+
+          {effectiveDay === "Sat" && origWeek?.deepened && (
             <div className="space-y-6">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">

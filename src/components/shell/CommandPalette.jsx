@@ -79,7 +79,7 @@ export default function CommandPalette() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to Pit module (M01), Dojo week (W3, B2, Br1, Bk4), Sanctuary (S1.1), Codex, or Glossary term..."
+            placeholder="Jump to Dojo week (W1–Bk6, 6MX/Ellipsis), Sanctuary (S1.1), Master Codex, or Glossary term..."
             className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none dark:text-slate-100"
           />
           <button

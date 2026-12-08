@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   title: "Behavioral Intelligence & Communication Atlas",
   description:
-    "Personal executive communication encyclopedia: The Dojo, The Pit (6MX + Ellipsis Manual), and The Sanctuary (I–Thou).",
+    "Personal executive communication encyclopedia: The Dojo (Craft + Six-Minute X-Ray + Ellipsis Manual) and The Sanctuary (I–Thou).",
 };
 
 export default function RootLayout({ children }) {
