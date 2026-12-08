@@ -15,10 +15,10 @@ export default function DojoIndexPage() {
         </h1>
         <p className="max-w-3xl text-sm text-slate-600 leading-relaxed dark:text-slate-300">
           Built for deliberate skill acquisition across corporate rooms (Office Dojo) and
-          personal life (Personal Dojo). Every belt integrates 24 weeks, 648 Socratic 9-Rung
+          personal life (Personal Dojo). Every belt integrates 24 modules, 648 Socratic 9-Rung
           contemplation prompts, and 24 playable pictorial models with Chase Hughes&apos;s{" "}
           <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and <em>Training Planner 1</em>{" "}
-          (extended weekly parts, 12 interactive simulators, 52-week drills, 29-card Master Codex,
+          (integrated 6MX/Ellipsis parts, 12 interactive simulators, 52-week drills, 29-card Master Codex,
           and Black Belt Epistemic Audits).
         </p>
 

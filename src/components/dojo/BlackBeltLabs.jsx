@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Lock, Plus, RefreshCw, Search, Shield, Trash2 } from "lucide-react";
+import { ArrowRight, Lock, Plus, RefreshCw, Search, Shield, Trash2 } from "lucide-react";
 import blackBeltData from "../../data/dojo/blackBelt.json";
 import {
   BELT_STAGE_FOR_BLACK_CODEX_ID,
@@ -9,6 +9,7 @@ import {
 } from "../../data/dojo/chaseHughesIntegration";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { OrigBlockRenderer, RichInline } from "../shared/RichMarkdown";
+import { SafetyCandorRadarWidget } from "./PartPracticeWidgets";
 
 function SaveLockBanner({ onUnlock }) {
   return (
@@ -235,6 +236,91 @@ export function DropRopeTrainerWidget() {
   );
 }
 
+export function getBlackPracticeSummary(weekId, partId) {
+  const map = {
+    Bk1: {
+      P1: "9 Rungs · Field Notes",
+      P2: "9 Rungs · Field Notes",
+      P3: "Edmondson Safety vs. Candor Radar · 9 Rungs",
+    },
+    Bk2: {
+      P1: "9 Rungs · Field Notes",
+      P2: "Four-Dialect Brokerage Desk · 9 Rungs",
+      P3: "9 Rungs · Field Notes",
+    },
+    Bk3: {
+      P1: "9 Rungs · Field Notes",
+      P2: "9 Rungs · Field Notes",
+      P3: "Four-Dialect Brokerage Desk · 9 Rungs",
+    },
+    Bk4: {
+      P1: "De-Triangling & Frame Shifting Simulator · 9 Rungs",
+      P2: "9 Rungs · Field Notes",
+      P3: "9 Rungs · Field Notes",
+    },
+    Bk5: {
+      P1: "9 Rungs · Field Notes",
+      P2: "Drop-the-Rope Counter-Pressure Deck · 9 Rungs",
+      P3: "Master Codex (29) Link · 9 Rungs",
+    },
+    Bk6: {
+      P1: "9 Rungs · Field Notes",
+      P2: "Steering Simulator · Drop-the-Rope Deck · 9 Rungs",
+      P3: "9 Rungs · Field Notes",
+    },
+  };
+  return map[weekId]?.[partId] || "9-Rung Contemplation · Field Notes";
+}
+
+export function BlackBeltPartPractice({ weekId, partId, onOpenCodex }) {
+  if (weekId === "Bk1" && partId === "P3") {
+    return <SafetyCandorRadarWidget />;
+  }
+  if (weekId === "Bk2" && partId === "P2") {
+    return <BlackDialectSwitcher />;
+  }
+  if (weekId === "Bk3" && partId === "P3") {
+    return <BlackDialectSwitcher />;
+  }
+  if (weekId === "Bk4" && partId === "P1") {
+    return <SteeringSimulatorWidget />;
+  }
+  if (weekId === "Bk5") {
+    if (partId === "P2") return <DropRopeTrainerWidget />;
+    if (partId === "P3" && onOpenCodex) {
+      return (
+        <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 flex flex-wrap items-center justify-between gap-3 text-xs dark:border-blue-900 dark:bg-blue-950/30">
+          <div>
+            <div className="font-mono text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300">
+              Master 6-Field Systemic Codex (29 Entries)
+            </div>
+            <div className="text-slate-700 dark:text-slate-300 mt-0.5">
+              Compare classic recognition types, Hughes covert plays, asymmetric remedies,
+              and operator shadows across all four belts.
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenCodex}
+            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 font-mono text-[11px] font-semibold text-white hover:bg-slate-800 dark:bg-blue-600"
+          >
+            Open Master Codex (29) <ArrowRight className="h-3 w-3" />
+          </button>
+        </div>
+      );
+    }
+  }
+  if (weekId === "Bk6" && partId === "P2") {
+    return (
+      <div className="space-y-5">
+        <SteeringSimulatorWidget />
+        <DropRopeTrainerWidget />
+      </div>
+    );
+  }
+  return null;
+}
+
 export function BlackBeltWeekLab({ weekData }) {
   const {
     authenticated,
@@ -288,12 +374,9 @@ export function BlackBeltWeekLab({ weekData }) {
         </div>
       )}
 
-      <SteeringSimulatorWidget />
-      <DropRopeTrainerWidget />
-
       <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 dark:border-slate-800 dark:bg-slate-900">
         <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-          Deliverable Draft: {weekData.deliverableName}
+          {weekData.id} Module Deliverable Draft: {weekData.deliverableName}
         </div>
         {weekData.deliverableHint && (
           <p className="text-xs text-slate-600 dark:text-slate-300">

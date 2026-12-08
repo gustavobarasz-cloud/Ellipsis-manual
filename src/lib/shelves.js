@@ -10,7 +10,7 @@ export const ENCYCLOPEDIA_WINGS = [
     href: "/dojo",
     status: "active",
     accent: "teal",
-    badge: "4 Belts · 24 Weeks · 12 Simulators · 29 Codex · 648 Rungs",
+    badge: "4 Belts · 24 Modules · 12 Simulators · 29 Codex · 648 Rungs",
   },
   {
     id: "sanctuary",

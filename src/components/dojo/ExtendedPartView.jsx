@@ -1,6 +1,6 @@
 "use client";
-import React, { useMemo, useState } from "react";
-import { CheckCircle2, Lock, ShieldAlert } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { ArrowRight, CheckCircle2, Lock, ShieldAlert } from "lucide-react";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { ProseMarkdown, RichInline } from "../shared/RichMarkdown";
 import {
@@ -8,6 +8,7 @@ import {
   EditorialCallout,
   EditorialTransfers,
 } from "./DojoWeekControls";
+import { PartModeToggle } from "./PartPracticeWidgets";
 import { ModuleSimulator } from "../simulators/SimulatorRegistry";
 import { loadDefaultCurriculum } from "../../data/loadCurriculum";
 import { VERDICT_STYLES } from "../../data/entityStyles";
@@ -289,7 +290,14 @@ export function SourceModuleReading({ moduleIds = [], glossaryTerms = null }) {
   );
 }
 
-export function ExtendedPartView({ beltId, weekId, part }) {
+export function ExtendedPartView({
+  beltId,
+  weekId,
+  part,
+  extraPractice = null,
+  extraPracticeSummary = "",
+  initialMode = "read",
+}) {
   const {
     authenticated,
     personalState,
@@ -297,8 +305,28 @@ export function ExtendedPartView({ beltId, weekId, part }) {
     setPasscodeModalOpen,
   } = useWorkstation();
   const glossaryTerms = useMergedGlossaryTerms();
+  const [mode, setMode] = useState(initialMode === "practice" ? "practice" : "read");
+
+  useEffect(() => {
+    setMode(initialMode === "practice" ? "practice" : "read");
+  }, [weekId, part?.id, initialMode]);
 
   if (!part) return null;
+
+  const enh = part.id === "P4" ? DOJO_WEEK_LAB_ENHANCEMENTS[weekId] : null;
+  const summaryParts = [];
+  if (extraPracticeSummary) summaryParts.push(extraPracticeSummary);
+  if (enh?.simulatorIds?.length) {
+    summaryParts.push(
+      `${enh.simulatorIds.join(" & ")} Simulator${enh.simulatorIds.length > 1 ? "s" : ""}`
+    );
+  }
+  if (enh?.calibrationLabSources?.length) summaryParts.push("Calibration Labs");
+  if (enh?.trainingPlannerDrills?.length) {
+    summaryParts.push(`TP1 Drill${enh.trainingPlannerDrills.length > 1 ? "s" : ""}`);
+  }
+  summaryParts.push("Field Notes");
+  const practiceSummary = summaryParts.join(" · ");
 
   const partNoteKey = `${beltId}:${weekId}:${part.id}`;
   const partNoteVal = personalState?.partNotes?.[partNoteKey] || "";
@@ -310,7 +338,7 @@ export function ExtendedPartView({ beltId, weekId, part }) {
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600 dark:text-blue-400">
-              {part.dayLabel}
+              {weekId} · {part.tabLabel || part.id}
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
               {part.title}
@@ -324,148 +352,177 @@ export function ExtendedPartView({ beltId, weekId, part }) {
           </span>
         </div>
 
-        {/* Lead Essay */}
-        {part.lead && (
-          <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
-            <RichInline text={part.lead} glossaryTerms={glossaryTerms} />
-          </p>
-        )}
+        <PartModeToggle
+          mode={mode}
+          onChange={setMode}
+          practiceSummary={practiceSummary}
+        />
 
-        {/* Flowing Editorial Subsections */}
-        {Array.isArray(part.principles) && part.principles.length > 0 && (
-          <div className="space-y-5">
-            {part.principles.map((pr, idx) => (
-              <section key={idx} className="space-y-1.5">
-                <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                  {pr.heading}
-                </h4>
-                <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
-                  <RichInline text={pr.body} glossaryTerms={glossaryTerms} />
-                </p>
-              </section>
-            ))}
-          </div>
-        )}
+        {mode === "read" ? (
+          <div className="space-y-6">
+            {/* Lead Essay */}
+            {part.lead && (
+              <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                <RichInline text={part.lead} glossaryTerms={glossaryTerms} />
+              </p>
+            )}
 
-        {/* Clean Editorial Table */}
-        {part.referenceTable && (
-          <div className="space-y-2 pt-1">
-            {part.referenceTable.caption && (
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                {part.referenceTable.caption}
+            {/* Flowing Editorial Subsections */}
+            {Array.isArray(part.principles) && part.principles.length > 0 && (
+              <div className="space-y-5">
+                {part.principles.map((pr, idx) => (
+                  <section key={idx} className="space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                      {pr.heading}
+                    </h4>
+                    <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                      <RichInline text={pr.body} glossaryTerms={glossaryTerms} />
+                    </p>
+                  </section>
+                ))}
               </div>
             )}
-            <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-              <table className="w-full border-collapse text-left text-[13px]">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                    {part.referenceTable.head.map((h, hi) => (
-                      <th
-                        key={hi}
-                        className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                      >
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {part.referenceTable.rows.map((row, ri) => (
-                    <tr key={ri}>
-                      {row.map((cell, ci) => (
-                        <td
-                          key={ci}
-                          className={`px-3 py-2.5 align-top leading-relaxed ${
-                            ci === 0
-                              ? "font-semibold text-slate-900 dark:text-slate-100"
-                              : "text-slate-600 dark:text-slate-300"
-                          }`}
-                        >
-                          <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                        </td>
+
+            {/* Clean Editorial Table */}
+            {part.referenceTable && (
+              <div className="space-y-2 pt-1">
+                {part.referenceTable.caption && (
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    {part.referenceTable.caption}
+                  </div>
+                )}
+                <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                  <table className="w-full border-collapse text-left text-[13px]">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                        {part.referenceTable.head.map((h, hi) => (
+                          <th
+                            key={hi}
+                            className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                          >
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      {part.referenceTable.rows.map((row, ri) => (
+                        <tr key={ri}>
+                          {row.map((cell, ci) => (
+                            <td
+                              key={ci}
+                              className={`px-3 py-2.5 align-top leading-relaxed ${
+                                ci === 0
+                                  ? "font-semibold text-slate-900 dark:text-slate-100"
+                                  : "text-slate-600 dark:text-slate-300"
+                              }`}
+                            >
+                              <RichInline text={cell} glossaryTerms={glossaryTerms} />
+                            </td>
+                          ))}
+                        </tr>
                       ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Reconnected Full Source Prose from tier1–tier6 */}
+            {Array.isArray(part.sourceModuleIds) && part.sourceModuleIds.length > 0 && (
+              <SourceModuleReading
+                moduleIds={part.sourceModuleIds}
+                glossaryTerms={glossaryTerms}
+              />
+            )}
+
+            {/* Operational Rule */}
+            {part.operationalRule && (
+              <EditorialCallout tone="teal" label="Operational Rule">
+                <RichInline text={part.operationalRule} glossaryTerms={glossaryTerms} />
+              </EditorialCallout>
+            )}
+
+            {/* Office & Personal Dojo Transfers */}
+            <EditorialTransfers
+              office={part.officeTransfer}
+              personal={part.personalTransfer}
+              officeLabel="Office Dojo Transfer"
+              personalLabel="Personal Dojo Transfer"
+              glossaryTerms={glossaryTerms}
+            />
+
+            {/* Common Trap */}
+            {part.commonTrap && (
+              <EditorialCallout tone="rose" label="Common Trap / Non-Example">
+                <RichInline text={part.commonTrap} glossaryTerms={glossaryTerms} />
+              </EditorialCallout>
+            )}
+
+            {/* Collapsible Epistemic Note */}
+            {part.epistemicNote && (
+              <EditorialAccordion
+                title={part.epistemicNote.title}
+                badge={part.epistemicNote.verdict}
+                badgeClassName={
+                  EPISTEMIC_TIER_BADGE[part.epistemicNote.verdict] ||
+                  EPISTEMIC_TIER_BADGE.T2
+                }
+              >
+                <RichInline text={part.epistemicNote.body} glossaryTerms={glossaryTerms} />
+              </EditorialAccordion>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <span className="font-mono text-[11px] text-slate-500">
+                Practice for this part: {practiceSummary}
+              </span>
+              <button
+                type="button"
+                onClick={() => setMode("practice")}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-teal-500"
+              >
+                Ready to practice this part? Switch to Practice
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {extraPractice}
+            {part.id === "P4" && <DojoLabEnhancementPanel weekId={weekId} />}
+
+            {/* Personal Part Note */}
+            <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                Personal Field Notes ({weekId} · {part.id})
+              </label>
+              {authenticated ? (
+                <textarea
+                  rows={3}
+                  value={partNoteVal}
+                  onChange={(e) =>
+                    updatePersonalState((prev) => ({
+                      ...prev,
+                      partNotes: { ...prev.partNotes, [partNoteKey]: e.target.value },
+                    }))
+                  }
+                  placeholder="Log live observations, calibration notes, or book drills..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPasscodeModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                >
+                  <Lock className="h-3 w-3" />
+                  Unlock Personal Notes to Log Observations
+                </button>
+              )}
             </div>
           </div>
         )}
-
-        {/* Reconnected Full Source Prose from tier1–tier6 */}
-        {Array.isArray(part.sourceModuleIds) && part.sourceModuleIds.length > 0 && (
-          <SourceModuleReading
-            moduleIds={part.sourceModuleIds}
-            glossaryTerms={glossaryTerms}
-          />
-        )}
-
-        {/* Operational Rule */}
-        {part.operationalRule && (
-          <EditorialCallout tone="teal" label="Operational Rule">
-            <RichInline text={part.operationalRule} glossaryTerms={glossaryTerms} />
-          </EditorialCallout>
-        )}
-
-        {/* Office & Personal Dojo Transfers */}
-        <EditorialTransfers
-          office={part.officeTransfer}
-          personal={part.personalTransfer}
-          officeLabel="Office Dojo Transfer"
-          personalLabel="Personal Dojo Transfer"
-          glossaryTerms={glossaryTerms}
-        />
-
-        {/* Common Trap */}
-        {part.commonTrap && (
-          <EditorialCallout tone="rose" label="Common Trap / Non-Example">
-            <RichInline text={part.commonTrap} glossaryTerms={glossaryTerms} />
-          </EditorialCallout>
-        )}
-
-        {/* Collapsible Epistemic Note */}
-        {part.epistemicNote && (
-          <EditorialAccordion
-            title={part.epistemicNote.title}
-            badge={part.epistemicNote.verdict}
-            badgeClassName={
-              EPISTEMIC_TIER_BADGE[part.epistemicNote.verdict] ||
-              EPISTEMIC_TIER_BADGE.T2
-            }
-          >
-            <RichInline text={part.epistemicNote.body} glossaryTerms={glossaryTerms} />
-          </EditorialAccordion>
-        )}
-
-        {/* Personal Part Note */}
-        <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
-          <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            Personal Field Notes ({weekId} · {part.id})
-          </label>
-          {authenticated ? (
-            <textarea
-              rows={3}
-              value={partNoteVal}
-              onChange={(e) =>
-                updatePersonalState((prev) => ({
-                  ...prev,
-                  partNotes: { ...prev.partNotes, [partNoteKey]: e.target.value },
-                }))
-              }
-              placeholder="Log live observations, calibration notes, or book drills..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setPasscodeModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
-            >
-              <Lock className="h-3 w-3" />
-              Unlock Personal Notes to Log Observations
-            </button>
-          )}
-        </div>
       </article>
     </div>
   );
@@ -663,7 +720,7 @@ export function DojoLabEnhancementPanel({ weekId }) {
               Field Craft Practice · Training Planner 1 Drills
             </div>
             <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-              Weekly Live-Room Calibration Drills ({weekId})
+              Module {weekId} Live-Room Calibration Drills
             </h4>
           </div>
 

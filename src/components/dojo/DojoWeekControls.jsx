@@ -19,7 +19,7 @@ export function DojoWeekRoadmapToggle({ items = [], activeDay, onSelectDay }) {
         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
       >
         <MapIcon className="h-3 w-3 text-slate-400" />
-        Week Map ({items.length} steps)
+        Module Map ({items.length} parts)
         <ChevronDown
           className={`h-3 w-3 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`}
         />

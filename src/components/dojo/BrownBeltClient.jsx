@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, Lock, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Sparkles } from "lucide-react";
 import brownBeltData from "../../data/dojo/brownBelt.json";
 import { BROWN_WEEK_PAIRINGS } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
@@ -10,15 +10,17 @@ import { BrownBeltModel } from "../pictorial/BrownBeltModels";
 import { OrigBlockRenderer, ProseMarkdown, RichInline } from "../shared/RichMarkdown";
 import {
   BrownBeltFridayWorkshop,
-  BrownBeltThursdayLab,
+  BrownBeltPartPractice,
   BrownDialectDesk,
+  getBrownPracticeSummary,
 } from "./BrownBeltLabs";
 import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
+import { ExtendedPartView, useMergedGlossaryTerms } from "./ExtendedPartView";
 import {
-  DojoLabEnhancementPanel,
-  ExtendedPartView,
-  useMergedGlossaryTerms,
-} from "./ExtendedPartView";
+  InlineRungStepper,
+  PartModeToggle,
+  VoicePitchCheckWidget,
+} from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,
   DojoPartPager,
@@ -39,14 +41,50 @@ const TABS = [
   { id: "CAP", label: "Golden Thread" },
 ];
 
-const BASE_DAY_TABS = [
-  { id: "Mon", label: "Part 1 · Mon" },
-  { id: "Tue", label: "Part 2 · Tue" },
-  { id: "Wed", label: "Part 3 · Wed" },
-  { id: "Thu", label: "Thu · Lab" },
-  { id: "Fri", label: "Fri · Deliverable" },
-  { id: "Sat", label: "Synthesis & Research" },
-];
+const BROWN_PART_LABELS = {
+  Br1: {
+    P1: "Part 1 · Face-Work",
+    P2: "Part 2 · Politeness Weight",
+    P3: "Part 3 · Powerless Speech",
+  },
+  Br2: {
+    P1: "Part 1 · Message & Meta",
+    P2: "Part 2 · Content & Relation",
+    P3: "Part 3 · Accommodation",
+  },
+  Br3: {
+    P1: "Part 1 · Bilingual Emotion",
+    P2: "Part 2 · Key Words",
+    P3: "Part 3 · Accent & Pronouns",
+  },
+  Br4: {
+    P1: "Part 1 · 4 Parts of Speech",
+    P2: "Part 2 · Breadth & Depth",
+    P3: "Part 3 · Disclosure & Liking",
+  },
+  Br5: {
+    P1: "Part 1 · Inform / Consult",
+    P2: "Part 2 · What/How Questions",
+    P3: "Part 3 · Anchoring",
+  },
+  Br6: {
+    P1: "Part 1 · Dignity & Repair",
+    P2: "Part 2 · Effective Apologies",
+    P3: "Part 3 · Rupture & Repair",
+  },
+};
+
+const normalizePartParam = (d) => {
+  if (!d) return null;
+  if (d === "Mon" || d === "P1") return "P1";
+  if (d === "Tue" || d === "P2") return "P2";
+  if (d === "Wed" || d === "P3") return "P3";
+  if (d === "P4" || d === "P5") return d;
+  if (d === "Thu" || d === "Fri" || d === "Sat" || d === "Lab" || d === "Apply") {
+    return "Apply";
+  }
+  return null;
+};
 
 export default function BrownBeltClient() {
   const router = useRouter();
@@ -61,36 +99,45 @@ export default function BrownBeltClient() {
     setPasscodeModalOpen,
   } = useWorkstation();
 
-  const paramWeek = searchParams.get("week");
-  const paramDay = searchParams.get("day");
-
-  const isValidDay = (d) =>
-    BASE_DAY_TABS.some((x) => x.id === d) || /^P[45]$/.test(d || "");
+  const paramWeek = searchParams.get("module") || searchParams.get("week");
+  const paramDay = searchParams.get("part") || searchParams.get("day");
+  const paramMode = searchParams.get("mode");
 
   const [activeTab, setActiveTab] = useState(
     paramWeek && TABS.some((t) => t.id === paramWeek) ? paramWeek : "Br1"
   );
   const [activeDay, setActiveDay] = useState(
-    paramDay && isValidDay(paramDay) ? paramDay : "Mon"
+    normalizePartParam(paramDay) || "P1"
+  );
+  const [partMode, setPartMode] = useState(
+    paramMode === "practice" ? "practice" : "read"
   );
 
   useEffect(() => {
     if (paramWeek && TABS.some((t) => t.id === paramWeek)) {
       setActiveTab(paramWeek);
     }
-    if (paramDay && isValidDay(paramDay)) {
-      setActiveDay(paramDay);
+    const norm = normalizePartParam(paramDay);
+    if (norm) {
+      setActiveDay(norm);
     }
-  }, [paramWeek, paramDay]);
+    setPartMode(paramMode === "practice" ? "practice" : "read");
+  }, [paramWeek, paramDay, paramMode]);
 
   const chooseTab = (tabId) => {
     setActiveTab(tabId);
-    setActiveDay("Mon");
+    setActiveDay("P1");
+    setPartMode("read");
     router.replace(`/dojo/brown?week=${tabId}`, { scroll: true });
   };
 
+  const selectPart = (partId) => {
+    setActiveDay(partId);
+    setPartMode("read");
+  };
+
   const selectDayAndScroll = (dayId) => {
-    setActiveDay(dayId);
+    selectPart(dayId);
     setTimeout(() => {
       lessonTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 20);
@@ -102,47 +149,63 @@ export default function BrownBeltClient() {
     : null;
   const pairing = isWeek ? BROWN_WEEK_PAIRINGS[activeTab] : null;
 
+  const partLabels = BROWN_PART_LABELS[activeTab] || {
+    P1: "Part 1",
+    P2: "Part 2",
+    P3: "Part 3",
+  };
   const extendedParts = isWeek ? DOJO_EXTENDED_PARTS[activeTab] || [] : [];
   const dayTabs = [
-    ...BASE_DAY_TABS.slice(0, 3),
+    { id: "P1", label: partLabels.P1 },
+    { id: "P2", label: partLabels.P2 },
+    { id: "P3", label: partLabels.P3 },
     ...extendedParts.map((ep) => ({ id: ep.id, label: ep.tabLabel })),
-    ...BASE_DAY_TABS.slice(3),
+    { id: "Apply", label: "Apply & Synthesis" },
   ];
-  const activeExtendedPart =
-    extendedParts.find((ep) => ep.id === activeDay) || null;
-  const effectiveDay =
-    activeExtendedPart || BASE_DAY_TABS.some((d) => d.id === activeDay)
-      ? activeDay
-      : "Mon";
 
-  const partIndex = effectiveDay === "Tue" ? 1 : effectiveDay === "Wed" ? 2 : 0;
-  const isPartDay = ["Mon", "Tue", "Wed"].includes(effectiveDay);
+  const validPartIds = new Set(dayTabs.map((d) => d.id));
+  const effectiveDay = validPartIds.has(activeDay) ? activeDay : "P1";
+  const activeExtendedPart =
+    extendedParts.find((ep) => ep.id === effectiveDay) || null;
+
+  const isPartDay = ["P1", "P2", "P3"].includes(effectiveDay);
+  const partIndex = effectiveDay === "P2" ? 1 : effectiveDay === "P3" ? 2 : 0;
+  const legacyDayKey =
+    effectiveDay === "P1" ? "Mon" : effectiveDay === "P2" ? "Tue" : "Wed";
+
   const currentPart = isPartDay ? weekData?.parts?.[partIndex] : null;
   const deep = currentPart?.deep || null;
 
-  const partNoteKey = `brown:${activeTab}:${effectiveDay}`;
+  const partNoteKey = `brown:${activeTab}:${isPartDay ? legacyDayKey : effectiveDay}`;
   const partNoteVal = personalState?.partNotes?.[partNoteKey] || "";
+
+  const practiceSummary = isPartDay
+    ? getBrownPracticeSummary(activeTab, effectiveDay)
+    : "";
 
   const roadmapItems = isWeek
     ? [
-        ...(weekData?.map || []).slice(0, 3).map((item, idx) => ({
-          id: ["Mon", "Tue", "Wed"][idx] || "Mon",
-          label: BASE_DAY_TABS[idx]?.label || `Part ${idx + 1}`,
-          summary: item,
-          isExtended: false,
-        })),
+        ...(weekData?.map || []).slice(0, 3).map((item, idx) => {
+          const pId = ["P1", "P2", "P3"][idx] || "P1";
+          return {
+            id: pId,
+            label: partLabels[pId] || `Part ${idx + 1}`,
+            summary: item,
+            isExtended: false,
+          };
+        }),
         ...extendedParts.map((ep) => ({
           id: ep.id,
           label: ep.tabLabel,
           summary: ep.assemblySummary,
           isExtended: true,
         })),
-        ...(weekData?.map || []).slice(3).map((item, idx) => ({
-          id: idx === 0 ? "Thu" : "Fri",
-          label: idx === 0 ? "Thu · Lab" : "Fri · Deliverable",
-          summary: item,
+        {
+          id: "Apply",
+          label: "Apply & Synthesis",
+          summary: weekData?.deliv || "Deliverable, Connect & Argue, and Research",
           isExtended: false,
-        })),
+        },
       ]
     : [];
 
@@ -175,11 +238,11 @@ export default function BrownBeltClient() {
           className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
         >
           <Sparkles className="h-3.5 w-3.5" />
-          Open 9-Rung Contemplation Card
+          Open 9-Rung Studio
         </button>
       </div>
 
-      {/* Horizontal Nav */}
+      {/* Horizontal Module Nav */}
       <div className="no-print flex gap-1.5 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
         {TABS.map((t) => {
           const active = activeTab === t.id;
@@ -227,7 +290,7 @@ export default function BrownBeltClient() {
                   className="text-left rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-amber-300 transition dark:border-slate-800 dark:bg-slate-950"
                 >
                   <div className="font-mono text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                    {w.id} · {w.deliv}
+                    Module {w.id} · {w.deliv}
                   </div>
                   <div className="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">
                     {w.title}
@@ -241,14 +304,14 @@ export default function BrownBeltClient() {
         </div>
       )}
 
-      {/* WEEK VIEW */}
+      {/* MODULE VIEW */}
       {isWeek && weekData && (
         <div className="space-y-5">
-          {/* Compact Week Hero Header */}
+          {/* Compact Module Hero Header */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3.5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
               <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                {weekData.id} · {weekData.short}
+                Module {weekData.id} · {weekData.short}
               </span>
               {pairing?.sanctuaryModule && (
                 <Link
@@ -284,7 +347,7 @@ export default function BrownBeltClient() {
             <DojoWeekRoadmapToggle
               items={roadmapItems}
               activeDay={effectiveDay}
-              onSelectDay={setActiveDay}
+              onSelectDay={selectPart}
             />
           </div>
 
@@ -292,236 +355,277 @@ export default function BrownBeltClient() {
             <DojoDayTabBar
               dayTabs={dayTabs}
               activeDay={effectiveDay}
-              onSelectDay={setActiveDay}
+              onSelectDay={selectPart}
             />
             <BrownBeltModel weekId={activeTab} />
           </div>
 
-          {/* Mon / Tue / Wed Parts */}
+          {/* Core Parts (P1 / P2 / P3) */}
           {currentPart && (
             <div className="space-y-6">
               <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                      {currentPart.day} · {deep?.author || currentPart.title}
+                      {activeTab} · {partLabels[effectiveDay]} ·{" "}
+                      {deep?.author || currentPart.title}
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
                       {currentPart.title}
                     </h3>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openRungFocus({
-                        belt: "brown",
-                        weekId: activeTab,
-                        partIndex,
-                        rungIndex: 0,
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-mono text-xs font-semibold text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
-                  >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Contemplate Part {partIndex + 1} · 9 Rungs
-                  </button>
                 </div>
 
-                {/* Deepened Layer 1 Mechanism & Evidence Table */}
-                {deep?.l1Mechanism && (
-                  <div className="space-y-2.5">
-                    {deep.l1Title && (
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
-                        {deep.l1Title}
+                <PartModeToggle
+                  mode={partMode}
+                  onChange={setPartMode}
+                  practiceSummary={practiceSummary}
+                />
+
+                {partMode === "read" ? (
+                  <div className="space-y-6">
+                    {/* Deepened Layer 1 Mechanism & Evidence Table */}
+                    {deep?.l1Mechanism && (
+                      <div className="space-y-2.5">
+                        {deep.l1Title && (
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                            {deep.l1Title}
+                          </div>
+                        )}
+                        <ProseMarkdown
+                          markdown={deep.l1Mechanism}
+                          glossaryTerms={glossaryTerms}
+                        />
                       </div>
                     )}
-                    <ProseMarkdown
-                      markdown={deep.l1Mechanism}
-                      glossaryTerms={glossaryTerms}
-                    />
-                  </div>
-                )}
 
-                {deep?.l1Head && deep?.l1Rows && (
-                  <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                    <table className="w-full border-collapse text-left text-[13px]">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                          {deep.l1Head.map((h, hi) => (
-                            <th
-                              key={hi}
-                              className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {deep.l1Rows.map((row, ri) => (
-                          <tr key={ri}>
-                            {row.map((cell, ci) => (
-                              <td
-                                key={ci}
-                                className={`px-3 py-2.5 align-top leading-relaxed ${
-                                  ci === 0
-                                    ? "font-semibold text-slate-900 dark:text-slate-100"
-                                    : "text-slate-600 dark:text-slate-300"
-                                }`}
-                              >
-                                <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-
-                {/* Deepened Layer 2 Execution Mechanism & Worked Examples */}
-                {deep?.l2Mechanism && (
-                  <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                      Execution Mechanism
-                    </div>
-                    <ProseMarkdown
-                      markdown={deep.l2Mechanism}
-                      glossaryTerms={glossaryTerms}
-                    />
-                  </div>
-                )}
-
-                {Array.isArray(deep?.l2Examples) && deep.l2Examples.length > 0 && (
-                  <div className="space-y-3.5">
-                    {deep.l2Examples.map(([lbl, body, tone], ei) => {
-                      const calloutTone =
-                        tone === "non" ? "rose" : tone === "brown" ? "teal" : "indigo";
-                      return (
-                        <EditorialCallout key={ei} tone={calloutTone} label={lbl}>
-                          <RichInline text={body} glossaryTerms={glossaryTerms} />
-                        </EditorialCallout>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {deep?.decisionRule && (
-                  <EditorialCallout tone="teal" label="Operational Decision Rule">
-                    <RichInline text={deep.decisionRule} glossaryTerms={glossaryTerms} />
-                  </EditorialCallout>
-                )}
-
-                {deep?.handoff && (
-                  <div className="text-xs text-slate-500 italic">
-                    <b>Module Handoff:</b>{" "}
-                    <RichInline text={deep.handoff} glossaryTerms={glossaryTerms} />
-                  </div>
-                )}
-
-                {deep?.l3Title && (
-                  <EditorialAccordion title={deep.l3Title} badge="Layer 3">
-                    <RichInline text={deep.l3Body} glossaryTerms={glossaryTerms} />
-                  </EditorialAccordion>
-                )}
-
-                {(currentPart.head || currentPart.notes) && (
-                  <EditorialAccordion
-                    title={`Canonical Reference Table (${currentPart.tableTitle || currentPart.title})`}
-                    badge="Source Table"
-                    badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                  >
-                    <div className="space-y-3">
-                      {Array.isArray(currentPart.notes) && currentPart.notes.length > 0 && (
-                        <OrigBlockRenderer blocks={currentPart.notes} glossaryTerms={glossaryTerms} />
-                      )}
-                      {currentPart.head && currentPart.rows && (
-                        <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                          <table className="w-full border-collapse text-left text-[13px]">
-                            <thead>
-                              <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                                {currentPart.head.map((h, hi) => (
-                                  <th
-                                    key={hi}
-                                    className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
+                    {deep?.l1Head && deep?.l1Rows && (
+                      <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                        <table className="w-full border-collapse text-left text-[13px]">
+                          <thead>
+                            <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                              {deep.l1Head.map((h, hi) => (
+                                <th
+                                  key={hi}
+                                  className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                                >
+                                  {h}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                            {deep.l1Rows.map((row, ri) => (
+                              <tr key={ri}>
+                                {row.map((cell, ci) => (
+                                  <td
+                                    key={ci}
+                                    className={`px-3 py-2.5 align-top leading-relaxed ${
+                                      ci === 0
+                                        ? "font-semibold text-slate-900 dark:text-slate-100"
+                                        : "text-slate-600 dark:text-slate-300"
+                                    }`}
                                   >
-                                    {h}
-                                  </th>
+                                    <RichInline text={cell} glossaryTerms={glossaryTerms} />
+                                  </td>
                                 ))}
                               </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                              {currentPart.rows.map((row, ri) => (
-                                <tr key={ri}>
-                                  {row.map((cell, ci) => (
-                                    <td key={ci} className="px-3 py-2.5 align-top leading-relaxed">
-                                      <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
+                    {/* Deepened Layer 2 Execution Mechanism & Worked Examples */}
+                    {deep?.l2Mechanism && (
+                      <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                          Execution Mechanism
                         </div>
-                      )}
-                      {currentPart.guard && (
-                        <div className="text-xs text-slate-500">{currentPart.guard}</div>
+                        <ProseMarkdown
+                          markdown={deep.l2Mechanism}
+                          glossaryTerms={glossaryTerms}
+                        />
+                      </div>
+                    )}
+
+                    {Array.isArray(deep?.l2Examples) && deep.l2Examples.length > 0 && (
+                      <div className="space-y-3.5">
+                        {deep.l2Examples.map(([lbl, body, tone], ei) => {
+                          const calloutTone =
+                            tone === "non" ? "rose" : tone === "brown" ? "teal" : "indigo";
+                          return (
+                            <EditorialCallout key={ei} tone={calloutTone} label={lbl}>
+                              <RichInline text={body} glossaryTerms={glossaryTerms} />
+                            </EditorialCallout>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {deep?.decisionRule && (
+                      <EditorialCallout tone="teal" label="Operational Decision Rule">
+                        <RichInline text={deep.decisionRule} glossaryTerms={glossaryTerms} />
+                      </EditorialCallout>
+                    )}
+
+                    {deep?.handoff && (
+                      <div className="text-xs text-slate-500 italic">
+                        <b>Module Handoff:</b>{" "}
+                        <RichInline text={deep.handoff} glossaryTerms={glossaryTerms} />
+                      </div>
+                    )}
+
+                    {deep?.l3Title && (
+                      <EditorialAccordion title={deep.l3Title} badge="Layer 3">
+                        <RichInline text={deep.l3Body} glossaryTerms={glossaryTerms} />
+                      </EditorialAccordion>
+                    )}
+
+                    {(currentPart.head || currentPart.notes) && (
+                      <EditorialAccordion
+                        title={`Canonical Reference Table (${currentPart.tableTitle || currentPart.title})`}
+                        badge="Source Table"
+                        badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      >
+                        <div className="space-y-3">
+                          {Array.isArray(currentPart.notes) &&
+                            currentPart.notes.length > 0 && (
+                              <OrigBlockRenderer
+                                blocks={currentPart.notes}
+                                glossaryTerms={glossaryTerms}
+                              />
+                            )}
+                          {currentPart.head && currentPart.rows && (
+                            <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                              <table className="w-full border-collapse text-left text-[13px]">
+                                <thead>
+                                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                                    {currentPart.head.map((h, hi) => (
+                                      <th
+                                        key={hi}
+                                        className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
+                                      >
+                                        {h}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                  {currentPart.rows.map((row, ri) => (
+                                    <tr key={ri}>
+                                      {row.map((cell, ci) => (
+                                        <td
+                                          key={ci}
+                                          className="px-3 py-2.5 align-top leading-relaxed"
+                                        >
+                                          <RichInline
+                                            text={cell}
+                                            glossaryTerms={glossaryTerms}
+                                          />
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+                          {currentPart.guard && (
+                            <div className="text-xs text-slate-500">{currentPart.guard}</div>
+                          )}
+                        </div>
+                      </EditorialAccordion>
+                    )}
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+                      <span className="font-mono text-[11px] text-slate-500">
+                        Practice for this part: {practiceSummary}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setPartMode("practice")}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-teal-500"
+                      >
+                        Switch to Practice
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    <BrownBeltPartPractice weekId={activeTab} partId={effectiveDay} />
+
+                    <InlineRungStepper
+                      belt="brown"
+                      weekId={activeTab}
+                      partIndex={partIndex}
+                    />
+
+                    {/* Personal Part Note */}
+                    <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
+                      <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                        Personal Field Notes ({activeTab} · Part {partIndex + 1})
+                      </label>
+                      {authenticated ? (
+                        <textarea
+                          rows={3}
+                          value={partNoteVal}
+                          onChange={(e) =>
+                            updatePersonalState((prev) => ({
+                              ...prev,
+                              partNotes: { ...prev.partNotes, [partNoteKey]: e.target.value },
+                            }))
+                          }
+                          placeholder="Write live rewrites, bilingual footing shifts, or steering notes..."
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setPasscodeModalOpen(true)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                        >
+                          <Lock className="h-3 w-3" />
+                          Unlock Personal Notes to Log Observations
+                        </button>
                       )}
                     </div>
-                  </EditorialAccordion>
+                  </div>
                 )}
-
-                {/* Personal Part Note */}
-                <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
-                  <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                    Personal Field Notes ({activeTab} · {effectiveDay})
-                  </label>
-                  {authenticated ? (
-                    <textarea
-                      rows={3}
-                      value={partNoteVal}
-                      onChange={(e) =>
-                        updatePersonalState((prev) => ({
-                          ...prev,
-                          partNotes: { ...prev.partNotes, [partNoteKey]: e.target.value },
-                        }))
-                      }
-                      placeholder="Write live rewrites, bilingual footing shifts, or steering notes..."
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setPasscodeModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
-                    >
-                      <Lock className="h-3 w-3" />
-                      Unlock Personal Notes to Log Observations
-                    </button>
-                  )}
-                </div>
               </article>
             </div>
           )}
 
+          {/* Extended Parts (P4 / P5) */}
           {activeExtendedPart && (
             <ExtendedPartView
               beltId="brown"
               weekId={activeTab}
               part={activeExtendedPart}
+              initialMode={partMode}
+              extraPractice={
+                activeTab === "Br1" && activeExtendedPart.id === "P4" ? (
+                  <VoicePitchCheckWidget
+                    title="Vocal Weight, Speed & Silence Check"
+                    prompt="Record 15–20 seconds delivering an ask aloud: cut speaking speed by 15%, drop tonal inflection downward on periods, and pause cleanly without filler syllables."
+                    targetSeconds={20}
+                  />
+                ) : null
+              }
+              extraPracticeSummary={
+                activeTab === "Br1" && activeExtendedPart.id === "P4"
+                  ? "Voice / Pitch Check"
+                  : ""
+              }
             />
           )}
 
-          {effectiveDay === "Thu" && (
+          {/* Apply & Synthesis */}
+          {effectiveDay === "Apply" && (
             <div className="space-y-6">
-              <BrownBeltThursdayLab weekId={activeTab} />
-              <DojoLabEnhancementPanel weekId={activeTab} />
-            </div>
-          )}
-          {effectiveDay === "Fri" && <BrownBeltFridayWorkshop weekId={activeTab} />}
+              <BrownBeltFridayWorkshop weekId={activeTab} />
 
-          {effectiveDay === "Sat" && (
-            <div className="space-y-6">
               {weekData.connect && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
@@ -535,7 +639,10 @@ export default function BrownBeltClient() {
                       <thead>
                         <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
                           {(weekData.connect.head || []).map((h, i) => (
-                            <th key={i} className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500">
+                            <th
+                              key={i}
+                              className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
+                            >
                               {h}
                             </th>
                           ))}
@@ -577,7 +684,10 @@ export default function BrownBeltClient() {
                       <thead>
                         <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
                           {(weekData.research.head || []).map((h, i) => (
-                            <th key={i} className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500">
+                            <th
+                              key={i}
+                              className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
+                            >
                               {h}
                             </th>
                           ))}

@@ -132,6 +132,7 @@ export function createDefaultPersonalState() {
       labChecks: {},
       askLinterText:
         "I'm so sorry to bother you, I know Q3 is packed, maybe could we possibly push this review to Thursday if that works?",
+      br1FaceWeight: { D: 3, P: 4, R: 4, face: "autonomy", dialect: "office_us" },
       br3WordNotes: {},
       br4Plan: "",
       capstoneChecks: {},
@@ -139,6 +140,7 @@ export function createDefaultPersonalState() {
     },
     blackBelt: {
       labChecks: {},
+      bk1Radar: { safety: 3, candor: 3 },
       customCodex: [],
       gauntletChecks: {},
       capstoneDebrief: "",
@@ -221,6 +223,10 @@ function mergePersonalState(incoming) {
       ...base.brownBelt,
       ...brb,
       labChecks: { ...base.brownBelt.labChecks, ...(brb.labChecks || {}) },
+      br1FaceWeight: {
+        ...base.brownBelt.br1FaceWeight,
+        ...(brb.br1FaceWeight || {}),
+      },
       br3WordNotes: { ...base.brownBelt.br3WordNotes, ...(brb.br3WordNotes || {}) },
       capstoneChecks: { ...base.brownBelt.capstoneChecks, ...(brb.capstoneChecks || {}) },
     },
@@ -228,6 +234,10 @@ function mergePersonalState(incoming) {
       ...base.blackBelt,
       ...bkb,
       labChecks: { ...base.blackBelt.labChecks, ...(bkb.labChecks || {}) },
+      bk1Radar: {
+        ...base.blackBelt.bk1Radar,
+        ...(bkb.bk1Radar || {}),
+      },
       customCodex: Array.isArray(bkb.customCodex)
         ? bkb.customCodex
         : base.blackBelt.customCodex,

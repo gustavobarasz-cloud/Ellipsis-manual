@@ -60,7 +60,6 @@ export function getBeltWeekData(beltId, weekId) {
   if (resolvedBelt === "white") {
     const wkMeta = whiteBeltData.weeks?.[targetWeek];
     const partsRaw = whiteBeltData.orig?.modules?.[targetWeek]?.deepened?.parts || [];
-    const dayMap = ["Mon", "Tue", "Wed"];
     return {
       beltId: "white",
       beltMeta,
@@ -68,10 +67,9 @@ export function getBeltWeekData(beltId, weekId) {
       weekTitle: wkMeta?.title || targetWeek,
       parts: partsRaw.map((p, idx) => {
         const steps = (p.prompts || []).find((b) => b.t === "steps");
-        const dayKey = dayMap[idx] || `Part ${idx + 1}`;
         return {
           title: p.title || `Part ${idx + 1}`,
-          dayLabel: `Part ${idx + 1} · ${dayKey}`,
+          dayLabel: `Part ${idx + 1}`,
           rungs: (steps?.items || []).map((r) => ({
             name: r.name || "",
             md: r.md || "",
@@ -97,7 +95,7 @@ export function getBeltWeekData(beltId, weekId) {
         const steps = (dp.prompts || []).find((b) => b.t === "steps");
         return {
           title: disp?.title || dp.title || `Part ${idx + 1}`,
-          dayLabel: disp?.day || `Part ${idx + 1}`,
+          dayLabel: `Part ${idx + 1}`,
           rungs: (steps?.items || []).map((r) => ({
             name: r.name || "",
             md: r.md || "",
@@ -118,7 +116,7 @@ export function getBeltWeekData(beltId, weekId) {
       weekTitle: wk?.title || wk?.name || targetWeek,
       parts: (wk?.parts || []).map((p, idx) => ({
         title: p.title || `Part ${idx + 1}`,
-        dayLabel: p.dayLabel || `Part ${idx + 1}`,
+        dayLabel: `Part ${idx + 1}`,
         rungs: (p.rungs || []).map((r) => ({
           name: r.name || "",
           md: r.md || "",

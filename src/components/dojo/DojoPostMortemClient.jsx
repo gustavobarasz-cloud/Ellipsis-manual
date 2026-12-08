@@ -150,7 +150,7 @@ export default function DojoPostMortemClient({ weekList = [] }) {
           Field Post-Mortems
         </h1>
         <p className="text-xs text-slate-600 mt-1 dark:text-slate-400">
-          Post-encounter reflection log linked directly to all 24 Dojo weeks (W1–Bk6) and legacy telemetry entries. Stored strictly behind your personal passcode.
+          Post-encounter reflection log linked directly to all 24 Dojo modules (W1–Bk6) and legacy telemetry entries. Stored strictly behind your personal passcode.
         </p>
       </div>
 
@@ -189,7 +189,7 @@ export default function DojoPostMortemClient({ weekList = [] }) {
             <div className="grid sm:grid-cols-2 gap-2.5">
               <div>
                 <label className="block font-mono text-[10px] text-slate-500 mb-1">
-                  LINKED DOJO WEEK
+                  LINKED DOJO MODULE
                 </label>
                 <select
                   value={form.moduleId}
@@ -273,7 +273,7 @@ export default function DojoPostMortemClient({ weekList = [] }) {
                 onChange={(e) => setFilterKey(e.target.value)}
                 className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs dark:border-slate-800 dark:bg-slate-900"
               >
-                <option value="ALL">All Weeks</option>
+                <option value="ALL">All Modules</option>
                 <option value="BELT:white">All White Belt (W1–W6)</option>
                 <option value="BELT:blue">All Blue Belt (B1–B6)</option>
                 <option value="BELT:brown">All Brown Belt (Br1–Br6)</option>

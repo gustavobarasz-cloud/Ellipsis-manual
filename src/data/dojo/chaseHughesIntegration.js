@@ -296,7 +296,7 @@ export const DOJO_EXTENDED_PARTS = {
       sourceModuleIds: ["M03", "M04"],
       assemblySummary:
         "Part 4 (6MX/EM): Full 123-Cell BToE Key (B/D/A, 6.0+ vs 11.0+), Eyes, Face & Body Atlas",
-      lead: "Monday introduced Hughes's core rule—read clusters against a baseline, never isolated cues. Here is the complete visual hardware from The Ellipsis Manual and Six-Minute X-Ray so every indicator maps to its exact anatomical zone and scoring discipline.",
+      lead: "Part 1 introduced Hughes's core rule—read clusters against a baseline, never isolated cues. Here is the complete visual hardware from The Ellipsis Manual and Six-Minute X-Ray so every indicator maps to its exact anatomical zone and scoring discipline.",
       principles: [
         {
           heading: "The 123-Cell BToE Key & Reconciled Scoring Rules",
@@ -432,7 +432,7 @@ export const DOJO_EXTENDED_PARTS = {
       sourceModuleIds: ["M05"],
       assemblySummary:
         "Part 4 (6MX/EM): Conversational Gravity, Dual-Need Collisions, Heat-to-Stakes & Impact Validation",
-      lead: "On Wednesday you learned the six needs outward. This layer sharpens how to spot the true active need in messy corporate rooms—distinguishing genuine professional rigor from hidden insecurity, and answering a need without sounding sycophantic.",
+      lead: "In Part 3 you learned the six needs outward. This part sharpens how to spot the true active need in messy corporate rooms—distinguishing genuine professional rigor from hidden insecurity, and answering a need without sounding sycophantic.",
       principles: [
         {
           heading: "Conversational Gravity & Resentment Polarity",
@@ -581,7 +581,7 @@ export const DOJO_EXTENDED_PARTS = {
       source: "The Ellipsis Manual (Linguistics: Tonality, Speed, Eye Contact & Pauses)",
       assemblySummary:
         "Part 4 (EM): Vocal tonality, speed matching/braking, downward inflection & clean pauses",
-      lead: "O'Barr (Wednesday) proved that hedges, hesitation, and questioning intonation strip credibility from perfectly valid asks. Hughes's delivery rules in The Ellipsis Manual give you the physical vocal controls to keep Brown Belt asks crisp and high-status.",
+      lead: "O'Barr (Part 3) proved that hedges, hesitation, and questioning intonation strip credibility from perfectly valid asks. Hughes's delivery rules in The Ellipsis Manual give you the physical vocal controls to keep Brown Belt asks crisp and high-status.",
       principles: [
         {
           heading: "Tempo & Deliberate Vocal Braking",
@@ -717,7 +717,7 @@ export const DOJO_EXTENDED_PARTS = {
       sourceModuleIds: ["M08"],
       assemblySummary:
         "Part 4 (6MX/EM): Hourglass Method, 6 Human Factors, 9 Elicitation Tactics & Controlled Regression",
-      lead: "Monday through Wednesday taught voluntary, strategic self-disclosure (Torbert, Altman/Taylor). Now examine the mirror image: how HUMINT elicitation extracts guarded details without asking direct questions—so you can gather sensitive operational context gently AND protect yourself from leaking guarded leverage.",
+      lead: "Parts 1–3 taught voluntary, strategic self-disclosure (Torbert, Altman/Taylor). Now examine the mirror image: how HUMINT elicitation extracts guarded details without asking direct questions—so you can gather sensitive operational context gently AND protect yourself from leaking guarded leverage.",
       principles: [
         {
           heading: "The Hourglass Method (6MX Ch. 8)",

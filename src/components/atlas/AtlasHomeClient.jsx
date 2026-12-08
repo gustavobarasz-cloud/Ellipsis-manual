@@ -79,7 +79,7 @@ export default function AtlasHomeClient({ telemetry }) {
               <span>Personal Communication &amp; Human Dynamics Atlas</span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
               <span className="text-blue-600 dark:text-blue-400 tabular-nums">
-                {telemetry.weeks} Weeks · {telemetry.codexCount} Codex · {telemetry.glossaryTerms} Terms · {telemetry.rungs} Rungs
+                {telemetry.weeks} Modules · {telemetry.codexCount} Codex · {telemetry.glossaryTerms} Terms · {telemetry.rungs} Rungs
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -103,7 +103,7 @@ export default function AtlasHomeClient({ telemetry }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-4 w-4 text-slate-400" />
-              Search 24 Dojo weeks (White–Black + 6MX/Ellipsis), 13 Sanctuary modules, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
+              Search 24 Dojo modules (White–Black + 6MX/Ellipsis), 13 Sanctuary modules, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
             </span>
             <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
               ⌘K

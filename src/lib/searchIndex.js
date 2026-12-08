@@ -29,7 +29,8 @@ export function getSearchIndex() {
   const items = [];
   const db = loadDefaultCurriculum();
 
-  // 1. White Belt Weeks & Parts (W1-W6 + 18 Parts)
+  // 1. White Belt Modules & Parts (W1-W6 + 18 Parts)
+  const dayToPart = { Mon: "P1", Tue: "P2", Wed: "P3" };
   for (const [wkId, wk] of Object.entries(whiteBeltData.weeks || {})) {
     items.push({
       id: `dojo-wb-${wkId}`,
@@ -41,20 +42,21 @@ export function getSearchIndex() {
       keywords: `${wkId} white belt ${wk.title} ${wk.question} ${wk.deliverable}`.toLowerCase(),
     });
     for (const [dayKey, part] of Object.entries(wk.parts || {})) {
+      const pCode = dayToPart[dayKey] || "P1";
       items.push({
-        id: `dojo-wb-${wkId}-${dayKey}`,
+        id: `dojo-wb-${wkId}-${pCode}`,
         wing: "Dojo · White Belt",
-        code: `${wkId} · ${dayKey}`,
+        code: `${wkId} · ${pCode}`,
         title: part.author || wk.title,
         subtitle: part.rule || wk.question,
-        href: `/dojo/white?week=${wkId}&day=${dayKey}`,
-        keywords: `${wkId} ${dayKey} white belt ${part.author || ""} ${part.rule || ""}`.toLowerCase(),
+        href: `/dojo/white?week=${wkId}&day=${pCode}`,
+        keywords: `${wkId} ${pCode} ${dayKey} white belt ${part.author || ""} ${part.rule || ""}`.toLowerCase(),
       });
     }
   }
 
-  // 2. Blue Belt Weeks & Parts (B1-B6 + 18 Parts)
-  const dayKeys = ["Mon", "Tue", "Wed"];
+  // 2. Blue Belt Modules & Parts (B1-B6 + 18 Parts)
+  const partCodes = ["P1", "P2", "P3"];
   for (const wk of blueBeltData.weeks || []) {
     items.push({
       id: `dojo-bb-${wk.id}`,
@@ -66,20 +68,20 @@ export function getSearchIndex() {
       keywords: `${wk.id} blue belt read bond ${wk.title} ${wk.subtitle} ${wk.guardrail || ""}`.toLowerCase(),
     });
     (wk.parts || []).forEach((part, idx) => {
-      const dayKey = dayKeys[idx] || "Mon";
+      const pCode = partCodes[idx] || "P1";
       items.push({
-        id: `dojo-bb-${wk.id}-${dayKey}`,
+        id: `dojo-bb-${wk.id}-${pCode}`,
         wing: "Dojo · Blue Belt",
-        code: `${wk.id} · ${dayKey}`,
+        code: `${wk.id} · ${pCode}`,
         title: part.title || part.author,
         subtitle: `${part.author} — ${part.decisionRule || wk.subtitle}`,
-        href: `/dojo/blue?week=${wk.id}&day=${dayKey}`,
-        keywords: `${wk.id} ${dayKey} blue belt ${part.title || ""} ${part.author || ""} ${part.lens || ""} ${part.decisionRule || ""}`.toLowerCase(),
+        href: `/dojo/blue?week=${wk.id}&day=${pCode}`,
+        keywords: `${wk.id} ${pCode} blue belt ${part.title || ""} ${part.author || ""} ${part.lens || ""} ${part.decisionRule || ""}`.toLowerCase(),
       });
     });
   }
 
-  // 3. Brown Belt Weeks & Parts (Br1-Br6 + 18 Parts)
+  // 3. Brown Belt Modules & Parts (Br1-Br6 + 18 Parts)
   for (const wk of brownBeltData.weeks || []) {
     items.push({
       id: `dojo-brb-${wk.id}`,
@@ -91,15 +93,15 @@ export function getSearchIndex() {
       keywords: `${wk.id} brown belt word reveal steer bilingual ${wk.title} ${wk.q || ""} ${wk.deliv || ""}`.toLowerCase(),
     });
     (wk.parts || []).forEach((part, idx) => {
-      const dayKey = part.shortDay || dayKeys[idx] || "Mon";
+      const pCode = partCodes[idx] || "P1";
       items.push({
-        id: `dojo-brb-${wk.id}-${dayKey}`,
+        id: `dojo-brb-${wk.id}-${pCode}`,
         wing: "Dojo · Brown Belt",
-        code: `${wk.id} · ${dayKey}`,
+        code: `${wk.id} · ${pCode}`,
         title: part.title || part.deep?.author,
         subtitle: `${part.deep?.author || ""} — ${part.deep?.decisionRule || wk.q}`,
-        href: `/dojo/brown?week=${wk.id}&day=${dayKey}`,
-        keywords: `${wk.id} ${dayKey} brown belt ${part.title || ""} ${part.deep?.author || ""} ${part.deep?.decisionRule || ""}`.toLowerCase(),
+        href: `/dojo/brown?week=${wk.id}&day=${pCode}`,
+        keywords: `${wk.id} ${pCode} brown belt ${part.title || ""} ${part.deep?.author || ""} ${part.deep?.decisionRule || ""}`.toLowerCase(),
       });
     });
   }
@@ -210,7 +212,7 @@ export function getSearchIndex() {
     wing: "Dojo · Field Log",
     code: "DEBRIEF",
     title: "Field Post-Mortems (W1–Bk6)",
-    subtitle: "Private debrief journal linked to every Dojo week & legacy telemetry entry",
+    subtitle: "Private debrief journal linked to every Dojo module & legacy telemetry entry",
     href: "/dojo/post-mortems",
     keywords: "field post-mortems debrief log encounter shadow counter-move signal".toLowerCase(),
   });
