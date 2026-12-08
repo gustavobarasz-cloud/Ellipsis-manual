@@ -91,16 +91,29 @@ export function RichInline({ text, glossaryTerms = null }) {
     for (const t of sorted) {
       map.set(t.canonicalTerm.toLowerCase(), t);
     }
-    const pattern = sorted.map((t) => escapeRegExp(t.canonicalTerm)).join("|");
+    const pattern = sorted
+      .map((t) => {
+        const raw = t.canonicalTerm;
+        const esc = escapeRegExp(raw);
+        const start = /^\w/.test(raw) ? "\\b" : "";
+        const end = /\w$/.test(raw) ? "\\b" : "";
+        return `${start}${esc}${end}`;
+      })
+      .join("|");
     return {
-      matcher: new RegExp(`\\b(${pattern})\\b`, "gi"),
+      matcher: new RegExp(`(${pattern})`, "gi"),
       byLower: map,
     };
   }, [glossaryTerms]);
 
   if (!text) return null;
+  const normalized =
+    typeof text === "object"
+      ? text.md || text.text || text.label || ""
+      : String(text);
+  if (!normalized) return null;
 
-  const parts = String(text).split(
+  const parts = normalized.split(
     /(\*\*[^*]+\*\*|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|`[^`]+`|\*[^*\n]+\*)/g
   );
 
@@ -151,7 +164,19 @@ export function RichInline({ text, glossaryTerms = null }) {
   });
 }
 
-export function ProseMarkdown({ markdown, glossaryTerms = null }) {
+function extractHooks(str) {
+  if (!str) return { cleanText: "", hooks: [] };
+  const hooks = [];
+  const rx = /\[L[23]-HOOK:([A-Za-z0-9_-]+)\]/g;
+  let m;
+  while ((m = rx.exec(str))) {
+    hooks.push(m[1]);
+  }
+  const cleanText = str.replace(/\s*\[L[23]-HOOK:([A-Za-z0-9_-]+)\]/g, "").trim();
+  return { cleanText, hooks };
+}
+
+export function ProseMarkdown({ markdown, glossaryTerms = null, renderHook = null }) {
   if (!markdown) return null;
 
   const blocks = [];
@@ -232,11 +257,22 @@ export function ProseMarkdown({ markdown, glossaryTerms = null }) {
               key={idx}
               className="list-decimal pl-5 space-y-2 text-[15px] leading-7 text-slate-700 dark:text-slate-300 marker:font-mono marker:text-xs marker:font-semibold marker:text-blue-600 dark:marker:text-blue-400"
             >
-              {blk.items.map((item, ii) => (
-                <li key={ii}>
-                  <RichInline text={item} glossaryTerms={glossaryTerms} />
-                </li>
-              ))}
+              {blk.items.map((item, ii) => {
+                const { cleanText, hooks } = extractHooks(item);
+                return (
+                  <li key={ii}>
+                    {cleanText && <RichInline text={cleanText} glossaryTerms={glossaryTerms} />}
+                    {renderHook && hooks.length > 0 && (
+                      <div className="mt-2.5 space-y-2">
+                        {hooks.map((hId, hi) => {
+                          const el = renderHook(hId);
+                          return el ? React.cloneElement(el, { key: `${hId}-${hi}` }) : null;
+                        })}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           );
         }
@@ -246,18 +282,43 @@ export function ProseMarkdown({ markdown, glossaryTerms = null }) {
               key={idx}
               className="list-disc pl-5 space-y-2 text-[15px] leading-7 text-slate-700 dark:text-slate-300 marker:text-teal-600 dark:marker:text-teal-400"
             >
-              {blk.items.map((item, ii) => (
-                <li key={ii}>
-                  <RichInline text={item} glossaryTerms={glossaryTerms} />
-                </li>
-              ))}
+              {blk.items.map((item, ii) => {
+                const { cleanText, hooks } = extractHooks(item);
+                return (
+                  <li key={ii}>
+                    {cleanText && <RichInline text={cleanText} glossaryTerms={glossaryTerms} />}
+                    {renderHook && hooks.length > 0 && (
+                      <div className="mt-2.5 space-y-2">
+                        {hooks.map((hId, hi) => {
+                          const el = renderHook(hId);
+                          return el ? React.cloneElement(el, { key: `${hId}-${hi}` }) : null;
+                        })}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           );
         }
+        const { cleanText, hooks } = extractHooks(blk.text);
+        if (!cleanText && (!renderHook || hooks.length === 0)) return null;
         return (
-          <p key={idx} className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
-            <RichInline text={blk.text} glossaryTerms={glossaryTerms} />
-          </p>
+          <div key={idx} className="space-y-2.5">
+            {cleanText && (
+              <p className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
+                <RichInline text={cleanText} glossaryTerms={glossaryTerms} />
+              </p>
+            )}
+            {renderHook && hooks.length > 0 && (
+              <div className="space-y-2">
+                {hooks.map((hId, hi) => {
+                  const el = renderHook(hId);
+                  return el ? React.cloneElement(el, { key: `${hId}-${hi}` }) : null;
+                })}
+              </div>
+            )}
+          </div>
         );
       })}
     </div>
@@ -270,11 +331,38 @@ export function OrigBlockRenderer({ blocks, glossaryTerms = null }) {
   return (
     <div className="space-y-4">
       {blocks.map((blk, i) => {
+        if (!blk) return null;
         if (typeof blk === "string") {
           return (
             <p key={i} className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
               <RichInline text={blk} glossaryTerms={glossaryTerms} />
             </p>
+          );
+        }
+        if (blk.t === "note" || blk.t === "safety" || (!blk.t && blk.label && blk.md)) {
+          const isSafety = blk.t === "safety";
+          return (
+            <div
+              key={i}
+              className={
+                isSafety
+                  ? "border-l-2 border-rose-500 bg-rose-50/40 pl-4 pr-3 py-2 text-sm leading-relaxed text-rose-900 dark:bg-rose-950/20 dark:text-rose-200"
+                  : "border-l-2 border-blue-500/70 pl-4 py-0.5 text-sm leading-relaxed text-slate-700 dark:border-blue-400/70 dark:text-slate-300"
+              }
+            >
+              {blk.label && (
+                <div
+                  className={`mb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                    isSafety
+                      ? "text-rose-700 dark:text-rose-300"
+                      : "text-blue-700 dark:text-blue-300"
+                  }`}
+                >
+                  {blk.label}
+                </div>
+              )}
+              <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
+            </div>
           );
         }
         if (blk && typeof blk === "object" && !blk.t && (blk.name || blk.md)) {
@@ -309,32 +397,6 @@ export function OrigBlockRenderer({ blocks, glossaryTerms = null }) {
             <p key={i} className="text-[15px] leading-7 text-slate-700 dark:text-slate-300">
               <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
             </p>
-          );
-        }
-        if (blk.t === "note" || blk.t === "safety") {
-          const isSafety = blk.t === "safety";
-          return (
-            <div
-              key={i}
-              className={
-                isSafety
-                  ? "border-l-2 border-rose-500 bg-rose-50/40 pl-4 pr-3 py-2 text-sm leading-relaxed text-rose-900 dark:bg-rose-950/20 dark:text-rose-200"
-                  : "border-l-2 border-blue-500/70 pl-4 py-0.5 text-sm leading-relaxed text-slate-700 dark:border-blue-400/70 dark:text-slate-300"
-              }
-            >
-              {blk.label && (
-                <div
-                  className={`mb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
-                    isSafety
-                      ? "text-rose-700 dark:text-rose-300"
-                      : "text-blue-700 dark:text-blue-300"
-                  }`}
-                >
-                  {blk.label}
-                </div>
-              )}
-              <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
-            </div>
           );
         }
         if (blk.t === "table" && blk.head && blk.rows) {

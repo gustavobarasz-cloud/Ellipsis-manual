@@ -127,6 +127,50 @@ export default function SanctuaryLayerClient({ layer }) {
                 ))}
               </div>
 
+              {Array.isArray(mod.tableHead) && Array.isArray(mod.tableRows) && (
+                <div className="space-y-2">
+                  {mod.tableTitle && (
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      {mod.tableTitle}
+                    </div>
+                  )}
+                  <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                    <table className="w-full border-collapse text-left text-[13px]">
+                      <thead>
+                        <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                          {mod.tableHead.map((h, hi) => (
+                            <th
+                              key={hi}
+                              className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                            >
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {mod.tableRows.map((row, ri) => (
+                          <tr key={ri}>
+                            {row.map((cell, ci) => (
+                              <td
+                                key={ci}
+                                className={`px-3 py-2.5 align-top leading-relaxed ${
+                                  ci === 0
+                                    ? "font-semibold text-slate-900 dark:text-slate-100"
+                                    : "text-slate-600 dark:text-slate-300"
+                                }`}
+                              >
+                                <RichInline text={cell} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
               {mod.stanceRule && (
                 <EditorialCallout tone="indigo" label="Stance Rule">
                   <RichInline text={mod.stanceRule} />

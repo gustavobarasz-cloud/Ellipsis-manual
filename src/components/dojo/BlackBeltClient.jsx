@@ -489,12 +489,9 @@ export default function BlackBeltClient() {
                     badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                   >
                     <div className="space-y-3">
-                      {Array.isArray(currentPart.notes) &&
-                        currentPart.notes.map((n, ni) => (
-                          <p key={ni} className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                            <RichInline text={n} glossaryTerms={glossaryTerms} />
-                          </p>
-                        ))}
+                      {Array.isArray(currentPart.notes) && currentPart.notes.length > 0 && (
+                        <OrigBlockRenderer blocks={currentPart.notes} glossaryTerms={glossaryTerms} />
+                      )}
                       {currentPart.sourceTable?.headers && (
                         <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
                           <table className="w-full border-collapse text-left text-[13px]">

@@ -30,7 +30,10 @@ export default function PictorialStage({
   const inferredOpen =
     typeof defaultOpen === "boolean"
       ? defaultOpen
-      : Boolean(code && String(code).startsWith("L"));
+      : Boolean(
+          code &&
+            (String(code).startsWith("L") || String(code).startsWith("SANCTUARY"))
+        );
   const [open, setOpen] = useState(inferredOpen);
 
   const currentPhaseObj =

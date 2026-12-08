@@ -60,6 +60,11 @@ export function SourceModuleReading({ moduleIds = [], glossaryTerms = null }) {
         const recon = mod.pass1?.crossTextReconciliation;
         const drawers = Object.values(mod.pass2?.epistemicDrawers || {});
 
+        const renderLabHook = (hookId) => {
+          const lab = mod.pass2?.calibrationLabs?.[hookId];
+          return lab ? <CalibrationLabCard key={hookId} lab={lab} /> : null;
+        };
+
         return (
           <div key={mod.id} className="space-y-5">
             {mm?.proseMarkdown && (
@@ -72,7 +77,11 @@ export function SourceModuleReading({ moduleIds = [], glossaryTerms = null }) {
                     {mm.structuralMetaphorName}
                   </h4>
                 )}
-                <ProseMarkdown markdown={mm.proseMarkdown} glossaryTerms={terms} />
+                <ProseMarkdown
+                  markdown={mm.proseMarkdown}
+                  glossaryTerms={terms}
+                  renderHook={renderLabHook}
+                />
               </section>
             )}
 
@@ -83,7 +92,13 @@ export function SourceModuleReading({ moduleIds = [], glossaryTerms = null }) {
                 badgeClassName="border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
               >
                 <div className="space-y-5">
-                  {chains && <ProseMarkdown markdown={chains} glossaryTerms={terms} />}
+                  {chains && (
+                    <ProseMarkdown
+                      markdown={chains}
+                      glossaryTerms={terms}
+                      renderHook={renderLabHook}
+                    />
+                  )}
                   {loops.length > 0 && (
                     <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-800">
                       <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">

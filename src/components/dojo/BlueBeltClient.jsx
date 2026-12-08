@@ -531,10 +531,58 @@ export default function BlueBeltClient() {
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Read &amp; Bond Developmental Grid
             </h2>
-            {blueBeltData.gridUse && (
+            {typeof blueBeltData.gridUse === "string" && (
               <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-                {blueBeltData.gridUse}
+                <RichInline text={blueBeltData.gridUse} glossaryTerms={glossaryTerms} />
               </p>
+            )}
+            {blueBeltData.gridUse && typeof blueBeltData.gridUse === "object" && (
+              <div className="space-y-4">
+                {blueBeltData.gridUse.intro && (
+                  <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+                    <RichInline text={blueBeltData.gridUse.intro} glossaryTerms={glossaryTerms} />
+                  </p>
+                )}
+                <EditorialAccordion title="How to Use This Grid & Key Cautions" badge="Usage Guide">
+                  <div className="space-y-5">
+                    {Array.isArray(blueBeltData.gridUse.uses) &&
+                      blueBeltData.gridUse.uses.length > 0 && (
+                        <div className="space-y-2.5">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                            Four Ways to Use the Grid
+                          </div>
+                          <OrigBlockRenderer
+                            blocks={blueBeltData.gridUse.uses}
+                            glossaryTerms={glossaryTerms}
+                          />
+                        </div>
+                      )}
+                    {Array.isArray(blueBeltData.gridUse.cautions) &&
+                      blueBeltData.gridUse.cautions.length > 0 && (
+                        <div className="space-y-2.5 border-t border-slate-200 pt-4 dark:border-slate-800">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                            Three Cautions
+                          </div>
+                          <OrigBlockRenderer
+                            blocks={blueBeltData.gridUse.cautions}
+                            glossaryTerms={glossaryTerms}
+                          />
+                        </div>
+                      )}
+                    {blueBeltData.gridUse.preconvNote && (
+                      <EditorialCallout
+                        tone="slate"
+                        label="Note on the Opportunist / Pre-Conventional Row"
+                      >
+                        <RichInline
+                          text={blueBeltData.gridUse.preconvNote}
+                          glossaryTerms={glossaryTerms}
+                        />
+                      </EditorialCallout>
+                    )}
+                  </div>
+                </EditorialAccordion>
+              </div>
             )}
             <div className="grid gap-3 md:grid-cols-2">
               {(blueBeltData.gridStages || []).map((st, idx) => (
