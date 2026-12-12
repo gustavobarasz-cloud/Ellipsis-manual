@@ -16,6 +16,8 @@ import {
 import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
 import { WHITE_OVERVIEW, WHITE_PART_ESSAYS } from "../../data/dojo/whiteBeltEssays";
 import { ExtendedPartView, useMergedGlossaryTerms } from "./ExtendedPartView";
+import { EssayBody } from "./EssayBody";
+import { WHITE_REBUILD } from "../../data/dojo/whiteBeltRebuild";
 import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,
@@ -92,30 +94,6 @@ const partHeading = (authorLine = "", fallback = "") => {
   return num ? `Part ${num}: ${title}` : title;
 };
 
-function EssayBody({ sections = [], glossaryTerms }) {
-  return (
-    <div className="space-y-7">
-      {sections.map((sec, si) => (
-        <section key={si} className="space-y-4">
-          {sec.heading && (
-            <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              {sec.heading}
-            </h3>
-          )}
-          {(sec.paragraphs || []).map((para, pi) => (
-            <p
-              key={pi}
-              className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-700 dark:text-slate-300"
-            >
-              <RichInline text={para} glossaryTerms={glossaryTerms} />
-            </p>
-          ))}
-        </section>
-      ))}
-    </div>
-  );
-}
-
 export default function WhiteBeltClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -176,26 +154,47 @@ export default function WhiteBeltClient() {
   const orig = whiteBeltData.orig || {};
   const weeks = whiteBeltData.weeks || {};
   const isWeek = /^W[1-6]$/.test(activeTab);
-  const weekData = isWeek ? weeks[activeTab] : null;
-  const origWeek = isWeek ? orig.modules?.[activeTab] : null;
-  const pairing = isWeek ? WHITE_WEEK_PAIRINGS[activeTab] : null;
+  const rebuild = isWeek ? WHITE_REBUILD[activeTab] || {} : {};
+  const weekData = isWeek && weeks[activeTab]
+    ? { ...weeks[activeTab], ...(rebuild.module || {}) }
+    : null;
+  const origWeekBase = isWeek ? orig.modules?.[activeTab] : null;
+  const origWeek = origWeekBase
+    ? {
+        ...origWeekBase,
+        ...(rebuild.module?.lead ? { lead: rebuild.module.lead } : {}),
+        ...(rebuild.apply
+          ? {
+              name: rebuild.apply.title || origWeekBase.name,
+              drill: rebuild.apply.drill ?? origWeekBase.drill,
+              office: rebuild.apply.office ?? origWeekBase.office,
+              personal: rebuild.apply.personal ?? origWeekBase.personal,
+              teaching: null,
+            }
+          : {}),
+      }
+    : null;
+  // Sanctuary is no longer paired module by module with the belts.
+  const pairing = isWeek && !rebuild.module ? WHITE_WEEK_PAIRINGS[activeTab] : null;
   const moduleNum = isWeek ? activeTab.slice(1) : "";
   const moduleLabel = isWeek ? `Module ${moduleNum}` : "";
   const sanctuaryName = pairing?.sanctuaryModule
     ? (orig.sanctuaryLayer1?.modules || []).find((m) => m.id === pairing.sanctuaryModule)?.name
     : null;
 
-  const partLabels = WHITE_PART_LABELS[activeTab] || {
-    P1: "Part 1",
-    P2: "Part 2",
-    P3: "Part 3",
+  const partLabels = {
+    ...(WHITE_PART_LABELS[activeTab] || { P1: "Part 1", P2: "Part 2", P3: "Part 3" }),
+    ...(rebuild.partLabels || {}),
   };
   const extendedParts = isWeek ? DOJO_EXTENDED_PARTS[activeTab] || [] : [];
   const dayTabs = [
     { id: "P1", label: partLabels.P1 },
     { id: "P2", label: partLabels.P2 },
     { id: "P3", label: partLabels.P3 },
-    ...extendedParts.map((ep) => ({ id: ep.id, label: cleanPartLabel(ep.tabLabel) })),
+    ...extendedParts.map((ep) => ({
+      id: ep.id,
+      label: partLabels[ep.id] || cleanPartLabel(ep.tabLabel),
+    })),
     { id: "Apply", label: "Apply & Synthesis" },
   ];
 
@@ -534,6 +533,8 @@ export default function WhiteBeltClient() {
               beltId="white"
               weekId={activeTab}
               part={activeExtendedPart}
+              essay={rebuild.essays?.[activeExtendedPart.id] || null}
+              practiceOverride={activeExtendedPart.id === "P4" ? rebuild.p4Practice || null : null}
               initialMode={partMode}
               moduleLabel={`${moduleLabel} · ${weekData.title}`}
             />
@@ -585,7 +586,16 @@ export default function WhiteBeltClient() {
                 </div>
               )}
 
-              {origWeek?.deepened?.connect && (
+              {rebuild.apply?.sections && (
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
+                    {moduleLabel} · Putting it together
+                  </div>
+                  <EssayBody sections={rebuild.apply.sections} glossaryTerms={glossaryTerms} />
+                </div>
+              )}
+
+              {!rebuild.apply && origWeek?.deepened?.connect && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
                     Synthesis · Connect &amp; Argue
@@ -600,7 +610,7 @@ export default function WhiteBeltClient() {
                 </div>
               )}
 
-              {origWeek?.deepened?.research && (
+              {!rebuild.apply && origWeek?.deepened?.research && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-indigo-700">
                     Research Further

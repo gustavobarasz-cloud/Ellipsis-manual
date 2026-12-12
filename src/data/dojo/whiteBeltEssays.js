@@ -1,3 +1,5 @@
+import { WHITE_REBUILD } from "./whiteBeltRebuild";
+
 // Reader-facing essays for the White Belt.
 // Each essay is a list of sections; each section has an optional heading
 // and a list of paragraphs (inline **bold** and *italic* are supported).
@@ -76,7 +78,7 @@ export const WHITE_OVERVIEW = {
 
 // Part essays, keyed by module id and part id. A part listed here is shown as
 // one essay; a part not yet listed falls back to its older layout.
-export const WHITE_PART_ESSAYS = {
+const WHITE_PART_ESSAYS_BASE = {
   W1: {
     P1: {
       title: "Part 1: The Countdown as a Trained Cue",
@@ -155,3 +157,11 @@ export const WHITE_PART_ESSAYS = {
     },
   },
 };
+
+// Rebuild essays take precedence over the base ones above.
+export const WHITE_PART_ESSAYS = Object.fromEntries(
+  ["W1", "W2", "W3", "W4", "W5", "W6"].map((w) => [
+    w,
+    { ...(WHITE_PART_ESSAYS_BASE[w] || {}), ...(WHITE_REBUILD[w]?.essays || {}) },
+  ])
+);

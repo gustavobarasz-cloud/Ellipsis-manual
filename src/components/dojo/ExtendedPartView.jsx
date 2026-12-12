@@ -1,4 +1,5 @@
 "use client";
+import { EssayBody } from "./EssayBody";
 import React, { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, Lock, ShieldAlert } from "lucide-react";
 import { useWorkstation } from "../../context/WorkstationContext";
@@ -298,6 +299,8 @@ export function ExtendedPartView({
   extraPracticeSummary = "",
   initialMode = "read",
   moduleLabel = "",
+  essay = null,
+  practiceOverride = null,
 }) {
   const {
     authenticated,
@@ -314,7 +317,7 @@ export function ExtendedPartView({
 
   if (!part) return null;
 
-  const enh = part.id === "P4" ? DOJO_WEEK_LAB_ENHANCEMENTS[weekId] : null;
+  const enh = part.id === "P4" && !practiceOverride ? DOJO_WEEK_LAB_ENHANCEMENTS[weekId] : null;
   const summaryParts = [];
   if (extraPracticeSummary) summaryParts.push(extraPracticeSummary);
   if (enh?.simulatorIds?.length) {
@@ -326,6 +329,7 @@ export function ExtendedPartView({
   if (enh?.trainingPlannerDrills?.length) {
     summaryParts.push(`TP1 Drill${enh.trainingPlannerDrills.length > 1 ? "s" : ""}`);
   }
+  if (practiceOverride?.length) summaryParts.push(practiceOverride.length > 1 ? "Drills" : "Drill");
   summaryParts.push("Field Notes");
   const practiceSummary = summaryParts.join(" · ");
 
@@ -342,15 +346,19 @@ export function ExtendedPartView({
               {moduleLabel || `${weekId} · ${part.tabLabel || part.id}`}
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-              {part.title}
+              {essay?.title || part.title}
             </h3>
-            <div className="mt-1 font-mono text-[11px] text-slate-500">
-              Source: {part.source}
-            </div>
+            {!essay && (
+              <div className="mt-1 font-mono text-[11px] text-slate-500">
+                Source: {part.source}
+              </div>
+            )}
           </div>
-          <span className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
-            Field Craft · 6MX &amp; Ellipsis
-          </span>
+          {!essay && (
+            <span className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-800 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
+              Field Craft · 6MX &amp; Ellipsis
+            </span>
+          )}
         </div>
 
         <PartModeToggle
@@ -359,7 +367,24 @@ export function ExtendedPartView({
           practiceSummary={practiceSummary}
         />
 
-        {mode === "read" ? (
+        {mode === "read" && essay ? (
+          <div className="space-y-6">
+            <EssayBody sections={essay.sections} glossaryTerms={glossaryTerms} />
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <span className="font-mono text-[11px] text-slate-500">
+                Practice for this part: {practiceSummary}
+              </span>
+              <button
+                type="button"
+                onClick={() => setMode("practice")}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-teal-500"
+              >
+                Switch to Practice
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        ) : mode === "read" ? (
           <div className="space-y-6">
             {/* Lead Essay */}
             {part.lead && (
@@ -491,7 +516,18 @@ export function ExtendedPartView({
         ) : (
           <div className="space-y-6">
             {extraPractice}
-            {part.id === "P4" && <DojoLabEnhancementPanel weekId={weekId} />}
+            {part.id === "P4" && !practiceOverride && <DojoLabEnhancementPanel weekId={weekId} />}
+            {practiceOverride?.map((d, di) => (
+              <div
+                key={di}
+                className="rounded-xl border border-teal-200 bg-teal-50/60 p-4 space-y-1.5 dark:border-teal-900 dark:bg-teal-950/30"
+              >
+                <div className="text-sm font-bold text-slate-900 dark:text-slate-100">{d.title}</div>
+                <p className="text-[14px] leading-6 text-slate-700 dark:text-slate-300">
+                  <RichInline text={d.task} glossaryTerms={glossaryTerms} />
+                </p>
+              </div>
+            ))}
 
             {/* Personal Part Note */}
             <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
