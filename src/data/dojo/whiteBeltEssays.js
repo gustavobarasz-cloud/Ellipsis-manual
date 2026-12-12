@@ -59,4 +59,68 @@ export const WHITE_OVERVIEW = {
 
 // Part essays, keyed by module id and part id. A part listed here is shown as
 // one essay; a part not yet listed falls back to its older layout.
-export const WHITE_PART_ESSAYS = {};
+export const WHITE_PART_ESSAYS = {
+  W1: {
+    P1: {
+      title: "Part 1: The Countdown as a Trained Cue",
+      sections: [
+        {
+          paragraphs: [
+            "Every intention you form in a calm room carries a hidden assumption: that the person who made it will be present to carry it out. \"I'll stay calm in that meeting\" is a promise from your rested self to your threatened self, and the threatened self rarely keeps it. Not because it is weak, but because the promise depends on deliberation, and deliberation is the first thing pressure takes. When the moment arrives, attention narrows to the threat, the body mobilizes, and there is no one left upstairs to remember the plan.",
+            "This part replaces the promise with a mechanism. Instead of asking your future self to decide well under load, you make the decision now, in advance, and attach it to something in the situation that will set it off on its own. The tool is a short countdown, three steps in a fixed order, practiced until it runs without being summoned. Think of it less as a calming exercise and more as a tripwire: a line stretched across the doorway of a hard moment, so that stepping into the moment is itself what starts the response.",
+          ],
+        },
+        {
+          heading: "From a goal to a reflex",
+          paragraphs: [
+            "There is a real difference between a goal and a plan tied to a cue. A goal names an outcome: stay calm, be confident, don't get defensive. A cue-bound plan names a trigger and a response: *if* this specific thing happens, *then* I do this specific thing. The goal lives in your intentions. The plan lives in the world around you.",
+            "Moving the decision out of your head and into the situation does two kinds of work. First, naming the trigger precisely sharpens your perception of it. Once you have decided that a tightening jaw is your signal, the tightening jaw starts to stand out, the way a word you have just learned suddenly seems to appear everywhere. You catch it earlier, which buys time at exactly the point where time is scarcest. Second, because the response was chosen in advance, nothing has to be chosen in the moment. Under pressure the mind is poor at deciding but good at running something already rehearsed, and a cue-bound plan asks only for the running.",
+            "This is also why vague plans fail. \"When I get stressed, I'll breathe\" sounds sensible, but \"stressed\" is a judgment, and judgments arrive late. By the time you have concluded that you are stressed, you are usually several sentences into the reaction. A usable trigger is something you can detect **in under a second, without interpretation**: a sensation, an action, an object. The heat in your face. Your hand on the door of the meeting room. The moment you open an email from a particular person. Never an assessment such as \"if someone is being unfair,\" because weighing fairness is exactly the kind of thinking pressure shuts down.",
+          ],
+        },
+        {
+          heading: "The three steps",
+          paragraphs: [
+            "The countdown has three steps, always in the same order.",
+            "**Three: the body.** One long exhale, longer than the breath in before it. Unclench the jaw, let the shoulders drop, feel the weight of your feet on the floor. You are not trying to relax completely; you are interrupting the brace. The breath is the one part of the stress response you can reach directly, and lengthening the exhale sends a message back through the system that the emergency is not total.",
+            "**Two: name it.** Say the feeling to yourself in one word. Angry. Small. Cornered. Rushed. Stung. One word, not a story about the feeling and not a verdict on the other person. Feel it, name it, and don't act from it. Naming does something quiet but important: it gives the feeling edges. An unnamed feeling floods the whole field and steers from underneath. A named one sits in a particular place and can be carried into the next minute without taking the wheel.",
+            "**One: choose.** Pick a single cue for the next minute. Slow down. Give one reason only. Ask a question before answering. Only one, because under load the mind can hold one instruction and will drop three. Everything else you might want to do waits until afterward, when you can think it over properly.",
+            "The order is not arbitrary; each step clears the ground for the next. You cannot name a feeling accurately while the body is fully braced, because the brace is loud and undifferentiated. You cannot choose well while an unnamed feeling is doing the choosing for you. The body opens the door, the name shows you what is in the room, and only then is there someone present to make a choice. Run the steps out of order and the sequence loses its force: choosing first is just a goal again, wearing a different coat.",
+          ],
+        },
+        {
+          heading: "Why the aim is not calm",
+          paragraphs: [
+            "Most countdowns people have met aim at a quiet, relaxed state, often practiced sitting down with the eyes closed, and sometimes promise a deep detachment from whatever is going on. This one deliberately does not. The goal is not calm. The goal is choice, and the two are different targets.",
+            "Detachment has a hidden cost. If the countdown carries you up and away from what you feel, into a cool, observing distance, it can quietly train the very habit that undermines people under pressure: swallowing the reaction and converting it into analysis. You leave the conversation composed and having said nothing that mattered. The anger, hurt or fear did not disappear. It was deferred, and deferred feelings tend to come back with interest, either as resentment that leaks out later or as an outburst that seems to come from nowhere.",
+            "That is why the middle step is a name rather than a release. Naming keeps the feeling in the body long enough to be said later, at a moment you choose. The test of a good countdown is one question: **did this prepare me to stay in the room, or did it help me leave it?** Settling yourself so you can stay present and say something difficult is the skill. Settling yourself so you can escape the discomfort, while your body sits politely in the chair, is its counterfeit. Both feel calm. Only one leaves you more yourself.",
+          ],
+        },
+        {
+          heading: "The fastest form",
+          paragraphs: [
+            "In a live conversation you will rarely have time for three distinct steps, so the countdown compresses. Its fastest form is a single exhale in the silence after someone pushes. A sharp statement lands, and the space after it pulls at you to fill it: to defend, explain, counter. Instead, you breathe out and let the push arrive without throwing it back.",
+            "That one beat does more than it seems. It keeps you from mirroring the other person's intensity. It gives your next sentence a chance to come from choice rather than reflex. And to the other person, an unhurried pause reads as composure, not weakness. Pressure often depends on a fast reaction; a slow one takes its momentum away without a word.",
+            "The compressed version only works because the full version was practiced first. A single breath can carry the whole sequence once the sequence has been rehearsed enough to fold into it, the way a practiced signature carries every letter of a name in one motion.",
+          ],
+        },
+        {
+          heading: "Building the reflex",
+          paragraphs: [
+            "A reflex is built where it is cheap and used where it is expensive. You cannot install a new response in the middle of a confrontation, because that is exactly when the old one is strongest. So the countdown is practiced first at ordinary transitions, small edges in the day that come reliably and carry little at stake: before opening a difficult email, before walking into a meeting, when you get up from one task to start another. Three of these a day give the sequence its repetitions. Then add a fourth under mild load: right after something irritates you, such as a slow line or a curt message. Mild load is the bridge. It is close enough to the real thing to matter and small enough that the practice holds.",
+            "Write your plan in if-then form so it is concrete enough to fire. At work it might read: *If I feel my jaw tighten right after a colleague questions my numbers, then I run three (a quiet exhale, shoulders down), two (\"cornered\"), one (\"one reason only\").* In your personal life: *If a friend's tone makes my chest go hot, then I run three (exhale, feel my feet), two (\"stung\"), one (\"ask one question before answering\").* Notice what each plan contains: a trigger you could detect instantly, a body action, a single word and a single move.",
+            "Then watch for change that someone else could see. How long do you wait before speaking? What are your first words? What does the other person do next? If after a few days of honest practice nothing observable has shifted, treat that as information rather than failure. It usually means the trigger is too vague to catch, or the steps have gone hollow.",
+          ],
+        },
+        {
+          heading: "When the countdown goes hollow",
+          paragraphs: [
+            "The most common way this practice fails is that it keeps running after it has stopped working. Picture someone silently counting three, two, one outside a meeting room while rehearsing a defensive rebuttal, shoulders locked, jaw set. The numbers ran. Nothing else did. No exhale reached the body, no feeling was named, no choice was made. The countdown has become a ritual, a small superstition performed on the way into the same reaction as always.",
+            "The earliest sign of a hollow countdown is that you reach \"one\" and cannot say what you chose. When that happens, slow the whole thing down and go back to low-stakes transitions for a while. A trained cue is not one you perform. It is one you notice firing.",
+            "What you build here becomes the first piece of this module's Tell List: for each of your earliest stress signals, the if-then that answers it. The next part sharpens the middle step, the difference between naming a feeling and telling a story about it.",
+          ],
+        },
+      ],
+    },
+  },
+};

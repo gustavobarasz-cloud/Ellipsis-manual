@@ -365,6 +365,10 @@ export default function WhiteBeltClient() {
 
                 {partMode === "read" ? (
                   <div className="space-y-6">
+                    {partEssay ? (
+                      <EssayBody sections={partEssay.sections} glossaryTerms={glossaryTerms} />
+                    ) : (
+                    <>
                     {currentPart.audit && (
                       <EditorialCallout tone="slate" label="Source Audit">
                         <RichInline text={currentPart.audit} glossaryTerms={glossaryTerms} />
@@ -457,6 +461,8 @@ export default function WhiteBeltClient() {
                       >
                         <OrigBlockRenderer blocks={origPart.pre} glossaryTerms={glossaryTerms} />
                       </EditorialAccordion>
+                    )}
+                    </>
                     )}
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
