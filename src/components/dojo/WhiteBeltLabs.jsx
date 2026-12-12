@@ -92,7 +92,7 @@ export function WhiteDialectWidget() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            Dynamic Dojo &amp; Dialect Switcher
+            Setting &amp; Dialect Switcher
           </div>
           <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             {current.label}
@@ -186,7 +186,7 @@ function WhiteW1ImpulseLab() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            W1 Part 1 Practice · 6s Exhale Lock &amp; 2-Beat Silence Impulse Trainer
+            Module 1 Part 1 Practice · 6s Exhale Lock &amp; 2-Beat Silence Impulse Trainer
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Train Impulse Inhibition Under Mild Load
@@ -228,7 +228,7 @@ function WhiteW1ImpulseLab() {
             {exhaling
               ? `Quiet exhale... ${exhaleSec}s / 6s`
               : exhaleSec >= 6
-              ? "6s Exhale Complete — Now pick a Pure Feeling Word"
+              ? "6s exhale complete. Now pick a feeling word"
               : "Press start to run the 6-second impulse brake."}
           </span>
         </div>
@@ -269,8 +269,8 @@ function WhiteW1ImpulseLab() {
             }`}
           >
             {pickedFeeling.pure
-              ? `✓ "${pickedFeeling.w}" is a clean body-level feeling word (Lieberman affect labeling active).`
-              : `✗ "${pickedFeeling.w}" is a story/accusation—pick a pure somatic feeling word instead.`}
+              ? `✓ "${pickedFeeling.w}" is a clean feeling word. Naming it is the label that lowers the charge.`
+              : `✗ "${pickedFeeling.w}" is a story or accusation. Pick a feeling word instead.`}
           </div>
         )}
       </div>
@@ -333,7 +333,7 @@ function WhiteW1FeelingClassifier() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            W1 Part 2 Practice · Lieberman Affect Labeling Classifier
+            Module 1 Part 2 Practice · Feeling Word Sorter
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Spot Pure Somatic Feeling Words vs. Stories &amp; Accusations
@@ -420,7 +420,7 @@ function WhiteW2JournalLab() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div>
         <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-          W2 Part 3 Practice · Hurlburt Monologue Journal (EN / ES)
+          Module 2 Part 3 Practice · Inner Sentence Journal (EN / ES)
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           Capture Pristine Inner Experience Without Confabulating
@@ -576,7 +576,7 @@ function WhiteW3NeedsWidget() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div>
         <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-          W3 Part 1 Practice · Hughes Primary &amp; Secondary Needs
+          Module 3 Part 1 Practice · Primary &amp; Secondary Needs
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           Select Your Top Social Handles
@@ -655,7 +655,7 @@ function WhiteW3SimonWidget() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div>
         <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-          W3 Part 2 Practice · Simon&apos;s 5 Character Vulnerabilities
+          Module 3 Part 2 Practice · Five Vulnerabilities
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           Rate Where Your Own Habits Become Handles (1–5)
@@ -724,7 +724,7 @@ function WhiteW3ImmunityWidget() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div>
         <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-          W3 Part 3 Practice · Kegan &amp; Lahey 4-Column Immunity Map
+          Module 3 Part 3 Practice · Immunity Map
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           Surface the Competing Commitment &amp; Big Assumption
@@ -802,7 +802,7 @@ function WhiteW4TriageFlashDrill() {
     }));
     setTriageFeedback({
       ok,
-      text: `${ok ? "✓ Accurate Triage" : `✗ Actually: ${cur.ans}`} — ${cur.why}`,
+      text: `${ok ? "✓ Accurate Triage" : `✗ Actually: ${cur.ans}`}. ${cur.why}`,
       test: cur.test,
     });
   };
@@ -812,7 +812,7 @@ function WhiteW4TriageFlashDrill() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
-            W4 Part 3 Drill · 10-Second Triage Flash-Drill
+            Module 4 Part 3 Drill · 10-Second Triage Flash-Drill
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Style, Blind Spot, or Covert Tactic?
@@ -899,7 +899,7 @@ function WhiteW4SimonCodex() {
             Reference Codex ({filteredCodex.length} / {simonCodex.length})
           </div>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            Simon&apos;s 15 Manipulation Tactics
+            The 15 Covert Tactics
           </h4>
         </div>
         <div className="relative">
@@ -981,7 +981,7 @@ function WhiteW5LinterWidget() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W5 Part 1 Practice · Real-Time “Edited-Self” Linter
+            Module 5 Part 1 Practice · Real-Time “Edited-Self” Linter
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Strip Hedges, Pleas, Apologies &amp; Extra Reasons
@@ -1058,7 +1058,7 @@ function WhiteW6SparringWidget() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
-            W6 Part 1 Practice · Branching 3-Push Sparring
+            Module 6 Part 1 Practice · Branching 3-Push Sparring
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Hold the Line Across Push #1, Push #2 &amp; Push #3
@@ -1085,7 +1085,7 @@ function WhiteW6SparringWidget() {
                 : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
             }`}
           >
-            {k} Dojo Sparring
+            {k} sparring
           </button>
         ))}
       </div>
@@ -1165,11 +1165,11 @@ export function getWhitePracticeSummary(weekId, partId) {
     W2: {
       P1: "Guard Grid Link · 9 Rungs · Field Notes",
       P2: "Fallback Map Builder · 9 Rungs",
-      P3: "Hurlburt Monologue Journal (EN/ES) · 9 Rungs",
+      P3: "Inner Sentence Journal (EN/ES) · 9 Rungs",
     },
     W3: {
-      P1: "Hughes Primary & Secondary Needs · 9 Rungs",
-      P2: "Simon 5-Vulnerability Sliders · 9 Rungs",
+      P1: "Primary & Secondary Needs · 9 Rungs",
+      P2: "Five Vulnerability Sliders · 9 Rungs",
       P3: "4-Column Immunity Map · 9 Rungs",
     },
     W4: {
@@ -1203,7 +1203,7 @@ export function WhiteBeltPartPractice({ weekId, partId, onOpenGuardGrid }) {
         <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 flex flex-wrap items-center justify-between gap-3 text-xs dark:border-blue-900 dark:bg-blue-950/30">
           <div>
             <div className="font-mono text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300">
-              Torbert Developmental Guard Grid
+              Guard Grid
             </div>
             <div className="text-slate-700 dark:text-slate-300 mt-0.5">
               Review all Action Logic stages, power habits, and mark your Home Base &amp;
@@ -1589,7 +1589,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               <tr>
                 <td className="p-3 font-semibold bg-slate-50 w-48 dark:bg-slate-950">
-                  Top Hughes Needs
+                  Top Needs
                 </td>
                 <td className="p-3">
                   {wb?.primaryNeed || "Significance"} + {wb?.secondaryNeed || "Intelligence"}

@@ -1,5 +1,7 @@
 import { loadDefaultCurriculum } from "../data/loadCurriculum";
 import whiteBeltData from "../data/dojo/whiteBelt.json";
+import { WHITE_PART_ESSAYS } from "../data/dojo/whiteBeltEssays";
+import { WHITE_REBUILD } from "../data/dojo/whiteBeltRebuild";
 import blueBeltData from "../data/dojo/blueBelt.json";
 import brownBeltData from "../data/dojo/brownBelt.json";
 import blackBeltData from "../data/dojo/blackBelt.json";
@@ -36,10 +38,10 @@ export function getSearchIndex() {
       id: `dojo-wb-${wkId}`,
       wing: "Dojo · White Belt",
       code: wkId,
-      title: wk.title,
-      subtitle: wk.question,
+      title: WHITE_REBUILD[wkId]?.module?.title || wk.title,
+      subtitle: WHITE_REBUILD[wkId]?.module?.question || wk.question,
       href: `/dojo/white?week=${wkId}`,
-      keywords: `${wkId} white belt ${wk.title} ${wk.question} ${wk.deliverable}`.toLowerCase(),
+      keywords: `${wkId} white belt ${WHITE_REBUILD[wkId]?.module?.title || wk.title} ${WHITE_REBUILD[wkId]?.module?.question || wk.question} ${WHITE_REBUILD[wkId]?.module?.deliverable || wk.deliverable}`.toLowerCase(),
     });
     for (const [dayKey, part] of Object.entries(wk.parts || {})) {
       const pCode = dayToPart[dayKey] || "P1";
@@ -47,10 +49,10 @@ export function getSearchIndex() {
         id: `dojo-wb-${wkId}-${pCode}`,
         wing: "Dojo · White Belt",
         code: `${wkId} · ${pCode}`,
-        title: part.author || wk.title,
-        subtitle: part.rule || wk.question,
+        title: WHITE_PART_ESSAYS[wkId]?.[pCode]?.title || wk.title,
+        subtitle: WHITE_REBUILD[wkId]?.module?.title || wk.title,
         href: `/dojo/white?week=${wkId}&day=${pCode}`,
-        keywords: `${wkId} ${pCode} ${dayKey} white belt ${part.author || ""} ${part.rule || ""}`.toLowerCase(),
+        keywords: `${wkId} ${pCode} ${dayKey} white belt ${WHITE_PART_ESSAYS[wkId]?.[pCode]?.title || ""}`.toLowerCase(),
       });
     }
   }

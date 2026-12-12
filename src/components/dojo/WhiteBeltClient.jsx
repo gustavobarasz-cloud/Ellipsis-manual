@@ -230,7 +230,7 @@ export default function WhiteBeltClient() {
             className="inline-flex items-center gap-1 font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Dojo Belts
+            All Belts
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
             White Belt: Guard &amp; Regulate
@@ -664,7 +664,7 @@ export default function WhiteBeltClient() {
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
-              Torbert Developmental Action Logics
+              Action Logics
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Guard Stages &amp; Fallback Profiles

@@ -3326,11 +3326,11 @@
         {
           "id": "t1",
           "name": "1. The hold",
-          "setting": "Role-play with a trusted friend, or with Claude playing a pushy counterpart, for 5 minutes",
+          "setting": "Role-play with a trusted friend, or with the practice partner, playing a pushy counterpart for 5 minutes",
           "pass": "One boundary held. No apologies. At most one reason. Anger felt and named to yourself, not acted out.",
           "rehearse": {
             "drill": "P1",
-            "mode": "Belt Test 1 — The hold (5 minutes)",
+            "mode": "Test 1: The hold (5 minutes)",
             "dojo": "office",
             "defaultTactics": [
               "guilt",
@@ -3342,15 +3342,15 @@
         },
         {
           "id": "t2",
-          "name": "2. Office dojo, live",
+          "name": "2. Live at work",
           "setting": "One real work ask or no of medium stakes",
           "pass": "Made as a proposal, preference first, with a confirming email afterward"
         },
         {
           "id": "t3",
-          "name": "3. Personal dojo, live",
-          "setting": "One real boundary or preference with a friend",
-          "pass": "Said warmly with one line about the relationship, plus a check-in afterward"
+          "name": "3. Live in personal life",
+          "setting": "One real boundary with a relative, partner or friend who uses a tactic from your codex",
+          "pass": "Tactic named to yourself, the line held through the second and third push, no apologies, at most one reason, and the codex entry logged afterward"
         }
       ],
       "counterpartNote": "For test 1, the counterpart should use at least three tactics from the codex: guilt, diversion, and flattery about your intelligence.",
@@ -3723,9 +3723,8 @@
           "Uses the tactics",
           "Knows every trick.",
           "Manipulates, and assumes everyone else does too.",
-          "Simon's covert-aggressive moves.",
-          "Notice your own temptation and name it to yourself.",
-          "Simon pp. 80–92"
+          "The covert tactics from the codex.",
+          "Notice your own temptation and name it to yourself."
         ]
       },
       {
@@ -3739,8 +3738,7 @@
           "Trusting and generous.",
           "Naïve; open to guilt-tripping, shaming and flattery.",
           "Agrees, then wonders why it feels bad.",
-          "Simon: make a direct request and ask for a clear yes or no.",
-          "Simon pp. 87–88, 95, 104"
+          "Make a direct request and ask for a clear yes or no."
         ]
       },
       {
@@ -3754,38 +3752,35 @@
           "Spots inconsistency and rationalization.",
           "Argues with the manipulator on their terms; over-intellectualizes motives.",
           "That's a logical fallacy.",
-          "Simon: judge actions, not intentions.",
-          "Simon pp. 83–84, 96–97"
+          "Judge actions, not intentions."
         ]
       },
       {
         "n": "Achiever",
         "edge": false,
         "t": "Achiever",
-        "pw": "productive power",
+        "pw": "logistical and diplomatic power aimed at results",
         "dm": "Minimization / Acceptance",
         "guard": [
           "Counters to win",
           "Sees leverage; protects outcomes.",
           "Fights fire with fire and becomes what it fights.",
           "Counter-anchors, counter-threats.",
-          "Separate protecting yourself from winning.",
-          "Torbert p. 41"
+          "Separate protecting yourself from winning."
         ]
       },
       {
-        "n": "Pluralist",
+        "n": "Individualist",
         "edge": false,
         "t": "Individualist",
-        "pw": "reflexive power",
+        "pw": "reframing; no kind of power of its own",
         "dm": "Acceptance",
         "guard": [
           "Understands the manipulator",
           "Sees why people manipulate.",
           "Excuses behavior; under-protects; benefit of the doubt without limits.",
           "They must be going through something.",
-          "Hold both: compassion for the person, a boundary on the behavior.",
-          "Simon p. 96; Hicks, benefit of the doubt"
+          "Hold both: compassion for the person, a boundary on the behavior."
         ]
       },
       {
@@ -3799,23 +3794,21 @@
           "Names the dynamic without attacking and offers a better game.",
           "May expect manipulators to want transformation.",
           "I notice we're being pushed to decide fast. I'd rather take a day.",
-          "Name it, decline it, offer an alternative.",
-          "Torbert pp. 74–76, 110–111; Simon p. 107"
+          "Name it, decline it, offer an alternative."
         ]
       },
       {
         "n": "Construct-Aware",
         "edge": false,
         "t": "Alchemist",
-        "pw": "presencing power",
+        "pw": "works by shifting the frame itself",
         "dm": "Integration (constructive)",
         "guard": [
           "Steps outside the frame",
           "Sees the game itself as a frame and isn't hooked by it.",
           "Detachment that misses real danger.",
           "Calm amusement under pressure.",
-          "Stay present to real stakes while holding the frame lightly.",
-          "Torbert p. 182"
+          "Stay present to real stakes while holding the frame lightly."
         ]
       }
     ],
