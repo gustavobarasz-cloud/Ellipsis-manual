@@ -70,7 +70,7 @@ export function W1Model() {
 
   return (
     <PictorialStage
-      code="W1"
+      code="Module 1"
       title="The Autonomic Relief Valve"
       statusTone={breakState ? "break" : effectivePressure >= 50 ? "tension" : "equilibrium"}
       statusLabel={
@@ -341,7 +341,7 @@ export function W2Model() {
 
   return (
     <PictorialStage
-      code="W2"
+      code="Module 2"
       title="The Weighted Gravity Basin"
       statusTone={dropped ? "break" : absTilt >= 45 ? "tension" : "equilibrium"}
       statusLabel={
@@ -507,7 +507,7 @@ export function W3Model() {
 
   return (
     <PictorialStage
-      code="W3"
+      code="Module 3"
       title="The Competing Commitments Pulley"
       statusTone={locked ? "break" : assumptionPinned ? "tension" : "equilibrium"}
       statusLabel={
@@ -690,7 +690,7 @@ export function W4Model() {
 
   return (
     <PictorialStage
-      code="W4"
+      code="Module 4"
       title="The 3-Prism Optical Triage"
       statusTone={breakState ? "break" : Math.abs(bias) >= 35 ? "tension" : "equilibrium"}
       statusLabel={
@@ -872,7 +872,7 @@ export function W5Model() {
 
   return (
     <PictorialStage
-      code="W5"
+      code="Module 5"
       title="The Surface-Area Cantilever"
       statusTone={breakState ? "break" : reasons >= 2 ? "tension" : "equilibrium"}
       statusLabel={
@@ -1034,7 +1034,7 @@ export function W6Model() {
 
   return (
     <PictorialStage
-      code="W6"
+      code="Module 6"
       title="The Three-Wave Breakwater"
       statusTone={stance === "calm" ? "equilibrium" : "break"}
       statusLabel={

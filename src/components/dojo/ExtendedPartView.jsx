@@ -297,6 +297,7 @@ export function ExtendedPartView({
   extraPractice = null,
   extraPracticeSummary = "",
   initialMode = "read",
+  moduleLabel = "",
 }) {
   const {
     authenticated,
@@ -338,7 +339,7 @@ export function ExtendedPartView({
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600 dark:text-blue-400">
-              {weekId} · {part.tabLabel || part.id}
+              {moduleLabel || `${weekId} · ${part.tabLabel || part.id}`}
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
               {part.title}
@@ -495,7 +496,7 @@ export function ExtendedPartView({
             {/* Personal Part Note */}
             <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
               <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                Personal Field Notes ({weekId} · {part.id})
+                Personal Field Notes ({moduleLabel ? `${moduleLabel.split(" · ")[0]} · Part ${String(part.id).replace(/^P/, "")}` : `${weekId} · ${part.id}`})
               </label>
               {authenticated ? (
                 <textarea

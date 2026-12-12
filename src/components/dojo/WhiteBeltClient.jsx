@@ -20,7 +20,6 @@ import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,
   DojoPartPager,
-  DojoWeekRoadmapToggle,
   EditorialAccordion,
   EditorialCallout,
   EditorialTransfers,
@@ -28,12 +27,12 @@ import {
 
 const TABS = [
   { id: "INTRO", label: "Overview" },
-  { id: "W1", label: "W1 · Body" },
-  { id: "W2", label: "W2 · Fallbacks" },
-  { id: "W3", label: "W3 · Hooks" },
-  { id: "W4", label: "W4 · Triage" },
-  { id: "W5", label: "W5 · Clean No" },
-  { id: "W6", label: "W6 · Hold Line" },
+  { id: "W1", label: "Module 1 · Body" },
+  { id: "W2", label: "Module 2 · Fallbacks" },
+  { id: "W3", label: "Module 3 · Hooks" },
+  { id: "W4", label: "Module 4 · Triage" },
+  { id: "W5", label: "Module 5 · Clean No" },
+  { id: "W6", label: "Module 6 · Hold Line" },
   { id: "GUARD", label: "Guard Grid" },
   { id: "CAP", label: "Capstone" },
 ];
@@ -81,6 +80,16 @@ const normalizePartParam = (d) => {
     return "Apply";
   }
   return null;
+};
+
+const cleanPartLabel = (label = "") => label.replace(/\s*\([^)]*\)\s*$/, "").trim();
+
+// "Part 1 · José Silva & Peter Gollwitzer: A Countdown as a Trained Cue" -> "Part 1: A Countdown as a Trained Cue"
+const partHeading = (authorLine = "", fallback = "") => {
+  const num = (authorLine.match(/^Part\s+(\d+)/) || fallback.match(/^Part\s+(\d+)/) || [])[1];
+  const idx = authorLine.indexOf(":");
+  const title = idx >= 0 ? authorLine.slice(idx + 1).trim() : fallback.replace(/^Part\s+\d+\s*·\s*/, "");
+  return num ? `Part ${num}: ${title}` : title;
 };
 
 function EssayBody({ sections = [], glossaryTerms }) {
@@ -170,6 +179,11 @@ export default function WhiteBeltClient() {
   const weekData = isWeek ? weeks[activeTab] : null;
   const origWeek = isWeek ? orig.modules?.[activeTab] : null;
   const pairing = isWeek ? WHITE_WEEK_PAIRINGS[activeTab] : null;
+  const moduleNum = isWeek ? activeTab.slice(1) : "";
+  const moduleLabel = isWeek ? `Module ${moduleNum}` : "";
+  const sanctuaryName = pairing?.sanctuaryModule
+    ? (orig.sanctuaryLayer1?.modules || []).find((m) => m.id === pairing.sanctuaryModule)?.name
+    : null;
 
   const partLabels = WHITE_PART_LABELS[activeTab] || {
     P1: "Part 1",
@@ -181,7 +195,7 @@ export default function WhiteBeltClient() {
     { id: "P1", label: partLabels.P1 },
     { id: "P2", label: partLabels.P2 },
     { id: "P3", label: partLabels.P3 },
-    ...extendedParts.map((ep) => ({ id: ep.id, label: ep.tabLabel })),
+    ...extendedParts.map((ep) => ({ id: ep.id, label: cleanPartLabel(ep.tabLabel) })),
     { id: "Apply", label: "Apply & Synthesis" },
   ];
 
@@ -196,6 +210,7 @@ export default function WhiteBeltClient() {
     effectiveDay === "P1" ? "Mon" : effectiveDay === "P2" ? "Tue" : "Wed";
 
   const currentPart = isCorePart ? weekData?.parts?.[legacyDayKey] : null;
+  const partEssay = isCorePart ? WHITE_PART_ESSAYS?.[activeTab]?.[effectiveDay] || null : null;
   const origPart = isCorePart ? origWeek?.deepened?.parts?.[partIndex] : null;
 
   const partNoteKey = `white:${activeTab}:${isCorePart ? legacyDayKey : effectiveDay}`;
@@ -205,31 +220,6 @@ export default function WhiteBeltClient() {
     ? getWhitePracticeSummary(activeTab, effectiveDay)
     : "";
 
-  const roadmapItems = isWeek
-    ? [
-        ...(weekData?.assembly || []).slice(0, 3).map((a, idx) => {
-          const pId = ["P1", "P2", "P3"][idx] || "P1";
-          return {
-            id: pId,
-            label: partLabels[pId] || `Part ${idx + 1}`,
-            summary: a.txt,
-            isExtended: false,
-          };
-        }),
-        ...extendedParts.map((ep) => ({
-          id: ep.id,
-          label: ep.tabLabel,
-          summary: ep.assemblySummary,
-          isExtended: true,
-        })),
-        {
-          id: "Apply",
-          label: "Apply & Synthesis",
-          summary: weekData?.deliverable || "Module deliverable, Connect & Argue, and Research",
-          isExtended: false,
-        },
-      ]
-    : [];
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-7 space-y-5">
@@ -315,29 +305,12 @@ export default function WhiteBeltClient() {
         <div className="space-y-5">
           {/* Compact Module Hero Header */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-              <span className="rounded border border-teal-200 bg-teal-50 px-2 py-0.5 font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
-                Module {weekData.code}
-              </span>
-              {pairing?.sanctuaryModule && (
-                <Link
-                  href={`/sanctuary/${pairing.sanctuaryId}`}
-                  className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
-                >
-                  Sanctuary {pairing.sanctuaryModule} ↗
-                </Link>
-              )}
-              <Link
-                href={`/dojo/post-mortems?week=${activeTab}`}
-                className="rounded border border-teal-200 bg-teal-50/70 px-2 py-0.5 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
-              >
-                + Log Post-Mortem ↗
-              </Link>
-            </div>
-
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-                {weekData.title}
+              <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                White Belt
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white mt-0.5">
+                {moduleLabel}: {weekData.title}
               </h2>
               <p className="text-sm font-medium text-slate-600 mt-1 dark:text-slate-300">
                 Core Question: “{weekData.question}”
@@ -355,12 +328,6 @@ export default function WhiteBeltClient() {
               </span>
               {weekData.deliverable}
             </div>
-
-            <DojoWeekRoadmapToggle
-              items={roadmapItems}
-              activeDay={effectiveDay}
-              onSelectDay={selectPart}
-            />
           </div>
 
           {/* Unified Part Sub-Tab Bar */}
@@ -382,10 +349,10 @@ export default function WhiteBeltClient() {
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600 dark:text-blue-400">
-                      {activeTab} · {partLabels[effectiveDay]}
+                      {moduleLabel} · {weekData.title}
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-                      {currentPart.author}
+                      {partEssay?.title || partHeading(currentPart.author, partLabels[effectiveDay])}
                     </h3>
                   </div>
                 </div>
@@ -458,8 +425,8 @@ export default function WhiteBeltClient() {
                     <EditorialTransfers
                       office={currentPart.office}
                       personal={currentPart.personal}
-                      officeLabel="Office Dojo Transfer"
-                      personalLabel="Personal Dojo Transfer"
+                      officeLabel="At Work"
+                      personalLabel="In Your Personal Life"
                       glossaryTerms={glossaryTerms}
                     />
 
@@ -523,7 +490,7 @@ export default function WhiteBeltClient() {
                     {/* Personal Part Note */}
                     <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
                       <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                        Personal Field Notes ({activeTab} · Part {partIndex + 1})
+                        Personal Field Notes ({moduleLabel} · Part {partIndex + 1})
                       </label>
                       {authenticated ? (
                         <textarea
@@ -562,6 +529,7 @@ export default function WhiteBeltClient() {
               weekId={activeTab}
               part={activeExtendedPart}
               initialMode={partMode}
+              moduleLabel={`${moduleLabel} · ${weekData.title}`}
             />
           )}
 
@@ -574,7 +542,7 @@ export default function WhiteBeltClient() {
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                      {activeTab} · Field Assignments &amp; Canonical Brief
+                      {moduleLabel} · Field Assignments
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-0.5">
                       {origWeek.name || weekData.title}
@@ -591,8 +559,8 @@ export default function WhiteBeltClient() {
                     <EditorialTransfers
                       office={origWeek.office}
                       personal={origWeek.personal}
-                      officeLabel="Office Dojo Assignment"
-                      personalLabel="Personal Dojo Assignment"
+                      officeLabel="At Work"
+                      personalLabel="In Your Personal Life"
                       glossaryTerms={glossaryTerms}
                     />
                   )}
@@ -642,6 +610,29 @@ export default function WhiteBeltClient() {
               )}
             </div>
           )}
+
+          {/* Next steps for this part */}
+          <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+              Next steps
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+              <Link
+                href={`/dojo/post-mortems?week=${activeTab}`}
+                className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-1.5 font-medium text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+              >
+                Log a post-mortem ↗
+              </Link>
+              {pairing?.sanctuaryModule && (
+                <Link
+                  href={`/sanctuary/${pairing.sanctuaryId}`}
+                  className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                >
+                  Sanctuary companion{sanctuaryName ? `: ${sanctuaryName}` : ""} ↗
+                </Link>
+              )}
+            </div>
+          </div>
 
           {/* Bottom Part Pager */}
           <DojoPartPager
