@@ -14,6 +14,7 @@ import {
   getWhitePracticeSummary,
 } from "./WhiteBeltLabs";
 import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
+import { WHITE_OVERVIEW, WHITE_PART_ESSAYS } from "../../data/dojo/whiteBeltEssays";
 import { ExtendedPartView, useMergedGlossaryTerms } from "./ExtendedPartView";
 import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
@@ -81,6 +82,30 @@ const normalizePartParam = (d) => {
   }
   return null;
 };
+
+function EssayBody({ sections = [], glossaryTerms }) {
+  return (
+    <div className="space-y-7">
+      {sections.map((sec, si) => (
+        <section key={si} className="space-y-4">
+          {sec.heading && (
+            <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              {sec.heading}
+            </h3>
+          )}
+          {(sec.paragraphs || []).map((para, pi) => (
+            <p
+              key={pi}
+              className="text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-700 dark:text-slate-300"
+            >
+              <RichInline text={para} glossaryTerms={glossaryTerms} />
+            </p>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
 
 export default function WhiteBeltClient() {
   const router = useRouter();
@@ -262,61 +287,27 @@ export default function WhiteBeltClient() {
 
       {/* OVERVIEW TAB */}
       {activeTab === "INTRO" && (
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-              White Belt Architecture
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="space-y-1">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
+              {WHITE_OVERVIEW.eyebrow}
             </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              “{orig.belt?.question}”
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              “{WHITE_OVERVIEW.question}”
             </h2>
-            <OrigBlockRenderer blocks={orig.whiteIntro?.teaches} glossaryTerms={glossaryTerms} />
-            <EditorialTransfers
-              office={orig.whiteIntro?.twoDojos}
-              personal={orig.whiteIntro?.rhythm}
-              officeLabel="Two Dojos, One Integrated Skill"
-              personalLabel="Module Rhythm"
-              glossaryTerms={glossaryTerms}
-            />
-            {Array.isArray(orig.whiteIntro?.bring) && orig.whiteIntro.bring.length > 0 && (
-              <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  What You Bring
-                </div>
-                <OrigBlockRenderer blocks={orig.whiteIntro.bring} glossaryTerms={glossaryTerms} />
-              </div>
-            )}
-            {Array.isArray(orig.whiteIntro?.edges) && orig.whiteIntro.edges.length > 0 && (
-              <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  Your Growing Edges
-                </div>
-                <OrigBlockRenderer blocks={orig.whiteIntro.edges} glossaryTerms={glossaryTerms} />
-              </div>
-            )}
           </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-              Ten Core Operating Rules
-            </h3>
-            <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-              {(orig.rules || []).map((r) => (
-                <div
-                  key={r.n}
-                  className="border-l-2 border-teal-500/70 pl-3.5 py-0.5 text-sm dark:border-teal-400/70"
-                >
-                  <div className="font-mono text-xs font-bold text-teal-700 dark:text-teal-300">
-                    {r.n}. {r.name}
-                  </div>
-                  <p className="mt-1 text-slate-600 leading-relaxed dark:text-slate-300">
-                    <RichInline text={r.md} />
-                  </p>
-                </div>
-              ))}
-            </div>
+          <EssayBody sections={WHITE_OVERVIEW.sections} glossaryTerms={glossaryTerms} />
+          <div className="flex justify-end border-t border-slate-200 pt-4 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => chooseTab("W1")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-teal-500"
+            >
+              Start Module 1
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
-        </div>
+        </article>
       )}
 
       {/* MODULE VIEWS (W1-W6) */}
