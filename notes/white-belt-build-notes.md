@@ -98,3 +98,13 @@ The part now reads as one essay (`src/data/dojo/whiteBeltEssays.js`). These piec
   - What makes it stick | Daily repetition | Three transitions a day plus one under load | Consistent with habit research (interpretation)
 
 Note: the practice side's nine rungs for this part still name the original author (rung 1, 'Meet the author'). Left as is until the rung prompts are rewritten.
+
+## Later feature (Gus, Dec 12, 2026)
+- Read-aloud: a way for the app to read an essay to him while he follows along on screen, to ease reading long parts. Not built yet.
+
+## Writing standard for the rebuild (Gus, Dec 12, 2026)
+- Length: as long as the ideas need; he hasn't read most source books, so develop them fully.
+- Technical terms: defined once, then used freely. Not plain language throughout.
+- Examples: whatever fits the original author's point (other readers will use this), not tailored to him.
+- Explain mechanism and limits, even if it adds a paragraph or two. College level, high substance, no filler.
+- Source books are in his Google Drive.
