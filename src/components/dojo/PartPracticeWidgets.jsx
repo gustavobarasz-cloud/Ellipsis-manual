@@ -103,6 +103,10 @@ export function InlineRungStepper({ belt = "white", weekId = "W1", partIndex = 0
   const currentRung = rungs[resolvedRungIndex] || rungs[0];
 
   if (!activePart || rungs.length === 0) return null;
+  const weekLabel =
+    weekData.beltId === "white" && /^W\d+$/.test(weekData.weekId || "")
+      ? `Module ${weekData.weekId.slice(1)}`
+      : weekData.weekId;
 
   const noteKey = `${weekData.beltId}:${weekData.weekId}:${resolvedPartIndex}:${resolvedRungIndex}`;
   const noteVal = personalState?.rungNotes?.[noteKey] || "";
@@ -134,7 +138,7 @@ export function InlineRungStepper({ belt = "white", weekId = "W1", partIndex = 0
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-indigo-700 dark:text-indigo-400">
-            9-Rung Contemplation Stepper · {weekData.weekId} · Part {resolvedPartIndex + 1}
+            Practice Steps · {weekLabel} · Part {resolvedPartIndex + 1}
           </div>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100 mt-0.5">
             {activePart.title}
@@ -216,7 +220,7 @@ export function InlineRungStepper({ belt = "white", weekId = "W1", partIndex = 0
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <label className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            Rung {resolvedRungIndex} Integration Note ({weekData.weekId} · Part {resolvedPartIndex + 1})
+            Step {resolvedRungIndex} Note ({weekLabel} · Part {resolvedPartIndex + 1})
           </label>
           <div className="flex items-center gap-1.5">
             <button
