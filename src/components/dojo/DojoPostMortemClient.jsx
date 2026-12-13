@@ -141,16 +141,16 @@ export default function DojoPostMortemClient({ weekList = [] }) {
           className="inline-flex items-center gap-1 font-mono text-xs text-slate-500 hover:text-slate-900 mb-2 dark:hover:text-slate-200"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          All Dojo Belts
+          All Belts
         </Link>
         <div className="font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-          Dojo Debrief Log · Private Reflection (W1–Bk6)
+          Debrief Log · Private Reflection (W1–Bk6)
         </div>
         <h1 className="text-2xl font-bold text-slate-950 mt-0.5 dark:text-white">
           Field Post-Mortems
         </h1>
         <p className="text-xs text-slate-600 mt-1 dark:text-slate-400">
-          Post-encounter reflection log linked directly to all 24 Dojo modules (W1–Bk6) and legacy telemetry entries. Stored strictly behind your personal passcode.
+          Post-encounter reflection log linked directly to all 24 belt modules (W1–Bk6) and legacy telemetry entries. Stored strictly behind your personal passcode.
         </p>
       </div>
 

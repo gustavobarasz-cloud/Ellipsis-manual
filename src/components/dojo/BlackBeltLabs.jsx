@@ -348,7 +348,7 @@ export function BlackBeltWeekLab({ weekData }) {
           {weekData.sourceDrills.office && (
             <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 dark:border-blue-900 dark:bg-blue-950/30">
               <div className="font-mono text-[10px] font-bold uppercase text-blue-700 mb-1 dark:text-blue-300">
-                Office Dojo Fieldwork
+                At Work Fieldwork
               </div>
               <RichInline text={weekData.sourceDrills.office} />
             </div>
@@ -356,7 +356,7 @@ export function BlackBeltWeekLab({ weekData }) {
           {weekData.sourceDrills.personal && (
             <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 dark:border-indigo-900 dark:bg-indigo-950/30">
               <div className="font-mono text-[10px] font-bold uppercase text-indigo-700 mb-1 dark:text-indigo-300">
-                Personal Dojo Fieldwork
+                Personal Life Fieldwork
               </div>
               <RichInline text={weekData.sourceDrills.personal} />
             </div>

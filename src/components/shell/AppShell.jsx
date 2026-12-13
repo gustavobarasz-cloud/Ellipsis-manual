@@ -23,7 +23,7 @@ import RungFocusDrawer from "./RungFocusDrawer";
 
 const NAV_ITEMS = [
   { href: "/", label: "Atlas", match: (p) => p === "/" },
-  { href: "/dojo", label: "Dojo", match: (p) => p.startsWith("/dojo") },
+  { href: "/dojo", label: "Belts", match: (p) => p.startsWith("/dojo") },
   {
     href: "/sanctuary",
     label: "Sanctuary",
@@ -75,7 +75,7 @@ export default function AppShell({ children }) {
                   Behavioral Atlas
                 </div>
                 <div className="hidden sm:block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Dojo · Sanctuary · Glossary
+                  Belts · Sanctuary · Glossary
                 </div>
               </div>
             </Link>

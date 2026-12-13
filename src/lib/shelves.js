@@ -3,7 +3,7 @@
 export const ENCYCLOPEDIA_WINGS = [
   {
     id: "dojo",
-    name: "The Dojo",
+    name: "Communication Mastery",
     subtitle: "Embodied Craft + Six-Minute X-Ray & Ellipsis Manual",
     description:
       "Four progressive belts (White to Black) uniting somatic poise, boundary grammar, linguistic framing, systems navigation, and the full 6MX / Ellipsis Manual / Training Planner 1 curriculum.",

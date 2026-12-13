@@ -219,7 +219,7 @@ export default function BrownBeltClient() {
             className="inline-flex items-center gap-1 font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Dojo Belts
+            All Belts
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
             Brown Belt: Word, Reveal &amp; Steer

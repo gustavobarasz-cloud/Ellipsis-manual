@@ -88,7 +88,7 @@ export default function AtlasHomeClient({ telemetry }) {
             <p className="text-base text-slate-600 leading-relaxed dark:text-slate-300">
               An executive encyclopedia built for visual thinking: embodied communication
               craft united with <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and{" "}
-              <em>Training Planner 1</em> inside <strong>The Dojo</strong>, alongside an
+              <em>Training Planner 1</em> inside <strong>Communication Mastery</strong>, alongside an
               I–Thou boundary firewall in <strong>The Sanctuary</strong>.
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function AtlasHomeClient({ telemetry }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-4 w-4 text-slate-400" />
-              Search 24 Dojo modules (White–Black + 6MX/Ellipsis), 13 Sanctuary modules, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
+              Search 24 belt modules (White–Black + 6MX/Ellipsis), 13 Sanctuary modules, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
             </span>
             <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
               ⌘K
@@ -288,7 +288,7 @@ export default function AtlasHomeClient({ telemetry }) {
             Cross-Wing Alignment
           </div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            4-Stage Mastery Spine (Dojo ↔ Sanctuary)
+            4-Stage Mastery Spine (Belts ↔ Sanctuary)
           </h2>
         </div>
 
@@ -303,7 +303,7 @@ export default function AtlasHomeClient({ telemetry }) {
                   Core Pocket Check
                 </th>
                 <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                  The Dojo (Craft + 6MX &amp; Ellipsis)
+                  Communication Mastery (Craft + 6MX &amp; Ellipsis)
                 </th>
                 <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
                   The Sanctuary (I–Thou)

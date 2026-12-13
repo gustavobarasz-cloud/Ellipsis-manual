@@ -469,12 +469,12 @@ export function ExtendedPartView({
               </EditorialCallout>
             )}
 
-            {/* Office & Personal Dojo Transfers */}
+            {/* Office & Personal Life Transfers */}
             <EditorialTransfers
               office={part.officeTransfer}
               personal={part.personalTransfer}
-              officeLabel="Office Dojo Transfer"
-              personalLabel="Personal Dojo Transfer"
+              officeLabel="At Work Transfer"
+              personalLabel="Personal Life Transfer"
               glossaryTerms={glossaryTerms}
             />
 

@@ -226,7 +226,7 @@ export default function BlackBeltClient() {
             className="inline-flex items-center gap-1 font-mono text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Dojo Belts
+            All Belts
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
             Black Belt: Systems &amp; Bridges
@@ -493,8 +493,8 @@ export default function BlackBeltClient() {
                         <EditorialTransfers
                           office={currentPart.layer2.office}
                           personal={currentPart.layer2.personal}
-                          officeLabel="Office Dojo Transfer"
-                          personalLabel="Personal Dojo Transfer"
+                          officeLabel="At Work Transfer"
+                          personalLabel="Personal Life Transfer"
                           glossaryTerms={glossaryTerms}
                         />
 

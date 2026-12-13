@@ -102,7 +102,7 @@ export default function SanctuaryOverviewClient() {
           “{sanctuaryData.pocketQuestion}”
         </h1>
         <p className="max-w-3xl text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-          In The Dojo you train tactical precision, rapid behavior profiling, and defense for
+          In the belts you train tactical precision, rapid behavior profiling, and defense for
           high-stakes rooms. The Sanctuary is a deliberate boundary: knowing how to use every
           instrument, and choosing to set them down with friends and family so you meet a whole
           person instead of a diagnostic project.

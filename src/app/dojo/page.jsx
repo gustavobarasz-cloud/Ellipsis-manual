@@ -8,14 +8,14 @@ export default function DojoIndexPage() {
       <div className="space-y-4 border-b border-slate-200 pb-6 dark:border-slate-800">
         <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
           <Compass className="h-3.5 w-3.5" />
-          The Communication Dojo · Craft, 6MX &amp; Ellipsis Integrated
+          Communication Mastery · Craft, 6MX &amp; Ellipsis Integrated
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
           Four Progressive Mastery Belts
         </h1>
         <p className="max-w-3xl text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-          Built for deliberate skill acquisition across corporate rooms (Office Dojo) and
-          personal life (Personal Dojo). Every belt integrates 24 modules, 648 Socratic 9-Rung
+          Built for deliberate skill acquisition across corporate rooms (at work) and
+          personal life. Every belt integrates 24 modules, 648 Socratic 9-Rung
           contemplation prompts, and 24 playable pictorial models with Chase Hughes&apos;s{" "}
           <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and <em>Training Planner 1</em>{" "}
           (integrated 6MX/Ellipsis parts, 12 interactive simulators, 52-week drills, 29-card Master Codex,

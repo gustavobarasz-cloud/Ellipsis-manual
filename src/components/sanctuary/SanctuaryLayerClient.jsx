@@ -60,7 +60,7 @@ export default function SanctuaryLayerClient({ layer }) {
             href={stage.dojoHref}
             className="rounded border border-teal-200 bg-teal-50 px-2 py-0.5 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
           >
-            Dojo Counterpart: {stage.beltName} ↗
+            Belt counterpart: {stage.beltName} ↗
           </Link>
         </div>
 

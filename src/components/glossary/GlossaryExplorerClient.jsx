@@ -21,7 +21,7 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
     if (term.dojoRoute) return term.dojoRoute;
     const modRoute = LEGACY_MODULE_TO_DOJO_ROUTE[term.introducedInModule];
     if (modRoute) return modRoute;
-    return { href: "/dojo", label: term.introducedInModule || "Dojo" };
+    return { href: "/dojo", label: term.introducedInModule || "Belts" };
   };
 
   const terms = useMemo(() => Object.values(masterGlossary || {}), [masterGlossary]);
@@ -63,7 +63,7 @@ export default function GlossaryExplorerClient({ masterGlossary }) {
             Canonical Glossary &amp; Concept Graph ({filtered.length} / {terms.length})
           </h1>
           <p className="text-xs text-slate-600 mt-1 dark:text-slate-400">
-            Every term maps to one pipeline role: Sensor → Interpreter → Bridge → Actuator → Audit. Click any related concept pill to traverse the graph, or jump straight to its Dojo week.
+            Every term maps to one pipeline role: Sensor → Interpreter → Bridge → Actuator → Audit. Click any related concept pill to traverse the graph, or jump straight to the module that teaches it.
           </p>
         </div>
 

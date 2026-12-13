@@ -789,7 +789,7 @@ export function BlueBeltFridayWorkshop({ weekId }) {
           {orig.office && (
             <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 dark:border-blue-900 dark:bg-blue-950/30">
               <div className="font-mono text-[10px] font-bold uppercase text-blue-700 mb-1 dark:text-blue-300">
-                Office Dojo Assignment
+                At Work Assignment
               </div>
               <RichInline text={orig.office} />
             </div>
@@ -797,7 +797,7 @@ export function BlueBeltFridayWorkshop({ weekId }) {
           {orig.personal && (
             <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/30">
               <div className="font-mono text-[10px] font-bold uppercase text-indigo-700 mb-1 dark:text-indigo-300">
-                Personal Dojo Assignment
+                Personal Life Assignment
               </div>
               <RichInline text={orig.personal} />
             </div>

@@ -36,7 +36,7 @@ export function getSearchIndex() {
   for (const [wkId, wk] of Object.entries(whiteBeltData.weeks || {})) {
     items.push({
       id: `dojo-wb-${wkId}`,
-      wing: "Dojo · White Belt",
+      wing: "Belts · White Belt",
       code: wkId,
       title: WHITE_REBUILD[wkId]?.module?.title || wk.title,
       subtitle: WHITE_REBUILD[wkId]?.module?.question || wk.question,
@@ -47,7 +47,7 @@ export function getSearchIndex() {
       const pCode = dayToPart[dayKey] || "P1";
       items.push({
         id: `dojo-wb-${wkId}-${pCode}`,
-        wing: "Dojo · White Belt",
+        wing: "Belts · White Belt",
         code: `${wkId} · ${pCode}`,
         title: WHITE_PART_ESSAYS[wkId]?.[pCode]?.title || wk.title,
         subtitle: WHITE_REBUILD[wkId]?.module?.title || wk.title,
@@ -62,7 +62,7 @@ export function getSearchIndex() {
   for (const wk of blueBeltData.weeks || []) {
     items.push({
       id: `dojo-bb-${wk.id}`,
-      wing: "Dojo · Blue Belt",
+      wing: "Belts · Blue Belt",
       code: wk.id,
       title: wk.title,
       subtitle: wk.subtitle,
@@ -73,7 +73,7 @@ export function getSearchIndex() {
       const pCode = partCodes[idx] || "P1";
       items.push({
         id: `dojo-bb-${wk.id}-${pCode}`,
-        wing: "Dojo · Blue Belt",
+        wing: "Belts · Blue Belt",
         code: `${wk.id} · ${pCode}`,
         title: part.title || part.author,
         subtitle: `${part.author} — ${part.decisionRule || wk.subtitle}`,
@@ -87,7 +87,7 @@ export function getSearchIndex() {
   for (const wk of brownBeltData.weeks || []) {
     items.push({
       id: `dojo-brb-${wk.id}`,
-      wing: "Dojo · Brown Belt",
+      wing: "Belts · Brown Belt",
       code: wk.id,
       title: wk.title,
       subtitle: wk.q || wk.lead,
@@ -98,7 +98,7 @@ export function getSearchIndex() {
       const pCode = partCodes[idx] || "P1";
       items.push({
         id: `dojo-brb-${wk.id}-${pCode}`,
-        wing: "Dojo · Brown Belt",
+        wing: "Belts · Brown Belt",
         code: `${wk.id} · ${pCode}`,
         title: part.title || part.deep?.author,
         subtitle: `${part.deep?.author || ""} — ${part.deep?.decisionRule || wk.q}`,
@@ -112,7 +112,7 @@ export function getSearchIndex() {
   for (const wk of blackBeltData.weeks || []) {
     items.push({
       id: `dojo-bkb-${wk.id}`,
-      wing: "Dojo · Black Belt",
+      wing: "Belts · Black Belt",
       code: wk.id,
       title: wk.title,
       subtitle: wk.lead,
@@ -123,7 +123,7 @@ export function getSearchIndex() {
       const pCode = `P${part.n || idx + 1}`;
       items.push({
         id: `dojo-bkb-${wk.id}-${pCode}`,
-        wing: "Dojo · Black Belt",
+        wing: "Belts · Black Belt",
         code: `${wk.id} · ${pCode}`,
         title: part.title,
         subtitle: part.layer2?.rule || wk.lead,
@@ -139,7 +139,7 @@ export function getSearchIndex() {
     for (const part of parts || []) {
       items.push({
         id: `dojo-ext-${wkId}-${part.id}`,
-        wing: `Dojo · ${beltInfo.label} (6MX/EM)`,
+        wing: `Belts · ${beltInfo.label} (6MX/EM)`,
         code: `${wkId} · ${part.tabLabel || part.id}`,
         title: part.title,
         subtitle: `${part.source} — ${part.assemblySummary || part.operationalRule || ""}`,
@@ -153,7 +153,7 @@ export function getSearchIndex() {
   if (BLUE_BELT_INTEGRATION_PANEL) {
     items.push({
       id: "dojo-blue-quadrant-compass",
-      wing: "Dojo · Blue Belt",
+      wing: "Belts · Blue Belt",
       code: "B6 · GRID",
       title: BLUE_BELT_INTEGRATION_PANEL.title,
       subtitle: BLUE_BELT_INTEGRATION_PANEL.subtitle,
@@ -166,7 +166,7 @@ export function getSearchIndex() {
   for (const sec of BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE.sections || []) {
     items.push({
       id: `bb-epistemic-${sec.id}`,
-      wing: "Dojo · Epistemic Audits",
+      wing: "Belts · Epistemic Audits",
       code: `AUDIT · ${sec.verdictLabel || sec.verdict || "BK"}`,
       title: sec.heading,
       subtitle: sec.whatSurvives || sec.bookClaims,
@@ -211,10 +211,10 @@ export function getSearchIndex() {
   // 10. Field Post-Mortems Tool
   items.push({
     id: "dojo-post-mortems",
-    wing: "Dojo · Field Log",
+    wing: "Belts · Field Log",
     code: "DEBRIEF",
     title: "Field Post-Mortems (W1–Bk6)",
-    subtitle: "Private debrief journal linked to every Dojo module & legacy telemetry entry",
+    subtitle: "Private debrief journal linked to every belt module & legacy telemetry entry",
     href: "/dojo/post-mortems",
     keywords: "field post-mortems debrief log encounter shadow counter-move signal".toLowerCase(),
   });

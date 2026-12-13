@@ -182,8 +182,8 @@ export function EditorialCallout({ tone = "teal", label, children }) {
 export function EditorialTransfers({
   office,
   personal,
-  officeLabel = "Office Dojo",
-  personalLabel = "Personal Dojo",
+  officeLabel = "At Work",
+  personalLabel = "Personal Life",
   glossaryTerms = null,
 }) {
   if (!office && !personal) return null;
