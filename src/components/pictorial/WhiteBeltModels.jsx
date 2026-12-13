@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import PictorialStage from "./PictorialStage";
 
 // ============================================================================
-// W1: THE AUTONOMIC RELIEF VALVE (Body Under Fire)
+// W1: THE IF-THEN EXHALE VALVE (The Body Under Fire)
 // ============================================================================
 export function W1Model() {
   const [load, setLoad] = useState(38);
@@ -21,26 +21,26 @@ export function W1Model() {
     {
       id: "premise",
       step: "Premise",
-      label: "Calm Chamber",
-      caption: "Under low load, willpower holds posture open and signals stay quiet.",
+      label: "Light Pressure",
+      caption: "Under light pressure a goal intention is enough, and your stress signals stay quiet.",
     },
     {
       id: "pressure",
       step: "Trap",
-      label: "Goal Intention Jams",
-      caption: "Above 74% pressure, vague goals lock Jaw-Throat-Chest and crush executive clarity.",
+      label: "The Goal Never Fires",
+      caption: "Under real pressure a goal intention has to be remembered, so your signals fire in order and the old reflex answers before you choose.",
     },
     {
       id: "reversal",
       step: "Reversal",
-      label: "If-Then Relief Valve",
-      caption: "Tying Tell #1 directly to an exhale vents pressure before deliberation stalls.",
+      label: "The Tell Opens the Valve",
+      caption: "An if-then plan files the long exhale under your earliest tell, so the cue starts the countdown without a fresh decision.",
     },
     {
       id: "ripple",
       step: "Ripple",
-      label: "Bandwidth Preserved",
-      caption: "Because the jaw unlocks early, you hear tone, pick one feeling word, and choose.",
+      label: "Choice Comes Back",
+      caption: "With the body step done, you name one feeling word, hold two beats of silence and choose one move.",
     },
   ];
 
@@ -71,14 +71,14 @@ export function W1Model() {
   return (
     <PictorialStage
       code="Module 1"
-      title="The Autonomic Relief Valve"
+      title="The If-Then Exhale Valve"
       statusTone={breakState ? "break" : effectivePressure >= 50 ? "tension" : "equilibrium"}
       statusLabel={
         breakState
-          ? "BREAK STATE: EXECUTIVE LOCK"
+          ? "REFLEX ANSWERING"
           : mode === "valve"
-          ? "IF-THEN VENTING"
-          : "GOAL WILLPOWER ONLY"
+          ? "IF-THEN PLAN FIRING"
+          : "GOAL INTENTION ONLY"
       }
       phases={phases}
       activePhase={phase}
@@ -124,14 +124,14 @@ export function W1Model() {
             fontWeight="700"
             fill={breakState ? "#E11D48" : "#0F172A"}
           >
-            {breakState ? "CHAMBER OVERLOAD" : `INTERNAL LOAD ${Math.round(effectivePressure)}%`}
+            {breakState ? "REFLEX ANSWERING" : `STRESS LOAD ${Math.round(effectivePressure)}%`}
           </text>
 
-          {/* 3 Somatic Tell Sensors */}
+          {/* 3 Stress Signals (the tells) */}
           {[
-            { y: 162, lbl: "1. JAW CLENCH", on: load >= 25 },
+            { y: 162, lbl: "1. TEETH MEET", on: load >= 25 },
             { y: 126, lbl: "2. THROAT TIGHT", on: load >= 50 },
-            { y: 90, lbl: "3. CHEST HEAT", on: load >= 70 },
+            { y: 90, lbl: "3. FACE HEAT", on: load >= 70 },
           ].map((s) => (
             <g key={s.lbl}>
               <circle
@@ -167,7 +167,7 @@ export function W1Model() {
             />
           </g>
           <text x="275" y="54" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill={mode === "valve" ? "#0D9488" : "#E11D48"}>
-            {mode === "valve" ? "IF-THEN EXHALE OPEN" : "VALVE JAMMED CLOSED"}
+            {mode === "valve" ? "LONG EXHALE OPEN" : "NO CUE: VALVE SHUT"}
           </text>
 
           {/* Exhale stream */}
@@ -176,15 +176,15 @@ export function W1Model() {
               <path d="M 295 108 Q 295 142 332 152" fill="none" stroke="#0D9488" strokeWidth="2.5" strokeDasharray="5 3" />
               <circle cx="342" cy="154" r="24" fill="#F0FDFA" stroke="#0D9488" strokeWidth="2" />
               <text x="342" y="151" textAnchor="middle" fontSize="9" fontFamily="monospace" fontWeight="700" fill="#0F766E">
-                2-BEAT
+                2 BEATS
               </text>
               <text x="342" y="163" textAnchor="middle" fontSize="9" fontFamily="monospace" fontWeight="700" fill="#0F766E">
-                RELEASE
+                SILENCE
               </text>
             </g>
           )}
 
-          {/* Executive Window at Top */}
+          {/* Choice Window at Top */}
           <rect
             x="105"
             y="10"
@@ -196,7 +196,7 @@ export function W1Model() {
             strokeWidth="1.5"
           />
           <text x="145" y="20" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fontWeight="700" fill={breakState ? "#BE123C" : "#1D4ED8"}>
-            {breakState ? "SPEECH HIJACKED" : "CHOICE ONLINE"}
+            {breakState ? "REFLEX ANSWERS" : "CHOICE ONLINE"}
           </text>
         </svg>
       }
@@ -204,7 +204,7 @@ export function W1Model() {
         <div className="space-y-3">
           <div className="flex items-center justify-between font-mono text-[11px]">
             <span className="uppercase tracking-wider text-slate-500">
-              Executive Bandwidth
+              Room to Choose
             </span>
             <span
               className={`font-bold tabular-nums ${
@@ -233,10 +233,10 @@ export function W1Model() {
               strokeWidth="1.5"
             />
             <text x="142" y="26" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#E11D48">
-              HIJACK
+              REFLEX
             </text>
             <text x="90" y="105" textAnchor="middle" fontSize="7.5" fontFamily="monospace" fill="#64748B">
-              AUTONOMIC PRESSURE →
+              PRESSURE ON YOU →
             </text>
           </svg>
         </div>
@@ -245,7 +245,7 @@ export function W1Model() {
         <div className="space-y-3">
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-slate-500">ROOM PRESSURE LOAD</span>
+              <span className="text-slate-500">PRESSURE OF THE PUSH</span>
               <span className="font-semibold tabular-nums">{load}%</span>
             </div>
             <input
@@ -278,7 +278,7 @@ export function W1Model() {
                   : "border-slate-200 text-slate-600 hover:bg-slate-50"
               }`}
             >
-              If-Then Valve
+              If-Then Plan
             </button>
           </div>
         </div>
@@ -288,7 +288,7 @@ export function W1Model() {
 }
 
 // ============================================================================
-// W2: THE WEIGHTED GRAVITY BASIN (Home Base & Fallbacks)
+// W2: THE HOME BASE BASIN (Home Base and Fallbacks)
 // ============================================================================
 export function W2Model() {
   const [tilt, setTilt] = useState(28); // -100 (Expert/Diplomat) to +100 (Armor/Observer)
@@ -296,33 +296,33 @@ export function W2Model() {
 
   const absTilt = Math.abs(tilt);
   const dropped = absTilt > 65;
-  const sideLabel = tilt < 0 ? "LEFT CHUTE: EXPERT / PLEASER" : "RIGHT CHUTE: ARMOR / FREEZE";
+  const sideLabel = tilt < 0 ? "LEFT CHUTE: EXPERT DROP" : "RIGHT CHUTE: WITHDRAWAL";
   const energyCost = Math.min(100, Math.round(12 + Math.pow(absTilt / 100, 1.5) * 88));
 
   const phases = [
     {
       id: "premise",
       step: "Premise",
-      label: "Seated at Home Base",
-      caption: "Centered in Strategist/Peer poise, minor bumps roll naturally back to equilibrium.",
+      label: "At Home Base",
+      caption: "Rested and unthreatened, you act from your home base, and small bumps roll back to center.",
     },
     {
       id: "pressure",
       step: "Trap",
-      label: "Past the Basin Rim",
-      caption: "Beyond ±65 stress tilt, your weight tips over the rim into an automatic fallback chute.",
+      label: "Over the Rim",
+      caption: "Enough pressure tips you over the rim into your fallback, the earlier logic you retreat to, and it starts deciding for you.",
     },
     {
       id: "reversal",
       step: "Reversal",
-      label: "Mid-Slope Catch",
-      caption: "Spotting the exact inner sentence before the rim lets you step back toward center.",
+      label: "Catch the Inner Sentence",
+      caption: "Hearing the inner sentence or the first physical sign before the rim lets you ask the target sentence: what's really happening here, and what do I want from it?",
     },
     {
       id: "ripple",
       step: "Ripple",
-      label: "Fast Recovery",
-      caption: "Early catches recover in seconds; chute drops take hours of post-meeting repair.",
+      label: "A Way Back",
+      caption: "You do not get rid of a fallback, but caught early it stops deciding things, and a way back built in advance works even when you are halfway in.",
     },
   ];
 
@@ -342,14 +342,14 @@ export function W2Model() {
   return (
     <PictorialStage
       code="Module 2"
-      title="The Weighted Gravity Basin"
+      title="The Home Base Basin"
       statusTone={dropped ? "break" : absTilt >= 45 ? "tension" : "equilibrium"}
       statusLabel={
         dropped
-          ? "BREAK STATE: FALLBACK DROP"
+          ? "DROPPED INTO FALLBACK"
           : absTilt >= 45
-          ? "ON BASIN RIM (CATCHABLE)"
-          : "CENTERED AT HOME BASE"
+          ? "ON THE RIM: STILL CATCHABLE"
+          : "AT HOME BASE"
       }
       phases={phases}
       activePhase={phase}
@@ -360,10 +360,10 @@ export function W2Model() {
           {/* Left & Right drop zones */}
           <rect x="16" y="135" width="76" height="58" rx="8" fill={tilt < -65 ? "#FFE4E6" : "#F8FAFC"} stroke={tilt < -65 ? "#E11D48" : "#CBD5E1"} />
           <text x="54" y="158" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="700" fill={tilt < -65 ? "#BE123C" : "#64748B"}>OVER-EXPLAIN</text>
-          <text x="54" y="170" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="#94A3B8">FALLBACK</text>
+          <text x="54" y="170" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="#94A3B8">EXPERT DROP</text>
 
           <rect x="328" y="135" width="76" height="58" rx="8" fill={tilt > 65 ? "#FFE4E6" : "#F8FAFC"} stroke={tilt > 65 ? "#E11D48" : "#CBD5E1"} />
-          <text x="366" y="158" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="700" fill={tilt > 65 ? "#BE123C" : "#64748B"}>COLD ARMOR</text>
+          <text x="366" y="158" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="700" fill={tilt > 65 ? "#BE123C" : "#64748B"}>GO QUIET</text>
           <text x="366" y="170" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="#94A3B8">WITHDRAWAL</text>
 
           {/* Parabolic Basin */}
@@ -377,10 +377,10 @@ export function W2Model() {
           <line x1="122" y1="62" x2="122" y2="105" stroke="#D97706" strokeDasharray="3 3" />
           <line x1="298" y1="62" x2="298" y2="105" stroke="#D97706" strokeDasharray="3 3" />
           <text x="210" y="182" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill="#0D9488">
-            HOME BASE EQUILIBRIUM
+            HOME BASE
           </text>
           <text x="210" y="52" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="#D97706">
-            {dropped ? sideLabel : "CATCH THRESHOLD RIM (±65%)"}
+            {dropped ? sideLabel : "CATCH IT BEFORE THE RIM"}
           </text>
 
           {/* Ball */}
@@ -400,7 +400,7 @@ export function W2Model() {
       readout={
         <div className="space-y-3">
           <div className="flex justify-between font-mono text-[11px]">
-            <span className="text-slate-500">RECOVERY &amp; EGO COST</span>
+            <span className="text-slate-500">COST OF THE DROP</span>
             <span className={`font-bold tabular-nums ${dropped ? "text-rose-600" : "text-slate-900 dark:text-slate-100"}`}>
               {energyCost}%
             </span>
@@ -417,7 +417,7 @@ export function W2Model() {
               strokeWidth="1.5"
             />
             <text x="90" y="105" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">
-              ← PLEASER | CENTER | ARMOR →
+              ← EXPERT | HOME | WITHDRAW →
             </text>
           </svg>
         </div>
@@ -425,7 +425,7 @@ export function W2Model() {
       controls={
         <div className="space-y-2">
           <div className="flex justify-between font-mono text-xs">
-            <span className="text-slate-500">STRESS TILT</span>
+            <span className="text-slate-500">PRESSURE</span>
             <span className="font-semibold tabular-nums">{tilt > 0 ? `+${tilt}` : tilt}%</span>
           </div>
           <input
@@ -437,9 +437,9 @@ export function W2Model() {
             className="w-full accent-blue-600"
           />
           <div className="flex justify-between font-mono text-[10px] text-slate-400">
-            <span>-100 Pleaser</span>
-            <span>0 Center</span>
-            <span>+100 Armor</span>
+            <span>Over-explain</span>
+            <span>Home base</span>
+            <span>Go quiet</span>
           </div>
         </div>
       }
@@ -448,7 +448,7 @@ export function W2Model() {
 }
 
 // ============================================================================
-// W3: THE COMPETING COMMITMENTS PULLEY (Know Your Own Hooks)
+// W3: THE IMMUNITY MAP PULLEY (Know Your Own Hooks)
 // ============================================================================
 export function W3Model() {
   const [effort, setEffort] = useState(65);
@@ -463,26 +463,26 @@ export function W3Model() {
     {
       id: "premise",
       step: "Premise",
-      label: "Sincere Stated Goal",
-      caption: "You commit genuinely to hold boundaries cleanly without over-explaining.",
+      label: "Visible Commitment",
+      caption: "You are sincerely committed to holding a fair boundary with one reason and no apology.",
     },
     {
       id: "pressure",
       step: "Trap",
-      label: "Hidden Counterweight",
-      caption: "Pushing harder with willpower pulls an equal hidden commitment in reverse—causing burnout.",
+      label: "The Hidden Brake",
+      caption: "Pressing harder on the gas only burns fuel while a competing commitment, such as never being seen as unreasonable, keeps the brake down.",
     },
     {
       id: "reversal",
       step: "Reversal",
-      label: "Unpin Big Assumption",
-      caption: "Testing your Column 4 fear in safe increments detaches the hidden brake.",
+      label: "Test the Big Assumption",
+      caption: "A safe test, small and soon with a written prediction, checks the big assumption that makes the competing commitment feel necessary.",
     },
     {
       id: "ripple",
       step: "Ripple",
-      label: "Effortless Leverage",
-      caption: "With drag unpinned, moderate effort produces real movement without inner war.",
+      label: "Gas Without the Brake",
+      caption: "Once the assumption has been tested rather than obeyed, ordinary effort moves the behavior without an inner fight.",
     },
   ];
 
@@ -508,14 +508,14 @@ export function W3Model() {
   return (
     <PictorialStage
       code="Module 3"
-      title="The Competing Commitments Pulley"
+      title="The Immunity Map Pulley"
       statusTone={locked ? "break" : assumptionPinned ? "tension" : "equilibrium"}
       statusLabel={
         locked
-          ? "BREAK STATE: WILLPOWER LOCKUP"
+          ? "STALLED: BRAKE DOWN"
           : assumptionPinned
-          ? "COUNTER-PULL ACTIVE"
-          : "ASSUMPTION UNPINNED"
+          ? "COMPETING COMMITMENT PULLING"
+          : "BIG ASSUMPTION TESTED"
       }
       phases={phases}
       activePhase={phase}
@@ -541,11 +541,11 @@ export function W3Model() {
               <line x1="78" y1="115" x2="78" y2="155" stroke="#D97706" strokeWidth="2.5" />
               <rect x="44" y="155" width="68" height="32" rx="6" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" />
               <text x="78" y="169" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="700" fill="#B45309">HIDDEN BRAKE</text>
-              <text x="78" y="180" textAnchor="middle" fontSize="7.5" fontFamily="monospace" fill="#92400E">COL 3 + COL 4</text>
+              <text x="78" y="180" textAnchor="middle" fontSize="7.5" fontFamily="monospace" fill="#92400E">BIG ASSUMPTION</text>
             </g>
           ) : (
             <text x="72" y="166" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fontWeight="700" fill="#0D9488">
-              PIN RELEASED
+              BRAKE RELEASED
             </text>
           )}
 
@@ -553,7 +553,7 @@ export function W3Model() {
           <circle cx="355" cy="115" r="12" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2" />
           <line x1={carriageX + 54} y1="103" x2="355" y2="103" stroke="#2563EB" strokeWidth="2.5" />
           <text x="348" y="75" textAnchor="middle" fontSize="9" fontFamily="monospace" fontWeight="700" fill="#2563EB">
-            COL 1 GOAL →
+            COMMITMENT →
           </text>
 
           {/* Moving Carriage */}
@@ -578,7 +578,7 @@ export function W3Model() {
       readout={
         <div className="space-y-3 font-mono text-xs">
           <div className="flex justify-between">
-            <span className="text-slate-500">NET FORWARD GAIN</span>
+            <span className="text-slate-500">NET MOVEMENT</span>
             <span className={`font-bold tabular-nums ${locked ? "text-rose-600" : "text-teal-700 dark:text-teal-300"}`}>
               {netMove}%
             </span>
@@ -586,7 +586,7 @@ export function W3Model() {
           <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
             <div>
               <div className="flex justify-between text-[10px] text-slate-500 mb-1">
-                <span>FORWARD PULL (COL 1)</span>
+                <span>GAS: VISIBLE COMMITMENT</span>
                 <span className="tabular-nums">{effort}%</span>
               </div>
               <div className="h-2 rounded-full bg-slate-200 overflow-hidden dark:bg-slate-800">
@@ -595,7 +595,7 @@ export function W3Model() {
             </div>
             <div>
               <div className="flex justify-between text-[10px] text-amber-700 mb-1">
-                <span>HIDDEN DRAG (COL 3)</span>
+                <span>BRAKE: COMPETING COMMITMENT</span>
                 <span className="tabular-nums">-{drag}%</span>
               </div>
               <div className="h-2 rounded-full bg-slate-200 overflow-hidden dark:bg-slate-800">
@@ -609,7 +609,7 @@ export function W3Model() {
         <div className="space-y-3">
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-slate-500">WILLPOWER EFFORT</span>
+              <span className="text-slate-500">EFFORT ON THE GAS</span>
               <span className="font-semibold tabular-nums">{effort}%</span>
             </div>
             <input
@@ -631,8 +631,8 @@ export function W3Model() {
             }`}
           >
             {assumptionPinned
-              ? "Big Assumption: LOCKED (Click to Test)"
-              : "Big Assumption: UNPINNED (Safe Test)"}
+              ? "Big Assumption: UNTESTED (Click to Test)"
+              : "Big Assumption: TESTED (Safe Test Run)"}
           </button>
         </div>
       }
@@ -641,10 +641,10 @@ export function W3Model() {
 }
 
 // ============================================================================
-// W4: THE 3-PRISM OPTICAL TRIAGE (Style, Blind Spot, or Tactic)
+// W4: THE TRIAGE PRISM (Style, Blind Spot or Tactic)
 // ============================================================================
 export function W4Model() {
-  const [bias, setBias] = useState(0); // -100 Naive -> 0 Calibrated -> +100 Paranoid
+  const [bias, setBias] = useState(0); // -100 always generous -> 0 three signals -> +100 assume a tactic
   const [phase, setPhase] = useState("reversal");
 
   const breakNaive = bias <= -60;
@@ -655,26 +655,26 @@ export function W4Model() {
     {
       id: "premise",
       step: "Premise",
-      label: "Mixed Friction Beam",
-      caption: "Raw interpersonal sting arrives unlabeled—it looks like one hostile threat.",
+      label: "One Sting, Unsorted",
+      caption: "A remark that lands badly arrives without a label, so a style difference, a blind spot and a tactic all feel like the same threat.",
     },
     {
       id: "pressure",
       step: "Trap",
-      label: "Confirmation Distortion",
-      caption: "Either extreme breaks triage: naivety feeds exploitation; paranoia starts needless wars.",
+      label: "A Tilted Reading",
+      caption: "Treat a tactic as style and you keep giving it room; treat a style as a tactic and you become the aggressor.",
     },
     {
       id: "reversal",
       step: "Reversal",
-      label: "3-Band Light Split",
-      caption: "Rule of Repetition + Impact Check splits Style, Blind Spot, and Covert Tactic cleanly.",
+      label: "The Three Signals",
+      caption: "Asking whether it repeats, whether a light check is met or deflected, and who benefits sorts the moment into style, blind spot or tactic.",
     },
     {
       id: "ripple",
       step: "Ripple",
-      label: "Matched Response",
-      caption: "Curiosity meets Style, direct boundary meets Blind Spot, Master Codex meets repeated Tactic.",
+      label: "Matched Answer",
+      caption: "A style difference gets translation, a blind spot gets named without accusation, and a repeated tactic gets its codex answer.",
     },
   ];
 
@@ -691,14 +691,14 @@ export function W4Model() {
   return (
     <PictorialStage
       code="Module 4"
-      title="The 3-Prism Optical Triage"
+      title="The Triage Prism"
       statusTone={breakState ? "break" : Math.abs(bias) >= 35 ? "tension" : "equilibrium"}
       statusLabel={
         breakNaive
-          ? "BREAK STATE: EXPLOITATION BLIND"
+          ? "MISREAD: TACTIC GETS ROOM"
           : breakParanoid
-          ? "BREAK STATE: FALSE-POSITIVE WAR"
-          : "CLEAN 3-BAND SEPARATION"
+          ? "MISREAD: YOU BECOME THE AGGRESSOR"
+          : "STYLE, BLIND SPOT, TACTIC SORTED"
       }
       phases={phases}
       activePhase={phase}
@@ -709,7 +709,7 @@ export function W4Model() {
           {/* Incoming raw beam */}
           <line x1="20" y1="102" x2="155" y2="102" stroke="#0F172A" strokeWidth="4" />
           <text x="82" y="90" textAnchor="middle" fontSize="9" fontFamily="monospace" fontWeight="700" fill="#0F172A">
-            RAW FRICTION
+            WHAT LANDED
           </text>
 
           {/* Optical Prism */}
@@ -771,7 +771,7 @@ export function W4Model() {
       readout={
         <div className="space-y-3">
           <div className="flex justify-between font-mono text-[11px]">
-            <span className="text-slate-500">ATTRIBUTION ACCURACY</span>
+            <span className="text-slate-500">ACCURACY OF THE READ</span>
             <span className={`font-bold tabular-nums ${breakState ? "text-rose-600" : "text-teal-700 dark:text-teal-300"}`}>
               {Math.max(12, 100 - Math.abs(bias))}%
             </span>
@@ -790,10 +790,10 @@ export function W4Model() {
               strokeWidth="1.5"
             />
             <text x="39" y="29" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fill="#B45309">NAIVE</text>
-            <text x="90" y="29" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fill="#0F766E">3-LENS</text>
-            <text x="141" y="29" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fill="#BE123C">HOSTILE</text>
+            <text x="90" y="29" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fill="#0F766E">SIGNALS</text>
+            <text x="141" y="29" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fill="#BE123C">THREAT</text>
             <text x="90" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">
-              ATTRIBUTION SKEW ({bias}%)
+              READING TILT ({bias}%)
             </text>
           </svg>
         </div>
@@ -801,7 +801,7 @@ export function W4Model() {
       controls={
         <div className="space-y-2">
           <div className="flex justify-between font-mono text-xs">
-            <span className="text-slate-500">INTERPRETIVE BIAS</span>
+            <span className="text-slate-500">HOW YOU READ IT</span>
             <span className="font-semibold tabular-nums">{bias > 0 ? `+${bias}` : bias}</span>
           </div>
           <input
@@ -813,9 +813,9 @@ export function W4Model() {
             className="w-full accent-blue-600"
           />
           <div className="flex justify-between font-mono text-[10px] text-slate-400">
-            <span>Assume Good Faith</span>
-            <span>Calibrated</span>
-            <span>Assume Attack</span>
+            <span>Always Generous</span>
+            <span>Three Signals</span>
+            <span>Assume a Tactic</span>
           </div>
         </div>
       }
@@ -824,14 +824,13 @@ export function W4Model() {
 }
 
 // ============================================================================
-// W5: THE SURFACE-AREA CANTILEVER (The Clean No)
+// W5: THE CLEAN NO CANTILEVER (The Clean No)
 // ============================================================================
 export function W5Model() {
-  const [reasons, setReasons] = useState(1); // 0..5 extra excuses/apologies
+  const [reasons, setReasons] = useState(1); // 0..5 reasons and apologies
   const [phase, setPhase] = useState("reversal");
 
   const breakState = reasons >= 4;
-  const torque = reasons * reasons * 14;
   const beamAngle = Math.min(24, reasons * 5.2);
   const authority = Math.max(14, 98 - reasons * 17);
 
@@ -839,26 +838,26 @@ export function W5Model() {
     {
       id: "premise",
       step: "Premise",
-      label: "Zero-Arm Clean No",
-      caption: "A preference or boundary stated without excuses leaves zero lever arm for pushback.",
+      label: "No Reasons Owed",
+      caption: "A no or a preference stated without reasons gives the other person nothing to argue with.",
     },
     {
       id: "pressure",
       step: "Trap",
-      label: "Stacked Excuses Snap",
-      caption: "Every added apology or reason bolts weight onto the beam tip until your no collapses.",
+      label: "Stacked Reasons",
+      caption: "Each added reason or apology hangs one more thing to contest on the beam until the no gives way.",
     },
     {
       id: "reversal",
       step: "Reversal",
-      label: "Max One Constraint",
-      caption: "Strip apologies and give at most one factual sentence—surface area shrinks instantly.",
+      label: "One Reason at Most",
+      caption: "Drop the apology and give at most one reason that is true, short, non-negotiable and about you.",
     },
     {
       id: "ripple",
       step: "Ripple",
-      label: "Clear Peer Gravity",
-      caption: "Short, warm boundaries read as executive certainty rather than coldness.",
+      label: "Calm Mass",
+      caption: "A short no delivered with calm mass sounds like reporting a position rather than defending one.",
     },
   ];
 
@@ -873,14 +872,14 @@ export function W5Model() {
   return (
     <PictorialStage
       code="Module 5"
-      title="The Surface-Area Cantilever"
+      title="The Clean No Cantilever"
       statusTone={breakState ? "break" : reasons >= 2 ? "tension" : "equilibrium"}
       statusLabel={
         breakState
-          ? "BREAK STATE: NEGOTIATED AWAY"
+          ? "NO NEGOTIATED AWAY"
           : reasons >= 2
-          ? "BENDING UNDER EXCUSES"
-          : "ZERO-TORQUE BOUNDARY"
+          ? "BENDING UNDER EXTRA REASONS"
+          : "CLEAN NO: ONE REASON AT MOST"
       }
       phases={phases}
       activePhase={phase}
@@ -910,7 +909,7 @@ export function W5Model() {
               <path d="M 92 -10 L 100 12 L 106 -10" fill="none" stroke="#E11D48" strokeWidth="2.5" />
             )}
             <text x="145" y="-14" textAnchor="middle" fontSize="9" fontFamily="monospace" fontWeight="700" fill={breakState ? "#BE123C" : "#0D9488"}>
-              {reasons === 0 ? "ZERO EXCUSES · LEVEL" : `${reasons} EXTRA REASON${reasons > 1 ? "S" : ""} HANGING`}
+              {reasons === 0 ? "NO REASONS · LEVEL" : `${reasons} REASON${reasons > 1 ? "S" : ""} TO ARGUE WITH`}
             </text>
 
             {/* Hanging weights */}
@@ -921,7 +920,7 @@ export function W5Model() {
                   <line x1={wx} y1="7" x2={wx} y2="38" stroke="#D97706" strokeWidth="2" />
                   <rect x={wx - 18} y="38" width="36" height="24" rx="5" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" />
                   <text x={wx} y="53" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="700" fill="#B45309">
-                    {i === 0 ? "SORRY" : `WHY #${i}`}
+                    {i === 0 ? "REASON" : i === 1 ? "SORRY" : "WHY?"}
                   </text>
                 </g>
               );
@@ -932,7 +931,7 @@ export function W5Model() {
       readout={
         <div className="space-y-3 font-mono text-xs">
           <div className="flex justify-between">
-            <span className="text-slate-500">PERCEIVED AUTHORITY</span>
+            <span className="text-slate-500">AUTHORITY HEARD</span>
             <span className={`font-bold tabular-nums ${breakState ? "text-rose-600" : "text-teal-700 dark:text-teal-300"}`}>
               {authority}%
             </span>
@@ -950,7 +949,7 @@ export function W5Model() {
               strokeWidth="1.5"
             />
             <text x="92" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">
-              SURFACE AREA ({reasons} CLAUSES · {torque} N·m)
+              POINTS TO ARGUE: {reasons}
             </text>
           </svg>
         </div>
@@ -958,7 +957,7 @@ export function W5Model() {
       controls={
         <div className="space-y-2">
           <div className="flex justify-between font-mono text-xs">
-            <span className="text-slate-500">EXTRA REASONS / APOLOGIES</span>
+            <span className="text-slate-500">REASONS AND APOLOGIES</span>
             <span className="font-semibold tabular-nums">{reasons}</span>
           </div>
           <input
@@ -971,9 +970,9 @@ export function W5Model() {
             className="w-full accent-blue-600"
           />
           <div className="flex justify-between font-mono text-[10px] text-slate-400">
-            <span>0 (Clean)</span>
-            <span>1 Max</span>
-            <span>5 (Collapses)</span>
+            <span>0 (Floor)</span>
+            <span>1 At Most</span>
+            <span>5 (Gives Way)</span>
           </div>
         </div>
       }
@@ -982,10 +981,10 @@ export function W5Model() {
 }
 
 // ============================================================================
-// W6: THE THREE-WAVE BREAKWATER (Holding the Line)
+// W6: THE THREE-PUSH BREAKWATER (Holding the Line)
 // ============================================================================
 export function W6Model() {
-  const [stance, setStance] = useState("calm"); // retreat | calm | escalate
+  const [stance, setStance] = useState("calm"); // retreat (give in) | calm (hold the line) | escalate
   const [phase, setPhase] = useState("reversal");
 
   const breakState = stance !== "calm";
@@ -994,26 +993,26 @@ export function W6Model() {
     {
       id: "premise",
       step: "Premise",
-      label: "Three Expected Pushes",
-      caption: "First push tests habit, second escalates guilt, third tries artificial urgency.",
+      label: "Three Pushes Coming",
+      caption: "A boundary is rarely lost when first stated; it is lost on the second and third push, when guilt, a diversion or a new reason comes attached.",
     },
     {
       id: "pressure",
       step: "Trap",
-      label: "Retreat or Escalate",
-      caption: "Folding floods your boundaries; fighting amplifies wave height into relational rupture.",
+      label: "Give In or Escalate",
+      caption: "Giving in on the third push rewards the pushing, and hostility hands the other person a grievance to fight about in place of the behavior.",
     },
     {
       id: "reversal",
       step: "Reversal",
-      label: "Warm Broken Record",
-      caption: "Absorb Push 1–3 with a 2-beat exhale, same core line, and one clean consequence.",
+      label: "The Broken Record",
+      caption: "Meet each push with a held silence, the same short line in the same words, and a consequence you will carry out if the line keeps being crossed.",
     },
     {
       id: "ripple",
       step: "Ripple",
-      label: "Respect Established",
-      caption: "Holding steady across all three waves resets how the counterpart anchors future asks.",
+      label: "Status Test Passed",
+      caption: "Holding steady through the second push passes the status test, though someone used to winning on the third push may push harder for a while before it stops.",
     },
   ];
 
@@ -1035,14 +1034,14 @@ export function W6Model() {
   return (
     <PictorialStage
       code="Module 6"
-      title="The Three-Wave Breakwater"
+      title="The Three-Push Breakwater"
       statusTone={stance === "calm" ? "equilibrium" : "break"}
       statusLabel={
         stance === "calm"
-          ? "ALL 3 WAVES DAMPED"
+          ? "ALL THREE PUSHES ABSORBED"
           : stance === "retreat"
-          ? "BREAK STATE: CAVE & RESENTMENT"
-          : "BREAK STATE: ESCALATION SPIKE"
+          ? "GAVE IN: PUSHING REWARDED"
+          : "ESCALATED: HOSTILITY RETURNED"
       }
       phases={phases}
       activePhase={phase}
@@ -1050,11 +1049,11 @@ export function W6Model() {
       onReset={() => setStance("calm")}
       scene={
         <svg viewBox="0 0 420 205" className="w-full max-w-lg">
-          {/* 3 Incoming Waves */}
+          {/* 3 Incoming Pushes */}
           {[
-            { x: 42, h: 36, lbl: "PUSH 1\nASK" },
+            { x: 42, h: 36, lbl: "PUSH 1\nEVASION" },
             { x: 110, h: 52, lbl: "PUSH 2\nGUILT" },
-            { x: 178, h: 68, lbl: "PUSH 3\nURGENCY" },
+            { x: 178, h: 68, lbl: "PUSH 3\nDIVERSION" },
           ].map((w) => (
             <g key={w.x}>
               <path
@@ -1079,7 +1078,7 @@ export function W6Model() {
             fill={stance === "calm" ? "#0D9488" : "#E11D48"}
           />
           <text x="246" y="48" textAnchor="middle" fontSize="9" fontFamily="monospace" fontWeight="700" fill={stance === "calm" ? "#0F766E" : "#BE123C"}>
-            {stance === "calm" ? "SEAWALL" : stance === "retreat" ? "FLOODED" : "RUPTURE"}
+            {stance === "calm" ? "SAME LINE" : stance === "retreat" ? "GAVE IN" : "ESCALATED"}
           </text>
 
           {/* Downstream Room State */}
@@ -1102,7 +1101,7 @@ export function W6Model() {
       readout={
         <div className="space-y-3 font-mono text-xs">
           <div className="flex justify-between">
-            <span className="text-slate-500">INTEGRITY ACROSS PUSHES</span>
+            <span className="text-slate-500">LINE HELD ACROSS PUSHES</span>
             <span className={`font-bold tabular-nums ${breakState ? "text-rose-600" : "text-teal-700 dark:text-teal-300"}`}>
               {scores[2]}%
             </span>
@@ -1126,20 +1125,20 @@ export function W6Model() {
                 strokeWidth="1.5"
               />
             ))}
-            <text x="36" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">P1</text>
-            <text x="90" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">P2</text>
-            <text x="144" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">P3</text>
+            <text x="36" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">PUSH 1</text>
+            <text x="90" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">PUSH 2</text>
+            <text x="144" y="103" textAnchor="middle" fontSize="7" fontFamily="monospace" fill="#64748B">PUSH 3</text>
           </svg>
         </div>
       }
       controls={
         <div className="space-y-2">
           <div className="font-mono text-[10px] uppercase text-slate-500">
-            OPERATOR RESPONSE STANCE
+            YOUR RESPONSE
           </div>
           <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
             {[
-              ["retreat", "Cave"],
+              ["retreat", "Give In"],
               ["calm", "Hold Line"],
               ["escalate", "Escalate"],
             ].map(([k, lbl]) => (

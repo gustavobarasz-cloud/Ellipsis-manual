@@ -301,6 +301,9 @@ export function ExtendedPartView({
   moduleLabel = "",
   essay = null,
   practiceOverride = null,
+  practiceExtra = null,
+  practiceExtraSummary = "",
+  diagram = null,
 }) {
   const {
     authenticated,
@@ -330,6 +333,7 @@ export function ExtendedPartView({
     summaryParts.push(`TP1 Drill${enh.trainingPlannerDrills.length > 1 ? "s" : ""}`);
   }
   if (practiceOverride?.length) summaryParts.push(practiceOverride.length > 1 ? "Drills" : "Drill");
+  if (practiceExtraSummary) summaryParts.push(practiceExtraSummary);
   summaryParts.push("Field Notes");
   const practiceSummary = summaryParts.join(" · ");
 
@@ -369,7 +373,7 @@ export function ExtendedPartView({
 
         {mode === "read" && essay ? (
           <div className="space-y-6">
-            <EssayBody sections={essay.sections} glossaryTerms={glossaryTerms} />
+            <EssayBody sections={essay.sections} glossaryTerms={glossaryTerms} diagram={diagram} />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
               <span className="font-mono text-[11px] text-slate-500">
                 Practice for this part: {practiceSummary}
@@ -517,17 +521,45 @@ export function ExtendedPartView({
           <div className="space-y-6">
             {extraPractice}
             {part.id === "P4" && !practiceOverride && <DojoLabEnhancementPanel weekId={weekId} />}
-            {practiceOverride?.map((d, di) => (
+            {practiceOverride?.map((d, di) => {
+              const drillKey = `${beltId}:${weekId}:${part.id}:drill${di}`;
+              const drillDone = Boolean(personalState?.completedDrills?.[drillKey]);
+              return (
               <div
                 key={di}
                 className="rounded-xl border border-teal-200 bg-teal-50/60 p-4 space-y-1.5 dark:border-teal-900 dark:bg-teal-950/30"
               >
-                <div className="text-sm font-bold text-slate-900 dark:text-slate-100">{d.title}</div>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="text-sm font-bold text-slate-900 dark:text-slate-100">{d.title}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!authenticated) {
+                        setPasscodeModalOpen(true);
+                        return;
+                      }
+                      updatePersonalState((prev) => ({
+                        ...prev,
+                        completedDrills: { ...prev.completedDrills, [drillKey]: !drillDone },
+                      }));
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
+                      drillDone
+                        ? "border-teal-400 bg-teal-600 text-white"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    }`}
+                  >
+                    {authenticated ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Lock className="h-3 w-3" />}
+                    {drillDone ? "Done" : authenticated ? "Mark done" : "Unlock to track"}
+                  </button>
+                </div>
                 <p className="text-[14px] leading-6 text-slate-700 dark:text-slate-300">
                   <RichInline text={d.task} glossaryTerms={glossaryTerms} />
                 </p>
               </div>
-            ))}
+              );
+            })}
+            {practiceExtra}
 
             {/* Personal Part Note */}
             <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
@@ -565,10 +597,39 @@ export function ExtendedPartView({
   );
 }
 
-function CalibrationLabCard({ lab }) {
+export function CalibrationLabCard({ lab }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("worked");
   if (!lab) return null;
+  // Rebuilt labs carry a plain title and use plain field labels.
+  const plain = Boolean(lab.title);
+  const L = plain
+    ? {
+        kicker: "Practice Lab",
+        worked: "The real signal",
+        nonEx: "The look-alike",
+        baseline: "Their usual",
+        deviation: "What changed",
+        driver: "Possible reasons",
+        probe: "What you do",
+        feedback: "What happened next",
+        benign: "What it really was",
+        cue: "What gives it away",
+        cost: "Cost of misreading it",
+      }
+    : {
+        kicker: `Calibration Lab · ${lab.hookId}`,
+        worked: "True Signal (Worked Example)",
+        nonEx: "False Positive Trap (Non-Example)",
+        baseline: "Baseline",
+        deviation: "Deviation / Cluster",
+        driver: "Internal Driver Hypothesis",
+        probe: "Tactical Probe / Actuator",
+        feedback: "Feedback & Next Move",
+        benign: "Benign Root Cause",
+        cue: "Disconfirming Cue",
+        cost: "False Positive Cost",
+      };
 
   return (
     <div className="rounded-xl border border-blue-200 bg-blue-50/30 overflow-hidden dark:border-blue-900/60 dark:bg-blue-950/20">
@@ -579,8 +640,13 @@ function CalibrationLabCard({ lab }) {
       >
         <div>
           <div className="text-[10px] font-mono font-semibold uppercase tracking-widest text-blue-700 dark:text-blue-400">
-            Calibration Lab · {lab.hookId}
+            {L.kicker}
           </div>
+          {plain && (
+            <div className="text-sm font-semibold text-slate-900 mt-0.5 dark:text-slate-100">
+              {lab.title}
+            </div>
+          )}
           <div className="text-xs font-medium text-slate-900 mt-0.5 dark:text-slate-100">
             {lab.operationalFocus}
           </div>
@@ -602,7 +668,7 @@ function CalibrationLabCard({ lab }) {
                   : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
               }`}
             >
-              True Signal (Worked Example)
+              {L.worked}
             </button>
             <button
               type="button"
@@ -613,7 +679,7 @@ function CalibrationLabCard({ lab }) {
                   : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
               }`}
             >
-              False Positive Trap (Non-Example)
+              {L.nonEx}
             </button>
           </div>
 
@@ -621,7 +687,7 @@ function CalibrationLabCard({ lab }) {
             <div className="space-y-3">
               <div className="border-l-2 border-slate-300 pl-3 py-0.5 dark:border-slate-700">
                 <div className="font-mono text-[10px] text-slate-500 uppercase">
-                  Setting: {lab.workedExample.setting}
+                  {plain ? "" : "Setting: "}{lab.workedExample.setting}
                 </div>
                 <p className="mt-1 text-sm text-slate-800 leading-relaxed dark:text-slate-200">
                   {lab.workedExample.sceneMarkdown}
@@ -629,12 +695,10 @@ function CalibrationLabCard({ lab }) {
               </div>
               <div className="grid gap-3 sm:grid-cols-2 border-y border-slate-200 py-3 dark:border-slate-800">
                 {Object.entries({
-                  Baseline: lab.workedExample.ctaLoop.baseline,
-                  "Deviation / Cluster": lab.workedExample.ctaLoop.deviationOrCluster,
-                  "Internal Driver Hypothesis":
-                    lab.workedExample.ctaLoop.internalDriverHypothesis,
-                  "Tactical Probe / Actuator":
-                    lab.workedExample.ctaLoop.tacticalProbeOrActuator,
+                  [L.baseline]: lab.workedExample.ctaLoop.baseline,
+                  [L.deviation]: lab.workedExample.ctaLoop.deviationOrCluster,
+                  [L.driver]: lab.workedExample.ctaLoop.internalDriverHypothesis,
+                  [L.probe]: lab.workedExample.ctaLoop.tacticalProbeOrActuator,
                 }).map(([k, v]) => (
                   <div key={k}>
                     <div className="font-mono text-[10px] font-bold text-teal-700 uppercase dark:text-teal-400">
@@ -646,7 +710,7 @@ function CalibrationLabCard({ lab }) {
                   </div>
                 ))}
               </div>
-              <EditorialCallout tone="teal" label="Feedback & Next Move">
+              <EditorialCallout tone="teal" label={L.feedback}>
                 <span className="text-xs text-slate-800 dark:text-slate-200">
                   {lab.workedExample.ctaLoop.observableFeedbackAndNextMove}
                 </span>
@@ -656,7 +720,7 @@ function CalibrationLabCard({ lab }) {
             <div className="space-y-3">
               <div className="border-l-2 border-slate-300 pl-3 py-0.5 dark:border-slate-700">
                 <div className="font-mono text-[10px] text-slate-500 uppercase">
-                  Setting: {lab.deceptiveNonExample.setting}
+                  {plain ? "" : "Setting: "}{lab.deceptiveNonExample.setting}
                 </div>
                 <p className="mt-1 text-sm text-slate-800 leading-relaxed dark:text-slate-200">
                   {lab.deceptiveNonExample.mirrorSceneMarkdown}
@@ -665,7 +729,7 @@ function CalibrationLabCard({ lab }) {
               <div className="grid gap-3 sm:grid-cols-3 border-t border-slate-200 pt-3 dark:border-slate-800">
                 <div>
                   <div className="font-mono text-[10px] font-bold text-amber-800 uppercase dark:text-amber-300">
-                    Benign Root Cause
+                    {L.benign}
                   </div>
                   <div className="mt-0.5 text-slate-700 dark:text-slate-300">
                     {lab.deceptiveNonExample.benignRootCause}
@@ -673,7 +737,7 @@ function CalibrationLabCard({ lab }) {
                 </div>
                 <div>
                   <div className="font-mono text-[10px] font-bold text-blue-800 uppercase dark:text-blue-300">
-                    Disconfirming Cue
+                    {L.cue}
                   </div>
                   <div className="mt-0.5 text-slate-700 dark:text-slate-300">
                     {lab.deceptiveNonExample.disconfirmingCue}
@@ -681,7 +745,7 @@ function CalibrationLabCard({ lab }) {
                 </div>
                 <div>
                   <div className="font-mono text-[10px] font-bold text-rose-700 uppercase dark:text-rose-300">
-                    False Positive Cost
+                    {L.cost}
                   </div>
                   <div className="mt-0.5 text-slate-700 dark:text-slate-300">
                     {lab.deceptiveNonExample.falsePositiveCost}

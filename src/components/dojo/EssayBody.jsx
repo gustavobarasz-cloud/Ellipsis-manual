@@ -1,10 +1,12 @@
 "use client";
 import React from "react";
 import { RichInline } from "../shared/RichMarkdown";
+import { PartDiagram } from "./PartDiagram";
 
 // Renders a reader essay: sections with an optional heading and paragraphs
 // (inline **bold** and *italic* supported).
-export function EssayBody({ sections = [], glossaryTerms }) {
+export function EssayBody({ sections = [], glossaryTerms, diagram = null }) {
+  const at = diagram ? Math.min(Math.max(0, diagram.after ?? 0), Math.max(0, sections.length - 1)) : -1;
   return (
     <div className="space-y-7">
       {sections.map((sec, si) => (
@@ -22,6 +24,11 @@ export function EssayBody({ sections = [], glossaryTerms }) {
               <RichInline text={para} glossaryTerms={glossaryTerms} />
             </p>
           ))}
+          {si === at && (
+            <div className="pt-3">
+              <PartDiagram spec={diagram} />
+            </div>
+          )}
         </section>
       ))}
     </div>

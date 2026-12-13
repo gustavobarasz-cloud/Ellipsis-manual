@@ -7,51 +7,51 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 const LENS_DATA = [
   {
     id: 1,
-    name: "Lens 1: Broken",
-    tag: "Moralistic Distortion",
+    name: "Lens one: broken",
+    tag: "A verdict",
     color:
       "text-rose-800 border-rose-200 bg-rose-50 dark:text-rose-200 dark:border-rose-800 dark:bg-rose-950/60",
-    output:
-      '"He is arrogant, defensive, and clearly hiding something about Q3 margins."',
+    output: '"Stonewalling. Defensive. Typical of that team."',
     audit:
-      "Terminates inquiry immediately and triggers confirmation hunting + Observer Distortion.",
+      "A moral verdict on the person. It ends the inquiry, and every later act gets filed as proof.",
   },
   {
     id: 2,
-    name: "Lens 2: Different",
-    tag: "Non-Hostile Distance",
+    name: "Lens two: different",
+    tag: "Your own standard",
     color:
       "text-amber-800 border-amber-200 bg-amber-50 dark:text-amber-200 dark:border-amber-800 dark:bg-amber-950/60",
-    output:
-      '"He handles budget scrutiny more abruptly than I would in this meeting."',
+    output: '"They handle blame more defensively than I would."',
     audit:
-      "Lowers emotional heat, but still treats the operator's personal style as the norm.",
+      "Cools the heat, but keeps you as the hidden standard the other person is measured against.",
   },
   {
     id: 3,
-    name: "Lens 3: Facts",
-    tag: "Camera-Grade Telemetry",
+    name: "Lens three: facts",
+    tag: "Camera terms",
     color:
       "text-blue-800 border-blue-200 bg-blue-50 dark:text-blue-200 dark:border-blue-800 dark:bg-blue-950/60",
     output:
-      '"Interrupted twice during margin-loss slides; shifted chair back 4 in.; stared at locked phone screen for 5 seconds."',
+      'Asked when the data would arrive, they said "That\'s not really on our side," pushed their chair back and did not speak for the rest of the item.',
     audit:
-      "Clean Sensor input. Zero adjectives a camera or microphone cannot verify.",
+      "Only what a camera and a microphone could verify. This is the lens your log is written in.",
   },
   {
     id: 4,
-    name: "Lens 4: Reasons",
-    tag: "Hypothesis Plurality",
+    name: "Lens four: reasons",
+    tag: "More than one reason",
     color:
       "text-teal-800 border-teal-200 bg-teal-50 dark:text-teal-200 dark:border-teal-800 dark:bg-teal-950/60",
     output:
-      "Competing Hypotheses: (A) Feels exposed on overruns & uses urgency to deflect; OR (B) Already briefed CFO yesterday; OR (C) Exogenous Noise (urgent floor alert).",
+      "They were told not to commit to dates. Or they are avoiding blame for a slip. Or a dependency on another team really did move.",
     audit:
-      "Holds 2–3 competing motives in suspension until a low-threat probe disconfirms them.",
+      "Hold two or three explanations at once until something you observe, or a calm question, rules one out.",
   },
 ];
 
-export function M01Simulator() {
+export function M01Simulator({ view = "both" }) {
+  const showZero = view !== "lenses";
+  const showLenses = view !== "zero";
   const [arousal, setArousal] = useState(18);
   const [activeLens, setActiveLens] = useState(3);
   const [playing, setPlaying] = useState(true);
@@ -114,13 +114,18 @@ export function M01Simulator() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">
-            M01 Interactive Lab · Sensor Calibration
+            Interactive Lab
           </span>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            The Zeroed Seismograph &amp; Four-Lens Dial
+            {view === "zero"
+              ? "Zero Yourself Before You Read"
+              : view === "lenses"
+              ? "The Four Lenses Dial"
+              : "Zero Yourself, Then Use the Lenses"}
           </h4>
         </div>
         <div className="flex items-center gap-2">
+          {showZero && (<>
           <button
             type="button"
             onClick={() => setPlaying((v) => !v)}
@@ -137,16 +142,18 @@ export function M01Simulator() {
                 : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
             }`}
           >
-            Signal-to-Noise: {snr}%
+            Reading clarity: {snr}%
           </div>
+          </>)}
         </div>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className={`grid gap-5 ${showZero && showLenses ? "md:grid-cols-2" : ""}`}>
         {/* Seismograph */}
+        {showZero && (
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-mono text-slate-500">OPERATOR AROUSAL / NOISE</span>
+            <span className="font-mono text-slate-500">YOUR OWN AROUSAL</span>
             <span className="font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-300">
               {arousal}%
             </span>
@@ -174,7 +181,7 @@ export function M01Simulator() {
               fontFamily="monospace"
               fontWeight="700"
             >
-              TRUE STIMULUS
+              THEIR REACTION
             </text>
             <path
               d={wavePath}
@@ -185,17 +192,19 @@ export function M01Simulator() {
           </svg>
           <p className="text-xs text-slate-600 dark:text-slate-400">
             {arousal <= 25
-              ? "Bedrock Zeroed: Operator Baseline is still; the subject's true stimulus spike registers cleanly."
+              ? "Zeroed: your own instrument is quiet, so their reaction stands out clearly."
               : arousal <= 55
-              ? "Table Vibrating: Mild somatic leakage is beginning to obscure baseline deltas."
-              : "Break State — Observer Distortion Active: Your own tension scribbles over the needle."}
+              ? "Some noise: your tension is starting to blur their reaction. Run the self-audit and one slow exhale."
+              : "Observer distortion: your alarm is writing over what you see. Hold any reading loosely until the slow tail passes."}
           </p>
         </div>
+        )}
 
         {/* Four-Lens Dial */}
+        {showLenses && (
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-mono text-slate-500">THE FOUR LENSES DIAL</span>
+            <span className="font-mono text-slate-500">THE FOUR LENSES</span>
             <span className="font-mono text-indigo-700 font-semibold dark:text-indigo-300">
               {lens.tag}
             </span>
@@ -212,7 +221,7 @@ export function M01Simulator() {
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
                 }`}
               >
-                L{l.id}
+                {["One", "Two", "Three", "Four"][l.id - 1]}
               </button>
             ))}
           </div>
@@ -222,6 +231,7 @@ export function M01Simulator() {
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400">{lens.audit}</p>
         </div>
+        )}
       </div>
     </div>
   );
@@ -241,26 +251,26 @@ export function M02Simulator() {
   const quadrant = useMemo(() => {
     if (calmMass >= 50 && threatPressure < 50)
       return {
-        label: "Authority Architecture Sweet Spot",
+        label: "Calm Mass",
         tone: "text-teal-800 border-teal-200 bg-teal-50 dark:text-teal-300 dark:border-teal-800 dark:bg-teal-950/60",
-        note: "High certainty + low threat. Prestige deference rises and Subject Baseline stays clear.",
+        note: "Settled and unhurried, with little push. You report your position rather than defend it, and they keep room to agree.",
       };
     if (calmMass >= 50 && threatPressure >= 50)
       return {
-        label: "Break State: Dominance Overplay",
+        label: "Dominance Overplay",
         tone: "text-rose-700 border-rose-200 bg-rose-50 dark:text-rose-300 dark:border-rose-800 dark:bg-rose-950/60",
-        note: "Crossed Autonomy Margin. Triggers Observer Distortion, defensive armor, and information hoarding.",
+        note: "Past their autonomy margin: the stance turns your no into a confrontation, and you get pushback instead of agreement.",
       };
     if (calmMass < 50 && threatPressure >= 50)
       return {
-        label: "Anxious Friction",
+        label: "Thrust",
         tone: "text-amber-800 border-amber-200 bg-amber-50 dark:text-amber-300 dark:border-amber-800 dark:bg-amber-950/60",
-        note: "Rushed speech + pushy pressure. High friction with zero perceived gravity.",
+        note: "Fast and pressing. A lot of force, and resistance in proportion to the push.",
       };
     return {
-      label: "Subordinate Drift (Status-Tension Leak)",
+      label: "Hurried and Pleading",
       tone: "text-slate-700 border-slate-300 bg-slate-100 dark:text-slate-300 dark:border-slate-700 dark:bg-slate-800",
-      note: "Upward inflection / rushed silence collapses First-Contact Frame.",
+      note: "Rushed words, a rising pitch and no pause leak that you need their yes.",
     };
   }, [calmMass, threatPressure]);
 
@@ -281,10 +291,10 @@ export function M02Simulator() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            M02 Interactive Lab · Actuator Calibration
+            Interactive Lab
           </span>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            The Gravity vs. Thrust Quadrant
+            Calm Mass or Thrust
           </h4>
         </div>
         <span className={`rounded-full border px-3 py-1 text-xs font-mono font-semibold ${quadrant.tone}`}>
@@ -301,10 +311,10 @@ export function M02Simulator() {
             <rect x="130" y="90" width="110" height="70" fill="#0D9488" fillOpacity="0.12" />
             <line x1="130" y1="20" x2="130" y2="160" stroke="#CBD5E1" strokeDasharray="3 3" />
             <line x1="20" y1="90" x2="240" y2="90" stroke="#CBD5E1" strokeDasharray="3 3" />
-            <text x="75" y="34" textAnchor="middle" fill="#B45309" fontSize="8" fontFamily="monospace" fontWeight="700">ANXIOUS FRICTION</text>
-            <text x="185" y="34" textAnchor="middle" fill="#BE123C" fontSize="8" fontFamily="monospace" fontWeight="700">DOMINANCE OVERPLAY</text>
-            <text x="75" y="152" textAnchor="middle" fill="#475569" fontSize="8" fontFamily="monospace" fontWeight="700">SUBORDINATE DRIFT</text>
-            <text x="185" y="152" textAnchor="middle" fill="#0F766E" fontSize="8" fontFamily="monospace" fontWeight="700">AUTHORITY SWEET SPOT</text>
+            <text x="75" y="34" textAnchor="middle" fill="#B45309" fontSize="8" fontFamily="monospace" fontWeight="700">THRUST</text>
+            <text x="185" y="34" textAnchor="middle" fill="#BE123C" fontSize="8" fontFamily="monospace" fontWeight="700">OVERPLAY</text>
+            <text x="75" y="152" textAnchor="middle" fill="#475569" fontSize="8" fontFamily="monospace" fontWeight="700">HURRIED</text>
+            <text x="185" y="152" textAnchor="middle" fill="#0F766E" fontSize="8" fontFamily="monospace" fontWeight="700">CALM MASS</text>
             <circle cx={dotX} cy={dotY} r="8" fill="#0D9488" fillOpacity="0.22" />
             <circle cx={dotX} cy={dotY} r="4.5" fill="#0D9488" stroke="#ffffff" strokeWidth="1.5" />
           </svg>
@@ -313,32 +323,32 @@ export function M02Simulator() {
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs dark:border-slate-800 dark:bg-slate-950/60">
           <div>
             <div className="flex justify-between font-mono text-slate-600 dark:text-slate-400">
-              <span>Vocal Tempo (Lower = Unhurried)</span>
+              <span>Speaking pace (lower is unhurried)</span>
               <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-200">{tempo}%</span>
             </div>
             <input type="range" min={10} max={100} value={tempo} onChange={(e) => setTempo(Number(e.target.value))} className="w-full accent-teal-600" />
           </div>
           <div>
             <div className="flex justify-between font-mono text-slate-600 dark:text-slate-400">
-              <span>Non-Reactivity Pause</span>
+              <span>Pause before you answer</span>
               <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-200">{pauseSec.toFixed(1)}s</span>
             </div>
             <input type="range" min={0} max={3} step={0.5} value={pauseSec} onChange={(e) => setPauseSec(Number(e.target.value))} className="w-full accent-teal-600" />
           </div>
           <div>
             <div className="flex justify-between font-mono text-slate-600 dark:text-slate-400">
-              <span>Postural / Directive Threat</span>
+              <span>Directive push</span>
               <span className="font-semibold text-rose-700 tabular-nums dark:text-rose-300">{threat}%</span>
             </div>
             <input type="range" min={0} max={100} value={threat} onChange={(e) => setThreat(Number(e.target.value))} className="w-full accent-rose-600" />
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
             <div className="rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900">
-              <div className="text-[10px] font-mono text-slate-500">BASELINE CLARITY</div>
+              <div className="text-[10px] font-mono text-slate-500">ROOM TO AGREE</div>
               <div className="text-sm font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-300">{baselineClarity}%</div>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900">
-              <div className="text-[10px] font-mono text-slate-500">COMPLIANCE FRICTION</div>
+              <div className="text-[10px] font-mono text-slate-500">PUSHBACK</div>
               <div className="text-sm font-mono font-semibold text-amber-700 tabular-nums dark:text-amber-300">{complianceFriction}%</div>
             </div>
           </div>

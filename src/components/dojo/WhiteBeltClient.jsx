@@ -18,6 +18,8 @@ import { WHITE_OVERVIEW, WHITE_PART_ESSAYS } from "../../data/dojo/whiteBeltEssa
 import { ExtendedPartView, useMergedGlossaryTerms } from "./ExtendedPartView";
 import { EssayBody } from "./EssayBody";
 import { WHITE_REBUILD } from "../../data/dojo/whiteBeltRebuild";
+import { WHITE_PART_DIAGRAMS } from "../../data/dojo/whiteBeltRebuild/diagrams";
+import { WhiteP4Labs, getWhiteP4LabSummary } from "./WhiteP4Labs";
 import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,
@@ -365,7 +367,11 @@ export default function WhiteBeltClient() {
                 {partMode === "read" ? (
                   <div className="space-y-6">
                     {partEssay ? (
-                      <EssayBody sections={partEssay.sections} glossaryTerms={glossaryTerms} />
+                      <EssayBody
+                        sections={partEssay.sections}
+                        glossaryTerms={glossaryTerms}
+                        diagram={WHITE_PART_DIAGRAMS?.[activeTab]?.[effectiveDay] || null}
+                      />
                     ) : (
                     <>
                     {currentPart.audit && (
@@ -535,6 +541,21 @@ export default function WhiteBeltClient() {
               part={activeExtendedPart}
               essay={rebuild.essays?.[activeExtendedPart.id] || null}
               practiceOverride={activeExtendedPart.id === "P4" ? rebuild.p4Practice || null : null}
+              extraPractice={
+                activeExtendedPart.id === "P4" ? (
+                  <WhiteBeltPartPractice
+                    weekId={activeTab}
+                    partId="P4"
+                    onOpenGuardGrid={() => chooseTab("GUARD")}
+                  />
+                ) : null
+              }
+              extraPracticeSummary={
+                activeExtendedPart.id === "P4" ? getWhitePracticeSummary(activeTab, "P4") : ""
+              }
+              practiceExtra={activeExtendedPart.id === "P4" ? <WhiteP4Labs weekId={activeTab} /> : null}
+              practiceExtraSummary={activeExtendedPart.id === "P4" ? getWhiteP4LabSummary(activeTab) : ""}
+              diagram={WHITE_PART_DIAGRAMS?.[activeTab]?.[activeExtendedPart.id] || null}
               initialMode={partMode}
               moduleLabel={`${moduleLabel} · ${weekData.title}`}
             />

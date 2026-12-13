@@ -276,74 +276,68 @@ const WHITE_TRIAGE_TREE = {
   start: "t0",
   nodes: {
     t0: {
-      title: "Start Triage",
-      text: "*Diagnose what just landed on you before you reach for a tool*, because using tactic defenses on a style clash turns you into the aggressor.",
+      title: "Start the triage",
+      text: "*Diagnose what just happened before you choose a response.* Treating a style clash as a tactic makes you the aggressor in the room.",
       options: [{ label: "Run the triage", to: "t1" }],
     },
     t1: {
-      title: "Topic-Survival + Light-Shift Test",
-      text: "Run the **Topic-Survival + Light-Shift Test**: after an overlap, check *whose topic survived*.",
+      title: "Whose topic survives?",
+      text: "After an overlap or interruption, check **whose topic survives**. Cooperative overlap keeps your point alive; a hostile interruption takes the floor and moves the conversation somewhere else.",
       options: [
-        { label: "Cooperative overlap keeps your thread alive", to: "style" },
-        { label: "Hostile interruption hijacks the floor to pivot elsewhere", to: "t2" },
+        { label: "My point survived the overlap", to: "style" },
+        { label: "The interruption took the floor and changed the subject", to: "t2" },
       ],
     },
     style: {
-      title: "Verdict · Style",
+      title: "Reading · Style",
       outcome: true,
-      text: "Adjust your pace or tone by one notch before lecturing anyone on style.",
+      text: "This is most likely a difference in conversational style. Adjust your own pace or tone by one notch before you say anything about theirs.",
     },
     t2: {
-      title: "Incident #1 Light Test",
-      text: "Run the **Incident #1 Light Test**: deliver one neutral, fact-anchored check (\"I want to make sure we're still on for Friday\").",
+      title: "Name it lightly",
+      text: "Give a first incident one plain, neutral check that sticks to facts (\"I want to make sure we're still on for Friday\"). Then watch what comes back.",
       options: [
-        { label: "Ownership and adjustment clear it", to: "blind" },
-        { label: "Deflection, amnesia, or counter-blame confirm a tactic", to: "t3" },
+        { label: "They own it and adjust", to: "blind" },
+        { label: "They deflect, forget conveniently, or turn it back on me", to: "t3" },
       ],
     },
     blind: {
-      title: "Verdict · Style or Blind Spot",
+      title: "Reading · Style or blind spot",
       outcome: true,
-      lead: "Surprise followed by adaptation clears the room as Style or Blind Spot.",
-      text: "Use **Power-Calibrated Naming**: laterally with peers or friends, keep it plain (\"I notice X, and I wonder how we want to decide this\"). Upward across a hierarchy, anchor in a shared goal plus an objective fact plus genuine openness (\"I want to support your goal on X; I noticed we finalized Y—am I missing a constraint?\").",
+      lead: "Surprise followed by a change in behavior points to style or a blind spot, not a tactic.",
+      text: "Name what you saw in proportion to the relationship. With a peer, keep it plain (\"I noticed X, and I'd like us to decide how we handle it\"). With someone above you, anchor it in a shared goal and one observable fact, and leave room for a constraint you may not know about (\"I want to support the goal on X; I saw we finalized Y. Am I missing something?\").",
     },
     t3: {
-      title: "Verdict · Tactic (Select Push Type)",
-      lead: "Denial, evasion, or turning your check into an indictment of your tone confirms a Tactic.",
-      text: "Keep three **always-on guardrails** running underneath every sentence—**Actions over intentions** (Move 1), **Stay in the here and now** (Move 5), and **Keep responsibility where it belongs** (Move 6)—and choose **the response move matched to the type of push**:",
+      title: "Reading · Tactic. Match the response to the push",
+      lead: "Denial, evasion, or turning your check into a complaint about your tone confirms a tactic.",
+      text: "Keep three counter-moves running under everything you say: **judge actions, not intentions**; **stay in the here and now**; **keep responsibility where it belongs**. Then choose the response that fits the kind of push:",
       options: [
-        { label: "Someone dodges your *ask or proposal* with a vague \"maybe\"", to: "m2" },
-        {
-          label: "Someone pushes back on your *clean no* with excuses, flattery, or guilt",
-          to: "m3",
-        },
-        {
-          label: "They keep crossing after three calm repeats—or repeat a clear violation",
-          to: "m4",
-        },
+        { label: "They dodge my *request* with a vague \"maybe\"", to: "m2" },
+        { label: "They push back on my *no* with excuses, flattery, or guilt", to: "m3" },
+        { label: "They keep crossing the line after three calm repeats", to: "m4" },
         { label: "Harassment, discrimination, threats, or abuse", to: "r9" },
       ],
     },
     m2: {
-      title: "Deploy Move 2 · Direct Yes/No Request",
+      title: "Make a direct request",
       outcome: true,
-      text: "When someone dodges your *ask or proposal* with a vague \"maybe,\" deploy **Move 2 (Direct yes/no request)**.",
+      text: "When someone dodges your request with a vague \"maybe,\" make **a direct request for a clear yes or no**, with a time attached.",
     },
     m3: {
-      title: "Deploy Move 3 · Fogging + Broken Record",
+      title: "Fog, then repeat",
       outcome: true,
-      text: "When someone pushes back on your *clean no* with excuses, flattery, or guilt, deploy **Move 3 (Fogging + Broken record, up to three times)**.",
+      text: "When someone pushes back on your no, use **fogging** to agree with whatever is true in what they said, then **repeat your position**, up to three times, in the same words.",
     },
     m4: {
-      title: "Deploy Move 4 · Boundary With Consequence",
+      title: "Set a boundary with a consequence",
       outcome: true,
-      text: "When they keep crossing after three calm repeats—or repeat a clear violation—deploy **Move 4 (Boundary with consequence)**, which must pass three structural tests: (a) 100% unilaterally executable by you, (b) protective rather than retaliatory, and (c) something you are genuinely ready to execute today.",
+      text: "When the line keeps getting crossed, state **a consequence** that passes three tests: you can carry it out entirely on your own, it protects you rather than punishes them, and you are ready to carry it out today.",
     },
     r9: {
-      title: "Safety Rule #9 · Escalate Outside Scripts",
+      title: "Take it outside the conversation",
       outcome: true,
       warn: true,
-      text: "Safety Rule #9: harassment, discrimination, threats, or abuse belong with HR, legal, or outside support with a written record, never inside everyday dojo scripts.",
+      text: "Harassment, discrimination, threats, or abuse are not handled with everyday scripts. Keep a written record and take it to HR, legal counsel, or outside support.",
     },
   },
 };
@@ -361,10 +355,10 @@ export function WhiteTriageTreeWidget() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600 dark:text-blue-400">
-            Interactive Decision Tree · W4 Part 3
+            Interactive Decision Tree
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            White Triage Tree (Style vs. Blind Spot vs. Tactic → Move 2/3/4)
+            Style, Blind Spot, or Tactic?
           </h3>
         </div>
         {path.length > 1 && (

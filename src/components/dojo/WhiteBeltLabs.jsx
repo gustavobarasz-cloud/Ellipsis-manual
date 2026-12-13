@@ -407,7 +407,7 @@ function WhiteW2JournalLab() {
 
   const [jForm, setJForm] = useState({
     moment: "",
-    fallback: "Expert",
+    fallback: "Opportunist",
     phenom: "Inner Speaking",
     lang: "EN",
     acc: "Exact (<5m)",
@@ -440,7 +440,7 @@ function WhiteW2JournalLab() {
           onChange={(e) => setJForm({ ...jForm, fallback: e.target.value })}
           className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950"
         >
-          {["Expert", "Diplomat", "Observer", "Opportunist", "Stayed Strategist"].map((o) => (
+          {["Opportunist", "Diplomat", "Expert", "Achiever", "Stayed at home base"].map((o) => (
             <option key={o}>{o}</option>
           ))}
         </select>
@@ -1158,48 +1158,55 @@ function WhiteW6SparringWidget() {
 export function getWhitePracticeSummary(weekId, partId) {
   const map = {
     W1: {
-      P1: "6s Exhale Lock · 2-Beat Impulse Trainer · 9 Rungs",
-      P2: "Pure Feeling Word Classifier · 9 Rungs",
-      P3: "Interactive Somatic Body Map & Tell List · 9 Rungs",
+      P1: "Body Map & Tell List · Practice Steps",
+      P2: "Feeling Word Sorter · Practice Steps",
+      P3: "Exhale and Two-Beat Pause Trainer · Practice Steps",
     },
     W2: {
-      P1: "Guard Grid Link · 9 Rungs · Field Notes",
-      P2: "Fallback Map Builder · 9 Rungs",
-      P3: "Inner Sentence Journal (EN/ES) · 9 Rungs",
+      P1: "Guard Grid Link · Fallback Map · Practice Steps",
+      P2: "Practice Steps · Field Notes",
+      P3: "Inner Sentence Journal · Practice Steps",
     },
     W3: {
-      P1: "Primary & Secondary Needs · 9 Rungs",
-      P2: "Five Vulnerability Sliders · 9 Rungs",
-      P3: "4-Column Immunity Map · 9 Rungs",
+      P1: "Primary & Secondary Needs · Practice Steps",
+      P2: "Five Vulnerability Sliders · Practice Steps",
+      P3: "Four-Column Immunity Map · Practice Steps",
     },
     W4: {
-      P1: "9 Rungs · Field Notes",
-      P2: "9 Rungs · Field Notes",
-      P3: "White Triage Tree · 10s Flash-Drill · 15-Tactic Codex · 9 Rungs",
+      P1: "Ten-Second Flash Drill · Practice Steps",
+      P2: "Triage Tree · Practice Steps",
+      P3: "Tactic Codex · Practice Steps",
+      P4: "",
     },
     W5: {
-      P1: "Edited-Self Linter · 4s Silence · Pitch Check · 9 Rungs",
-      P2: "4-Dialect Script Switcher · 9 Rungs",
-      P3: "Safe-to-Fail Test Card · 9 Rungs",
+      P1: "Edited-Self Linter · Practice Steps",
+      P2: "Four-Style Script Switcher · Practice Steps",
+      P3: "Safe-to-Fail Test Card · Practice Steps",
+      P4: "Downward Pitch Check",
     },
     W6: {
-      P1: "Branching 3-Push Sparring Simulator · 9 Rungs",
-      P2: "4s Silence Timer · 4-Dialect Switcher · 9 Rungs",
-      P3: "Pre-Meeting Inoculation & Three Best Lines · 9 Rungs",
+      P1: "Three-Push Rehearsal Simulator · Practice Steps",
+      P2: "Four-Style Script Switcher · Practice Steps",
+      P3: "Pre-Meeting Inoculation & Three Best Lines · Practice Steps",
+      P4: "Four-Second Silence Timer",
     },
   };
-  return map[weekId]?.[partId] || "9-Rung Contemplation · Field Notes";
+  const hit = map[weekId]?.[partId];
+  if (hit !== undefined) return hit;
+  return partId === "P4" ? "" : "Practice Steps · Field Notes";
 }
 
 export function WhiteBeltPartPractice({ weekId, partId, onOpenGuardGrid }) {
   if (weekId === "W1") {
-    if (partId === "P1") return <WhiteW1ImpulseLab />;
+    if (partId === "P1") return <WhiteBeltFridayWorkshop weekId="W1" />;
     if (partId === "P2") return <WhiteW1FeelingClassifier />;
-    if (partId === "P3") return <WhiteBeltFridayWorkshop weekId="W1" />;
+    if (partId === "P3") return <WhiteW1ImpulseLab />;
   }
   if (weekId === "W2") {
-    if (partId === "P1" && onOpenGuardGrid) {
+    if (partId === "P1") {
       return (
+        <div className="space-y-5">
+        {onOpenGuardGrid && (
         <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 flex flex-wrap items-center justify-between gap-3 text-xs dark:border-blue-900 dark:bg-blue-950/30">
           <div>
             <div className="font-mono text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300">
@@ -1218,9 +1225,11 @@ export function WhiteBeltPartPractice({ weekId, partId, onOpenGuardGrid }) {
             Open Guard Grid <ArrowRight className="h-3 w-3" />
           </button>
         </div>
+        )}
+        <WhiteBeltFridayWorkshop weekId="W2" />
+        </div>
       );
     }
-    if (partId === "P2") return <WhiteBeltFridayWorkshop weekId="W2" />;
     if (partId === "P3") return <WhiteW2JournalLab />;
   }
   if (weekId === "W3") {
@@ -1228,26 +1237,20 @@ export function WhiteBeltPartPractice({ weekId, partId, onOpenGuardGrid }) {
     if (partId === "P2") return <WhiteW3SimonWidget />;
     if (partId === "P3") return <WhiteW3ImmunityWidget />;
   }
-  if (weekId === "W4" && partId === "P3") {
-    return (
-      <div className="space-y-5">
-        <WhiteTriageTreeWidget />
-        <WhiteW4TriageFlashDrill />
-        <WhiteW4SimonCodex />
-      </div>
-    );
+  if (weekId === "W4") {
+    if (partId === "P1") return <WhiteW4TriageFlashDrill />;
+    if (partId === "P2") return <WhiteTriageTreeWidget />;
+    if (partId === "P3") return <WhiteW4SimonCodex />;
   }
   if (weekId === "W5") {
-    if (partId === "P1") {
+    if (partId === "P1") return <WhiteW5LinterWidget />;
+    if (partId === "P4") {
       return (
-        <div className="space-y-5">
-          <WhiteW5LinterWidget />
-          <VoicePitchCheckWidget
-            title="Clean No · Downward Pitch & 4s Silence Check"
-            prompt="Record 10–15 seconds delivering your stripped refusal or preference on a calm downward inflection, then hold silence until the beat settles."
-            targetSeconds={15}
-          />
-        </div>
+        <VoicePitchCheckWidget
+          title="Downward Pitch and a Four-Second Silence"
+          prompt="Record 10 to 15 seconds stating a plain refusal or preference with a calm downward inflection at the end, then hold silence for four seconds instead of adding a reason."
+          targetSeconds={15}
+        />
       );
     }
     if (partId === "P2") return <WhiteDialectWidget />;
@@ -1255,14 +1258,8 @@ export function WhiteBeltPartPractice({ weekId, partId, onOpenGuardGrid }) {
   }
   if (weekId === "W6") {
     if (partId === "P1") return <WhiteW6SparringWidget />;
-    if (partId === "P2") {
-      return (
-        <div className="space-y-5">
-          <SilenceTimerWidget />
-          <WhiteDialectWidget />
-        </div>
-      );
-    }
+    if (partId === "P2") return <WhiteDialectWidget />;
+    if (partId === "P4") return <SilenceTimerWidget />;
     if (partId === "P3") return <WhiteBeltFridayWorkshop weekId="W6" />;
   }
   return null;
@@ -1355,7 +1352,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W1 Module Deliverable · Your Tell List (Pipes to W2 &amp; W6)
+            Module 1 Deliverable · Your Tell List
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Interactive Somatic Body Map
@@ -1485,7 +1482,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
   }
 
   if (weekId === "W2") {
-    const fbs = ["Expert", "Diplomat", "Observer", "Opportunist"];
+    const fbs = ["Opportunist", "Diplomat", "Expert", "Achiever"];
     const fallbacks = wb?.fallbacks || {};
     const tells = (wb?.tells || []).map((t) => t.zone);
 
@@ -1493,10 +1490,10 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W2 Module Deliverable · Fallback Map
+            Module 2 Deliverable · Fallback Map
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Link W1 Tells → Fallbacks → Exit Moves
+            Link Your Tells to Your Fallbacks and Exit Moves
           </h3>
         </div>
         {!authenticated && <SaveLockBanner onUnlock={() => setPasscodeModalOpen(true)} />}
@@ -1577,10 +1574,10 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W3 Module Deliverable · 1-Page Hook Profile
+            Module 3 Deliverable · One-Page Hook Profile
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Assembled Hook Profile (Auto-Pipes into W5)
+            Assembled Hook Profile (carries into Module 5)
           </h3>
         </div>
         {!authenticated && <SaveLockBanner onUnlock={() => setPasscodeModalOpen(true)} />}
@@ -1631,7 +1628,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W4 Module Deliverable · First 3 Codex Entries
+            Module 4 Deliverable · First Three Codex Entries
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Log Observable Behavior Only
@@ -1687,7 +1684,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
                       ),
                     }))
                   }
-                  placeholder="W3 Hook pulled"
+                  placeholder="Hook from Module 3"
                   className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 dark:border-slate-800 dark:bg-slate-900"
                 />
                 <input
@@ -1730,10 +1727,10 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W5 Module Deliverable · Safe-to-Fail Test Card
+            Module 5 Deliverable · Safe-to-Fail Test Card
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Testing Your W3 Big Assumption Live
+            Testing Your Module 3 Big Assumption Live
           </h3>
         </div>
         {!authenticated && <SaveLockBanner onUnlock={() => setPasscodeModalOpen(true)} />}
@@ -1814,7 +1811,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-            W6 Module Deliverable · Pre-Meeting Inoculation &amp; Three Best Lines
+            Module 6 Deliverable · Pre-Meeting Inoculation &amp; Three Best Lines
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Assemble Your Three Best Lines
@@ -1842,7 +1839,7 @@ export function WhiteBeltFridayWorkshop({ weekId }) {
                 inoculation: { ...w.inoculation, expectedTactic: e.target.value },
               }))
             }
-            placeholder="Expected tactic (from W4 Codex)"
+            placeholder="Expected tactic (from your Module 4 codex)"
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950"
           />
         </div>

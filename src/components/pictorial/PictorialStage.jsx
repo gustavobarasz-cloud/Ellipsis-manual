@@ -81,7 +81,7 @@ export default function PictorialStage({
                 onReset();
               }}
               className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-              title="Reset to calibrated equilibrium"
+              title="Reset the model"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
