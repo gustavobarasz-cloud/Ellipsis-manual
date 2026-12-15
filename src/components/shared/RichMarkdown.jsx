@@ -28,6 +28,7 @@ function InlineTermChip({ term }) {
       </button>
       {open && (
         <span
+          data-read-aloud-ignore="true"
           className="fixed sm:absolute left-4 right-4 sm:left-0 sm:right-auto bottom-4 sm:bottom-auto sm:top-full sm:mt-1.5 z-40 block w-auto sm:w-80 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xl text-left text-xs dark:border-slate-700 dark:bg-slate-900"
           onClick={(e) => e.stopPropagation()}
         >
@@ -352,6 +353,7 @@ export function OrigBlockRenderer({ blocks, glossaryTerms = null }) {
             >
               {blk.label && (
                 <div
+                  data-speak-block="heading"
                   className={`mb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
                     isSafety
                       ? "text-rose-700 dark:text-rose-300"
@@ -361,7 +363,9 @@ export function OrigBlockRenderer({ blocks, glossaryTerms = null }) {
                   {blk.label}
                 </div>
               )}
-              <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
+              <div data-speak-leaf="paragraph">
+                <RichInline text={blk.md} glossaryTerms={glossaryTerms} />
+              </div>
             </div>
           );
         }
@@ -369,6 +373,7 @@ export function OrigBlockRenderer({ blocks, glossaryTerms = null }) {
           return (
             <div
               key={i}
+              data-speak-block="paragraph"
               className="border-l-2 border-slate-200 pl-3.5 py-0.5 text-sm leading-relaxed dark:border-slate-700"
             >
               {blk.name && (

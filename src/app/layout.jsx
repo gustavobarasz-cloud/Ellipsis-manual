@@ -1,6 +1,7 @@
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { WorkstationProvider } from "../context/WorkstationContext";
+import { ReadAloudProvider } from "../context/ReadAloudContext";
 import AppShell from "../components/shell/AppShell";
 
 const inter = Inter({
@@ -26,7 +27,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <WorkstationProvider>
-          <AppShell>{children}</AppShell>
+          <ReadAloudProvider>
+            <AppShell>{children}</AppShell>
+          </ReadAloudProvider>
         </WorkstationProvider>
       </body>
     </html>

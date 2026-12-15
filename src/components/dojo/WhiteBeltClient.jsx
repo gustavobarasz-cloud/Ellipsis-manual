@@ -8,6 +8,7 @@ import { WHITE_WEEK_PAIRINGS } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { WhiteBeltModel } from "../pictorial/WhiteBeltModels";
 import { OrigBlockRenderer, RichInline } from "../shared/RichMarkdown";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 import {
   WhiteBeltFridayWorkshop,
   WhiteBeltPartPractice,
@@ -287,7 +288,13 @@ export default function WhiteBeltClient() {
               “{WHITE_OVERVIEW.question}”
             </h2>
           </div>
-          <EssayBody sections={WHITE_OVERVIEW.sections} glossaryTerms={glossaryTerms} />
+          <ReadAloudSection
+            id="white:overview"
+            title={WHITE_OVERVIEW.question}
+            subtitle="White Belt · Overview"
+          >
+            <EssayBody sections={WHITE_OVERVIEW.sections} glossaryTerms={glossaryTerms} />
+          </ReadAloudSection>
           <div className="flex justify-end border-t border-slate-200 pt-4 dark:border-slate-800">
             <button
               type="button"
@@ -366,109 +373,117 @@ export default function WhiteBeltClient() {
 
                 {partMode === "read" ? (
                   <div className="space-y-6">
-                    {partEssay ? (
-                      <EssayBody
-                        sections={partEssay.sections}
-                        glossaryTerms={glossaryTerms}
-                        diagram={WHITE_PART_DIAGRAMS?.[activeTab]?.[effectiveDay] || null}
-                      />
-                    ) : (
-                    <>
-                    {currentPart.audit && (
-                      <EditorialCallout tone="slate" label="Source Audit">
-                        <RichInline text={currentPart.audit} glossaryTerms={glossaryTerms} />
-                      </EditorialCallout>
-                    )}
+                    <ReadAloudSection
+                      id={`white:${activeTab}:${effectiveDay}`}
+                      contentKey={`white:${activeTab}:${effectiveDay}:${Boolean(partEssay)}`}
+                      title={partEssay?.title || partHeading(currentPart.author, partLabels[effectiveDay])}
+                      subtitle={`White Belt · ${moduleLabel} · ${weekData.title}`}
+                      className="space-y-6"
+                    >
+                      {partEssay ? (
+                        <EssayBody
+                          sections={partEssay.sections}
+                          glossaryTerms={glossaryTerms}
+                          diagram={WHITE_PART_DIAGRAMS?.[activeTab]?.[effectiveDay] || null}
+                        />
+                      ) : (
+                      <>
+                      {currentPart.audit && (
+                        <EditorialCallout tone="slate" label="Source Audit">
+                          <RichInline text={currentPart.audit} glossaryTerms={glossaryTerms} />
+                        </EditorialCallout>
+                      )}
 
-                    <div className="space-y-4 text-[15px] text-slate-700 leading-7 dark:text-slate-300">
-                      {(currentPart.l1_bullets || []).map((b, bi) => (
-                        <p key={bi}>
-                          <RichInline text={b} glossaryTerms={glossaryTerms} />
-                        </p>
-                      ))}
-                    </div>
+                      <div className="space-y-4 text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                        {(currentPart.l1_bullets || []).map((b, bi) => (
+                          <p key={bi}>
+                            <RichInline text={b} glossaryTerms={glossaryTerms} />
+                          </p>
+                        ))}
+                      </div>
 
-                    {currentPart.table && (
-                      <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                        <table className="w-full border-collapse text-left text-[13px]">
-                          <thead>
-                            <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                              {currentPart.table.head.map((h, hi) => (
-                                <th
-                                  key={hi}
-                                  className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                                >
-                                  {h}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                            {currentPart.table.rows.map((row, ri) => (
-                              <tr key={ri}>
-                                {row.map((cell, ci) => (
-                                  <td
-                                    key={ci}
-                                    className={`px-3 py-2.5 align-top leading-relaxed ${
-                                      ci === 0
-                                        ? "font-semibold text-slate-900 dark:text-slate-100"
-                                        : "text-slate-600 dark:text-slate-300"
-                                    }`}
+                      {currentPart.table && (
+                        <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                          <table className="w-full border-collapse text-left text-[13px]">
+                            <thead>
+                              <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                                {currentPart.table.head.map((h, hi) => (
+                                  <th
+                                    key={hi}
+                                    className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
                                   >
-                                    <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                                  </td>
+                                    {h}
+                                  </th>
                                 ))}
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                              {currentPart.table.rows.map((row, ri) => (
+                                <tr key={ri}>
+                                  {row.map((cell, ci) => (
+                                    <td
+                                      key={ci}
+                                      className={`px-3 py-2.5 align-top leading-relaxed ${
+                                        ci === 0
+                                          ? "font-semibold text-slate-900 dark:text-slate-100"
+                                          : "text-slate-600 dark:text-slate-300"
+                                      }`}
+                                    >
+                                      <RichInline text={cell} glossaryTerms={glossaryTerms} />
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
 
-                    {currentPart.rule && (
-                      <EditorialCallout tone="teal" label="Operational Rule">
-                        <RichInline text={currentPart.rule} glossaryTerms={glossaryTerms} />
-                      </EditorialCallout>
-                    )}
+                      {currentPart.rule && (
+                        <EditorialCallout tone="teal" label="Operational Rule">
+                          <RichInline text={currentPart.rule} glossaryTerms={glossaryTerms} />
+                        </EditorialCallout>
+                      )}
 
-                    <EditorialTransfers
-                      office={currentPart.office}
-                      personal={currentPart.personal}
-                      officeLabel="At Work"
-                      personalLabel="In Your Personal Life"
-                      glossaryTerms={glossaryTerms}
-                    />
+                      <EditorialTransfers
+                        office={currentPart.office}
+                        personal={currentPart.personal}
+                        officeLabel="At Work"
+                        personalLabel="In Your Personal Life"
+                        glossaryTerms={glossaryTerms}
+                      />
 
-                    {currentPart.non && (
-                      <EditorialCallout tone="rose" label="Common Trap / Non-Example">
-                        <RichInline text={currentPart.non} glossaryTerms={glossaryTerms} />
-                      </EditorialCallout>
-                    )}
+                      {currentPart.non && (
+                        <EditorialCallout tone="rose" label="Common Trap / Non-Example">
+                          <RichInline text={currentPart.non} glossaryTerms={glossaryTerms} />
+                        </EditorialCallout>
+                      )}
 
-                    {currentPart.handoff && (
-                      <div className="text-xs text-slate-500 italic">
-                        <b>Module Handoff:</b>{" "}
-                        <RichInline text={currentPart.handoff} glossaryTerms={glossaryTerms} />
-                      </div>
-                    )}
+                      {currentPart.handoff && (
+                        <div className="text-xs text-slate-500 italic">
+                          <b>Module Handoff:</b>{" "}
+                          <RichInline text={currentPart.handoff} glossaryTerms={glossaryTerms} />
+                        </div>
+                      )}
 
-                    {currentPart.l3_title && (
-                      <EditorialAccordion title={currentPart.l3_title} badge="Layer 3">
-                        <RichInline text={currentPart.l3_body} glossaryTerms={glossaryTerms} />
-                      </EditorialAccordion>
-                    )}
+                      {currentPart.l3_title && (
+                        <EditorialAccordion title={currentPart.l3_title} badge="Layer 3">
+                          <RichInline text={currentPart.l3_body} glossaryTerms={glossaryTerms} />
+                        </EditorialAccordion>
+                      )}
 
-                    {origPart?.pre && (
-                      <EditorialAccordion
-                        title={`Canonical Lens Cards & Evidence Table (${origPart.title})`}
-                        badge="Source Lens"
-                        badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                      >
-                        <OrigBlockRenderer blocks={origPart.pre} glossaryTerms={glossaryTerms} />
-                      </EditorialAccordion>
-                    )}
-                    </>
-                    )}
+                      {origPart?.pre && (
+                        <EditorialAccordion
+                          title={`Canonical Lens Cards & Evidence Table (${origPart.title})`}
+                          badge="Source Lens"
+                          badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        >
+                          <OrigBlockRenderer blocks={origPart.pre} glossaryTerms={glossaryTerms} />
+                        </EditorialAccordion>
+                      )}
+                      </>
+                      )}
+                    </ReadAloudSection>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                       <span className="font-mono text-[11px] text-slate-500">
@@ -612,7 +627,15 @@ export default function WhiteBeltClient() {
                   <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
                     {moduleLabel} · Putting it together
                   </div>
-                  <EssayBody sections={rebuild.apply.sections} glossaryTerms={glossaryTerms} />
+                  <ReadAloudSection
+                    id={`white:${activeTab}:apply`}
+                    contentKey={`white:${activeTab}:apply`}
+                    title={`${moduleLabel} · Putting it together`}
+                    subtitle={`White Belt · ${weekData.title}`}
+                    compact
+                  >
+                    <EssayBody sections={rebuild.apply.sections} glossaryTerms={glossaryTerms} />
+                  </ReadAloudSection>
                 </div>
               )}
 
@@ -624,10 +647,18 @@ export default function WhiteBeltClient() {
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                     {origWeek.deepened.connect.title}
                   </h3>
-                  <OrigBlockRenderer
-                    blocks={origWeek.deepened.connect.blocks}
-                    glossaryTerms={glossaryTerms}
-                  />
+                  <ReadAloudSection
+                    id={`white:${activeTab}:apply:connect`}
+                    contentKey={`white:${activeTab}:apply:connect`}
+                    title={origWeek.deepened.connect.title}
+                    subtitle={`White Belt · ${moduleLabel} · Connect & Argue`}
+                    compact
+                  >
+                    <OrigBlockRenderer
+                      blocks={origWeek.deepened.connect.blocks}
+                      glossaryTerms={glossaryTerms}
+                    />
+                  </ReadAloudSection>
                 </div>
               )}
 
@@ -639,10 +670,18 @@ export default function WhiteBeltClient() {
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                     {origWeek.deepened.research.title}
                   </h3>
-                  <OrigBlockRenderer
-                    blocks={origWeek.deepened.research.blocks}
-                    glossaryTerms={glossaryTerms}
-                  />
+                  <ReadAloudSection
+                    id={`white:${activeTab}:apply:research`}
+                    contentKey={`white:${activeTab}:apply:research`}
+                    title={origWeek.deepened.research.title}
+                    subtitle={`White Belt · ${moduleLabel} · Research Further`}
+                    compact
+                  >
+                    <OrigBlockRenderer
+                      blocks={origWeek.deepened.research.blocks}
+                      glossaryTerms={glossaryTerms}
+                    />
+                  </ReadAloudSection>
                 </div>
               )}
             </div>

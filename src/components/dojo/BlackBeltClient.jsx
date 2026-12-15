@@ -8,6 +8,7 @@ import { BLACK_WEEK_PAIRINGS } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { BlackBeltModel } from "../pictorial/BlackBeltModels";
 import { OrigBlockRenderer, ProseMarkdown, RichInline } from "../shared/RichMarkdown";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 import {
   BlackBeltCodexExplorer,
   BlackBeltPartPractice,
@@ -280,47 +281,63 @@ export default function BlackBeltClient() {
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               “{blackBeltData.orientation.question}”
             </h2>
-            <p className="text-[15px] text-slate-600 leading-7 dark:text-slate-300">
-              {blackBeltData.orientation.preview}
-            </p>
-            <OrigBlockRenderer
-              blocks={blackBeltData.orientation.teaches}
-              glossaryTerms={glossaryTerms}
-            />
-            {Array.isArray(blackBeltData.orientation.theoryItems) && (
-              <div className="border-t border-slate-200 pt-4 space-y-2.5 dark:border-slate-800">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  {blackBeltData.orientation.theoryHeading}
+            <ReadAloudSection
+              id="black:overview"
+              title={blackBeltData.orientation.question}
+              subtitle="Black Belt · Overview"
+              className="space-y-5"
+            >
+              <p className="text-[15px] text-slate-600 leading-7 dark:text-slate-300">
+                {blackBeltData.orientation.preview}
+              </p>
+              <OrigBlockRenderer
+                blocks={blackBeltData.orientation.teaches}
+                glossaryTerms={glossaryTerms}
+              />
+              {Array.isArray(blackBeltData.orientation.theoryItems) && (
+                <div className="border-t border-slate-200 pt-4 space-y-2.5 dark:border-slate-800">
+                  <div
+                    data-speak-block="heading"
+                    className="font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                  >
+                    {blackBeltData.orientation.theoryHeading}
+                  </div>
+                  {blackBeltData.orientation.theoryItems.map((item, idx) => (
+                    <p key={idx} className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <RichInline text={item} glossaryTerms={glossaryTerms} />
+                    </p>
+                  ))}
                 </div>
-                {blackBeltData.orientation.theoryItems.map((item, idx) => (
-                  <p key={idx} className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    <RichInline text={item} glossaryTerms={glossaryTerms} />
-                  </p>
-                ))}
-              </div>
-            )}
-            {Array.isArray(blackBeltData.orientation.bring) && (
-              <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  What You Bring
+              )}
+              {Array.isArray(blackBeltData.orientation.bring) && (
+                <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
+                  <div
+                    data-speak-block="heading"
+                    className="font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                  >
+                    What You Bring
+                  </div>
+                  <OrigBlockRenderer
+                    blocks={blackBeltData.orientation.bring}
+                    glossaryTerms={glossaryTerms}
+                  />
                 </div>
-                <OrigBlockRenderer
-                  blocks={blackBeltData.orientation.bring}
-                  glossaryTerms={glossaryTerms}
-                />
-              </div>
-            )}
-            {Array.isArray(blackBeltData.orientation.edges) && (
-              <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  Black Belt Growing Edges
+              )}
+              {Array.isArray(blackBeltData.orientation.edges) && (
+                <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
+                  <div
+                    data-speak-block="heading"
+                    className="font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                  >
+                    Black Belt Growing Edges
+                  </div>
+                  <OrigBlockRenderer
+                    blocks={blackBeltData.orientation.edges}
+                    glossaryTerms={glossaryTerms}
+                  />
                 </div>
-                <OrigBlockRenderer
-                  blocks={blackBeltData.orientation.edges}
-                  glossaryTerms={glossaryTerms}
-                />
-              </div>
-            )}
+              )}
+            </ReadAloudSection>
           </div>
 
           {blackBeltData.sanctuaryL4Pairing && (
@@ -432,159 +449,170 @@ export default function BlackBeltClient() {
 
                 {partMode === "read" ? (
                   <div className="space-y-6">
-                    {currentPart.layer1 && (
-                      <ProseMarkdown
-                        markdown={currentPart.layer1}
-                        glossaryTerms={glossaryTerms}
-                      />
-                    )}
-
-                    {currentPart.layer1Table?.headers && (
-                      <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                        <table className="w-full border-collapse text-left text-[13px]">
-                          <thead>
-                            <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                              {currentPart.layer1Table.headers.map((h, hi) => (
-                                <th
-                                  key={hi}
-                                  className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
-                                >
-                                  {h}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                            {(currentPart.layer1Table.rows || []).map((row, ri) => (
-                              <tr key={ri}>
-                                {row.map((cell, ci) => (
-                                  <td
-                                    key={ci}
-                                    className={`px-3 py-2.5 align-top leading-relaxed ${
-                                      ci === 0
-                                        ? "font-semibold text-slate-900 dark:text-slate-100"
-                                        : "text-slate-600 dark:text-slate-300"
-                                    }`}
-                                  >
-                                    <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                                  </td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-
-                    {currentPart.layer2 && (
-                      <div className="space-y-5">
-                        {currentPart.layer2.plain && (
-                          <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-                            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                              Execution Mechanism
-                            </div>
-                            <ProseMarkdown
-                              markdown={currentPart.layer2.plain}
-                              glossaryTerms={glossaryTerms}
-                            />
-                          </div>
-                        )}
-
-                        <EditorialTransfers
-                          office={currentPart.layer2.office}
-                          personal={currentPart.layer2.personal}
-                          officeLabel="At Work Transfer"
-                          personalLabel="Personal Life Transfer"
+                    <ReadAloudSection
+                      id={`black:${activeTab}:${effectiveDay}`}
+                      contentKey={`black:${activeTab}:${effectiveDay}`}
+                      title={currentPart.title}
+                      subtitle={`Black Belt · ${activeTab} · ${partLabels[effectiveDay]}`}
+                      className="space-y-6"
+                    >
+                      {currentPart.layer1 && (
+                        <ProseMarkdown
+                          markdown={currentPart.layer1}
                           glossaryTerms={glossaryTerms}
                         />
+                      )}
 
-                        {currentPart.layer2.nonExample && (
-                          <EditorialCallout tone="rose" label="Non-Example / Trap">
-                            <RichInline
-                              text={currentPart.layer2.nonExample}
-                              glossaryTerms={glossaryTerms}
-                            />
-                          </EditorialCallout>
-                        )}
+                      {currentPart.layer1Table?.headers && (
+                        <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                          <table className="w-full border-collapse text-left text-[13px]">
+                            <thead>
+                              <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                                {currentPart.layer1Table.headers.map((h, hi) => (
+                                  <th
+                                    key={hi}
+                                    className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
+                                  >
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                              {(currentPart.layer1Table.rows || []).map((row, ri) => (
+                                <tr key={ri}>
+                                  {row.map((cell, ci) => (
+                                    <td
+                                      key={ci}
+                                      className={`px-3 py-2.5 align-top leading-relaxed ${
+                                        ci === 0
+                                          ? "font-semibold text-slate-900 dark:text-slate-100"
+                                          : "text-slate-600 dark:text-slate-300"
+                                      }`}
+                                    >
+                                      <RichInline text={cell} glossaryTerms={glossaryTerms} />
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
 
-                        {currentPart.layer2.rule && (
-                          <EditorialCallout tone="teal" label="Operational Rule">
-                            <RichInline
-                              text={currentPart.layer2.rule}
-                              glossaryTerms={glossaryTerms}
-                            />
-                          </EditorialCallout>
-                        )}
-                      </div>
-                    )}
-
-                    {currentPart.closingNote && (
-                      <div className="text-xs text-slate-500 italic">
-                        <RichInline text={currentPart.closingNote} glossaryTerms={glossaryTerms} />
-                      </div>
-                    )}
-
-                    {currentPart.layer3 && (
-                      <EditorialAccordion
-                        title="Layer 3 · Developmental & Cross-Cultural Deepening"
-                        badge="Layer 3"
-                      >
-                        <RichInline text={currentPart.layer3} glossaryTerms={glossaryTerms} />
-                      </EditorialAccordion>
-                    )}
-
-                    {(currentPart.notes || currentPart.sourceTable) && (
-                      <EditorialAccordion
-                        title={`Canonical Source Notes & Reference Table (${currentPart.tableHeading || currentPart.title})`}
-                        badge="Source Table"
-                        badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                      >
-                        <div className="space-y-3">
-                          {Array.isArray(currentPart.notes) &&
-                            currentPart.notes.length > 0 && (
-                              <OrigBlockRenderer
-                                blocks={currentPart.notes}
+                      {currentPart.layer2 && (
+                        <div className="space-y-5">
+                          {currentPart.layer2.plain && (
+                            <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
+                              <div
+                                data-speak-block="heading"
+                                className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500"
+                              >
+                                Execution Mechanism
+                              </div>
+                              <ProseMarkdown
+                                markdown={currentPart.layer2.plain}
                                 glossaryTerms={glossaryTerms}
                               />
-                            )}
-                          {currentPart.sourceTable?.headers && (
-                            <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                              <table className="w-full border-collapse text-left text-[13px]">
-                                <thead>
-                                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                                    {currentPart.sourceTable.headers.map((h, hi) => (
-                                      <th
-                                        key={hi}
-                                        className="px-3 py-2 font-mono text-[10px] uppercase text-slate-500"
-                                      >
-                                        {h}
-                                      </th>
-                                    ))}
-                                  </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                                  {(currentPart.sourceTable.rows || []).map((row, ri) => (
-                                    <tr key={ri}>
-                                      {row.map((cell, ci) => (
-                                        <td
-                                          key={ci}
-                                          className="px-3 py-2 align-top leading-relaxed"
-                                        >
-                                          <RichInline
-                                            text={cell}
-                                            glossaryTerms={glossaryTerms}
-                                          />
-                                        </td>
-                                      ))}
-                                    </tr>
-                                  ))}
-                                </tbody>
-                              </table>
                             </div>
                           )}
+
+                          <EditorialTransfers
+                            office={currentPart.layer2.office}
+                            personal={currentPart.layer2.personal}
+                            officeLabel="At Work Transfer"
+                            personalLabel="Personal Life Transfer"
+                            glossaryTerms={glossaryTerms}
+                          />
+
+                          {currentPart.layer2.nonExample && (
+                            <EditorialCallout tone="rose" label="Non-Example / Trap">
+                              <RichInline
+                                text={currentPart.layer2.nonExample}
+                                glossaryTerms={glossaryTerms}
+                              />
+                            </EditorialCallout>
+                          )}
+
+                          {currentPart.layer2.rule && (
+                            <EditorialCallout tone="teal" label="Operational Rule">
+                              <RichInline
+                                text={currentPart.layer2.rule}
+                                glossaryTerms={glossaryTerms}
+                              />
+                            </EditorialCallout>
+                          )}
                         </div>
-                      </EditorialAccordion>
-                    )}
+                      )}
+
+                      {currentPart.closingNote && (
+                        <div className="text-xs text-slate-500 italic">
+                          <RichInline text={currentPart.closingNote} glossaryTerms={glossaryTerms} />
+                        </div>
+                      )}
+
+                      {currentPart.layer3 && (
+                        <EditorialAccordion
+                          title="Layer 3 · Developmental & Cross-Cultural Deepening"
+                          badge="Layer 3"
+                        >
+                          <RichInline text={currentPart.layer3} glossaryTerms={glossaryTerms} />
+                        </EditorialAccordion>
+                      )}
+
+                      {(currentPart.notes || currentPart.sourceTable) && (
+                        <EditorialAccordion
+                          title={`Canonical Source Notes & Reference Table (${currentPart.tableHeading || currentPart.title})`}
+                          badge="Source Table"
+                          badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        >
+                          <div className="space-y-3">
+                            {Array.isArray(currentPart.notes) &&
+                              currentPart.notes.length > 0 && (
+                                <OrigBlockRenderer
+                                  blocks={currentPart.notes}
+                                  glossaryTerms={glossaryTerms}
+                                />
+                              )}
+                            {currentPart.sourceTable?.headers && (
+                              <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                                <table className="w-full border-collapse text-left text-[13px]">
+                                  <thead>
+                                    <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                                      {currentPart.sourceTable.headers.map((h, hi) => (
+                                        <th
+                                          key={hi}
+                                          className="px-3 py-2 font-mono text-[10px] uppercase text-slate-500"
+                                        >
+                                          {h}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    {(currentPart.sourceTable.rows || []).map((row, ri) => (
+                                      <tr key={ri}>
+                                        {row.map((cell, ci) => (
+                                          <td
+                                            key={ci}
+                                            className="px-3 py-2 align-top leading-relaxed"
+                                          >
+                                            <RichInline
+                                              text={cell}
+                                              glossaryTerms={glossaryTerms}
+                                            />
+                                          </td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                          </div>
+                        </EditorialAccordion>
+                      )}
+                    </ReadAloudSection>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                       <span className="font-mono text-[11px] text-slate-500">

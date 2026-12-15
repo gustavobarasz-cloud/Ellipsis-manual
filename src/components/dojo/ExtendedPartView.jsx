@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, Lock, ShieldAlert } from "lucide-react";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { ProseMarkdown, RichInline } from "../shared/RichMarkdown";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 import {
   EditorialAccordion,
   EditorialCallout,
@@ -373,7 +374,14 @@ export function ExtendedPartView({
 
         {mode === "read" && essay ? (
           <div className="space-y-6">
-            <EssayBody sections={essay.sections} glossaryTerms={glossaryTerms} diagram={diagram} />
+            <ReadAloudSection
+              id={`${beltId}:${weekId}:${part.id}`}
+              contentKey={`${beltId}:${weekId}:${part.id}:essay`}
+              title={essay.title || part.title}
+              subtitle={moduleLabel || `${weekId} · ${part.tabLabel || part.id}`}
+            >
+              <EssayBody sections={essay.sections} glossaryTerms={glossaryTerms} diagram={diagram} />
+            </ReadAloudSection>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
               <span className="font-mono text-[11px] text-slate-500">
                 Practice for this part: {practiceSummary}
@@ -390,118 +398,126 @@ export function ExtendedPartView({
           </div>
         ) : mode === "read" ? (
           <div className="space-y-6">
-            {/* Lead Essay */}
-            {part.lead && (
-              <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
-                <RichInline text={part.lead} glossaryTerms={glossaryTerms} />
-              </p>
-            )}
+            <ReadAloudSection
+              id={`${beltId}:${weekId}:${part.id}`}
+              contentKey={`${beltId}:${weekId}:${part.id}:craft`}
+              title={part.title}
+              subtitle={moduleLabel || `${weekId} · ${part.tabLabel || part.id}`}
+              className="space-y-6"
+            >
+              {/* Lead Essay */}
+              {part.lead && (
+                <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                  <RichInline text={part.lead} glossaryTerms={glossaryTerms} />
+                </p>
+              )}
 
-            {/* Flowing Editorial Subsections */}
-            {Array.isArray(part.principles) && part.principles.length > 0 && (
-              <div className="space-y-5">
-                {part.principles.map((pr, idx) => (
-                  <section key={idx} className="space-y-1.5">
-                    <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-                      {pr.heading}
-                    </h4>
-                    <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
-                      <RichInline text={pr.body} glossaryTerms={glossaryTerms} />
-                    </p>
-                  </section>
-                ))}
-              </div>
-            )}
+              {/* Flowing Editorial Subsections */}
+              {Array.isArray(part.principles) && part.principles.length > 0 && (
+                <div className="space-y-5">
+                  {part.principles.map((pr, idx) => (
+                    <section key={idx} className="space-y-1.5">
+                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                        {pr.heading}
+                      </h4>
+                      <p className="text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                        <RichInline text={pr.body} glossaryTerms={glossaryTerms} />
+                      </p>
+                    </section>
+                  ))}
+                </div>
+              )}
 
-            {/* Clean Editorial Table */}
-            {part.referenceTable && (
-              <div className="space-y-2 pt-1">
-                {part.referenceTable.caption && (
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    {part.referenceTable.caption}
-                  </div>
-                )}
-                <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                  <table className="w-full border-collapse text-left text-[13px]">
-                    <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                        {part.referenceTable.head.map((h, hi) => (
-                          <th
-                            key={hi}
-                            className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                          >
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                      {part.referenceTable.rows.map((row, ri) => (
-                        <tr key={ri}>
-                          {row.map((cell, ci) => (
-                            <td
-                              key={ci}
-                              className={`px-3 py-2.5 align-top leading-relaxed ${
-                                ci === 0
-                                  ? "font-semibold text-slate-900 dark:text-slate-100"
-                                  : "text-slate-600 dark:text-slate-300"
-                              }`}
+              {/* Clean Editorial Table */}
+              {part.referenceTable && (
+                <div className="space-y-2 pt-1">
+                  {part.referenceTable.caption && (
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      {part.referenceTable.caption}
+                    </div>
+                  )}
+                  <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                    <table className="w-full border-collapse text-left text-[13px]">
+                      <thead>
+                        <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                          {part.referenceTable.head.map((h, hi) => (
+                            <th
+                              key={hi}
+                              className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
                             >
-                              <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                            </td>
+                              {h}
+                            </th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {part.referenceTable.rows.map((row, ri) => (
+                          <tr key={ri}>
+                            {row.map((cell, ci) => (
+                              <td
+                                key={ci}
+                                className={`px-3 py-2.5 align-top leading-relaxed ${
+                                  ci === 0
+                                    ? "font-semibold text-slate-900 dark:text-slate-100"
+                                    : "text-slate-600 dark:text-slate-300"
+                                }`}
+                              >
+                                <RichInline text={cell} glossaryTerms={glossaryTerms} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Reconnected Full Source Prose from tier1–tier6 */}
-            {Array.isArray(part.sourceModuleIds) && part.sourceModuleIds.length > 0 && (
-              <SourceModuleReading
-                moduleIds={part.sourceModuleIds}
+              {/* Reconnected Full Source Prose from tier1–tier6 */}
+              {Array.isArray(part.sourceModuleIds) && part.sourceModuleIds.length > 0 && (
+                <SourceModuleReading
+                  moduleIds={part.sourceModuleIds}
+                  glossaryTerms={glossaryTerms}
+                />
+              )}
+
+              {/* Operational Rule */}
+              {part.operationalRule && (
+                <EditorialCallout tone="teal" label="Operational Rule">
+                  <RichInline text={part.operationalRule} glossaryTerms={glossaryTerms} />
+                </EditorialCallout>
+              )}
+
+              {/* Office & Personal Life Transfers */}
+              <EditorialTransfers
+                office={part.officeTransfer}
+                personal={part.personalTransfer}
+                officeLabel="At Work Transfer"
+                personalLabel="Personal Life Transfer"
                 glossaryTerms={glossaryTerms}
               />
-            )}
 
-            {/* Operational Rule */}
-            {part.operationalRule && (
-              <EditorialCallout tone="teal" label="Operational Rule">
-                <RichInline text={part.operationalRule} glossaryTerms={glossaryTerms} />
-              </EditorialCallout>
-            )}
+              {/* Common Trap */}
+              {part.commonTrap && (
+                <EditorialCallout tone="rose" label="Common Trap / Non-Example">
+                  <RichInline text={part.commonTrap} glossaryTerms={glossaryTerms} />
+                </EditorialCallout>
+              )}
 
-            {/* Office & Personal Life Transfers */}
-            <EditorialTransfers
-              office={part.officeTransfer}
-              personal={part.personalTransfer}
-              officeLabel="At Work Transfer"
-              personalLabel="Personal Life Transfer"
-              glossaryTerms={glossaryTerms}
-            />
-
-            {/* Common Trap */}
-            {part.commonTrap && (
-              <EditorialCallout tone="rose" label="Common Trap / Non-Example">
-                <RichInline text={part.commonTrap} glossaryTerms={glossaryTerms} />
-              </EditorialCallout>
-            )}
-
-            {/* Collapsible Epistemic Note */}
-            {part.epistemicNote && (
-              <EditorialAccordion
-                title={part.epistemicNote.title}
-                badge={part.epistemicNote.verdict}
-                badgeClassName={
-                  EPISTEMIC_TIER_BADGE[part.epistemicNote.verdict] ||
-                  EPISTEMIC_TIER_BADGE.T2
-                }
-              >
-                <RichInline text={part.epistemicNote.body} glossaryTerms={glossaryTerms} />
-              </EditorialAccordion>
-            )}
+              {/* Collapsible Epistemic Note */}
+              {part.epistemicNote && (
+                <EditorialAccordion
+                  title={part.epistemicNote.title}
+                  badge={part.epistemicNote.verdict}
+                  badgeClassName={
+                    EPISTEMIC_TIER_BADGE[part.epistemicNote.verdict] ||
+                    EPISTEMIC_TIER_BADGE.T2
+                  }
+                >
+                  <RichInline text={part.epistemicNote.body} glossaryTerms={glossaryTerms} />
+                </EditorialAccordion>
+              )}
+            </ReadAloudSection>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
               <span className="font-mono text-[11px] text-slate-500">
@@ -632,7 +648,10 @@ export function CalibrationLabCard({ lab }) {
       };
 
   return (
-    <div className="rounded-xl border border-blue-200 bg-blue-50/30 overflow-hidden dark:border-blue-900/60 dark:bg-blue-950/20">
+    <div
+      data-read-aloud-ignore="true"
+      className="rounded-xl border border-blue-200 bg-blue-50/30 overflow-hidden dark:border-blue-900/60 dark:bg-blue-950/20"
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

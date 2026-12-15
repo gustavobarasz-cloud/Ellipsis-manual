@@ -8,6 +8,7 @@ import { BROWN_WEEK_PAIRINGS } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { BrownBeltModel } from "../pictorial/BrownBeltModels";
 import { OrigBlockRenderer, ProseMarkdown, RichInline } from "../shared/RichMarkdown";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 import {
   BrownBeltFridayWorkshop,
   BrownBeltPartPractice,
@@ -273,14 +274,21 @@ export default function BrownBeltClient() {
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               “What reality are my words building?”
             </h2>
-            <p className="text-[15px] text-slate-600 leading-7 dark:text-slate-300">
-              White Belt steadied the body. Blue Belt read the person accurately and let them
-              feel met. Brown Belt trains linguistic craft: wrapping asks so dignity survives
-              without swallowing your proposal, splitting Message from Metamessage, holding
-              bilingual register across English / Rioplatense / Spanish, compressing 45-second
-              self-disclosure, steering processes aloud, and repairing micro-ruptures cleanly
-              without &ldquo;but&rdquo;.
-            </p>
+            <ReadAloudSection
+              id="brown:overview"
+              title="What reality are my words building?"
+              subtitle="Brown Belt · Overview"
+              compact
+            >
+              <p className="text-[15px] text-slate-600 leading-7 dark:text-slate-300">
+                White Belt steadied the body. Blue Belt read the person accurately and let them
+                feel met. Brown Belt trains linguistic craft: wrapping asks so dignity survives
+                without swallowing your proposal, splitting Message from Metamessage, holding
+                bilingual register across English / Rioplatense / Spanish, compressing 45-second
+                self-disclosure, steering processes aloud, and repairing micro-ruptures cleanly
+                without &ldquo;but&rdquo;.
+              </p>
+            </ReadAloudSection>
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 text-xs">
               {(brownBeltData.weeks || []).map((w) => (
                 <button
@@ -384,159 +392,173 @@ export default function BrownBeltClient() {
 
                 {partMode === "read" ? (
                   <div className="space-y-6">
-                    {/* Deepened Layer 1 Mechanism & Evidence Table */}
-                    {deep?.l1Mechanism && (
-                      <div className="space-y-2.5">
-                        {deep.l1Title && (
-                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
-                            {deep.l1Title}
-                          </div>
-                        )}
-                        <ProseMarkdown
-                          markdown={deep.l1Mechanism}
-                          glossaryTerms={glossaryTerms}
-                        />
-                      </div>
-                    )}
-
-                    {deep?.l1Head && deep?.l1Rows && (
-                      <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                        <table className="w-full border-collapse text-left text-[13px]">
-                          <thead>
-                            <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                              {deep.l1Head.map((h, hi) => (
-                                <th
-                                  key={hi}
-                                  className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                                >
-                                  {h}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                            {deep.l1Rows.map((row, ri) => (
-                              <tr key={ri}>
-                                {row.map((cell, ci) => (
-                                  <td
-                                    key={ci}
-                                    className={`px-3 py-2.5 align-top leading-relaxed ${
-                                      ci === 0
-                                        ? "font-semibold text-slate-900 dark:text-slate-100"
-                                        : "text-slate-600 dark:text-slate-300"
-                                    }`}
-                                  >
-                                    <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                                  </td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-
-                    {/* Deepened Layer 2 Execution Mechanism & Worked Examples */}
-                    {deep?.l2Mechanism && (
-                      <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                          Execution Mechanism
-                        </div>
-                        <ProseMarkdown
-                          markdown={deep.l2Mechanism}
-                          glossaryTerms={glossaryTerms}
-                        />
-                      </div>
-                    )}
-
-                    {Array.isArray(deep?.l2Examples) && deep.l2Examples.length > 0 && (
-                      <div className="space-y-3.5">
-                        {deep.l2Examples.map(([lbl, body, tone], ei) => {
-                          const calloutTone =
-                            tone === "non" ? "rose" : tone === "brown" ? "teal" : "indigo";
-                          return (
-                            <EditorialCallout key={ei} tone={calloutTone} label={lbl}>
-                              <RichInline text={body} glossaryTerms={glossaryTerms} />
-                            </EditorialCallout>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {deep?.decisionRule && (
-                      <EditorialCallout tone="teal" label="Operational Decision Rule">
-                        <RichInline text={deep.decisionRule} glossaryTerms={glossaryTerms} />
-                      </EditorialCallout>
-                    )}
-
-                    {deep?.handoff && (
-                      <div className="text-xs text-slate-500 italic">
-                        <b>Module Handoff:</b>{" "}
-                        <RichInline text={deep.handoff} glossaryTerms={glossaryTerms} />
-                      </div>
-                    )}
-
-                    {deep?.l3Title && (
-                      <EditorialAccordion title={deep.l3Title} badge="Layer 3">
-                        <RichInline text={deep.l3Body} glossaryTerms={glossaryTerms} />
-                      </EditorialAccordion>
-                    )}
-
-                    {(currentPart.head || currentPart.notes) && (
-                      <EditorialAccordion
-                        title={`Canonical Reference Table (${currentPart.tableTitle || currentPart.title})`}
-                        badge="Source Table"
-                        badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                      >
-                        <div className="space-y-3">
-                          {Array.isArray(currentPart.notes) &&
-                            currentPart.notes.length > 0 && (
-                              <OrigBlockRenderer
-                                blocks={currentPart.notes}
-                                glossaryTerms={glossaryTerms}
-                              />
-                            )}
-                          {currentPart.head && currentPart.rows && (
-                            <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                              <table className="w-full border-collapse text-left text-[13px]">
-                                <thead>
-                                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                                    {currentPart.head.map((h, hi) => (
-                                      <th
-                                        key={hi}
-                                        className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
-                                      >
-                                        {h}
-                                      </th>
-                                    ))}
-                                  </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                                  {currentPart.rows.map((row, ri) => (
-                                    <tr key={ri}>
-                                      {row.map((cell, ci) => (
-                                        <td
-                                          key={ci}
-                                          className="px-3 py-2.5 align-top leading-relaxed"
-                                        >
-                                          <RichInline
-                                            text={cell}
-                                            glossaryTerms={glossaryTerms}
-                                          />
-                                        </td>
-                                      ))}
-                                    </tr>
-                                  ))}
-                                </tbody>
-                              </table>
+                    <ReadAloudSection
+                      id={`brown:${activeTab}:${effectiveDay}`}
+                      contentKey={`brown:${activeTab}:${effectiveDay}`}
+                      title={currentPart.title}
+                      subtitle={`Brown Belt · ${activeTab} · ${partLabels[effectiveDay]}`}
+                      className="space-y-6"
+                    >
+                      {/* Deepened Layer 1 Mechanism & Evidence Table */}
+                      {deep?.l1Mechanism && (
+                        <div className="space-y-2.5">
+                          {deep.l1Title && (
+                            <div
+                              data-speak-block="heading"
+                              className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300"
+                            >
+                              {deep.l1Title}
                             </div>
                           )}
-                          {currentPart.guard && (
-                            <div className="text-xs text-slate-500">{currentPart.guard}</div>
-                          )}
+                          <ProseMarkdown
+                            markdown={deep.l1Mechanism}
+                            glossaryTerms={glossaryTerms}
+                          />
                         </div>
-                      </EditorialAccordion>
-                    )}
+                      )}
+
+                      {deep?.l1Head && deep?.l1Rows && (
+                        <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                          <table className="w-full border-collapse text-left text-[13px]">
+                            <thead>
+                              <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                                {deep.l1Head.map((h, hi) => (
+                                  <th
+                                    key={hi}
+                                    className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
+                                  >
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                              {deep.l1Rows.map((row, ri) => (
+                                <tr key={ri}>
+                                  {row.map((cell, ci) => (
+                                    <td
+                                      key={ci}
+                                      className={`px-3 py-2.5 align-top leading-relaxed ${
+                                        ci === 0
+                                          ? "font-semibold text-slate-900 dark:text-slate-100"
+                                          : "text-slate-600 dark:text-slate-300"
+                                      }`}
+                                    >
+                                      <RichInline text={cell} glossaryTerms={glossaryTerms} />
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+
+                      {/* Deepened Layer 2 Execution Mechanism & Worked Examples */}
+                      {deep?.l2Mechanism && (
+                        <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
+                          <div
+                            data-speak-block="heading"
+                            className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500"
+                          >
+                            Execution Mechanism
+                          </div>
+                          <ProseMarkdown
+                            markdown={deep.l2Mechanism}
+                            glossaryTerms={glossaryTerms}
+                          />
+                        </div>
+                      )}
+
+                      {Array.isArray(deep?.l2Examples) && deep.l2Examples.length > 0 && (
+                        <div className="space-y-3.5">
+                          {deep.l2Examples.map(([lbl, body, tone], ei) => {
+                            const calloutTone =
+                              tone === "non" ? "rose" : tone === "brown" ? "teal" : "indigo";
+                            return (
+                              <EditorialCallout key={ei} tone={calloutTone} label={lbl}>
+                                <RichInline text={body} glossaryTerms={glossaryTerms} />
+                              </EditorialCallout>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {deep?.decisionRule && (
+                        <EditorialCallout tone="teal" label="Operational Decision Rule">
+                          <RichInline text={deep.decisionRule} glossaryTerms={glossaryTerms} />
+                        </EditorialCallout>
+                      )}
+
+                      {deep?.handoff && (
+                        <div className="text-xs text-slate-500 italic">
+                          <b>Module Handoff:</b>{" "}
+                          <RichInline text={deep.handoff} glossaryTerms={glossaryTerms} />
+                        </div>
+                      )}
+
+                      {deep?.l3Title && (
+                        <EditorialAccordion title={deep.l3Title} badge="Layer 3">
+                          <RichInline text={deep.l3Body} glossaryTerms={glossaryTerms} />
+                        </EditorialAccordion>
+                      )}
+
+                      {(currentPart.head || currentPart.notes) && (
+                        <EditorialAccordion
+                          title={`Canonical Reference Table (${currentPart.tableTitle || currentPart.title})`}
+                          badge="Source Table"
+                          badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        >
+                          <div className="space-y-3">
+                            {Array.isArray(currentPart.notes) &&
+                              currentPart.notes.length > 0 && (
+                                <OrigBlockRenderer
+                                  blocks={currentPart.notes}
+                                  glossaryTerms={glossaryTerms}
+                                />
+                              )}
+                            {currentPart.head && currentPart.rows && (
+                              <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                                <table className="w-full border-collapse text-left text-[13px]">
+                                  <thead>
+                                    <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                                      {currentPart.head.map((h, hi) => (
+                                        <th
+                                          key={hi}
+                                          className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
+                                        >
+                                          {h}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    {currentPart.rows.map((row, ri) => (
+                                      <tr key={ri}>
+                                        {row.map((cell, ci) => (
+                                          <td
+                                            key={ci}
+                                            className="px-3 py-2.5 align-top leading-relaxed"
+                                          >
+                                            <RichInline
+                                              text={cell}
+                                              glossaryTerms={glossaryTerms}
+                                            />
+                                          </td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
+                            {currentPart.guard && (
+                              <div className="text-xs text-slate-500">{currentPart.guard}</div>
+                            )}
+                          </div>
+                        </EditorialAccordion>
+                      )}
+                    </ReadAloudSection>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                       <span className="font-mono text-[11px] text-slate-500">

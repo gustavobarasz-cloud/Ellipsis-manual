@@ -170,11 +170,14 @@ export function EditorialCallout({ tone = "teal", label, children }) {
   return (
     <div className={`${st.wrap} text-sm leading-relaxed`}>
       {label && (
-        <div className={`font-mono text-[10px] font-bold uppercase tracking-wider mb-1 ${st.label}`}>
+        <div
+          data-speak-block="heading"
+          className={`font-mono text-[10px] font-bold uppercase tracking-wider mb-1 ${st.label}`}
+        >
           {label}
         </div>
       )}
-      <div>{children}</div>
+      <div data-speak-leaf="paragraph">{children}</div>
     </div>
   );
 }
@@ -192,7 +195,10 @@ export function EditorialTransfers({
     <div className="border-y border-slate-200 py-4 grid gap-5 md:grid-cols-2 md:divide-x md:divide-slate-200 dark:border-slate-800 dark:md:divide-slate-800">
       {office && (
         <div className="space-y-1">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+          <div
+            data-speak-block="heading"
+            className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300"
+          >
             {officeLabel}
           </div>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -202,7 +208,10 @@ export function EditorialTransfers({
       )}
       {personal && (
         <div className="space-y-1 md:pl-5">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+          <div
+            data-speak-block="heading"
+            className="font-mono text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300"
+          >
             {personalLabel}
           </div>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -232,6 +241,7 @@ export function EditorialAccordion({
         <span className="flex flex-wrap items-center gap-2">
           {badge && (
             <span
+              data-read-aloud-ignore="true"
               className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                 badgeClassName ||
                 "border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
@@ -244,7 +254,10 @@ export function EditorialAccordion({
         </span>
         <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="pt-3 pb-1 text-sm text-slate-700 leading-relaxed dark:text-slate-300">
+      <div
+        data-speak-leaf="paragraph"
+        className="pt-3 pb-1 text-sm text-slate-700 leading-relaxed dark:text-slate-300"
+      >
         {children}
       </div>
     </details>

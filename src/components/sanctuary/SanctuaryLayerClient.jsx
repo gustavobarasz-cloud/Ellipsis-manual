@@ -6,6 +6,7 @@ import { getStageForSanctuaryLayer } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { SanctuaryModel } from "../pictorial/SanctuaryModels";
 import { RichInline } from "../shared/RichMarkdown";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 import {
   EditorialAccordion,
   EditorialCallout,
@@ -119,100 +120,115 @@ export default function SanctuaryLayerClient({ layer }) {
                 </button>
               </div>
 
-              <div className="space-y-3.5 text-[15px] text-slate-700 leading-7 dark:text-slate-300">
-                {paras.map((p, pi) => (
-                  <p key={pi}>
-                    <RichInline text={p} />
-                  </p>
-                ))}
-              </div>
+              <ReadAloudSection
+                id={`sanctuary:${layer.id}:${mod.id}`}
+                contentKey={`sanctuary:${layer.id}:${mod.id}`}
+                title={mod.title}
+                subtitle={`Sanctuary ${layer.id} · ${mod.id}`}
+                compact
+                className="space-y-5"
+              >
+                <div className="space-y-3.5 text-[15px] text-slate-700 leading-7 dark:text-slate-300">
+                  {paras.map((p, pi) => (
+                    <p key={pi}>
+                      <RichInline text={p} />
+                    </p>
+                  ))}
+                </div>
 
-              {Array.isArray(mod.tableHead) && Array.isArray(mod.tableRows) && (
-                <div className="space-y-2">
-                  {mod.tableTitle && (
-                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                      {mod.tableTitle}
-                    </div>
-                  )}
-                  <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                    <table className="w-full border-collapse text-left text-[13px]">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                          {mod.tableHead.map((h, hi) => (
-                            <th
-                              key={hi}
-                              className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {mod.tableRows.map((row, ri) => (
-                          <tr key={ri}>
-                            {row.map((cell, ci) => (
-                              <td
-                                key={ci}
-                                className={`px-3 py-2.5 align-top leading-relaxed ${
-                                  ci === 0
-                                    ? "font-semibold text-slate-900 dark:text-slate-100"
-                                    : "text-slate-600 dark:text-slate-300"
-                                }`}
+                {Array.isArray(mod.tableHead) && Array.isArray(mod.tableRows) && (
+                  <div className="space-y-2">
+                    {mod.tableTitle && (
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        {mod.tableTitle}
+                      </div>
+                    )}
+                    <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+                      <table className="w-full border-collapse text-left text-[13px]">
+                        <thead>
+                          <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                            {mod.tableHead.map((h, hi) => (
+                              <th
+                                key={hi}
+                                className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
                               >
-                                <RichInline text={cell} />
-                              </td>
+                                {h}
+                              </th>
                             ))}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          {mod.tableRows.map((row, ri) => (
+                            <tr key={ri}>
+                              {row.map((cell, ci) => (
+                                <td
+                                  key={ci}
+                                  className={`px-3 py-2.5 align-top leading-relaxed ${
+                                    ci === 0
+                                      ? "font-semibold text-slate-900 dark:text-slate-100"
+                                      : "text-slate-600 dark:text-slate-300"
+                                  }`}
+                                >
+                                  <RichInline text={cell} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {mod.stanceRule && (
-                <EditorialCallout tone="indigo" label="Stance Rule">
-                  <RichInline text={mod.stanceRule} />
-                </EditorialCallout>
-              )}
+                {mod.stanceRule && (
+                  <EditorialCallout tone="indigo" label="Stance Rule">
+                    <RichInline text={mod.stanceRule} />
+                  </EditorialCallout>
+                )}
 
-              {(mod.worked || mod.nonEx) && (
-                <div className="border-y border-slate-200 py-4 grid gap-5 md:grid-cols-2 md:divide-x md:divide-slate-200 dark:border-slate-800 dark:md:divide-slate-800">
-                  {mod.worked && (
-                    <div className="space-y-1">
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">
-                        I–Thou Presence (Worked)
+                {(mod.worked || mod.nonEx) && (
+                  <div className="border-y border-slate-200 py-4 grid gap-5 md:grid-cols-2 md:divide-x md:divide-slate-200 dark:border-slate-800 dark:md:divide-slate-800">
+                    {mod.worked && (
+                      <div className="space-y-1">
+                        <div
+                          data-speak-block="heading"
+                          className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300"
+                        >
+                          I–Thou Presence (Worked)
+                        </div>
+                        <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                          <RichInline text={mod.worked} />
+                        </p>
                       </div>
-                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        <RichInline text={mod.worked} />
-                      </p>
-                    </div>
-                  )}
-                  {mod.nonEx && (
-                    <div className="space-y-1 md:pl-5">
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-                        Tool-Brain Slip (Non-Example)
+                    )}
+                    {mod.nonEx && (
+                      <div className="space-y-1 md:pl-5">
+                        <div
+                          data-speak-block="heading"
+                          className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300"
+                        >
+                          Tool-Brain Slip (Non-Example)
+                        </div>
+                        <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                          <RichInline text={mod.nonEx} />
+                        </p>
                       </div>
-                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        <RichInline text={mod.nonEx} />
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                )}
 
-              {mod.marker && (
-                <EditorialCallout tone="slate" label="Quiet Marker to Notice Afterward">
-                  {mod.marker}
-                </EditorialCallout>
-              )}
+                {mod.marker && (
+                  <EditorialCallout tone="slate" label="Quiet Marker to Notice Afterward">
+                    {mod.marker}
+                  </EditorialCallout>
+                )}
 
-              {mod.deepTitle && (
-                <EditorialAccordion title={mod.deepTitle} badge="Layer 3">
-                  <RichInline text={mod.deepBody} />
-                </EditorialAccordion>
-              )}
+                {mod.deepTitle && (
+                  <EditorialAccordion title={mod.deepTitle} badge="Layer 3">
+                    <RichInline text={mod.deepBody} />
+                  </EditorialAccordion>
+                )}
+              </ReadAloudSection>
             </article>
           );
         })}

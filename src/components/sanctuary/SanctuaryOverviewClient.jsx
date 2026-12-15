@@ -12,6 +12,7 @@ import {
 import sanctuaryData from "../../data/sanctuary.json";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { RichInline } from "../shared/RichMarkdown";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 
 export default function SanctuaryOverviewClient() {
   const {
@@ -171,21 +172,31 @@ export default function SanctuaryOverviewClient() {
             Seven Cautions Against Tool-Brain Bleed
           </h2>
         </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          {sanctuaryData.cautions.map((c, idx) => (
-            <div
-              key={idx}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-1 dark:border-slate-800 dark:bg-slate-950"
-            >
-              <div className="font-mono font-bold text-indigo-800 dark:text-indigo-300">
-                {idx + 1}. {c.name}
+        <ReadAloudSection
+          id="sanctuary:cautions"
+          title="Seven Cautions Against Tool-Brain Bleed"
+          subtitle="The Sanctuary · Guardrails"
+          compact
+        >
+          <div className="grid gap-3 md:grid-cols-2">
+            {sanctuaryData.cautions.map((c, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs space-y-1 dark:border-slate-800 dark:bg-slate-950"
+              >
+                <div
+                  data-speak-block="heading"
+                  className="font-mono font-bold text-indigo-800 dark:text-indigo-300"
+                >
+                  {idx + 1}. {c.name}
+                </div>
+                <p className="text-slate-600 leading-relaxed dark:text-slate-300">
+                  <RichInline text={c.md} />
+                </p>
               </div>
-              <p className="text-slate-600 leading-relaxed dark:text-slate-300">
-                <RichInline text={c.md} />
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </ReadAloudSection>
       </section>
 
       {/* Secondary Collapsible Tools: 3-Line Sanctuary Journal & Relational Immunity Map */}

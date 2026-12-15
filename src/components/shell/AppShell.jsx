@@ -17,9 +17,11 @@ import {
   X,
 } from "lucide-react";
 import { useWorkstation } from "../../context/WorkstationContext";
+import { useReadAloud } from "../../context/ReadAloudContext";
 import CommandPalette from "./CommandPalette";
 import PasscodeModal from "./PasscodeModal";
 import RungFocusDrawer from "./RungFocusDrawer";
+import { ReadAloudPlayer } from "../shared/ReadAloudPlayer";
 
 const NAV_ITEMS = [
   { href: "/", label: "Atlas", match: (p) => p === "/" },
@@ -49,6 +51,7 @@ export default function AppShell({ children }) {
     setPasscodeModalOpen,
     openRungFocus,
   } = useWorkstation();
+  const { activeSession } = useReadAloud();
 
   const pinnedSeed = personalState?.pinnedSeed;
 
@@ -197,11 +200,14 @@ export default function AppShell({ children }) {
         )}
       </header>
 
-      <main className="flex-1 min-w-0">{children}</main>
+      <main className={`flex-1 min-w-0 ${activeSession ? "pb-32 sm:pb-24" : ""}`}>
+        {children}
+      </main>
 
       <CommandPalette />
       <PasscodeModal />
       <RungFocusDrawer />
+      <ReadAloudPlayer />
     </div>
   );
 }
