@@ -1,4 +1,5 @@
 "use client";
+import { WordLab } from "./WordLab";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -319,77 +320,6 @@ function WhiteW1ImpulseLab() {
           Complete Rep (+1)
         </button>
       </div>
-    </div>
-  );
-}
-
-function WhiteW1FeelingClassifier() {
-  const feelings = whiteBeltData.w1Feelings || [];
-  const [picked, setPicked] = useState(null);
-  const [score, setScore] = useState({ clean: 0, total: 0 });
-
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-        <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            Module 1 Part 2 Practice · Feeling Word Sorter
-          </div>
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Spot Pure Somatic Feeling Words vs. Stories &amp; Accusations
-          </h3>
-        </div>
-        <span className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
-          Clean Picks: {score.clean} / {score.total}
-        </span>
-      </div>
-
-      <p className="text-xs text-slate-600 dark:text-slate-300">
-        Tap a candidate word to test whether it names a raw bodily affect (dials down the
-        amygdala) or smuggles a hidden verdict about someone&apos;s motive (spikes adrenaline):
-      </p>
-
-      <div className="flex flex-wrap gap-2">
-        {feelings.map((f, idx) => {
-          const isPicked = picked?.w === f.w;
-          return (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => {
-                setPicked(f);
-                setScore((s) => ({
-                  clean: s.clean + (f.pure ? 1 : 0),
-                  total: s.total + 1,
-                }));
-              }}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                isPicked
-                  ? f.pure
-                    ? "border-teal-500 bg-teal-600 text-white"
-                    : "border-rose-500 bg-rose-600 text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
-              }`}
-            >
-              {f.w}
-            </button>
-          );
-        })}
-      </div>
-
-      {picked && (
-        <div
-          className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
-            picked.pure
-              ? "border-teal-200 bg-teal-50/70 text-teal-900 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-200"
-              : "border-rose-200 bg-rose-50/70 text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200"
-          }`}
-        >
-          {picked.pure
-            ? `✓ Clean Affect Label ("${picked.w}"): Pure internal sensation with zero blame attached.`
-            : `✗ Story / Judgment Trap ("${picked.w}"): Translates sensation into an accusation about their intent ("ignored / disrespected / cornered").`}
-        </div>
-      )}
     </div>
   );
 }
@@ -1159,7 +1089,7 @@ export function getWhitePracticeSummary(weekId, partId) {
   const map = {
     W1: {
       P1: "Body Map & Tell List · Practice Steps",
-      P2: "Feeling Word Sorter · Practice Steps",
+      P2: "Word Lab · Practice Steps",
       P3: "Exhale and Two-Beat Pause Trainer · Practice Steps",
     },
     W2: {
@@ -1199,7 +1129,7 @@ export function getWhitePracticeSummary(weekId, partId) {
 export function WhiteBeltPartPractice({ weekId, partId, onOpenGuardGrid }) {
   if (weekId === "W1") {
     if (partId === "P1") return <WhiteBeltFridayWorkshop weekId="W1" />;
-    if (partId === "P2") return <WhiteW1FeelingClassifier />;
+    if (partId === "P2") return <WordLab />;
     if (partId === "P3") return <WhiteW1ImpulseLab />;
   }
   if (weekId === "W2") {
