@@ -1,0 +1,107 @@
+# Black Belt build notes
+
+Notes for Gus, kept out of the reader pages. Written Dec 18, 2026, when the Black Belt was rebuilt on the approved map (`notes/black-belt-coverage-map.md`) and published live.
+
+## How it was built
+- Same method as Brown: six modules drafted in parallel from the shared drafting brief, then three independent checkers; 121 checker fixes applied.
+- Reader data: `src/data/dojo/blackBeltRebuild/`. Tabs: Overview, Modules 1-6, Toolkit (all room lines in three registers), The Codex (explorer), Capstone. The old Seams, Epistemic Audits and Steer & Guard Grid tabs are retired; old URLs fall back to the overview.
+- Tools placed per part: Module 1 Part 3 safety radar; Module 2 Part 4 key-words lab; Module 4 Part 1 link to the Codex tab; Module 6 Part 2 steering simulator and drop-the-rope (their scenario and card text revised in `blackBelt.json`). The two old simulators for the extreme chapters (overload freeze, "Manchurian lore") are not shown: one argued against the author, the other had no home.
+- The codex: author labels replaced by the belt and module that teach each tactic; the nine later additions dropped (map); field labels now Counter, The open version, Your temptation.
+
+## Decisions made while writing (for Gus to keep or swap)
+- The eight-step sequence (Module 4 Part 4) uses the manual's own step names; the old app had two wrong. The counters (early chain-break, constraint verification, the ninety-minute firewall, serialization) are course-built, not the manual's, and tagged heuristic.
+- Module 5 Part 4 teaches the manual's actual Evergreen Rules, Quick Rules and Handler's Code. The old app's "Evergreen Safeguard", "trust-decay lag", "operator drift" and "paternalistic override" are not in the manual; drift, override and the trust-decay lag are kept as course-built ideas, tagged.
+- Labels made up while drafting, tagged: status baiting, manufactured exclusion, affiliation spending, sacred inflation, forced taboo trade, public merit, concern scan, the room check (Module 6 planning page; renamed from "frame audit" to avoid Brown's Frame Audit).
+- The bridge statement now has five parts (Module 2 Part 3); capstone test 4 and gauntlet g4 use it.
+- Gauntlet g3 is "the second reader" (a colleague who reads the room with you), per the map; capstone test 3 is a live room in your personal life.
+- Dropped as the map suggested: "belonging you bring"; the "who's answering?" drill and language-selves go to Sanctuary S2.3.
+- Many personal-life examples are siblings deciding a parent's care or an inheritance: could be varied in a later pass.
+
+## Purple tags
+- Module 1 Part 1, "From a person to a room": heuristic
+- Module 1 Part 1, "What the inventory measures": unverified
+- Module 1 Part 1, "Moving a room one step": heuristic
+- Module 1 Part 2, "Assumptions: what the room cannot see": heuristic
+- Module 1 Part 2, "The contradiction hunt": heuristic
+- Module 1 Part 3, "Why silence is the default": unverified
+- Module 1 Part 3, "Reading safety in a room": heuristic
+- Module 1 Part 3, "The speaking-up research and the hierarchy": unverified
+- Module 1 Part 4, "Reading several people at once": heuristic
+- Module 1 Part 4, "Alliances": unverified
+- Module 1 Part 4, "The real decider": heuristic
+- Module 1 Part 4, "The real meeting": heuristic
+- Module 2 Part 1, "The tribes effect": unverified
+- Module 2 Part 1, "Five lures, and the first: vertigo": heuristic
+- Module 2 Part 1, "Repetition compulsion": heuristic
+- Module 2 Part 1, "Taboos": heuristic
+- Module 2 Part 1, "The sacred and identity politics": heuristic
+- Module 2 Part 1, "Contact and a shared identity": unverified
+- Module 2 Part 2, "Where the meaning lives": heuristic
+- Module 2 Part 2, "Maps, not countries": unverified
+- Module 2 Part 2, "The third culture a mixed team builds": unverified
+- Module 2 Part 2, "When context and time are used on you": heuristic
+- Module 2 Part 3, "The broker's advantage": unverified
+- Module 2 Part 3, "Five positions between groups": heuristic
+- Module 2 Part 3, "The broker's risk": unverified
+- Module 2 Part 3, "Code-switching as a move": heuristic
+- Module 2 Part 3, "The collaborative decision frame": heuristic
+- Module 2 Part 4, "Key words": unverified
+- Module 2 Part 4, "Compromise and compromiso": heuristic
+- Module 2 Part 4, "Confianza, fair, respect and pride": heuristic
+- Module 2 Part 4, "Running the audit": heuristic
+- Module 3 Part 1, "The smallest stable system": heuristic
+- Module 3 Part 1, "Inside and outside": heuristic
+- Module 3 Part 1, "Interlocking triangles": heuristic
+- Module 3 Part 1, "The language of the triangles": heuristic
+- Module 3 Part 1, "Detriangling": heuristic
+- Module 3 Part 1, "The push to change back": heuristic
+- Module 3 Part 2, "Three kinds of feedback": heuristic
+- Module 3 Part 2, "Four territories of experience": heuristic
+- Module 3 Part 2, "What people say and what they do": unverified
+- Module 3 Part 2, "Defensive routines": heuristic
+- Module 3 Part 2, "Reading the loop a room is in": heuristic
+- Module 3 Part 3, "When the solution is the problem": heuristic
+- Module 3 Part 3, "Reframing": heuristic
+- Module 3 Part 3, "The procedure": heuristic
+- Module 3 Part 4, "The anatomy of a clean naming": heuristic
+- Module 3 Part 4, "How much the room can hold": heuristic
+- Module 3 Part 4, "Quiet change or naming aloud": heuristic
+- Module 4 Part 1, "Five families of room moves": heuristic
+- Module 4 Part 2, "The vaccine analogy": unverified
+- Module 4 Part 2, "Threat and refutational preemption": unverified
+- Module 4 Part 2, "Forewarning": unverified
+- Module 4 Part 2, "From arguments to techniques: prebunking": unverified
+- Module 4 Part 2, "Prebunking a room": heuristic
+- Module 4 Part 2, "When the room has been inoculated against you": heuristic
+- Module 4 Part 3, "(opening: whole part)": heuristic
+- Module 4 Part 3, "The sophisticated aggressor": heuristic
+- Module 4 Part 3, "Passive aggression in a group": heuristic
+- Module 4 Part 3, "The court": heuristic
+- Module 4 Part 3, "The enviers": heuristic
+- Module 4 Part 4, "From progression to eight steps": heuristic
+- Module 4 Part 4, "Steps one and two: focus, follow and letting go": heuristic
+- Module 4 Part 4, "Steps three and four: dissociation and delivery": heuristic
+- Module 4 Part 4, "Steps five to eight: scarcity, deprogramming, the call and the install": heuristic
+- Module 4 Part 4, "Accelerants: confusion, overload, fractionation and fatigue": heuristic
+- Module 4 Part 4, "Spatial engineering": heuristic
+- Module 4 Part 4, "The sequence in a room": heuristic
+- Module 4 Part 4, "Breaking the chain": heuristic
+- Module 5 Part 1, "Sequencing: who you talk to first": heuristic
+- Module 5 Part 2, "Routine, taboo and tragic trades": unverified
+- Module 5 Part 2, "Sacred, or dressed as sacred": unverified
+- Module 5 Part 2, "Four obstacles, four moves": heuristic
+- Module 5 Part 2, "Bridging options": heuristic
+- Module 5 Part 3, "(opening: whole part)": heuristic
+- Module 5 Part 4, "The operator's creed": heuristic
+- Module 5 Part 4, "Quick rules as a field checklist": heuristic
+- Module 5 Part 4, "The handler's code": heuristic
+- Module 5 Part 4, "Operator drift": heuristic
+- Module 5 Part 4, "The repeated game": heuristic
+- Module 6 Part 1, "The page before the room": heuristic
+- Module 6 Part 2, "Drop the rope": heuristic
+- Module 6 Part 2, "Building a rehearsal": heuristic
+- Module 6 Part 3, "A session in stages": heuristic
+- Module 6 Part 3, "Where chairing habits break the sequence": heuristic
+- Module 6 Part 3, "The jury room": unverified
+- Module 6 Part 3, "Guidelines before a hard conversation": heuristic
+- Module 6 Part 4, "The evidence for debriefing": unverified
