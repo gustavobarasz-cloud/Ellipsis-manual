@@ -23,7 +23,7 @@ const LEGACY_MODULE_DEFAULT_WEEK = {
 
 const BELT_GROUPS = [
   { beltId: "white", beltLabel: "White Belt · Guard & Regulate" },
-  { beltId: "blue", beltLabel: "Blue Belt · Read & Bond" },
+  { beltId: "blue", beltLabel: "Blue Belt · Read" },
   { beltId: "brown", beltLabel: "Brown Belt · Word, Reveal & Steer" },
   { beltId: "black", beltLabel: "Black Belt · Systems & Bridges" },
 ];

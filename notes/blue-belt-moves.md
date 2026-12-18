@@ -30,3 +30,11 @@ Build note for the Brown Belt and Sanctuary rebuilds. Made Dec 18, 2026. Gus's d
 
 ## Dropped
 - Epistemic Check boxes and evidence tiers (one plain line where the evidence is weak), author eyebrows, page references, deepening notes.
+
+## Tools (Dec 18 rebuild)
+
+- Interactive labs kept and placed in the part whose essay they practise: stress-load scoring lab in Module 1 Part 4, felt-and-performed expression lab in Module 2 Part 2, a reading-only view of the needs lab in Module 4 Part 1, the Quadrant and Behavior Compass panel in Module 6 Part 1 and on the Read Grid.
+- To Brown: the FATE switchyard simulator (M06) and FATE itself (not found in the books on hand; Brown should verify before teaching it); the needs lab's influence controls (dosage, specificity) and the "currency overfeed" practice lab; the six-minute sonar plot (M07), whose "pings" are the response phase.
+- The quadrant panel's old "response phase" step is replaced in Blue by "the check" (Module 6 Part 3).
+- Old Blue lab components (cluster lab, currency lab, need decoder, conversation lab, label lab, traffic light, dialect switcher, Friday workshop) are left in code but no longer shown. Reading parts are replaced by new reading drills per part; influence parts go to Brown, bonding parts to Sanctuary as listed above.
+- Simulator jargon reworded to the essays' terms (cluster points on the 1 to 4 scale, "more than 11" line, before/during/after windows, stop versus fade, verbal lag).

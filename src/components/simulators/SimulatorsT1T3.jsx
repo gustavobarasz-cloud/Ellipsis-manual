@@ -360,17 +360,17 @@ export function M02Simulator() {
 }
 
 // ============================================================================
-// M03: THE DISTRIBUTED LOAD TELEMETRY PANEL (BToE)
+// M03: SCORING A CLUSTER ACROSS ONE RESPONSE
 // ============================================================================
 const BTOE_CUES = [
-  { id: "lip", zone: "Face/Eyes", label: "Lip Compression / Disappearance", weight: 2.0 },
-  { id: "blink", zone: "Face/Eyes", label: "Blink-Rate Freeze (4s)", weight: 1.5 },
-  { id: "neck", zone: "Neck/Throat", label: "Neck / Suprasternal Pacifier", weight: 2.5 },
-  { id: "voice", zone: "Neck/Throat", label: "Vocal Pitch Constriction", weight: 3.0 },
-  { id: "arm", zone: "Arms/Torso", label: "Single-Arm Wrap Barrier", weight: 2.0 },
-  { id: "torso", zone: "Arms/Torso", label: "20° Torso Escape Pivot", weight: 3.0 },
-  { id: "hands", zone: "Hands/Feet", label: "Abrupt Gesture Freeze (Hands Flat)", weight: 2.0 },
-  { id: "feet", zone: "Hands/Feet", label: "Feet Pivoted to Exit", weight: 1.5 },
+  { id: "lip", zone: "Face", label: "Lips press together", weight: 3 },
+  { id: "blink", zone: "Face", label: "Blink rate freezes", weight: 2 },
+  { id: "neck", zone: "Throat", label: "Hand goes to the neck", weight: 3 },
+  { id: "voice", zone: "Throat", label: "Pitch tightens", weight: 3 },
+  { id: "arm", zone: "Arms and torso", label: "One arm wraps the body", weight: 2 },
+  { id: "torso", zone: "Arms and torso", label: "Torso turns away", weight: 3 },
+  { id: "hands", zone: "Hands and feet", label: "Gestures stop, hands flat", weight: 2 },
+  { id: "feet", zone: "Hands and feet", label: "Feet point to the exit", weight: 2 },
 ];
 
 export function M03Simulator() {
@@ -387,18 +387,18 @@ export function M03Simulator() {
   const rawScore = activeCues.reduce((s, c) => s + c.weight, 0);
   const inWindow = latency >= 0.5 && latency <= 5.0;
   const clusterValid =
-    kinematicIndependent && inWindow && activeCues.length >= 3 && uniqueZones >= 2 && rawScore >= 6.0;
-  const highSignalGroup = clusterValid && rawScore >= 11.0;
+    kinematicIndependent && inWindow && activeCues.length >= 3 && uniqueZones >= 2;
+  const highSignalGroup = clusterValid && rawScore > 11;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">
-            B1 Interactive Lab · BToE 123-Cell Stress Telemetry
+            Interactive Lab · Scoring a Cluster
           </span>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            The Distributed Load Telemetry Panel
+            Stress Load Across One Response
           </h4>
         </div>
         <span
@@ -411,10 +411,10 @@ export function M03Simulator() {
           }`}
         >
           {highSignalGroup
-            ? `HIGH-SIGNAL GROUP (EM 11+ · ${rawScore.toFixed(1)})`
+            ? `Over the line · ${rawScore} points`
             : clusterValid
-            ? `SINGLE-PROMPT CLUSTER (6.0+ · ${rawScore.toFixed(1)})`
-            : `BELOW THRESHOLD (${rawScore.toFixed(1)})`}
+            ? `Cluster, under the line · ${rawScore} points`
+            : `No cluster · ${rawScore} points`}
         </span>
       </div>
 
@@ -437,7 +437,7 @@ export function M03Simulator() {
                 <div className="text-[10px] font-mono text-slate-500">{c.zone}</div>
               </div>
               <span className="font-mono font-semibold text-blue-700 tabular-nums dark:text-blue-300">
-                +{c.weight.toFixed(1)}
+                +{c.weight}
               </span>
             </button>
           );
@@ -447,7 +447,7 @@ export function M03Simulator() {
       <div className="grid gap-3 md:grid-cols-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
         <div>
           <div className="flex justify-between font-mono text-slate-600 dark:text-slate-400">
-            <span>Latency (0.5–5.0s)</span>
+            <span>Seconds after the question</span>
             <span className={`font-semibold tabular-nums ${inWindow ? "text-teal-700 dark:text-teal-300" : "text-rose-700 dark:text-rose-300"}`}>
               {latency.toFixed(1)}s
             </span>
@@ -465,14 +465,14 @@ export function M03Simulator() {
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="font-mono font-medium text-slate-800 dark:text-slate-200">
-              Timeframe (EM Key)
+              Window
             </div>
             <div className="text-[11px] text-slate-500">
               {timeframe === "B" ? "Before speech" : timeframe === "D" ? "During statement" : "After statement"}
             </div>
           </div>
           <div className="flex gap-1 font-mono text-[11px]">
-            {["B", "D", "A"].map((tf) => (
+            {[["B", "Before"], ["D", "During"], ["A", "After"]].map(([tf, tfLabel]) => (
               <button
                 key={tf}
                 type="button"
@@ -483,7 +483,7 @@ export function M03Simulator() {
                     : "border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                 }`}
               >
-                {tf}
+                {tfLabel}
               </button>
             ))}
           </div>
@@ -491,10 +491,10 @@ export function M03Simulator() {
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="font-mono font-medium text-slate-800 dark:text-slate-200">
-              Kinematic Independence
+              Kinematic independence
             </div>
             <div className="text-[11px] text-slate-500">
-              {kinematicIndependent ? "Distinct autonomic vents" : "Single mechanical shift (invalid)"}
+              {kinematicIndependent ? "Separate movements, each counted" : "One movement dragging others: counts once"}
             </div>
           </div>
           <button
@@ -506,26 +506,27 @@ export function M03Simulator() {
                 : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
             }`}
           >
-            {kinematicIndependent ? "INDEPENDENT" : "LINKED"}
+            {kinematicIndependent ? "Independent" : "Linked"}
           </button>
         </div>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-[11px] font-mono text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-        Thresholds: <strong>6.0+</strong> (3+ independent cues, 2+ zones, 0.5–5.0s) = Single-Prompt Stress Cluster ·{" "}
-        <strong>11.0–12.0+</strong> = EM High-Signal Group (Ch. 3 p. 30–31).
+        A cluster needs three or more independent behaviors from two or more regions within a few seconds of one question. The
+        author&apos;s line is <strong>more than 11 points</strong> for one question and answer. Ratings here are examples on the
+        table&apos;s 1 to 4 scale.
       </div>
 
       <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200">
-        <strong className="font-mono">OTHELLO ERROR GUARDRAIL (STRESS ≠ DECEPTION):</strong> A confirmed BToE Stress Cluster maps{" "}
-        <em>topic-linked autonomic load</em>—never standalone proof of deception. Truth-tellers under blame pressure emit identical clusters.
+        <strong>Stress is not a lie.</strong> A cluster shows load tied to a topic. A truthful person who expects to be blamed can
+        produce the same cluster, so the score tells you where to look next, not what happened.
       </div>
     </div>
   );
 }
 
 // ============================================================================
-// M04: THE HYDRAULIC VS. MANUAL EXPRESSION TIMELINE
+// M04: FELT AND PERFORMED EXPRESSIONS OVER TIME
 // ============================================================================
 export function M04Simulator() {
   const [mode, setMode] = useState("manual");
@@ -561,10 +562,10 @@ export function M04Simulator() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">
-            M04 Interactive Lab · Facial Physics
+            Interactive Lab · The Face
           </span>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            The Hydraulic vs. Manual Expression Timeline
+            Felt and Performed Expressions Over Time
           </h4>
         </div>
         <div className="flex gap-1.5">
@@ -582,7 +583,7 @@ export function M04Simulator() {
                   : "border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
               }`}
             >
-              {m}
+              {m === "hydraulic" ? "Felt" : "Performed"}
             </button>
           ))}
         </div>
@@ -601,7 +602,7 @@ export function M04Simulator() {
         />
         {leakage && (
           <text x="52" y="98" textAnchor="middle" fill="#E11D48" fontSize="8" fontFamily="monospace" fontWeight="700">
-            200ms LEAKAGE
+            MICROEXPRESSION
           </text>
         )}
         <text
@@ -613,7 +614,7 @@ export function M04Simulator() {
           fontFamily="monospace"
           fontWeight="700"
         >
-          {mode === "hydraulic" ? "ORGANIC EXPONENTIAL FADE" : "VERTICAL EXPRESSION STOP"}
+          {mode === "hydraulic" ? "FADE: THE FEELING EBBS" : "STOP: DROPS OFF IN ONE STEP"}
         </text>
       </svg>
 
@@ -627,8 +628,8 @@ export function M04Simulator() {
               : "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
           }`}
         >
-          <div className="text-[10px] text-slate-500">UPPER-FACE (EYES)</div>
-          <div className="font-semibold">{upperFace ? "ENGAGED (DUCHENNE)" : "FLAT (ARTIFICIAL SMILE)"}</div>
+          <div className="text-[10px] text-slate-500">THE EYES</div>
+          <div className="font-semibold">{upperFace ? "Crinkled: felt smile" : "Flat: mouth only"}</div>
         </button>
         <button
           type="button"
@@ -639,12 +640,12 @@ export function M04Simulator() {
               : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
           }`}
         >
-          <div className="text-[10px] text-slate-500">LANDING WINDOW</div>
-          <div className="font-semibold">{leakage ? "200ms LEAKAGE ON" : "NO LEAKAGE"}</div>
+          <div className="text-[10px] text-slate-500">LEAKAGE</div>
+          <div className="font-semibold">{leakage ? "Microexpression flashes" : "No leak"}</div>
         </button>
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950">
           <div className="flex justify-between font-mono text-[10px] text-slate-500">
-            <span>VERBAL LAG</span>
+            <span>VERBAL LAG (FACE TRAILS WORDS)</span>
             <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-200">{lagMs}ms</span>
           </div>
           <input
@@ -674,7 +675,125 @@ const SOCIAL_NEEDS = [
   { name: "Strength / Power", fear: "Helplessness, vulnerability, or being dictated to", tell: "Sharp reactance to uninvited oversight or directives" },
 ];
 
-export function M05Simulator() {
+// Reading-only view of the same lab (Blue Belt, Module 4 Part 1): the need,
+// the fear it guards, and what the need looks like in another person.
+const NEED_READS = [
+  {
+    need: "Significance",
+    fear: "Being ignored, ridiculed or made to feel small",
+    tell: "Scale and position added to answers; stories that end in the teller's impact",
+    whenTouched: "Adds another credential, or withdraws from the conversation",
+  },
+  {
+    need: "Approval",
+    fear: "Dismissal, disapproval, contempt, being left out",
+    tell: "Self-deprecation that waits for contradiction; permission asked where none is needed",
+    whenTouched: "Apologizes, qualifies, checks the senior person's face",
+  },
+  {
+    need: "Acceptance",
+    fear: "Social criticism, gossip, not matching one's peers",
+    tell: "Group words in every topic; visible adjustment to whoever is present",
+    whenTouched: "Reverses position quickly and reaches for \"we\"",
+  },
+  {
+    need: "Intelligence",
+    fear: "Being seen as dumb, questioned or called out",
+    tell: "Elevated vocabulary, institutions named, stories that end in a correction",
+    whenTouched: "Sharper vocabulary, a credential, or a question turned back",
+  },
+  {
+    need: "Pity",
+    fear: "Being disregarded, misunderstood or disbelieved",
+    tell: "Hardship added to neutral answers; complaints whose point is their size",
+    whenTouched: "Retells the story bigger when given advice",
+  },
+  {
+    need: "Strength / Power",
+    fear: "Being punked, disrespected, unacknowledged or challenged",
+    tell: "Declaratives without softeners; stories of defiance and getting one over",
+    whenTouched: "Gets louder and blunter, or goes still and cold",
+  },
+];
+
+function NeedReadPanel() {
+  const [idx, setIdx] = useState(3);
+  const active = NEED_READS[idx];
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400">
+          Interactive Lab · Needs in Others
+        </span>
+        <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+          Need, Hidden Fear and the Visible Tell
+        </h4>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          Select a need to see the fear it guards and what that need looks like in another person.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {NEED_READS.map((n, i) => (
+          <button
+            key={n.need}
+            type="button"
+            onClick={() => setIdx(i)}
+            className={`rounded-md border px-2.5 py-1 text-xs font-mono transition ${
+              idx === i
+                ? "border-amber-300 bg-amber-50 font-semibold text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200"
+                : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
+            }`}
+          >
+            {n.need}
+          </button>
+        ))}
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+        <svg viewBox="0 0 320 60" className="w-full h-16 rounded-lg bg-white border border-slate-200 dark:bg-slate-950 dark:border-slate-800">
+          <rect x="10" y="18" width="88" height="24" rx="4" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.5" />
+          <text x="54" y="33" textAnchor="middle" fill="#B45309" fontSize="7.5" fontFamily="monospace" fontWeight="700">
+            {active.need.toUpperCase()}
+          </text>
+          <line x1="100" y1="30" x2="114" y2="30" stroke="#94A3B8" strokeWidth="1.5" />
+          <polygon points="114,26 120,30 114,34" fill="#94A3B8" />
+          <rect x="122" y="18" width="88" height="24" rx="4" fill="#FFF1F2" stroke="#E11D48" strokeWidth="1.5" />
+          <text x="166" y="33" textAnchor="middle" fill="#BE123C" fontSize="7.5" fontFamily="monospace" fontWeight="700">
+            HIDDEN FEAR
+          </text>
+          <line x1="212" y1="30" x2="224" y2="30" stroke="#94A3B8" strokeWidth="1.5" />
+          <polygon points="224,26 230,30 224,34" fill="#94A3B8" />
+          <rect x="232" y="18" width="78" height="24" rx="4" fill="#EFF6FF" stroke="#2563EB" strokeWidth="1.5" />
+          <text x="271" y="33" textAnchor="middle" fill="#1D4ED8" fontSize="7.5" fontFamily="monospace" fontWeight="700">
+            VISIBLE TELL
+          </text>
+        </svg>
+        <div className="grid gap-2 sm:grid-cols-3 text-xs mt-2">
+          <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-2.5 dark:border-rose-900 dark:bg-rose-950/40">
+            <span className="font-mono text-[10px] font-semibold text-rose-700 dark:text-rose-300">HIDDEN FEAR: </span>
+            <span className="text-slate-700 dark:text-slate-300">{active.fear}</span>
+          </div>
+          <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-2.5 dark:border-blue-900 dark:bg-blue-950/40">
+            <span className="font-mono text-[10px] font-semibold text-blue-700 dark:text-blue-300">VISIBLE TELL: </span>
+            <span className="text-slate-700 dark:text-slate-300">{active.tell}</span>
+          </div>
+          <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 dark:border-amber-900 dark:bg-amber-950/40">
+            <span className="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">WHEN TOUCHED: </span>
+            <span className="text-slate-700 dark:text-slate-300">{active.whenTouched}</span>
+          </div>
+        </div>
+      </div>
+
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        A touched fear shows as a stress cluster within seconds, then a recovery move. The recovery says what was being protected.
+      </p>
+    </div>
+  );
+}
+
+export function M05Simulator({ view } = {}) {
   const [needIdx, setNeedIdx] = useState(3);
   const [dosage, setDosage] = useState(65);
   const [factAnchored, setFactAnchored] = useState(true);
@@ -686,6 +805,8 @@ export function M05Simulator() {
     if (dosage <= 78 && factAnchored) return { label: "SURGICAL IMPACT VALIDATION", color: "text-teal-700 dark:text-teal-300", candor: 92, tilt: 2 };
     return { label: "BREAK STATE: SYCOPHANTIC OVERFEED", color: "text-amber-700 dark:text-amber-300", candor: 32, tilt: 14 };
   }, [dosage, factAnchored]);
+
+  if (view === "read") return <NeedReadPanel />;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">

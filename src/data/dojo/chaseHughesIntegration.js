@@ -1375,7 +1375,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Hughes's six-pillar framework identifying the unconscious filter driving how someone evaluates choices: Deviance, Novelty, Social, Conformity, Investment, and Necessity.",
     absorbedSynonyms: [],
     relatedTerms: ["fate-engine", "primary-social-need", "central-route-scrutiny"],
-    dojoRoute: { href: "/dojo/blue?week=B2&day=P4", label: "Blue · B2 (Part 4)" },
+    dojoRoute: { href: "/dojo/blue?week=B4&day=P3", label: "Blue · Module 4, Part 3" },
   },
   "the-quadrant": {
     id: "the-quadrant",
@@ -1388,7 +1388,7 @@ export const NEW_GLOSSARY_TERMS = {
       "A four-box post-it training grid (Digital Flexion/Extension, Needs, Decision Map, Lip Movement) designed to track at most four live channels until observation becomes automatic.",
     absorbedSynonyms: [],
     relatedTerms: ["six-minute-loop", "the-behavior-compass", "btoe-stress-cluster"],
-    dojoRoute: { href: "/dojo/blue?week=GRID", label: "Blue · Read & Bond Grid" },
+    dojoRoute: { href: "/dojo/blue?week=B6&day=P1", label: "Blue · Module 6, Part 1" },
   },
   "the-behavior-compass": {
     id: "the-behavior-compass",
@@ -1401,7 +1401,7 @@ export const NEW_GLOSSARY_TERMS = {
       "A circular field profile sheet integrating Decision Map (DEC), Handedness (HND), Sensory Preference (SNS), Pronouns (PRN), Locus of Control (LOC), and Social Needs (NDS).",
     absorbedSynonyms: [],
     relatedTerms: ["the-quadrant", "six-minute-loop", "the-decision-map"],
-    dojoRoute: { href: "/dojo/blue?week=GRID", label: "Blue · Read & Bond Grid" },
+    dojoRoute: { href: "/dojo/blue?week=B6&day=P1", label: "Blue · Module 6, Part 1" },
   },
   "social-stability-scale": {
     id: "social-stability-scale",
@@ -1414,7 +1414,7 @@ export const NEW_GLOSSARY_TERMS = {
       "EM's 3-column rapid rating (1–3 scale) scoring Locus of Control, Following Behavior, and Esteem alongside a subject's top social needs.",
     absorbedSynonyms: [],
     relatedTerms: ["primary-social-need", "autonomy-margin"],
-    dojoRoute: { href: "/dojo/blue?week=B2&day=P4", label: "Blue · B2 (Part 4)" },
+    dojoRoute: { href: "/dojo/blue?week=B4&day=P4", label: "Blue · Module 4, Part 4" },
   },
   "verbal-stress-indicators-15": {
     id: "verbal-stress-indicators-15",
@@ -1427,7 +1427,7 @@ export const NEW_GLOSSARY_TERMS = {
       "BToE verbal cells #108–122 tracking linguistic editing and friction (Hesitancy, Psychological Distancing, Non-Contractions, Résumé Statements, Question Reversal, Exclusions, etc.).",
     absorbedSynonyms: [],
     relatedTerms: ["btoe-stress-cluster", "fabrication-marker", "compliance-register-shift"],
-    dojoRoute: { href: "/dojo/blue?week=B4&day=P4", label: "Blue · B4 (Part 4)" },
+    dojoRoute: { href: "/dojo/blue?week=B3&day=P2", label: "Blue · Module 3, Part 2" },
   },
   "the-hourglass-method": {
     id: "the-hourglass-method",
@@ -1525,11 +1525,11 @@ export const NEW_GLOSSARY_TERMS = {
 export const LEGACY_MODULE_TO_DOJO_ROUTE = {
   M01: { href: "/dojo/white?week=W4&day=P4", label: "White · W4 (Part 4)" },
   M02: { href: "/dojo/white?week=W5&day=P4", label: "White · W5 (Part 4)" },
-  M03: { href: "/dojo/blue?week=B1&day=P4", label: "Blue · B1 (Part 4)" },
-  M04: { href: "/dojo/blue?week=B1&day=P4", label: "Blue · B1 (Part 4)" },
-  M05: { href: "/dojo/blue?week=B3&day=P4", label: "Blue · B3 (Part 4)" },
-  M06: { href: "/dojo/blue?week=B2&day=P4", label: "Blue · B2 (Part 4)" },
-  M07: { href: "/dojo/blue?week=GRID", label: "Blue · Quadrant & Grid" },
+  M03: { href: "/dojo/blue?week=B1&day=P4", label: "Blue · Module 1, Part 4" },
+  M04: { href: "/dojo/blue?week=B2&day=P2", label: "Blue · Module 2, Part 2" },
+  M05: { href: "/dojo/blue?week=B4&day=P1", label: "Blue · Module 4, Part 1" },
+  M06: { href: "/dojo/blue?week=B4&day=P3", label: "Blue · Module 4, Part 3" },
+  M07: { href: "/dojo/blue?week=B6&day=P1", label: "Blue · Module 6, Part 1" },
   M08: { href: "/dojo/brown?week=Br4&day=P4", label: "Brown · Br4 (Part 4)" },
   M09: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Br2 (Parts 4–5)" },
   M10: { href: "/dojo/brown?week=Br5&day=P4", label: "Brown · Br5 (Part 4)" },

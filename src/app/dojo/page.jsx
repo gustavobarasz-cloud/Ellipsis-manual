@@ -43,7 +43,7 @@ export default function DojoIndexPage() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
           >
             <Grid className="h-3.5 w-3.5" />
-            6MX Quadrant &amp; Compass ↗
+            Read Grid ↗
           </Link>
           <Link
             href="/dojo/black?week=EPISTEMIC"

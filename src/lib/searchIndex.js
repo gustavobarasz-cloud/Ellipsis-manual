@@ -2,7 +2,7 @@ import { loadDefaultCurriculum } from "../data/loadCurriculum";
 import whiteBeltData from "../data/dojo/whiteBelt.json";
 import { WHITE_PART_ESSAYS } from "../data/dojo/whiteBeltEssays";
 import { WHITE_REBUILD } from "../data/dojo/whiteBeltRebuild";
-import blueBeltData from "../data/dojo/blueBelt.json";
+import { BLUE_REBUILD } from "../data/dojo/blueBeltRebuild";
 import brownBeltData from "../data/dojo/brownBelt.json";
 import blackBeltData from "../data/dojo/blackBelt.json";
 import sanctuaryData from "../data/sanctuary.json";
@@ -57,28 +57,29 @@ export function getSearchIndex() {
     }
   }
 
-  // 2. Blue Belt Modules & Parts (B1-B6 + 18 Parts)
-  const partCodes = ["P1", "P2", "P3"];
-  for (const wk of blueBeltData.weeks || []) {
+  // 2. Blue Belt Modules & Parts (B1-B6, four parts each)
+  for (const [wkId, rb] of Object.entries(BLUE_REBUILD)) {
+    const modTitle = rb.module?.title || wkId;
     items.push({
-      id: `dojo-bb-${wk.id}`,
+      id: `dojo-bb-${wkId}`,
       wing: "Belts · Blue Belt",
-      code: wk.id,
-      title: wk.title,
-      subtitle: wk.subtitle,
-      href: `/dojo/blue?week=${wk.id}`,
-      keywords: `${wk.id} blue belt read bond ${wk.title} ${wk.subtitle} ${wk.guardrail || ""}`.toLowerCase(),
+      code: `Module ${wkId.slice(1)}`,
+      title: modTitle,
+      subtitle: rb.module?.question || "",
+      href: `/dojo/blue?week=${wkId}`,
+      keywords: `${wkId} blue belt read ${modTitle} ${rb.module?.question || ""}`.toLowerCase(),
     });
-    (wk.parts || []).forEach((part, idx) => {
-      const pCode = partCodes[idx] || "P1";
+    ["P1", "P2", "P3", "P4"].forEach((pCode) => {
+      const essayTitle = rb.essays?.[pCode]?.title;
+      if (!essayTitle) return;
       items.push({
-        id: `dojo-bb-${wk.id}-${pCode}`,
+        id: `dojo-bb-${wkId}-${pCode}`,
         wing: "Belts · Blue Belt",
-        code: `${wk.id} · ${pCode}`,
-        title: part.title || part.author,
-        subtitle: `${part.author} — ${part.decisionRule || wk.subtitle}`,
-        href: `/dojo/blue?week=${wk.id}&day=${pCode}`,
-        keywords: `${wk.id} ${pCode} blue belt ${part.title || ""} ${part.author || ""} ${part.lens || ""} ${part.decisionRule || ""}`.toLowerCase(),
+        code: `Module ${wkId.slice(1)} · Part ${pCode.slice(1)}`,
+        title: essayTitle,
+        subtitle: modTitle,
+        href: `/dojo/blue?week=${wkId}&day=${pCode}`,
+        keywords: `${wkId} ${pCode} blue belt ${essayTitle} ${rb.partLabels?.[pCode] || ""}`.toLowerCase(),
       });
     });
   }
@@ -95,7 +96,7 @@ export function getSearchIndex() {
       keywords: `${wk.id} brown belt word reveal steer bilingual ${wk.title} ${wk.q || ""} ${wk.deliv || ""}`.toLowerCase(),
     });
     (wk.parts || []).forEach((part, idx) => {
-      const pCode = partCodes[idx] || "P1";
+      const pCode = ["P1", "P2", "P3"][idx] || "P1";
       items.push({
         id: `dojo-brb-${wk.id}-${pCode}`,
         wing: "Belts · Brown Belt",

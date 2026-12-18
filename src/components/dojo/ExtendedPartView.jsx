@@ -910,8 +910,7 @@ export function DojoLabEnhancementPanel({ weekId }) {
   );
 }
 
-export function BlueBeltQuadrantPanel() {
-  const data = BLUE_BELT_INTEGRATION_PANEL;
+export function BlueBeltQuadrantPanel({ data = BLUE_BELT_INTEGRATION_PANEL, showSource = true } = {}) {
   const glossaryTerms = useMergedGlossaryTerms();
 
   return (
@@ -1001,11 +1000,11 @@ export function BlueBeltQuadrantPanel() {
         </div>
 
         {/* Reconnected M07 (Rapid Integration — Six-Minute Loop) Full Essay */}
-        <SourceModuleReading moduleIds={["M07"]} glossaryTerms={glossaryTerms} />
+        {showSource && <SourceModuleReading moduleIds={["M07"]} glossaryTerms={glossaryTerms} />}
       </div>
 
       {/* Six-Minute Sonar Plot Simulator */}
-      <ModuleSimulator moduleId="M07" />
+      {showSource && <ModuleSimulator moduleId="M07" />}
     </div>
   );
 }
