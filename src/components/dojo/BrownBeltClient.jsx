@@ -19,7 +19,7 @@ import { BrownPartTools, BrownScriptBook, getBrownToolsSummary } from "./BrownTo
 import { BrownBeltModel } from "../pictorial/BrownBeltModels";
 
 // Pictorial models are shown only for modules whose model matches the rebuilt essays.
-const MODEL_READY = new Set([]);
+const MODEL_READY = new Set(["Br1", "Br2", "Br3", "Br4", "Br5", "Br6"]);
 import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,

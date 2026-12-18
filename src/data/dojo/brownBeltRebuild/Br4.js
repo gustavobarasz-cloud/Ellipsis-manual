@@ -17,7 +17,6 @@ export default {
       "title": "Part 1: The Four Parts of Speech",
       "sections": [
         {
-          "flag": "unverified",
           "paragraphs": [
             "The director of a small advocacy coalition opens the staff meeting with what sounds like an open question: \"What are some other sites we could target this quarter?\" A colleague names a telemarketing firm with poor working conditions. The director answers, \"Don't they only take progressive clients?\" The colleague says the workers there are treated badly. The director says the firm is tiny and basically on their side. The colleague says that is beside the point. The director says, \"That's just not strategic.\" Two other staff members say nothing for the rest of the meeting. Afterward the director wonders why every conversation with this colleague ends in the same deadlock.",
             "Nothing in the exchange was rude, and the director never raised her voice. What went wrong is structural. She had a firm view of what a good target looks like and never stated it. She opened with a question that was really a test, answered her own rhetorical questions, offered a fact (\"it's tiny\") with no claim attached, and reached for an abstract standard (\"strategic\") that nobody had agreed on. Her colleague could not see the criteria she was being measured against, so she defended her suggestion against an invisible position. The deadlock was built into the way the director spoke before either of them disagreed about anything.",
@@ -26,6 +25,7 @@ export default {
         },
         {
           "heading": "Four kinds of move",
+          "flag": "heuristic",
           "paragraphs": [
             "A model from organizational action research divides everything a speaker does into four **parts of speech**, and claims that effective talk interweaves all four while ineffective talk leans on one or two. The parts are not grammatical; they are kinds of action.",
             "**Framing** states the purpose of the present conversation, the dilemma it is meant to resolve, and the assumptions you think are shared or not. \"We're halfway to the deadline and haven't made a single decision. I think the most useful thing today is to agree on one thing.\" Framing is the part most often missing, because the person who called the meeting assumes everyone knows why they are there. They usually do not, and when people have to guess at a frame they tend to guess wrong, and to guess something unflattering.",
@@ -87,7 +87,7 @@ export default {
         {
           "heading": "Limits",
           "paragraphs": [
-            "The model rests on case material and the experience of its practitioners rather than on controlled comparison, and its authors present the order frame, advocate, illustrate, inquire as a useful default rather than a law. Four other limits matter in practice. In high-context settings, including much of Latin America and Spain, an explicit frame or a bald advocacy early in a meeting can read as abrupt, and the frame may need to arrive after some relationship talk or in softer form; the structure still applies, but its pace changes. Up a steep hierarchy, a junior person's open framing of the meeting can read as presumption, and the same content often lands better framed as a request for guidance. Full four-part speech is slower than one-line exchanges and wears thin in a fast operational call. And the structure cannot make someone want to be candid; it removes the reasons people have for being guarded about you, not their reasons for being guarded about the topic. Parts 3 and 4 deal with the second problem."
+            "The order frame, advocate, illustrate, inquire is a default rather than a law, and four limits matter in practice. In high-context settings, including much of Latin America and Spain, an explicit frame or a bald advocacy early in a meeting can read as abrupt, and the frame may need to arrive after some relationship talk or in softer form; the structure still applies, but its pace changes. Up a steep hierarchy, a junior person's open framing of the meeting can read as presumption, and the same content often lands better framed as a request for guidance. Full four-part speech is slower than one-line exchanges and wears thin in a fast operational call. And the structure cannot make someone want to be candid; it removes the reasons people have for being guarded about you, not their reasons for being guarded about the topic. Parts 3 and 4 deal with the second problem."
           ]
         },
         {
@@ -134,7 +134,7 @@ export default {
           "heading": "Build affiliation",
           "paragraphs": [
             "Affiliation, the felt distance between people, can be built deliberately, and the literature splits the work along the same line Blue Belt Module 5 Part 2 used for reading it. Structural connections come from shared membership; you build them by finding links that already exist (the same profession, the same university, the same kind of boss, children of similar age) and by creating new ones, recasting yourselves as joint problem-solvers rather than opposing parties. Personal connections come from knowing each other as individuals; you build them by meeting in person rather than by email, by talking about things you actually care about rather than only safe topics, by leaving room rather than crowding, and by staying in touch between negotiations.",
-            "Physical arrangement does some of the work. In one long labor dispute, the two sides met across a table built for battle, each side lined up facing the other. A facilitator moved them to a round table down the hall and seated people alternately by name card. The substance was the same; the posture of the room was not, and the talk changed with it. Affiliation built this way is not friendship. The aim is to make each side human enough to the other that problems can be handled jointly.",
+            "Physical arrangement does some of the work. In one long labor dispute, the two sides met across a table built for battle, each side lined up facing the other. A facilitator moved them to a round table down the hall and seated people alternately by name card. The union side saw the cards, suspected a trick and threatened to walk out, and everyone went back to the long table. Seating cannot manufacture affiliation where trust is that thin. What worked next was smaller: the facilitator brought the two leaders together informally, in his own office, and they talked easily at once. Affiliation is built person to person before it can be built table to table. Affiliation built this way is not friendship. The aim is to make each side human enough to the other that problems can be handled jointly.",
             "The same concern is used on you constantly, which Blue Belt Module 5 Part 2 taught you to recognize. The counter the literature offers is short: before committing to anything asked in the name of a relationship, check the proposal with your head as well as your gut, and keep a sentence ready for the moment the connection is being spent. \"Since you're asking me, I'll look at it again with an open mind and get back to you in the morning.\" That sentence honors the affiliation and still takes the decision out of the moment."
           ]
         },
@@ -196,6 +196,7 @@ export default {
         },
         {
           "heading": "Statements instead of questions",
+          "flag": "heuristic",
           "paragraphs": [
             "The profiling literature gives three reasons elicitation works. The techniques sound like ordinary social conversation. Information is drawn out by statements rather than questions, so it does not feel extracted; the person remembers offering it, not being asked. And the flow compounds: once someone has started sharing, they become more comfortable and more likely to keep going. The literature adds that someone who has begun telling you sensitive things tends to feel a bond with you for it, which is one reason the techniques are also taught as rapport tools.",
             "The working rule that follows is counterintuitive: **the more sensitive the information, the fewer questions you should ask.** A direct question about a sensitive topic, such as income, a company's plans, or a past relationship, marks the questioner as prying and puts the other person on guard. Even if it is answered, the answer is guarded, and the asker is remembered as rude. A statement that invites correction, sympathy or explanation gets the same information with none of the cost."
@@ -203,6 +204,7 @@ export default {
         },
         {
           "heading": "The six levers inside the target",
+          "flag": "heuristic",
           "paragraphs": [
             "Elicitation does not create a motive to talk. It uses ones that are already there. The literature names six **human factors** that make people volunteer information. The need to be recognized: people want their achievements confirmed by others. **Diffidence**: most people deflect a compliment, and the deflection comes with an explanation that contains information (\"It wasn't just me, we had to bring in a whole outside team to hit the date\"). **Correcting the record**: when someone hears something they know to be wrong, the urge to fix it is close to automatic. Wanting to be heard: people enjoy talking about their work, skills and stories to an interested listener. Offering advice: people open up most to someone who seems naive about a subject they know well. And answering disbelief: when someone doubts us, we produce evidence to convince them.",
             "Every technique below is a way of pulling one or more of these levers. Knowing which lever a statement pulls is what lets you design one, and what lets you recognize one aimed at you."
@@ -232,6 +234,7 @@ export default {
         },
         {
           "heading": "The hourglass",
+          "flag": "heuristic",
           "paragraphs": [
             "Elicitation for sensitive information is usually built into a structure the literature calls the **hourglass**. It rests on two well-established memory effects: the **primacy effect**, the tendency to remember the beginning of a sequence best, and the **recency effect**, the tendency to remember its end. The conversation opens on broad, related topics, narrows to the sensitive item in the middle, and then widens back out to neutral ground before it ends. The person remembers a pleasant opening and a pleasant close, and the middle, where they gave something away, is the part that fades. The trade-show conversation followed this shape exactly: weather and hotel, then the plant, then the hotel again.",
             "The hourglass is optional for casual information and close to essential for anything a person would regret sharing. It also explains why elicitation is hard to catch in retrospect: the target's own memory of the conversation has been arranged."
@@ -289,7 +292,7 @@ export default {
           "heading": "Revealing feeling and impact",
           "paragraphs": [
             "Emotion is information too, and the same research distinguishes purposes for showing it. One is to **educate the other person about impact**: a medical student whose supervisor mocked her wrong answers in every meeting asked to see him privately and told him plainly that she felt humiliated and was considering leaving medicine. He was astonished; he had singled her out each year as the student most worth pushing. Stating the impact gave him information he did not have and changed his behavior without an accusation.",
-            "The second purpose is to **influence**: showing the strength of a feeling to show how much an interest matters. Here the research draws a line between revealing a genuine emotion you would otherwise have hidden and acting one you do not feel, then concedes that in practice the line blurs. A parent's clearly shown anger can get chores done that no reasoning would; a junior lawyer may argue with deliberate passion to change a senior partner's view of him as passive. These are strategic reveals of feeling, and they are used on you as often as you use them. A counterpart who storms out, rips up notes or turns suddenly cold at a number is sometimes overwhelmed and sometimes performing. Treat the display as information about what they want you to believe matters, and check it against what they do next."
+            "Another purpose is to **influence**: showing the strength of a feeling to show how much an interest matters. Here the research draws a line between revealing a genuine emotion you would otherwise have hidden and acting one you do not feel, then concedes that in practice the line blurs. A parent's clearly shown anger can get chores done that no reasoning would; a junior lawyer may argue with deliberate passion to change a senior partner's view of him as passive. These are strategic reveals of feeling, and they are used on you as often as you use them. A counterpart who storms out, rips up notes or turns suddenly cold at a number is sometimes overwhelmed and sometimes performing. Treat the display as information about what they want you to believe matters, and check it against what they do next."
           ]
         },
         {
@@ -310,7 +313,7 @@ export default {
         },
         {
           "heading": "Elicitation defense",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Everything in Part 3 will be used on you, and the defense starts before the conversation. Know which facts sit in your third band, and decide in advance what you will say when someone comes near them. Most leaks happen not because someone was clever but because the target had not decided what was private until the moment it was already out.",
             "During the conversation, the defense is to catch the lever rather than the technique. Every elicitation move works by triggering a reflex: correcting, explaining, defending, teaching, matching. The moment you feel that pull, pause one beat and choose. Counterintelligence guidance gives a short set of responses that work almost anywhere. You can decline to correct: \"Where did you hear that?\" answers a citation or a false statement without confirming or fixing it. You can refuse the bracket: \"It varies too much to put a range on it.\" You can take the compliment and stop: \"Thank you,\" with no explanation behind it, defeats diffidence. You can give the textbook answer to feigned naiveté and keep the internal detail. You can answer disbelief with a smile instead of proof. You can turn the conversation with a question of your own, give a deliberately general answer, or simply say you don't know. And when a stranger offers a confidence next to something you hold, you can receive it warmly without matching it.",

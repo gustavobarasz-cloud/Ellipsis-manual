@@ -25,6 +25,10 @@ const M09Simulator = dynamic(
   () => import("../simulators/SimulatorsT4T5").then((m) => m.M09Simulator),
   { ssr: false, loading: LoaderBox }
 );
+const M05Simulator = dynamic(
+  () => import("../simulators/SimulatorsT1T3").then((m) => m.M05Simulator),
+  { ssr: false, loading: LoaderBox }
+);
 const M10Simulator = dynamic(
   () => import("../simulators/SimulatorsT4T5").then((m) => m.M10Simulator),
   { ssr: false, loading: LoaderBox }
@@ -42,7 +46,7 @@ const BROWN_PART_SIMULATOR = {
   },
   Br2: { P1: () => <BrownBr2TwoTrackLab />, P4: () => <M09Simulator /> },
   Br3: { P1: () => <BlueB5LabelLab /> },
-  Br4: { P3: () => <M08Simulator />, P4: () => <BrownBr4CompressorLab /> },
+  Br4: { P2: () => <M05Simulator />, P3: () => <M08Simulator />, P4: () => <BrownBr4CompressorLab /> },
   Br5: { P2: () => <BrownBr5QuestionLab /> },
   Br6: { P2: () => <M10Simulator /> },
 };

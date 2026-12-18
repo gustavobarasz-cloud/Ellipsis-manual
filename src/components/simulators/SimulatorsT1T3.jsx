@@ -800,10 +800,10 @@ export function M05Simulator({ view } = {}) {
 
   const active = SOCIAL_NEEDS[needIdx];
   const zone = useMemo(() => {
-    if (dosage < 30) return { label: "BREAK STATE: FEAR-SEAM THREAT", color: "text-rose-700 dark:text-rose-300", candor: 18, tilt: -14 };
+    if (dosage < 30) return { label: "THREAT: THE NEED UNDER ATTACK", color: "text-rose-700 dark:text-rose-300", candor: 18, tilt: -14 };
     if (dosage < 52) return { label: "NEUTRAL", color: "text-slate-600 dark:text-slate-300", candor: 50, tilt: 0 };
-    if (dosage <= 78 && factAnchored) return { label: "SURGICAL IMPACT VALIDATION", color: "text-teal-700 dark:text-teal-300", candor: 92, tilt: 2 };
-    return { label: "BREAK STATE: SYCOPHANTIC OVERFEED", color: "text-amber-700 dark:text-amber-300", candor: 32, tilt: 14 };
+    if (dosage <= 78 && factAnchored) return { label: "SPECIFIC VALIDATION", color: "text-teal-700 dark:text-teal-300", candor: 92, tilt: 2 };
+    return { label: "OVERFEED: FLATTERY", color: "text-amber-700 dark:text-amber-300", candor: 32, tilt: 14 };
   }, [dosage, factAnchored]);
 
   if (view === "read") return <NeedReadPanel />;
@@ -813,10 +813,10 @@ export function M05Simulator({ view } = {}) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400">
-            M05 Interactive Lab · Engine Room
+            Module 4 Part 2 · Dosage Lab
           </span>
           <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            The Need–Fear Cantilever Beam
+            How much validation, and how specific
           </h4>
         </div>
         <span className={`font-mono text-xs font-semibold tabular-nums ${zone.color}`}>
@@ -858,7 +858,7 @@ export function M05Simulator({ view } = {}) {
             <span className="text-slate-700 dark:text-slate-300">{active.fear}</span>
           </div>
           <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-2.5 dark:border-blue-900 dark:bg-blue-950/40">
-            <span className="font-mono text-[10px] font-semibold text-blue-700 dark:text-blue-300">DIAGNOSTIC TELL: </span>
+            <span className="font-mono text-[10px] font-semibold text-blue-700 dark:text-blue-300">WHAT GIVES IT AWAY: </span>
             <span className="text-slate-700 dark:text-slate-300">{active.tell}</span>
           </div>
         </div>
@@ -867,7 +867,7 @@ export function M05Simulator({ view } = {}) {
       <div className="grid gap-3 sm:grid-cols-2 text-xs">
         <div>
           <div className="flex justify-between font-mono text-slate-600 dark:text-slate-400">
-            <span>Calibration Dosage (Threaten → Overfeed)</span>
+            <span>Dosage (threaten to overfeed)</span>
             <span className="font-semibold text-slate-900 tabular-nums dark:text-slate-200">{dosage}%</span>
           </div>
           <input

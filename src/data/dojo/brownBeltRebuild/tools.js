@@ -196,7 +196,7 @@ export const BROWN_PART_TOOLS = {
             "why": "This is an off-record request: it extracts the act while keeping deniability, and in front of an audience. Apologizing accepts a charge no one made openly. Ignoring it leaves the pressure in place. The on-record question makes her own the request at its real weight, and answers it."
           },
           {
-            "scene": "In Buenos Aires, a supplier you have always addressed with vos, and who has always used vos with you, writes to you by email, a few days after your company paid one of their invoices three weeks late: \"Le escribo para consultarle cuándo podrá regularizar el pago pendiente.\"",
+            "scene": "In Buenos Aires, a supplier you have always addressed with vos, and who has always used vos with you, writes to you by email, a few days after one of their invoices went three weeks past due: \"Le escribo para consultarle cuándo podrá regularizar el pago pendiente.\"",
             "options": [
               "Raised distance: the switch to usted signals the relationship has turned formal over the delay",
               "Nothing: usted is standard in business email",
@@ -843,7 +843,7 @@ export const BROWN_PART_TOOLS = {
               "Tell the contractor it is rude to use tú with a client"
             ],
             "answer": 0,
-            "why": "The shift in register claims a friendship that would make the price harder to contest. Holding usted is dignified divergence: it says this is still business, without a confrontation. Converging accepts the frame. Calling it rude turns a pricing conversation into a dispute about manners."
+            "why": "In Spain tú arrives quickly in many trades, so the pronoun alone proves little; paired with “entre amigos” on the price, the shift claims a friendship that would make the price harder to contest. Holding usted is dignified divergence: it says this is still business, without a confrontation. Converging accepts the frame. Calling it rude turns a pricing conversation into a dispute about manners."
           },
           {
             "scene": "On your second day in a new team, a colleague hands over a project at speed, full of internal acronyms, and ends with “Make sense?” Half of it did not. The colleague moves to another team on Friday, and you will own the project alone.",
@@ -1222,7 +1222,7 @@ export const BROWN_PART_TOOLS = {
             "scene": "You are moving a shared equipment cabinet during an office reshuffle and ask a colleague where it should go. The colleague says, in an impatient voice and without looking up, \"It's fine, put it wherever you want.\" You suspect it is not fine at all and that there is a preferred place.",
             "options": [
               "\"Wherever I want?\" with an inquisitive lift, then silence",
-              "\"Great, I'll put it in the shared drive.\"",
+              "\"Great, I'll put it by the printer.\"",
               "\"You sound annoyed. Why?\""
             ],
             "answer": 0,
@@ -1233,7 +1233,7 @@ export const BROWN_PART_TOOLS = {
             "options": [
               "\"Twenty years? Twenty years?\"",
               "\"I'm sorry, structural engineer?\"",
-              "\"Twenty years. I can only imagine the buildings you've seen go up.\""
+              "\"Long time. I can only imagine the bridges you've seen go up.\""
             ],
             "answer": 2,
             "why": "Theme repetition reflects the weight of what she said in two words and adds a short provocative statement, which invites a story and sounds natural in a social setting. A doubled mirror sounds like disbelief. The \"I'm sorry\" opener belongs to disagreeing with a forceful request, not to casual conversation."
@@ -1278,9 +1278,9 @@ export const BROWN_PART_TOOLS = {
           "title": "Theme repetition",
           "situation": "In a social or sales setting, a bare echo would sound odd but you want the other person to keep talking.",
           "move": {
-            "en": "Twenty years. I can only imagine what you've seen.",
-            "rio": "Veinte años. Me imagino todo lo que habrás visto.",
-            "es": "Veinte años. Me imagino todo lo que habrás visto."
+            "en": "Long time. I can only imagine what you've seen.",
+            "rio": "Un montón de tiempo. Me imagino todo lo que habrás visto.",
+            "es": "Mucho tiempo. Me imagino todo lo que habrás visto."
           },
           "why": "Reflecting the theme in a word or two and adding a provocative statement invites a story while sounding like ordinary interest.",
           "counter": "If a stranger reflects your theme and then waits, decide how much of the story you want to tell before you start telling it."
@@ -1956,7 +1956,7 @@ export const BROWN_PART_TOOLS = {
               "\"Why do you want to know?\""
             ],
             "answer": 1,
-            "why": "This is a bracket and a presumptive statement, aimed at the correction reflex in front of a room. A neutral \"I'd have to check\" neither confirms nor corrects. The first answer is the leak. The third is a fair question in private, but in a meeting it signals the figure is sensitive and invites more probing."
+            "why": "This is a presumptive statement with a deliberately wrong figure, aimed at the correction reflex in front of a room. A neutral \"I'd have to check\" neither confirms nor corrects. The first answer is the leak. The third is a fair question in private, but in a meeting it signals the figure is sensitive and invites more probing."
           },
           {
             "scene": "Your landlord, normally formal, suddenly switches to first names and jokes on a call, says \"just between us,\" and then asks whether you're planning to renew and what your budget would be if the rent went up. Your lease ends in three months.",
