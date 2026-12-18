@@ -38,3 +38,13 @@ Build note for the Brown Belt and Sanctuary rebuilds. Made Dec 18, 2026. Gus's d
 - The quadrant panel's old "response phase" step is replaced in Blue by "the check" (Module 6 Part 3).
 - Old Blue lab components (cluster lab, currency lab, need decoder, conversation lab, label lab, traffic light, dialect switcher, Friday workshop) are left in code but no longer shown. Reading parts are replaced by new reading drills per part; influence parts go to Brown, bonding parts to Sanctuary as listed above.
 - Simulator jargon reworded to the essays' terms (cluster points on the 1 to 4 scale, "more than 11" line, before/during/after windows, stop versus fade, verbal lag).
+
+## Review fixes (Dec 18)
+- Renamed "3-Minute Profiling Matrix" to "Profiling Matrix"; six lines, one per module (baseline, body, voice and words, needs, interests, check).
+- "Six-Minute Profile" naming changed to "Fast Profile" (avoid echoing a book title).
+- Currency "Approval" renamed "Standing" so it no longer collides with the social need of the same name.
+- Decision-style code for investment is IV (IN stays intelligence).
+- Read Grid top stage relabelled "Beyond the Strategist" (White does not name Construct-Aware); every stage's line reads "Inner sentence".
+- Likely verbatim lines from the source replaced with paraphrase or original examples (Module 4 Parts 1 and 4, Module 6 Part 4).
+- Repeats of White cut to back-references (Module 1 Part 1 filters, Module 4 Part 1 fears and tells, Module 6 Part 4 transactional warmth). The delay test kept only in Module 6 Part 4.
+- Drift trimmed: woodcarver story ends at what to notice; mirroring passage describes recognition only.

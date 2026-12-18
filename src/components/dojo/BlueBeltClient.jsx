@@ -450,7 +450,7 @@ export default function BlueBeltClient() {
                       ["Reads", st.reads],
                       ["Catches", st.strength],
                       ["Misses", st.shadow],
-                      ["Ask", st.inner?.replace(/^Inner question:\s*/i, "")],
+                      ["Ask", st.inner?.replace(/^Inner (question|sentence):\s*/i, "")],
                       ["Practice", st.move],
                     ]
                       .filter(([, v]) => v)

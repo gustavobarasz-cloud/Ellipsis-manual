@@ -459,7 +459,7 @@ export const BLUE_PART_DIAGRAMS = {
     "P3": {
       "type": "flow",
       "title": "The six decision styles in order",
-      "caption": "Each style shades into its neighbors, and most people show two neighboring styles.",
+      "caption": "Each style shades into its neighbors, and most people show two of the six.",
       "after": 3,
       "steps": [
         {
@@ -743,7 +743,7 @@ export const BLUE_PART_DIAGRAMS = {
     "P4": {
       "type": "flow",
       "title": "The sequence to recognize",
-      "caption": "The influence literature's own order, read from the receiving end. The request at the end is the stimulus the whole cluster points to.",
+      "caption": "A simplified version of the influence literature's order, read from the receiving end. The request at the end is the stimulus the whole cluster points to.",
       "after": 1,
       "steps": [
         {

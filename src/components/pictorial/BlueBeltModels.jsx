@@ -1257,7 +1257,7 @@ export function B5Model() {
 // ============================================================================
 const CURRENCIES = [
   { id: "advantage", name: "Advantage", sub: "COMING OUT AHEAD", x: 66, col: "#D97706" },
-  { id: "approval", name: "Approval", sub: "STANDING IN THE ROOM", x: 162, col: "#0D9488" },
+  { id: "approval", name: "Standing", sub: "PLACE IN THE ROOM", x: 162, col: "#0D9488" },
   { id: "accuracy", name: "Accuracy", sub: "BEING RIGHT", x: 258, col: "#2563EB" },
   { id: "results", name: "Results", sub: "GETTING IT DONE", x: 354, col: "#7C3AED" },
 ];
@@ -1315,7 +1315,7 @@ export function B6Model() {
       step: "Premise",
       label: "Four Currencies",
       caption:
-        "What a person trades on in this exchange: advantage, approval, accuracy or results. A fifth, rarer currency concerns how the problem itself is being framed.",
+        "What a person trades on in this exchange: advantage, standing, accuracy or results. A fifth, rarer currency concerns how the problem itself is being framed.",
     },
     {
       id: "pressure",

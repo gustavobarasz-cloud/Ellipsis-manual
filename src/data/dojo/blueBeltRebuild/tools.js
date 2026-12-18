@@ -664,7 +664,7 @@ export const BLUE_PART_TOOLS = {
         {
           "id": "lower-body-scan",
           "title": "Lower-body scan, logged now and read later",
-          "task": "Before the week starts, list the lower-body behaviors from your scoring key and keep the list with you. Watch strangers talking in a café or waiting room over the top of your phone and log every lower-body cue you can see, with the time and what you could hear. For each, note whether three or more independent cues from different channels appeared within the same three to five seconds. Interpret nothing until the end of the week, then read the whole log at once."
+          "task": "Before the week starts, list the lower-body behaviors from your scoring key and keep the list with you. Watch strangers talking in a café or waiting room over the top of your phone and log every lower-body cue you can see, with the time and what you could hear. For each, note whether three or more independent cues from different channels appeared within the same few seconds. Interpret nothing until the end of the week, then read the whole log at once."
         }
       ]
     }
@@ -754,7 +754,7 @@ export const BLUE_PART_TOOLS = {
             "why": "The reply lists credentials and never says whether the driver moved the pallets, so it scores as a résumé statement and a non-answer together. Hearing it as a denial is the gap-filling the listener supplies; there is no question turned back on the supervisor, so it is not a reversal."
           },
           {
-            "scene": "In-house counsel, asked in a project meeting whether the client was informed of a delay, says, \"To the best of my knowledge, the client was informed on the twelfth.\" Earlier, asked about the meeting room, a lunch order and the timeline, counsel used the same careful phrasing.",
+            "scene": "In-house counsel, asked in a project meeting whether the client was informed of a delay, a notice the project manager sends, says, \"To the best of my knowledge, the client was informed on the twelfth.\" Earlier, asked about the meeting room, a lunch order and the timeline, counsel used the same careful phrasing.",
             "options": [
               "An exclusion about something counsel should know: a cue",
               "Compliance-register habit, and counsel did not send the notice, so the hedge is reasonable",
@@ -781,7 +781,7 @@ export const BLUE_PART_TOOLS = {
               "No score: the question asked for sequence, which voids chronology"
             ],
             "answer": 2,
-            "why": "Chronology counts only when the speaker chooses perfect order unprompted for an emotional event. When the questioner requests a step-by-step account, an orderly answer is compliance, and the literature names this as the most common way interviewers trigger the cue themselves."
+            "why": "Chronology counts only when the speaker chooses perfect order unprompted for an emotional event. When the questioner requests a step-by-step account, an orderly answer is compliance, and the literature gives it no weight."
           },
           {
             "scene": "A nurse manager asks a staff nurse who trained abroad and speaks English as a second language whether she checked the patient's allergy band. The nurse answers, \"Yes, ma'am, I did not forget, I checked it before the medication,\" in the same formal register she has used all shift.",
@@ -1600,7 +1600,7 @@ export const BLUE_PART_TOOLS = {
               "Dec: CO",
               "Dec: DE",
               "Dec: NO",
-              "Dec: IN"
+              "Dec: IV"
             ],
             "answer": 0,
             "why": "The question he is answering is whether his peer group does this and whether it will be accepted by them, which is the conformity style. Deviance seeks to break norms, novelty seeks what is new and visible, and investment weighs the return, none of which appears in what he said."
@@ -1655,7 +1655,7 @@ export const BLUE_PART_TOOLS = {
               "An accuracy currency, since she checks before answering"
             ],
             "answer": 0,
-            "why": "The approval signs are real at dinner, but you have seen her behave differently where the family pressure is absent, which points to a pattern that appears under this particular pressure. The family's long history is exactly the sort of setting that brings out an earlier pattern. The glances seek approval, not accuracy."
+            "why": "The standing signs are real at dinner, but you have seen her behave differently where the family pressure is absent, which points to a pattern that appears under this particular pressure. The family's long history is exactly the sort of setting that brings out an earlier pattern. The glances seek standing, not accuracy."
           },
           {
             "scene": "You expect a new peer to be territorial about her budget. In your first meeting you keep your notebook closed, ask only about the line items you think she will protect, and keep your answers short. She answers briefly and offers nothing extra. You circle \"guarded\" on your page.",
@@ -1766,7 +1766,7 @@ export const BLUE_PART_TOOLS = {
         {
           "id": "cold-read-and-prime-log",
           "title": "The cold-read and priming log",
-          "task": "For one week, write down every statement someone makes about who you are (\"I can tell you're someone who...\") and test it: could it describe most people you know? Log anything that set a mood just before a request, such as a story, an overheard good deed or a set of questions about what you lack, and note how long after it the request came. At the end of the week, mark which entries were followed by an ask and which were not."
+          "task": "For one week, write down every statement someone makes about who you are (\"You strike me as someone who...\") and test it: could it describe most people you know? Log anything that set a mood just before a request, such as a story, an overheard good deed or a set of questions about what you lack, and note how long after it the request came. At the end of the week, mark which entries were followed by an ask and which were not."
         }
       ],
       "labs": [

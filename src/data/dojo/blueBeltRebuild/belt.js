@@ -35,9 +35,9 @@ export const BLUE_OVERVIEW = {
       ],
     },
     {
-      heading: "The 3-Minute Profiling Matrix",
+      heading: "The Profiling Matrix",
       paragraphs: [
-        "Each module fills one line of a single page, the **3-Minute Profiling Matrix**. Module 1 supplies the baseline and the first clusters with their stimulus. Module 2 adds the body channels, Module 3 the voice and words, Module 4 the need, decision style, locus and stability, and Module 5 the position, interests, concerns and constituents. Module 6 adds the last and most important line: what you checked, how you checked it, and what changed. A matrix without that line is a guess written neatly.",
+        "Each module fills one line of a single page, the **Profiling Matrix**. Module 1 supplies the baseline line, Module 2 the body line, Module 3 the voice and words line, Module 4 the needs line (need, decision style, locus and stability), and Module 5 the interests line (position, interests and core concerns). Module 6 adds the last and most important line, the check: the question you asked that could have proved the read wrong, and what it showed. A matrix without that line is a guess written neatly.",
         "The name promises speed, and speed does come with practice, but the page is built to slow you down at the right moments. It forces you to write the baseline before the cue, the stimulus before the meaning, and the test before the conclusion.",
       ],
     },
@@ -67,7 +67,7 @@ export const BLUE_READ_GRID = {
       reads: "Reads for advantage",
       strength: "Quick to spot threats and openings.",
       shadow: "Reads people only for what can be taken or defended.",
-      inner: "Inner question: what can I get here?",
+      inner: "Inner sentence: what can I get here?",
       move: "Notice one need someone has that does nothing for you.",
     },
     {
@@ -75,7 +75,7 @@ export const BLUE_READ_GRID = {
       reads: "Reads for approval",
       strength: "Fast at sensing mood and approval in the room.",
       shadow: "Reads to avoid friction and mistakes politeness for agreement.",
-      inner: "Inner question: are they upset with me?",
+      inner: "Inner sentence: are they upset with me?",
       move: "Name what they need, not what they think of you.",
     },
     {
@@ -83,7 +83,7 @@ export const BLUE_READ_GRID = {
       reads: "Reads for errors",
       strength: "Precise: catches inconsistencies, weak reasoning and verbal leakage.",
       shadow: "Reads content, not need; diagnoses people and misses the emotional room.",
-      inner: "Inner question: what is wrong with what was just said?",
+      inner: "Inner sentence: what is wrong with what was just said?",
       move: "For every flaw you spot, name one need behind it.",
     },
     {
@@ -91,7 +91,7 @@ export const BLUE_READ_GRID = {
       reads: "Reads for interests",
       strength: "Reads goals, interests and decision drivers; sees the path to a decision.",
       shadow: "Instrumental: the person becomes a means to the outcome.",
-      inner: "Inner question: what will get them to agree?",
+      inner: "Inner sentence: what will get them to agree?",
       move: "Read one thing about them that has nothing to do with your goal.",
     },
     {
@@ -111,7 +111,7 @@ export const BLUE_READ_GRID = {
       move: "Hold the systemic read as a hypothesis and look for the observation that would break it.",
     },
     {
-      n: "Construct-Aware",
+      n: "Beyond the Strategist",
       reads: "Reads the reading itself",
       strength: "Sees how expectation and projection shape every read, including your own.",
       shadow: "Trusts no read enough to act on it.",
@@ -123,7 +123,7 @@ export const BLUE_READ_GRID = {
 
 export const BLUE_CAPSTONE = {
   intro:
-    "You earn Blue Belt with three reads: one rehearsed, two live. Each produces a completed 3-Minute Profiling Matrix, and each has pass criteria you can observe, so the result does not depend on how sure you felt.",
+    "You earn Blue Belt with three reads: one rehearsed, two live. Each produces a completed Profiling Matrix, and each has pass criteria you can observe, so the result does not depend on how sure you felt.",
   tests: [
     {
       id: "t1",
@@ -155,12 +155,12 @@ export const BLUE_CAPSTONE = {
   ready:
     "**You're ready for Brown Belt** when all three reads pass and your matrices show the habit of checking, not a perfect hit rate. Failing a test is not failing the belt. It means repeating one module and reading again.",
   artifacts:
-    "Blue Belt artifacts you carry forward: baseline sheets, scored cluster logs, the body and voice logs, needs and decision-map notes, interests sheets, and your completed 3-Minute Profiling Matrices.",
+    "Blue Belt artifacts you carry forward: baseline sheets, scored cluster logs, the body and voice logs, needs and decision-map notes, interests sheets, and your completed Profiling Matrices.",
 };
 
 // Pocket tools for a fast read, worded to match Module 6, Part 1.
 export const BLUE_QUADRANT_PANEL = {
-  subtitle: "Pocket Tools · The Six-Minute Profile",
+  subtitle: "Pocket Tools · The Fast Profile",
   title: "The Quadrant, the Behavior Compass and the Path to a Fast Read",
   overview:
     "Two recording tools hold the whole belt on one page. The Quadrant narrows attention to four channels at a time; the Behavior Compass holds the finished profile. Fill them in this order: initial observations first, then marks for change, then a circle around any mark whose cause you can name.",
@@ -181,7 +181,7 @@ export const BLUE_QUADRANT_PANEL = {
       {
         code: "Dec",
         label: "Decision map",
-        detail: "The same codes for decision style: DE deviance, NO novelty, SO social, CO conformity, IN investment, NE necessity.",
+        detail: "Two-letter codes for decision style: DE deviance, NO novelty, SO social, CO conformity, IV investment, NE necessity.",
       },
       {
         code: "Lp",
@@ -214,7 +214,7 @@ export const BLUE_QUADRANT_PANEL = {
       },
       {
         phase: "The check",
-        detail: "Where the source turns the profile into changed language, this belt tests it instead: one neutral question that could prove the read wrong (Module 6, Part 3).",
+        detail: "Here the belt tests the profile instead: one neutral question that could prove the read wrong (Module 6, Part 3).",
       },
       {
         phase: "Mental phase",
