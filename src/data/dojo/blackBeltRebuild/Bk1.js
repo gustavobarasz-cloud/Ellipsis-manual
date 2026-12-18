@@ -67,6 +67,7 @@ export default {
         },
         {
           "heading": "Moving a room one step",
+          "flag": "heuristic",
           "paragraphs": [
             "Because each position solves the previous one's problem, the model gives specific advice on what each needs, and the advice doubles as a guide to pitching a proposal. Its author borrowed a principle from educational psychology: development happens when **challenge** and **support** are balanced. Too much challenge and the person retreats to a lower position; too much support and nothing moves.",
             "A Denial room needs simple, non-threatening categories before it can see anything. Lead with concrete, low-stakes differences that bear on the task: “The Madrid office closes at two on Fridays in summer, so anything we need from them has to land by Thursday.” Nuance at this stage is noise.",
@@ -136,7 +137,7 @@ export default {
         },
         {
           "heading": "Assumptions: what the room cannot see",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Basic underlying assumptions have three properties that make them powerful. They are shared, so they are reinforced every time members interact. They are taken for granted, so they are rarely discussed and almost never examined. And they are stabilizing: they give the group a predictable world, so challenging one raises anxiety, and groups defend their assumptions the way individuals defend their identities.",
             "The model groups assumptions by what they are about. Some concern **truth**: how the group decides what is real and correct. Some concern **time**: whether deadlines are fixed or flexible, whether the past or the future carries authority. Some concern **human nature**: whether people are basically trustworthy or must be monitored. Some concern **relationships**: whether the individual or the group comes first, whether authority comes from position, expertise or consensus, how much hierarchy is natural.",
@@ -153,6 +154,7 @@ export default {
         },
         {
           "heading": "The contradiction hunt",
+          "flag": "heuristic",
           "paragraphs": [
             "The most efficient way to reach the third level is through contradictions between the first two. When an artifact consistently contradicts an espoused value, an assumption is almost always operating to explain the gap. The team says it values raising risks early; every status meeting reports every project “on track”; something is making green the only safe color, and that something is an assumption about what happens to people who report red.",
             "The second technique is the **breach test**: watch what happens when someone breaks an unspoken rule. Assumptions are invisible while they are obeyed and suddenly visible when violated, because the group reacts. The reaction might be a silence, a laugh, a private word afterward, a sudden change of subject, a decision that the newcomer is “not a fit.” The size of the reaction tells you how deep the assumption runs. A newcomer is the best instrument for this, because newcomers break rules constantly and the group corrects them, often explicitly: “We don't really do it that way here.”",
@@ -209,7 +211,7 @@ export default {
           "flag": "unverified",
           "paragraphs": [
             "The calculation is lopsided. The costs of speaking up are immediate, personal and fairly certain: the senior person's face changes, the room goes quiet, you are remembered as the one who raised it. The benefits are delayed, uncertain and shared: maybe the problem gets fixed, maybe someone else would have raised it, maybe it was not a problem after all. Under that **voice asymmetry**, silence is the rational default for anyone who cannot be sure how the group will react. Interview studies of professionals found that a large majority, roughly eighty-five percent in one well-cited study, could recall at least one occasion when they felt unable to raise a concern with a superior even though they thought it mattered.",
-            "A second line of research found that silence is held in place by **implicit voice theories**: taken-for-granted beliefs about when speaking up is dangerous, which people carry from one job to the next. Four recur. Don't bypass the boss. Don't embarrass the boss in public. Don't speak up without solid data or a solution. Speaking up has career consequences. These beliefs operate even under managers who are genuinely open, because they were learned elsewhere and are triggered by hierarchy itself. They are basic assumptions in the sense of Part 2, carried by individuals: invisible to the person holding them and very hard to argue with.",
+            "A second line of research found that silence is held in place by **implicit voice theories**: taken-for-granted beliefs about when speaking up is dangerous, which people carry from one job to the next. Five recur. The boss owns the current way of doing things, so questioning it is heard as criticizing them. Don't bypass the boss. Don't embarrass the boss in public. Don't speak up without solid data or a solution. Speaking up has career consequences. These beliefs operate even under managers who are genuinely open, because they were learned elsewhere and are triggered by hierarchy itself. They are basic assumptions in the sense of Part 2, carried by individuals: invisible to the person holding them and very hard to argue with.",
             "The practical point is that you cannot read a room's safety from its quiet. A silent room may be in agreement, or it may be a room of people running the calculation and deciding, one by one, that it is not worth it."
           ]
         },
@@ -217,12 +219,13 @@ export default {
           "heading": "What safety is not",
           "paragraphs": [
             "Psychological safety is not niceness. A team where people are polite to each other and never disagree is often low in safety, because the politeness is itself a way of avoiding the risk of candor. Nor is it comfort, lowered standards or a guarantee that ideas will be accepted. A psychologically safe team can be demanding and blunt; the safety is the confidence that being blunt, or being wrong, will not cost you your standing.",
-            "It is also distinct from trust. **Trust** is about whether I will give another person the benefit of the doubt. Psychological safety is about whether I believe the group will give it to me. And it is not a personality trait. A confident person in a low-safety team still calculates; a cautious person in a high-safety team speaks up more than they would anywhere else.",
+            "It is also distinct from trust, which Brown Belt Module 6 Part 3 defined between two people. Trust here is about whether I will give another person the benefit of the doubt. Psychological safety is about whether I believe the group will give it to me. And it is not a personality trait. A confident person in a low-safety team still calculates; a cautious person in a high-safety team speaks up more than they would anywhere else.",
             "The researcher who developed the construct drew a two-by-two that separates safety from standards. On one axis is psychological safety; on the other, the level of motivation and accountability the group demands. Low safety and low standards produce the **apathy zone**: people show up, protect themselves and do the minimum. High safety and low standards produce the **comfort zone**: pleasant, collegial and unchallenging, where people like each other and nobody is pushed to learn. Low safety and high standards produce the **anxiety zone**: people are pressed for results and afraid to admit they are struggling, so problems are hidden until they explode. High safety and high standards produce the **learning zone**, where people are held to demanding goals and can still say “I don't know,” “I got this wrong” and “I think this plan has a hole in it.” The zones are a property of the room, and the same person can work in an anxiety zone at the office and a comfort zone in their neighborhood association."
           ]
         },
         {
           "heading": "Reading safety in a room",
+          "flag": "heuristic",
           "paragraphs": [
             "Safety shows in behavior you can observe and log. Start with questions: who asks them, how often, and with what packaging. A room where questions come only from senior people, or arrive wrapped in apologies (“This is probably a dumb question, but”), is signaling cost. Blue Belt Module 3 Part 2 taught you to hear hedges as strain; here a room full of them is data about the room.",
             "Then watch the timing of bad news. In a safe room, problems surface early and in the meeting. In an unsafe room, they surface late, in private or after the deadline, and the meeting is a performance of everything being on track. Watch how errors are discussed: with curiosity about the process, or with a search for whom to blame. Watch the first person who disagrees with someone senior and, above all, what happens to them. The response to that first act of voice teaches everyone else the price.",
@@ -305,6 +308,7 @@ export default {
         },
         {
           "heading": "Reading several people at once",
+          "flag": "heuristic",
           "paragraphs": [
             "Blue Belt Module 6 Part 1 taught you to build a fast profile of one person. A room needs a compressed version for each person and a picture of the relations between them. For each person, write one line: their formal role, the need you have read in them (Blue Belt Module 4 Part 2 covered how needs show in a group), the people they answer to on this issue (Blue Belt Module 5 Part 4), and the power cues you have seen. Then draw the room as a **power map**: one circle per person, sized by your estimate of their power on this decision, with arrows for who glances at whom, who echoes whom and who defers to whom.",
             "Build the map in three quick passes. The **authority pass** marks titles and formal roles, which you can do before the meeting. The **attention pass**, in the first ten minutes, marks glances, interruptions, back-channels and who speaks first on open questions. The **echo pass**, through the rest of the meeting, marks whose words and positions others adopt. Where the passes disagree, where the attention flows to someone other than the senior title, you have found the most useful fact in the room.",
@@ -322,6 +326,7 @@ export default {
         },
         {
           "heading": "The real decider",
+          "flag": "heuristic",
           "paragraphs": [
             "Every decision has a person or small group whose view actually settles it, and that person may not be the chair or the most senior title. Brown Belt Module 5 Part 1 taught you to ask who decides who decides, and to name the decision type. On the floor, you read who in fact does.",
             "The real decider leaves tracks. Others **pre-clear** with them: they visit before the meeting or check with them in the corridor. Their objection ends a discussion and their silence stalls one. The room glances at them before votes. Their summary of a discussion is the one that sticks and the one that gets minuted. Next to the decider, look for **veto players**: people who cannot make the decision but can block it, such as the finance director whose sign-off is required, the legal reviewer, or, in a family, the relative who holds the documents or the spouse at home who will have to live with the result.",
@@ -330,7 +335,7 @@ export default {
         },
         {
           "heading": "The real meeting",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Formal meetings are often not where decisions are made but where they are announced, ratified or made official. The real meeting happens before, in one-on-one conversations, phone calls, dinners and pre-reads, or after, in the corridor, the follow-up chat and the minutes. Japanese business practice has a name for the first, **nemawashi**, from the gardener's work of digging around a tree's roots before moving it: the patient, private groundwork that lets a formal decision go through without surprise. Many Western organizations do the same without naming it.",
             "The signs that a meeting is ratifying rather than deciding are recognizable: agreement that comes faster than the issue's complexity would justify, a scripted order of speakers, questions that seem already answered, a decision-maker who arrives knowing figures that were never circulated, and a chair who closes discussion before the newest information has been absorbed.",

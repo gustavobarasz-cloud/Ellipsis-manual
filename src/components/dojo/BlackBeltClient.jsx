@@ -20,7 +20,7 @@ import { BlackBeltCodexExplorer } from "./BlackBeltLabs";
 import { BlackBeltModel } from "../pictorial/BlackBeltModels";
 
 // Pictorial models are shown only for modules whose model matches the rebuilt essays.
-const MODEL_READY = new Set([]);
+const MODEL_READY = new Set(["Bk1", "Bk2", "Bk3", "Bk4", "Bk5", "Bk6"]);
 import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,

@@ -1105,7 +1105,7 @@ export const BLACK_PART_TOOLS = {
             "options": [
               "Go back to relaying; the cost is too high",
               "Stay friendly and available to both, keep your position calmly and do not argue about it",
-              "Tell the rest of the team what the manager has been saying, so you have allies"
+              "Tell the other members what this member has been saying about the president, so you have allies"
             ],
             "answer": 1,
             "why": "This is the predicted push to change back: the remaining two draw closer and alternately reproach and court the person who stepped out. Holding a calm position for some days without counterattacking or withdrawing is what lowers the intensity. Recruiting allies forms a tighter group inside the old one, which is a new triangle of its own."
@@ -1258,7 +1258,7 @@ export const BLACK_PART_TOOLS = {
           "move": {
             "en": "I'm not sure how much rides on finishing today, for you and for the company. We can keep going a while, but I doubt we'll get there. Do you want to stay and watch this with me, or leave the call to my judgment?",
             "rio": "No tengo claro cuánto se juega en terminar hoy, para vos y para la empresa. Podemos seguir un rato, pero dudo que lleguemos. ¿Querés quedarte a seguirlo conmigo o lo dejás a mi criterio?",
-            "es": "No tengo claro cuánto nos jugamos en terminar hoy, tú y la empresa. Podemos seguir un rato, pero dudo que lleguemos. ¿Quieres quedarte a seguirlo conmigo o lo dejas a mi criterio?"
+            "es": "No tengo claro cuánto está en juego en terminar hoy, para ti y para la empresa. Podemos seguir un rato, pero dudo que lleguemos. ¿Quieres quedarte a seguirlo conmigo o lo dejas a mi criterio?"
           },
           "why": "It neither confronts nor complies: it asks the superior to make the goal explicit, puts your own priority beside it and offers them as much influence as they want.",
           "counter": "When a report answers pressure this way, state the stakes honestly and decide whether to stay; vague insistence now reads as asking them to own your risk."
@@ -2565,7 +2565,7 @@ export const BLACK_PART_TOOLS = {
               "Too long: move it all into the room read"
             ],
             "answer": 1,
-            "why": "The page is meant to be read in two minutes before you walk in: outcome, intelligence, process, language and the frame audit. Four pages predicting the order of speakers is a script, and a script makes you brittle when the room goes somewhere else. The standing material belongs in the file, not the page."
+            "why": "The page is meant to be read in two minutes before you walk in: outcome, intelligence, process, language and the room check. Four pages predicting the order of speakers is a script, and a script makes you brittle when the room goes somewhere else. The standing material belongs in the file, not the page."
           }
         ]
       },

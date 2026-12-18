@@ -17,7 +17,6 @@ export default {
       "title": "Part 1: Triangles at Work",
       "sections": [
         {
-          "flag": "unverified",
           "paragraphs": [
             "In the regional office of a freight company, the operations director and the finance controller have disagreed about the year's volume forecast since January. Neither has said so to the other in a meeting. Instead the director asks a senior analyst to \"walk the controller through the volume numbers again, since she seems to be missing something,\" and a week later the controller asks the same analyst whether the director \"always runs things this loose.\" Flattered by both, the analyst carries a softened version of each complaint across the hall. By spring the director and the controller are perfectly polite, the analyst is exhausted, and the open fighting has moved somewhere else entirely: two dispatch coordinators, both far from the forecast, are at war over a shift rota. The director settles it by transferring one coordinator to another depot. Within a month the same fight has broken out between two different people.",
             "A psychiatrist who studied families and then his own staff described this exact sequence: tension between two senior administrators passed along until two people low in the hierarchy act it out, and removing one of them moves the fight to another pair. This part explains the structure behind that observation, how to hear it in a team, how to step out of it without leaving the room, and how the same structure is built on purpose to recruit you."
@@ -25,6 +24,7 @@ export default {
         },
         {
           "heading": "The smallest stable system",
+          "flag": "heuristic",
           "paragraphs": [
             "The theory treats any group held together by strong feeling, a family, a hospital ward, an executive team, a church board, as an **emotional system**: people whose anxiety is shared, passed between them and managed by automatic moves no one decides to make. Its basic unit is neither the individual nor the pair. It is the **triangle**, a three-person configuration the theory calls the molecule of any emotional system, and its founder insisted that triangles behave the same way in a family, at work and in social groups, differing only in intensity.",
             "The argument begins from instability. Two people alone form an unstable system: once the tension between them passes a certain level, one of them draws in a third person, and the tension now has three sides to travel along instead of one. That drawing-in is **triangling**. It is rarely a decision: complaining to the analyst relieved a pressure that talking to the controller would have raised. The theory's boldest claim is that these moves work like emotional reflexes, so regular that an observer who knows them can predict the next one.",
@@ -33,6 +33,7 @@ export default {
         },
         {
           "heading": "Inside and outside",
+          "flag": "heuristic",
           "paragraphs": [
             "A triangle has positions, and their value changes with the level of tension. In calm periods it is a comfortable twosome and a less comfortable outsider. The pair works to preserve its closeness; the outsider works to form a closer tie with one of them: the new hire who keeps finding reasons to join two colleagues at lunch, the deputy who starts copying the boss's favorite analyst on early drafts. In moderate tension one member of the pair usually feels the strain while the other is oblivious, and the uncomfortable one moves first.",
             "Under stress the positions reverse. The **outside position**, out of the line of fire, is now the one everyone wants, and each member works to get there and leave the other two to the conflict. In a team this is the colleague with an urgent client call whenever the two partners start arguing. A triangle under moderate tension typically has two comfortable sides and one in conflict, and when the pattern runs for months, people settle into fixed roles: the one who always ends up arguing, the one who always ends up soothing, the one who is always somewhere else.",
@@ -41,6 +42,7 @@ export default {
         },
         {
           "heading": "Interlocking triangles",
+          "flag": "heuristic",
           "paragraphs": [
             "A system of four or more people is not one large triangle but a series of **interlocking triangles**, and any two members of one can form a new one with someone else. When tension cannot be shifted within one triangle, a member of the conflicted pair draws in a fourth person and leaves the former third aside for later. The emotional pattern repeats exactly in the new triangle.",
             "This is the mechanism behind the opening scene. The real tension sat between the director and the controller. It was triangled through the analyst, and when the analyst could absorb no more, it moved along other triangles until it surfaced between two coordinators who had nothing to do with the forecast. Transferring one of them treated the place where the conflict showed, not the place where it lived, so it erupted again in a new pair.",
@@ -50,6 +52,7 @@ export default {
         },
         {
           "heading": "The language of the triangles",
+          "flag": "heuristic",
           "paragraphs": [
             "While running a faculty of clinicians, the founder used a simple listening discipline to detect rising anxiety in his staff before it became a crisis. He called it listening to **the language of the triangles**. As tension mounts in a work group, certain events become more frequent: emotional issues flare between particular people; some people withdraw from the group or go quiet in meetings; cliques and alliances form; and people talk, or gossip, about a colleague who is absent. The discipline is to track how often these events occur, not what is said in them. Whether the story about the absent colleague is true matters less than the fact that there is more of it this month.",
             "This is Blue Belt Module 1 applied to a group. A team has a baseline rate of side conversations, silences and complaints about absent people; a rise in several at once, tied to a moment such as a reorganization, is a cluster, and it says tension is moving through triangles while every meeting stays polite.",
@@ -58,6 +61,7 @@ export default {
         },
         {
           "heading": "Detriangling",
+          "flag": "heuristic",
           "paragraphs": [
             "The theory offers two ways to change a triangle, and both depend on one person. The first is a third party who stays in active contact with both members of a conflicted pair and does not play the moves the pair keeps offering; held over time, this changes the relationship between the other two on its own. The second is a change by one member of the triangle: if one person changes their part, the triangle must change, and if one triangle changes while its members stay in contact with the rest, the system changes. The founder called the effort **detriangling**: controlling your own automatic participation in the emotional process while staying in contact with it.",
             "Detriangling is not withdrawal. The theory predicts that a stranger placed in a triangle will either be drawn into its patterns or withdraw, and withdrawal is just another predictable move that leaves the triangle intact with a vacancy. An analyst who stops speaking to both the director and the controller has not stepped out; the next analyst will be recruited within a week. Detriangling means staying friendly, available and engaged with both people while declining the particular move each one offers.",
@@ -67,6 +71,7 @@ export default {
         },
         {
           "heading": "The push to change back",
+          "flag": "heuristic",
           "paragraphs": [
             "Stepping out disturbs an equilibrium the others relied on, and the theory predicts the response: the remaining two draw closer and alternately attack and plead with the person who stepped out. At work it sounds like \"We used to be able to count on you,\" or \"You've become very political lately,\" or an invitation to the after-work drinks where the complaint sessions happen. The founder's observation was that if the person who stepped out can hold a reasonable position for even a few days, without counterattacking and without withdrawing, the intensity drops, often for good.",
             "Two further observations from his administrative work apply. A change in your position has to happen in action, after private planning and without announcement; an announced change is heard as criticism and recruits opposition. And people who step out often recruit allies to resist the pull, forming a tighter group inside the old one that is harder to stand apart from. Recruiting the rest of the team into your refusal to carry complaints is a triangle of its own. Part 4 returns to the tension between changing your own move quietly and naming a pattern aloud."
@@ -84,9 +89,9 @@ export default {
         {
           "heading": "Limits",
           "paragraphs": [
-            "The triangle is a clinical concept, built from years of watching families and then staff groups. It predicts moves in a meeting well, but it is a reading, not a measurement. Treat a triangle as a hypothesis and test it the way Blue Belt taught: what else would explain the side conversations, and what would you expect to see if you were wrong?",
+            "Treat a triangle you think you see as a hypothesis and test it the way Blue Belt Module 6 Part 2 taught: what else would explain the side conversations, and what would you expect to see if you were wrong?",
             "Not every three-person exchange is a triangle. Asking a colleague how to raise a hard issue, then raising it directly, is advice. A manager who mediates as part of the role, in contact with both parties, is doing what the theory recommends, and formal escalation differs from complaining upward. The test is whether the third person's involvement replaces the direct conversation or prepares for it.",
-            "Detriangling is slow, and in a group whose leader depends on keeping people divided, the person who stops carrying messages may lose the access the messages bought. It does not settle a dispute about substance; it only removes the emotional loop that keeps the pair from addressing it. And it cannot be faked: a reversal from someone who is privately furious reads as contempt,."
+            "Detriangling is slow, and in a group whose leader depends on keeping people divided, the person who stops carrying messages may lose the access the messages bought. It does not settle a dispute about substance; it only removes the emotional loop that keeps the pair from addressing it. And it cannot be faked: a reversal from someone who is privately furious reads as contempt."
           ]
         },
         {
@@ -103,7 +108,6 @@ export default {
       "title": "Part 2: Single, Double and Triple Loops",
       "sections": [
         {
-          "flag": "unverified",
           "paragraphs": [
             "A project manager is running saturation dives from a six-hundred-foot derrick ship in the North Sea in February, connecting an underwater flowline to a mooring system that loads tankers at sea. The most dangerous moment of each dive is bringing the six-man bell up through the first twenty-five feet below the surface, where waves have torn bells from their winches before. The bell has just gone down for a twelve-hour run when the wind swings round to blow from the same direction as the swell, the pattern that comes before a real storm. The forecast on the bridge confirms it. At that moment the head of the contracting firm, a man famous for bringing every job in ahead of schedule, comes up beside him. He thanks the manager for the crew's fine work, concedes that the weather is \"getting up a bit,\" says the connection must be finished today to stay ahead, and adds that he has seen how much the divers respect the manager and knows they will do whatever he asks. \"Yes, sir,\" the manager says, confidently. Inside, he is tense with fear. He keeps the bell down too long, the weather blows a gale, the recovery through twenty-foot seas is perilous, and the connection is finished. He receives a large bonus and takes no satisfaction in it.",
             "An action researcher who later worked through this incident with the manager used it to show three different kinds of learning. The manager learned superbly at one level, was jolted at a second without being able to act on it, and lacked the third altogether. This part names the three levels, shows how a group gets stuck at the lowest one, and shows how the same structure is used to keep you from asking the question that matters."
@@ -111,14 +115,16 @@ export default {
         },
         {
           "heading": "Three kinds of feedback",
+          "flag": "heuristic",
           "paragraphs": [
             "**Single-loop feedback** tells you whether your last move advanced you toward your goal, so that you can adjust what you do. The goal itself is not in question. The standard illustration from organizational research is a thermostat set to twenty degrees: it detects that the room is cold and turns on the heat, and it learns in a single loop. It cannot ask whether twenty degrees is the right setting. **Double-loop feedback** reaches back past the action to the goal, strategy, structure or assumptions that produced it: why twenty degrees, why this target, why this plan at all. Two organizational researchers named these two loops in the 1970s. The action researcher added a third. **Triple-loop feedback** is awareness of the present relationship between your attention, your strategy, your actions and their effects in the world, all at once. It makes you present to yourself now, in the middle of acting. The capacity for it he called **super-vision**, attention that can watch the storm outside and the storm inside impartially.",
             "The three loops serve three different goods. Single-loop learning makes action more efficient. Double-loop learning makes it more effective, by changing what you are aiming at. Triple-loop learning tests its legitimacy and integrity, whether what you are doing still fits what you are for.",
-            "Read the North Sea incident through the loops. The manager's single-loop learning was excellent: minute by minute he adjusted his crew to a worsening sea and brought the divers up alive. He also received a jolt of double-loop feedback he could not digest: he sensed that his strategy itself needed to change, that when efficiency, effectiveness and legitimacy collide, legitimacy has to come first, effectiveness second and efficiency third. What he lacked was triple-loop awareness at the moment it mattered. He had a flash of it, the brief sight of his fear and of the pressure on him, but could not hold it long enough to name what was happening, so he did what his strategy already said and answered the boss."
+            "Read the North Sea incident through the loops. The manager's single-loop learning was excellent: minute by minute he adjusted his crew to a worsening sea and brought the divers up alive. He also received a jolt of double-loop feedback he could not digest: he sensed that his strategy itself needed to change, that when efficiency, effectiveness and legitimacy collide, legitimacy usually deserves to come first, effectiveness second and efficiency third. What he lacked was triple-loop awareness at the moment it mattered. He had a flash of it, the brief sight of his fear and of the pressure on him, but could not hold it long enough to name what was happening, so he did what his strategy already said and answered the boss."
           ]
         },
         {
           "heading": "Four territories of experience",
+          "flag": "heuristic",
           "paragraphs": [
             "The action researcher grounded the loops in what he called the **four territories of experience**. The first territory is outside events: results, assessments, observed consequences. The second is your own sensed performance: your behavior and skills as you feel yourself carrying them out. The third is your action-logic: your strategies, schemas, ploys and game plans, your usual way of making sense of experience. The fourth is your intentional attention: awareness, vision, the aims that orient everything else.",
             "Each loop connects the first territory to a deeper one. Single-loop feedback connects outcomes to performance: the bell is rising too slowly, so change the winch speed. Double-loop feedback connects outcomes to action-logic: this whole way of deciding when to surface is wrong. Triple-loop feedback connects outcomes to attention itself: what am I attending to right now, and what am I not? White Belt Module 2 Part 1 taught the six action-logics and how you fall back to an earlier one under pressure; here the point is that an action-logic lives in the third territory, so a double-loop change in the moment is a change of action-logic in the moment.",
@@ -143,7 +149,7 @@ export default {
         },
         {
           "heading": "Defensive routines",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "When a group runs on Model I long enough, it develops **organizational defensive routines**: policies and habits that prevent people from experiencing embarrassment or threat and, by the same act, prevent them from learning what is causing it. The researchers' sharpest description is the recipe for a **mixed message**. First, craft a message that contains an inconsistency: \"Be innovative, but don't take risks.\" Second, act as if it were consistent. Third, make the inconsistency **undiscussable**. Fourth, make the undiscussability itself undiscussable. Each step is reasonable from inside, and together they guarantee the problem cannot be raised.",
             "A defensive routine is easy to describe and hard to see from inside. An executive committee that says it wants candor, and whose last candid member was quietly moved to a regional role, has one. So does a project team that holds a meeting after the meeting, in the corridor or a side channel, where the real assessment is given. The researchers used the phrase **skilled incompetence** for the result: managers so skilled at smoothing over conflict that their skill produces exactly the outcome they say they want to avoid, problems that are never surfaced until they are too large to fix.",
@@ -152,6 +158,7 @@ export default {
         },
         {
           "heading": "Reading the loop a room is in",
+          "flag": "heuristic",
           "paragraphs": [
             "Every stuck meeting is asking a question at some level, and you can hear which. Single-loop talk asks how: how to hit the number, recover the schedule, close the gap. Its signature when stuck is repetition with rising force. The same tactic comes back with more effort, more detail and more people assigned, and when it fails again the talk turns to execution and then to blame. Double-loop talk asks whether and why: whether this is the right target, why we assumed the client wanted it, what we would do if the premise were false. Triple-loop talk asks about the room's own attention: what we are attending to right now, what we have stopped looking at, how we are deciding.",
             "A room needs a double-loop question when a tactic has failed twice and the team is reaching for it a third time; when the numbers improve and the problem persists; when people agree in the corridor that the goal is wrong and nobody says so inside. It needs a triple-loop question when the conversation itself has narrowed, when everyone has been staring at one spreadsheet for forty minutes and no one has mentioned the customer.",
@@ -170,7 +177,7 @@ export default {
         {
           "heading": "Limits",
           "paragraphs": [
-            "The loops are a framework from organizational learning and action research, supported by case studies and the researchers' consulting experience, not by controlled tests. Triple-loop awareness in particular is hard to observe from outside; you can see its effects in what someone says, not the awareness itself.",
+            "Triple-loop awareness is hard to observe from outside; you can see its effects in what someone says, not the awareness itself.",
             "A double-loop question costs more than a single-loop one, because it puts the goal, and the person who set it, in question. In a room where people cannot speak safely, it may be heard as an attack, and Module 1 Part 3 covered how to read whether a room can hold it. Double-loop learning is also not always better. When the goal is sound, what a room needs is reliable single-loop execution, and the manager's single-loop skill is what brought the divers up alive. A team that asks \"why\" every time it should be asking \"how\" never finishes anything."
           ]
         },
@@ -188,7 +195,6 @@ export default {
       "title": "Part 3: First- and Second-Order Change",
       "sections": [
         {
-          "flag": "unverified",
           "paragraphs": [
             "In 1334 an army laid siege to a castle on a steep rock in Carinthia, in what is now southern Austria. The attackers knew they could not storm it; the walls stood on a cliff. They settled in to starve it out. Months passed, the attackers grew restless with their own long campaign, and inside the castle the food ran down to a single ox and two bags of barley. The commander of the garrison faced the obvious choices, all of them versions of the same thing: ration harder, hold out a little longer, perhaps attempt a desperate sortie. He did something else. He had the last ox slaughtered, its belly stuffed with the last of the barley, and the carcass thrown over the wall down the cliff to land in front of the enemy camp. The besieging commander, seeing what looked like a garrison so well supplied that it could throw away a fattened ox, concluded the siege was hopeless and marched away.",
             "Three clinicians at a brief-therapy center in California retold this story to open a chapter on a particular kind of change. Every option the garrison had been considering was a move within the game of the siege: more or less food, sooner or later surrender. Throwing away the food changed the game itself, by changing what the besiegers believed they were looking at. This part explains the difference between those two kinds of change, why the effort to solve a problem so often keeps it alive, and how a room that is stuck can be moved by changing the frame rather than pushing harder inside it."
@@ -204,6 +210,7 @@ export default {
         },
         {
           "heading": "When the solution is the problem",
+          "flag": "heuristic",
           "paragraphs": [
             "The clinicians' central claim is that many problems persist not despite the efforts to solve them but because of them. A difficulty arises, an ordinary bump in life or work. Someone responds with an **attempted solution** that seems obviously right. It does not work, and the response is to apply the same solution with more force, which the clinicians called **more of the same**. Now the attempted solution has become part of the problem, and the harder people try, the more firmly the problem is held in place.",
             "Their clinical examples have a familiar shape. A person who cannot sleep tries harder to fall asleep, and the effort keeps them awake. Relatives cheer up a depressed family member, who now feels worse for failing to feel better. A shy guest works at appearing relaxed, and the work shows. In each case the solution is common sense, and common sense is the trap: no one thinks to question an effort that is so clearly well meant.",
@@ -220,6 +227,7 @@ export default {
         },
         {
           "heading": "Reframing",
+          "flag": "heuristic",
           "paragraphs": [
             "The clinicians' principal tool for second-order change is the **reframe**. To reframe, in their sense, is to change the conceptual or emotional setting in which a situation is experienced and place it in another frame that fits the facts of the situation equally well or better, and so change its entire meaning. The facts do not change. What changes is the class to which they are assigned. The ox flying over the wall did not change the garrison's stores; it changed the besiegers' assignment of what they saw, from a starving castle to a supplied one.",
             "A reframe works because category membership governs action. Once a situation is seen as belonging to another class, the moves that made sense in the old class stop making sense, and it is hard to go back to seeing it the old way. The clinicians used a puzzle to make the point: nine dots in a three-by-three square, to be joined with four straight lines without lifting the pen. It cannot be solved while one assumes the lines must stay inside the square, an assumption the puzzle never states. Once you see that the lines can leave the square, you cannot unsee it. Most stuck problems contain an unstated square.",
@@ -229,10 +237,10 @@ export default {
         },
         {
           "heading": "The procedure",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "The clinicians described their method in four steps. First, define the problem in clear, concrete terms: who does what, to whom, and how it is a problem, rather than \"morale is low\" or \"communication is bad.\" Second, investigate the solutions attempted so far, in detail. This is where the loop is found, because the attempted solution is usually what is keeping the problem going. Third, define the concrete change to be achieved, small enough to be recognized when it happens. Fourth, formulate and carry out a plan, which usually means doing less of the attempted solution, or the opposite of it, or something that does not belong to the same class at all.",
-            "That plan is often a **180-degree turn**: if pushing has failed, stop pushing; if reassurance has failed, stop reassuring. The school is also known for moves that look strange from inside common sense. Advising someone to go slowly, or warning them of the dangers of improvement, removes the pressure that more-of-the-same supplied. Taking a **one-down position**, admitting uncertainty or limited power, removes the struggle that a confident expert provokes. And a reframe has to be delivered in the other person's own language and worldview, using what they already value, or it is rejected as one more argument."
+            "That plan is often a **180-degree turn**: if pushing has failed, stop pushing; if reassurance has failed, stop reassuring. The school is also known for moves that look strange from inside common sense. Advising someone to go slowly, or warning them of the dangers of improvement, removes the pressure that more-of-the-same supplied. Taking a one-down position, admitting uncertainty or limited power, removes the struggle that a confident expert provokes; Brown Belt Module 2 Part 2 used the same chosen one-down move to exit a complementary runaway. And a reframe has to be delivered in the other person's own language and worldview, using what they already value, or it is rejected as one more argument."
           ]
         },
         {
@@ -253,7 +261,7 @@ export default {
         {
           "heading": "Limits",
           "paragraphs": [
-            "The theory comes from clinical work with individuals and families, documented in cases rather than tested in controlled trials, and its historical stories are illustrations, not evidence. Not every problem is maintained by its solution. Some difficulties need straightforward first-order work, more effort, more skill, more resources, and treating them as a frame problem is the wrong-level error the clinicians themselves warned against.",
+            "Not every problem is maintained by its solution. Some difficulties need straightforward first-order work, more effort, more skill, more resources, and treating them as a frame problem is the wrong-level error the clinicians themselves warned against.",
             "A reframe that does not fit the facts is spin, and people recognize it. A reframe that renames a problem without changing what anyone does is decoration. And a reframe cannot change a structural constraint: if the budget is fixed by someone outside the room, no change of meaning inside the room moves it, though it can change what the room does about it. Module 5 deals with deadlocks of that kind."
           ]
         },
@@ -286,7 +294,7 @@ export default {
         },
         {
           "heading": "The anatomy of a clean naming",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "A naming that a room can use has four parts. The first is an observable description of the pattern, in terms anyone present could check: \"We've spent most of this hour on July.\" Not \"We're being defensive,\" which is an interpretation, and not \"You keep deflecting,\" which is an accusation. The second links the pattern to what the room is for: \"and almost none on the twelfth.\" That link is what makes the comment useful rather than merely accurate. The third is a tentative check that invites correction: \"Does that match what others are seeing?\" The check matters because a pattern is a hypothesis, and a room that can amend your reading will own the revised one. The fourth, when the room accepts the reading, is a proposed next step or frame: \"Can we take fifteen minutes on just the sign-off, then come back to July if we still need to?\" A proposed frame has a useful property: \"Let's treat this as a design problem rather than a contest\" leaves the others either accepting a more collaborative frame or saying aloud that they prefer the fight, which few people in a room will do.",
             "Timing belongs to the anatomy. Name a pattern after it has repeated, so that it is visible to others as well as to you; Brown Belt Module 2 Part 2's rule of two repeats applies to rooms as well. Speak in a pause, not over someone. And say it more slowly and quietly than the exchange you are naming, because White Belt Module 5 Part 4's calm delivery is what lets a room hear an observation as an observation.",
@@ -303,7 +311,7 @@ export default {
         },
         {
           "heading": "How much the room can hold",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "A naming that is accurate but larger than the room can hold triggers the defense it describes. The clinician who described triangles worked out a sequence for teaching families about their own patterns that translates directly. When anxiety in the room is high, he did not explain patterns at all; he took an I-position, stating his own view and what he would do. When anxiety was lower, he taught through parables, describing how another family had solved a similar problem. Only when anxiety was low did he teach directly.",
             "In a room, that becomes three doses. In a hot room, name only your own position and one practical step: \"I'd like us to leave today with an owner for the sign-off.\" In a cooler room, use a parallel from elsewhere: \"On the migration last year we got stuck the same way, arguing about who missed what, and what unstuck us was picking one owner. Could that work here?\" In a calm room, name the pattern directly. Module 1 Part 3 covered how to read whether people in a room can speak safely; the dose of naming follows the same reading. A light naming that lands is worth more than a full diagnosis that is resisted, and a heavy naming of an undiscussable, the kind Part 2 described, is usually best done after the meeting, with the person who has the power to change it."
@@ -311,7 +319,7 @@ export default {
         },
         {
           "heading": "Quiet change or naming aloud",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Part 1 taught changing your own move without announcing it, and warned that an announced change recruits opposition. This part teaches saying a pattern aloud. The two are not in conflict once they are ordered. Change your own move first: stop carrying the complaint, stop rescuing the stalled handoff, stop supplying your half of the escalation. That move costs no one face and often changes the pattern by itself. Name aloud only when the pattern is shared, repeated and costing the room something it cares about, and only as much as the room can hold. When you do name it, attach one concrete next step, so the naming leads somewhere.",
             "Changing your move silently also makes your naming credible. A program lead who has been feeding the blame cycle and then announces that \"we're stuck in blame\" will be heard as making a move in it. One who has already stopped is heard as reporting."
@@ -376,7 +384,7 @@ export default {
       },
       {
         "name": "Argue",
-        "md": "The triangle is a clinical reading, not a measured mechanism. Make the strongest case that it misleads you at work, for instance by turning ordinary information-sharing into a pathology. Then say what evidence in a specific team would convince you a triangle is really there."
+        "md": "Make the strongest case that the triangle misleads you at work, for instance by turning ordinary information-sharing into a pathology. Then say what evidence in a specific team would convince you a triangle is really there."
       },
       {
         "name": "Test",

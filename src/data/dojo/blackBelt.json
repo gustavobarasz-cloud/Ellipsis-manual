@@ -3116,7 +3116,7 @@
       "name": "Covert Intimidation",
       "context": "High-stakes work or relational tension where open threats would backfire.",
       "range": "Subtle sigh/coldness to veiled 'it'd be a shame if...'",
-      "harm": "Triggers W2 Diplomat appeasement without leaving fingerprints.",
+      "harm": "Triggers a Diplomat fallback into appeasement without leaving fingerprints.",
       "remedy": "Name the pressure neutrally and document the exchange in writing.",
       "ethical": "Stating an honest, transparent consequence of your own action.",
       "temptation": "Going icy/silent so the other person backs down."
@@ -3200,13 +3200,13 @@
     },
     {
       "id": 12,
-      "tradition": "Brown Belt · Module 4",
+      "tradition": "Blue Belt · Module 3",
       "name": "Linguistic Harvesting",
       "context": "Early rapport-building where your exact words are echoed back later.",
       "range": "Active listening to mirroring your values to steer you.",
       "harm": "Creates false intimacy used to push a one-sided outcome.",
       "remedy": "Separate warmth from terms; check behavior over echoed buzzwords.",
-      "ethical": "Looping for understanding to genuinely grasp someone's meaning.",
+      "ethical": "Quoting someone's words back accurately, with credit, to check the point you took from them.",
       "temptation": "Mirroring someone's currency just to get a faster yes."
     },
     {
@@ -3434,18 +3434,18 @@
     },
     {
       "id": "g2",
-      "title": "2. Office Dojo, Live (Stuck or Tense Multi-Party Meeting)",
+      "title": "2. A Live Room at Work (Stuck or Tense Multi-Party Meeting)",
       "desc": "A dynamic named aloud tentatively, with an invitation to correct you; a frame proposed; at least one concrete next step landed. No accusation."
     },
     {
       "id": "g3",
-      "title": "3. Personal Dojo, Live (Confidant Conversation)",
-      "desc": "Either a double-loop conversation about a friendship, or a requested Kegan mirror offered with confirmation first, the challenge second, and staying afterward."
+      "title": "3. The Second Reader (A Colleague Who Reads the Room With You)",
+      "desc": "After an important room, ask a trusted colleague who was there what they saw before you show them your read. Write where your reads differed and which was closer, judged by what happened next."
     },
     {
       "id": "g4",
       "title": "4. The Bridge, Live (Real Cross-Cultural / Cross-Group Encounter)",
-      "desc": "Room read, proposal translated, sequence respected, and the bridge statement honored (no reflexive translation you had committed to drop)."
+      "desc": "Room read, proposal translated into each group's terms, sequence respected, and a five-part bridge statement delivered: the groups and their shared stake, each side's need in the other's code, the proposal, what you will and will not carry, and the next step with its owner. No reflexive translation you had committed to drop."
     },
     {
       "id": "g5",

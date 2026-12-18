@@ -33,13 +33,13 @@ export default {
           "heading": "What a room adds",
           "paragraphs": [
             "Several well-documented group processes give a pressure move more force in a room than it has one-on-one. The first is face. Brown Belt Module 1 Part 1 showed that face is held jointly; in a group, every move is a public claim about someone's standing, and the cost of being seen to lose rises with each witness. People will concede an argument privately that they will defend to the end in front of colleagues, and they will let a bad decision pass rather than be the one who looks obstructive.",
-            "The second is **pluralistic ignorance**: most members privately reject a view but assume that the others accept it, so each stays quiet, and the silence confirms the false impression for everyone. The three doubters over coffee are its signature. The third is the **information cascade**: when people speak in sequence, each one treats the earlier speakers' positions as evidence, so the first two or three voices can settle a question the room never actually examined. The fourth is **diffusion of responsibility**: the more people present, the more each assumes someone else will raise the problem. The fifth is the weight of a **public commitment**: a position stated in front of others is harder to abandon than one stated in private, because abandoning it now costs face as well as being wrong.",
+            "The second is **pluralistic ignorance**: most members privately reject a view but assume that the others accept it, so each stays quiet, and the silence confirms the false impression for everyone. The three doubters over coffee are its signature, and Module 1 Part 3 showed the same silence from inside each member, as a private calculation of cost. The third is the **information cascade**: when people speak in sequence, each one treats the earlier speakers' positions as evidence, so the first two or three voices can settle a question the room never actually examined. The fourth is **diffusion of responsibility**: the more people present, the more each assumes someone else will raise the problem. The fifth is the weight of a **public commitment**: a position stated in front of others is harder to abandon than one stated in private, because abandoning it now costs face as well as being wrong.",
             "Each of these processes is ordinary. Groups need them to function, since no one can re-examine every question from scratch. A pressure move in a room works by recruiting one or more of them. That gives the twenty entries a structure: they sort by what they recruit from the room."
           ]
         },
         {
           "heading": "Five families of room moves",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Read this way, the codex falls into five families. **The room as jury** turns onlookers into judges of who is being reasonable. **The room as evidence** turns the group's apparent opinion into the argument itself. **The room as binding** turns small public agreements into obligations. **The room on the clock** turns the group's impatience into the enforcement of a deadline. **The off-stage moves** are made outside the room, one member at a time, and arrive in the meeting dressed as consensus. Most real episodes combine families, as the opening scene did. The family tells you which group process is being used, which in turn tells you what the counter has to restore."
           ]
@@ -62,7 +62,7 @@ export default {
         {
           "heading": "The room as binding",
           "paragraphs": [
-            "Four entries turn agreement into obligation: flattery of the intellect, the compliance ladder, uninvited reciprocity and the commitment and consistency trap. Brown Belt Module 6 Parts 1 and 2 taught the mechanisms. In a group, the public commitment does the extra work. The ladder in a meeting usually begins with a question no one can refuse: \"Can we all agree that the current system is failing our new hires?\" Each nod is a small public yes, and the plan arrives as the consistent next step. Reciprocity aimed at a group, such as the catered lunch, the concession to the whole team or the favor to the department, spreads the obligation so thinly that no one person feels entitled to refuse on everyone's behalf. Flattery of someone's intelligence in front of peers raises the price of their dissent: disagreeing now risks losing the reputation just conferred on them.",
+            "Four entries turn agreement into obligation: flattery of the intellect, the compliance ladder, uninvited reciprocity and the commitment and consistency trap. Brown Belt Module 6 Parts 1 and 2 taught three of the mechanisms, and White Belt Module 4 Part 3 taught flattery. In a group, the public commitment does the extra work. The ladder in a meeting usually begins with a question no one can refuse: \"Can we all agree that the current system is failing our new hires?\" Each nod is a small public yes, and the plan arrives as the consistent next step. Reciprocity aimed at a group, such as the catered lunch, the concession to the whole team or the favor to the department, spreads the obligation so thinly that no one person feels entitled to refuse on everyone's behalf. Flattery of someone's intelligence in front of peers raises the price of their dissent: disagreeing now risks losing the reputation just conferred on them.",
             "The counter is to keep each small agreement at its actual size and say so before the next rung arrives: \"Yes, onboarding is failing. That's a separate question from whether this platform fixes it.\" Record what was agreed in exact words, because a group's memory of a nod tends to grow."
           ]
         },
@@ -134,7 +134,7 @@ export default {
         },
         {
           "heading": "Prebunking a room",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "A room inoculation has five parts, and in practice they take about a minute. First, **forewarn**: say that someone will try to move the group and roughly when. Second, raise threat: say why the group's position is actually vulnerable, because a room that feels safe will not prepare. \"We're tired, the offer is good on paper, and they're very skilled.\" Third, give the **weakened dose**: state the move in its mild form, in the words you expect. Fourth, give the **refutation**: the one reason it does not settle the question. Fifth, hand out a **response line**: a question or sentence any member can use when the move arrives.",
             "At work it sounds like the opening scene. Before a procurement meeting: \"At some point we'll hear that every other business unit has already moved to them. That tells us about the other units' needs, not ours. If it comes up, ask what the others were using before.\" In your personal life, it sounds like a sibling speaking to the rest of the family before a meeting about selling a parent's house: \"Somebody's going to say Dad would have wanted us to decide tonight. He wanted us to agree, and he never decided anything big in one evening. If it comes up, let's ask for a week.\"",
@@ -150,7 +150,7 @@ export default {
         },
         {
           "heading": "When the room has been inoculated against you",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "You will meet inoculation from the other side, and it is easy to miss because it happened before you arrived. The signs are specific. Your strongest argument is greeted with a knowing look, or with a counter that sounds rehearsed. Someone says, \"We were told you'd say that.\" Earlier in the meeting, someone has said \"Some people will tell you...\" and then stated a weak version of your case and refuted it. Your argument is no longer heard as an argument; it is heard as the expected move.",
             "The counter has three parts. Name it lightly, which turns the preview from a hidden frame into an open one: \"I suspect you've heard my case already, so let me skip the part you've heard.\" Make the strong version different from the previewed dose, so that the room's rehearsed refutation does not fit: new evidence, a different frame, a question in place of a claim. And ask what they were told to expect, which often surfaces the weakened version and lets you correct it in front of everyone.",
@@ -170,7 +170,7 @@ export default {
       "title": "Part 3: Aggressor Types: How Each One Works a Group",
       "sections": [
         {
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "In 1969 a career army officer joined the small staff of the president's national security adviser in Washington. The staff around the adviser was full of men with brilliant academic records, and the officer could not compete with them on policy, so he did not try. He organized the adviser's desk, streamlined his schedule, took on the lowliest tasks, helped him dress for evening events and absorbed his tantrums in silence. The adviser went out most evenings. The president, a workaholic, noticed that the light in the officer's office was on at all hours, and the officer made sure it was on when the president was in the building. The president began borrowing him for his own work. Four years later, as a scandal engulfed the administration, the president made him chief of staff, and the adviser found himself reporting to the assistant who had seen every one of his weaknesses at close range. To colleagues the officer was chummy and disarming. Behind the scenes, according to the account this part draws on, he undercut almost everyone in his path.",
             "Nothing in that story is a single tactic. It is a pattern of moves, run over years, through a group: through a leader's dependence on efficiency, through the rival courtiers' assumption that loyalty was what it looked like, through access to a second, more powerful leader. Part 1 sorted the moves. This part sorts the people who make them, using a set of types drawn from the history of courts, companies and governments. Each type is defined by what it wants from a group and by the way it works the group to get it."
@@ -179,12 +179,13 @@ export default {
         {
           "heading": "Types as patterns, not people",
           "paragraphs": [
-            "The types in this part are built from biographies and historical episodes rather than from measurement. Their value is recognition: they let you see, early, a pattern you would otherwise discover only after it had cost you. They are also meant to be used. The same body of work that describes the types recommends that you play some of them yourself and avoid being drawn into others.",
+            "The types in this part are drawn from biographies and historical episodes. Their value is recognition: they let you see, early, a pattern you would otherwise discover only after it had cost you. They are also meant to be used. The same body of work that describes the types recommends that you play some of them yourself and avoid being drawn into others.",
             "Two rules from the lower belts govern how you apply them. White Belt Module 4 Part 1's rule of repetition holds: one incident is style or blind spot, and a type is a pattern seen several times, across situations, with deniability built in. And Blue Belt Module 6 Part 2's warning about the self-fulfilling hypothesis holds with extra force, because a type is a vivid story, and vivid stories recruit confirming evidence. Treat a type as a hypothesis about a pattern of behavior, write down what would disconfirm it, and keep watching what the person does rather than what the label predicts."
           ]
         },
         {
           "heading": "The sophisticated aggressor",
+          "flag": "heuristic",
           "paragraphs": [
             "The account distinguishes two kinds of aggressor. The **primitive aggressor** has a short fuse: anything that triggers feelings of inferiority produces an explosion. Such people rarely get far, because they bully too many people too openly. The **sophisticated aggressor** rises to the top and stays there, because they cloak their maneuvers, present a distracting front and play on other people's emotions. The account's model is a nineteenth-century oil magnate who bought out his rivals one by one, and who always arranged matters so that his opponents felt rushed: one rival had a single day to plan for an auction, the refiners were told they faced ruin within months unless they sold. Rushed people became emotional and stopped strategizing.",
             "The type is recognized by one sign: they get where they are going mainly through aggressive energy rather than talent. They value amassing power over the quality of their work, do not share power, and depend on other people's docility as much as on their own aggression. **Chronic aggressors** show further signs: an unusual number of enemies accumulated over years, a public narrative in which they are a crusader, a misunderstood genius or the victim of persecution, obsessive habits of control, and a physical need to be front and center. In negotiations they make last-minute changes to terms already agreed, knowing you have come too far to walk away, and they spread rumors to make you look as dubious as they are.",
@@ -193,6 +194,7 @@ export default {
         },
         {
           "heading": "Passive aggression in a group",
+          "flag": "heuristic",
           "paragraphs": [
             "Everyone uses a little passive aggression, asserting themselves indirectly while appearing merely to be themselves, and the account treats that everyday version as part of social life. The **chronic passive aggressor** is different: high energy, a strong need for control and a fear of open confrontation, using ambiguity so that you can never be sure an attack happened. The account names six strategies. White Belt Module 4 Part 3 covers the underlying covert tactics; what follows is how each strategy uses a group.",
             "The **subtle-superiority strategy** is chronic lateness and forgetting, always with an impeccable excuse and a sincere apology. In a group it holds up everyone, and if challenged, the person casts the challenger as rigid. The account's counter is to stay calm and reflect the behavior back, with a touch of irony. Its example is a medical professor whose brilliant student arrived late to every class with profuse apologies; on the first day of his course, when she came in late, he had the whole class stand and bow to her, and the students kept bowing in the corridor afterward. She was not late again. The **sympathy strategy** makes the person the permanent victim, relishing the drama, and in a group it collects the caretakers and consumes the group's attention; the counter is inner distance. The **dependency strategy** begins with unusual attentiveness that makes you rely on the person, followed by unexplained coldness that sets you working to win them back, or by promises that are never quite kept; in a team, beware the ally who is too helpful too early. The **insinuating-doubt strategy** works through faint praise and innuendo. The account's example is a revolutionary leader who rose in an assembly to defend a colleague accused of profiting from office, repeated every charge in careful detail, and concluded that he might be wrong about him but that as a family man he deserved only praise. The counter is to show that the insinuation has no effect, and perhaps to return the faint praise in kind.",
@@ -201,6 +203,7 @@ export default {
         },
         {
           "heading": "The court",
+          "flag": "heuristic",
           "paragraphs": [
             "The richest group material in the account concerns the **court**: any group organized around a leader, where each member's power depends on closeness to that leader. Courtiers tend to idealize the leader, which makes their fawning easier to justify, and they tend to replay their family roles, the pleaser and the envious sibling among them. The account names a set of types.",
             "The **Intriguer** wears a mask of intense loyalty and efficiency while privately disdaining the leader and maneuvering for the top; the officer in the opening scene is the account's example. Spot the extra zeal to please and the record of intrigue, and keep your distance without becoming either pawn or enemy. The **Stirrer** is riddled with envy and infects the group with doubts and rumors, usually aimed at one courtier, while posing as indignant about others' disloyalty. When a group catches a vague anxiety, look for its source; be wary of anyone who innocently passes on a rumor; and never show a known Stirrer disrespect, because they retaliate through long passive campaigns. The **Gatekeeper** adores the leader and seeks exclusive control of access and information, and once installed is dangerous to cross; recognize the shameless sycophancy early, stay on their good side, and if you lead, know that they will isolate you. The **Shadow Enabler** detects the leader's repressed desires, such as a craving for revenge, and offers to act on them; a special counsel who fed a president's paranoia with revenge schemes against reporters is the account's example. Do not take the first step into anything such a person proposes, and keep a polite distance. The **Court Jester**, cynic or domesticated rebel, is allowed licence no one else gets, which makes conformity easier for everyone else; do not mistake their freedom for yours.",
@@ -209,6 +212,7 @@ export default {
         },
         {
           "heading": "The enviers",
+          "flag": "heuristic",
           "paragraphs": [
             "Envy, in the account, rarely shows itself directly; it is disguised as indignation, critique or admiration, and it works through the group. Codex entry twenty, envy disguised as critique, is its most common surface. The account names five enviers. The **Leveler** is witty and quick to deflate the powerful but cannot acknowledge excellence in anyone living, and in a team will taint you with the word \"ambition\" and then sabotage your work as a kind of justice. The **Self-entitled Slacker** feels owed rewards without the work and turns hostile around people who earn them, campaigning against their reputation; the account's example is an assistant who spent years trying to discredit the great architect he served. The **Status Fiend** measures everything by rank and possessions and, if you are a peer, sniffs for any privilege you have and undermines you within the group; a baseball player who turned his clubhouse against a better-paid teammate is the example. The **Attacher** fastens onto a successful person through fawning usefulness and gathers information to leak. The **Insecure Master** is the boss whose position feeds their self-doubt, and who demotes or fires talented subordinates for reasons that never quite make sense.",
             "The account's counters are defensive and specific: downplay what might trigger envy, talk up the envier's own standing, prefer colleagues with a record over those with only a pleasing manner, and with an insecure master, defer, make them look good and let your ideas appear as theirs until your position is secure."
@@ -223,7 +227,7 @@ export default {
         {
           "heading": "Limits",
           "paragraphs": [
-            "The types are composites. Real people mix them, and a person can play the Intriguer toward one leader and the Mirrorer toward another. The evidence behind each type is a set of well-chosen stories, which are persuasive precisely because they were chosen; ordinary members of a court who looked like Stirrers and were simply anxious do not appear in them. Several counters in the account carry real cost. Leaving a passive tyrant, fighting a sophisticated aggressor indirectly, or crossing a Gatekeeper all spend standing you may not get back, and the account itself treats some of them as last resorts. Finally, the types describe courts, groups organized around one leader's favor. Flatter groups, such as a committee of peers or a family without a clear head, show fragments of the types but not the whole structure."
+            "The types are composites. Real people mix them, and a person can play the Intriguer toward one leader and the Mirrorer toward another. Several counters in the account carry real cost. Leaving a passive tyrant, fighting a sophisticated aggressor indirectly, or crossing a Gatekeeper all spend standing you may not get back, and the account itself treats some of them as last resorts. Finally, the types describe courts, groups organized around one leader's favor. Flatter groups, such as a committee of peers or a family without a clear head, show fragments of the types but not the whole structure."
           ]
         },
         {
@@ -246,15 +250,15 @@ export default {
         },
         {
           "heading": "From progression to eight steps",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
-            "The manual presents its system first as a **progression**: a chart of the average path from an initial approach to full control, with three columns showing what the subject experiences, the phase the operator is in and the techniques available at that point. Its authors stress that the steps can trade places or be skipped, and claim that the same path underlies everything from an infomercial purchase to outright brainwashing.",
+            "The manual presents its system first as a **progression**: a chart of the average path from an initial approach to full control, with three columns showing what the subject experiences, the phase the operator is in and the techniques available at that point. Its author stresses that the steps can trade places or be skipped, and claims that the same path underlies everything from an infomercial purchase to outright brainwashing.",
             "It then compresses the progression into a worked program for a single conversation of about an hour, with no time limit, intended to produce a subject ready to accept suggestions. The program has eight named steps: **FIC and Follow**, **Surrender and Letting Go**, **Dissociation**, **Delivery of Product**, **Activate Scarcity**, **Deprogram Society Thoughts**, **Call to Action** and **Install Compliance**. FIC stands for focus, interest and curiosity. The manual's companion training planner treats this program as the yardstick of a student's progress: the student practices by following it as far as they can before the conversation breaks down, and works on the point where it broke."
           ]
         },
         {
           "heading": "Steps one and two: focus, follow and letting go",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "FIC and Follow builds attention and then physical followership. Brown Belt Module 2 Part 4 taught focus, interest and curiosity and the breaking of autopilot, and Brown Belt Module 3 Part 3 taught mirroring and the move from pacing to leading, so only the order is new here. The operator starts the conversation while developing authority, shuts off the subject's autopilot by making the situation unlike others of its kind, establishes focus, verbally deletes distractions, gestures toward themselves to build quick trust, begins mirroring, makes small shifts of position to start the subject following, embeds commands for interest and curiosity, touches the mouth and face while saying key words, leads physically by pointing or asking for small movements and tasks, slows their own breathing to slow the subject's, and finally speaks while the subject exhales.",
             "Surrender and Letting Go lowers the subject's guard. The operator talks about how gratitude leads to surrender, draws out the subject's feelings of being protected or looked after, and runs a light first phase of regression, the childhood-memory method Brown Belt Module 4 Part 3 covered under elicitation. Then comes a ten-second story about being in a situation like the subject's and being safe and taken care of, followed by stories about letting go: learning to swim, learning a sport, being taught math, being cared for completely. In the opening scene, the childhood-vacation question and the talk of loosening one's grip on other people's plans were this step."
@@ -262,7 +266,7 @@ export default {
         },
         {
           "heading": "Steps three and four: dissociation and delivery",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Dissociation means separation, and the manual claims that a person partly separated from their usual identity cares less about the consequences of what they do. Its conversational methods begin small. The operator tells a story about driving home with no memory of the drive and asks who was driving the car; the goal is an unspoken agreement that the subject has more than one thinking part. The operator then gets the subject to refer to themselves in the third person, often through a joke (\"So when Maria isn't running the clinic, what does Maria do for fun?\"), describes a present self, a future self and a past self who never speak to each other, or tells a story comparing childhood beliefs to a transplanted organ the body eventually rejects as foreign.",
             "Delivery of Product brings in what the operator actually wants accepted, never as a direct claim. It arrives through metaphor, through \"my friend\" stories, personal experience and third parties, with embedded commands inside them. A second, deeper regression phase may follow, using more questions about childhood and, in the manual's examples, having the subject sketch a childhood bedroom on a napkin; the manual notes that this phase sometimes has to come after scarcity, which can jolt a subject back into the present."
@@ -270,7 +274,7 @@ export default {
         },
         {
           "heading": "Steps five to eight: scarcity, deprogramming, the call and the install",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Activate Scarcity works through regret rather than a limited supply. The operator tells stories of a friend with cancer, a car crash, a fire, the deathbed wishes of friends, and the line that people only regret what they did not do. Negative dissociation, which Brown Belt Module 2 Part 4 introduced, attaches the hesitation the operator wants gone to a group the subject looks down on: some people let opportunities pass because of weakness. The manual adds **deficit awareness**, questions that surface a lack (\"What do you keep putting off?\", \"Is there someone you didn't see enough of?\"), and fear, tailored to the insecurity the subject's needs profile revealed. Brown Belt Module 6 Part 1 covers scarcity as a lever; here it is regret, staged.",
             "Deprogram Society Thoughts loosens the rules the subject would normally apply. The operator uses negative dissociation about people who carry childhood thoughts into adult life, compliments the subject's sense of fun and remarks how few people ever ask where their thoughts come from. Call to Action recalls the scarcity briefly, presents the opportunity and asks for action now: the decision is finally theirs, nothing is in the way, and the chance may not come back. The manual lists four forms of **activation**: through excitement, through avoiding regret, through direct command and through feelings anchored earlier in the conversation. It adds **third-party confirmation**, a story about a friend who always seizes the moment, and double-binding calls to action, which Brown Belt Module 6 Part 2 covers. The aim, as the manual frames it, is that the subject experiences the decision as entirely their own idea. Install Compliance is the last step: leaving the subject with a standing need to please and obey the operator. One small companion method is **absence**: right after a positive moment, the operator leaves briefly, and the vacuum makes the subject want the feeling back when they return."
@@ -286,14 +290,14 @@ export default {
         },
         {
           "heading": "Spatial engineering",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "Space carries several of these methods. The manual's operator steps back to create a **vacuum** the subject feels a need to fill by stepping forward, ideally just as a suggestion is delivered. They look away to see whether the subject's gaze follows, point to make the subject look, and take a deep breath to see whether the subject's breathing follows. Accidental foot contact under a table and small, calculated invasions of personal space create a pocket of social insecurity, as does strong eye contact. A chair can begin a meeting lower than the others and be raised to the highest position just before the operator speaks. In a room, the same logic governs where the presenter stands, where the doors are, who sits beside whom, and when staff move in close, as they did at the resort tables."
           ]
         },
         {
           "heading": "The sequence in a room",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "The manual is written for one operator and one subject. In a group, every step gains a multiplier from Part 1. The presenter works the most responsive member, and that person's visible following becomes social proof for everyone else. Shared fatigue lowers the whole room at once. The regret story is told to a crowd, so each listener hears the others go quiet. And the call to action is collective: when one couple stands up to sign, the remaining couples are now people who did not.",
             "You can read where you are in the sequence by its signals. Unusual openings and requests for small movements belong to step one. Talk of gratitude, protection and letting go belongs to step two. Invitations to describe yourself in the third person, or to talk about the different parts of you, belong to step three. Friend stories that carry the product belong to step four. Regret stories before an offer belong to step five. Remarks about how few people question where their thoughts come from belong to step six. A clear, simple instruction right after confusion or fatigue is an accelerant at work."
@@ -301,7 +305,7 @@ export default {
         },
         {
           "heading": "Breaking the chain",
-          "flag": "unverified",
+          "flag": "heuristic",
           "paragraphs": [
             "The sequence is a chain: each step depends on the state the earlier ones produced. That makes the early links the cheapest place to break it. Waiting until the call to action means resisting the whole accumulated weight of the program at its strongest point. An **early chain-break** works at steps one to three. Decline the follow: do not match posture or breathing, change position on your own timing, take notes, slow down unilaterally. Decline the letting-go frame by staying concrete. Answer third-person questions in the first person.",
             "Against the accelerants, use **serialization**: when items, figures or confusing statements stack up, pull them apart and take them one at a time. \"Pause. There are three things on the table. Let's list them and go in order.\" Against the deadline, use **constraint verification**: ask what changes operationally at the cutoff and ask for it in writing. \"Walk me through what actually happens at nine tonight if we haven't signed.\" A real constraint survives the question; a manufactured one changes shape. Against fatigue, keep a **ninety-minute fatigue firewall**: no binding commitment after about ninety minutes of continuous session, late at night or after a long day, and no complex sign-off on the same day it is presented. \"We don't sign same-day. Send the terms and we'll answer by ten tomorrow.\" Against spatial pressure, reset the space: stand, step back, move your chair, step outside.",

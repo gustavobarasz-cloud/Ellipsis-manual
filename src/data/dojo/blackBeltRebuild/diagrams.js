@@ -666,7 +666,7 @@ export const BLACK_PART_DIAGRAMS = {
         ],
         [
           "Page before",
-          "Outcome, intelligence, process, language, frame audit"
+          "Outcome, intelligence, process, language, room check"
         ],
         [
           "Map after",
