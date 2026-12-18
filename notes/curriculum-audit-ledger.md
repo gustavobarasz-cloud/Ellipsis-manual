@@ -84,6 +84,16 @@ Notes on the counts:
 
 Closeness lines left in the belts (Brown's direct asks, steering friendship plans, friend repair desk lines, the reveal ladder; Blue's personal halves): **Suggested: Sanctuary where the Sanctuary map already has a slot (S2.4, S3.1), otherwise drop.**
 
+## Decided (Dec 18, 2026)
+Gus: "Go with all seven" on the overview page's decisions. That settles:
+1. Sanctuary is four stages of four parts on the friendship arc, keeping its web addresses.
+2. The bonding books split: warmth, spark and deep-question chapters to Sanctuary; presence and voice cues to White M5 P4 the next time White is opened; face-reading chapters left out (Blue final); negotiation pieces to Brown; emails, branding, colour and the Big Five left out.
+3. Looping is taught once, in Sanctuary S2.3; Brown M3 P2 keeps Voss's mirror and points to it.
+4. No test at the end of Sanctuary; markers and the journal.
+5. All five Brown and Black picks below, each with its fix. The Brown and Black writers apply the fixes when they write (this thread did not edit those maps).
+6. No-home pile: scaffolding and author side-boxes are drops (kept in notes); book reading tools dropped; influence tools go to Brown when Brown is written; Black leftovers settled when Black is written.
+7. The live White leftovers (capstone debrief not shown, friend relationship line in two labs, sparring labels naming authors) become a separate small task after Gus reviews Blue.
+
 ## The five Brown and Black picks, tested
 
 1. **Delivery and hedges stay in White; Brown keeps only the credibility evidence, plus Camp's veto as Br1 P4.** Supported. Nothing in the ledgers teaches delivery twice under this pick. Fixes:

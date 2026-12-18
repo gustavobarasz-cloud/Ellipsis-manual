@@ -77,6 +77,7 @@ No belt pairing, no capstone test (ASK 4).
 - Supercommunicators' quiet negotiation, interest-based bargaining, two logics of decision, the jury room, sharing goals before a meeting, motivational interviewing, Netflix's guidelines, contact across groups and the five preparation questions: work and group material. Brown Modules 4 and 5 and Black Modules 2 and 5. None of those maps lists them yet (unreceived in the audit), so either the receiving maps add them or they are a DROP.
 
 ## Questions for Gus before writing
+Decided Dec 18, 2026 (Gus: "Go with all seven"): all five below go as picked. Bridge-self material comes to S4.3 (Black ASK 1 was picked), with language-selves in S2.3.
 1. Shape: four stages of four parts on the friendship arc (Presence, Stranger to friend, The stress test, The confidant), keeping today's web addresses. My pick.
 2. The three bonding books: their bonding chapters live in Sanctuary (warmth cues, sparks, threads, the three conversations, deep questions, Fast Friends, attunement); their chapters on reading faces and bodies and on presence at work are not taught twice (Blue and White already teach them); the rest (emails, visual branding, color, Big Five) are left out. My pick.
 3. Looping for understanding is Duhigg's own tool and the spine has it twice (Brown as a move, Sanctuary as care). Teach it once, in Sanctuary Stage 2; Brown Module 3 Part 2 keeps Voss's mirror and points to it. My pick. The other way keeps both, which breaks the no-repeat rule.
