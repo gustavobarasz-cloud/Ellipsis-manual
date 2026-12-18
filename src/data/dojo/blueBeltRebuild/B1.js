@@ -49,6 +49,7 @@ export default {
         },
         {
           "heading": "The cluster",
+          "flag": "heuristic",
           "paragraphs": [
             "One deviation is still weak evidence, because each behavior has many possible causes. A hand to the neck can be stress, an itch, a tight collar or a habit you have not yet noticed. The profiling literature's answer is the **cluster**: several deviations, in channels that work independently of one another, appearing within a short window, in response to one identifiable stimulus. The interrogation trainer who designed one widely used catalogue of these behaviors laid it out like a periodic table for exactly this reason. Elements mean little alone and form something when they combine. Without context, the reading fails; without clusters, the reader does not know much.",
             "Each part of that definition does work. *Several* means at least two, and preferably three or more, because coincidence becomes less plausible with each added behavior. *Independent channels* means different systems responding, such as the voice, the words, the hands, the face and the feet, rather than one movement that drags several body parts along with it; Part 4 makes this into a counting rule. *A short window* means seconds, not minutes: the interviewing literature describes a group of behaviors as several gestures performed within a very small timeframe, usually in response to a single stimulus. And the *stimulus* is the anchor. A behavior, the same literature insists, is only as valuable as the thing that caused it. A cluster with no identifiable trigger tells you the person is under strain; a cluster that appears when one name, one figure or one date is mentioned tells you where.",
@@ -105,10 +106,11 @@ export default {
         },
         {
           "heading": "How well anyone does",
+          "flag": "unverified",
           "paragraphs": [
             "If cues do not map onto lies, people should be poor at catching lies from behavior, and they are. In one long-running line of research, people watched video of nursing students who were either honestly describing a pleasant film or concealing their reaction to a gruesome one. Most observers did no better than chance; the best condition, watching the body alone, reached about 65 percent where guessing gives 50. The same researchers later tested professional groups whose jobs involve judging honesty: judges, trial lawyers, police officers, polygraph examiners from federal agencies and forensic psychiatrists. All of them performed at chance except one group, agents of a protective service, many of whom had spent years scanning crowds for threats. Just as striking, how well each person expected to do, and how well they thought they had done, bore no relation to how well they actually did.",
             "A large review that pooled more than two hundred deception studies found average accuracy of about 54 percent, with people better at recognizing truths than lies because they lean toward believing what they hear. The profiling literature calls this lean the **truth bias**: when we like someone even slightly, the mind discounts warning signs and remembers the interaction as honest. The bias explains why the spouse is often the last to know. It also explains why training that removes the bias often produces the opposite error, a reader who sees deceit everywhere, and that error is the subject of the rest of this part.",
-            "Popular training in reading **microexpressions**, very brief full-face expressions that can flash across the face in a fraction of a second, is often sold as the way past this ceiling; the evidence that such training improves real-world lie detection is thin."
+            "Training in reading **microexpressions**, very brief full-face expressions that can flash across the face in a fraction of a second, is the deception researchers' own answer to this ceiling: in their studies, the observers who caught lies best were also the ones best at spotting these brief expressions."
           ]
         },
         {
@@ -121,6 +123,7 @@ export default {
         },
         {
           "heading": "Why liars leak",
+          "flag": "heuristic",
           "paragraphs": [
             "Not every lie produces a clue, and deception researchers spent some effort working out which lies do. The emotion that most often betrays a lie is **detection apprehension**, the fear of being caught. It is strongest when the target has a reputation for being hard to fool, when the target is already suspicious, when the liar has little practice, when the stakes are high, when punishment rather than reward is at stake, and when the target gains nothing from the lie. A child who has been told that a parent can see lies in their eyes may become so afraid that the fear itself gives the lie away.",
             "The second emotion is **deception guilt**, a feeling about lying itself rather than about whatever the lie conceals. It is strongest when the lie is unauthorized, when the target is trusting and expects honesty, when the target loses as much as the liar gains, and when liar and target share values. A third feeling, the excitement some people take in getting away with something, can also leak as a suppressed smile or a hint of contempt.",
@@ -171,9 +174,10 @@ export default {
         },
         {
           "heading": "What is universal",
+          "flag": "unverified",
           "paragraphs": [
             "A long line of research on the face has argued that a small set of emotional expressions is shared across humanity. Expressions of happiness, fear, anger, disgust, sadness and distress, and probably a few others, appear in the same form regardless of age, sex or culture, including in people with little contact with outside media. Many resemble expressions seen in other primates. When these expressions are involuntary, they are among the richest signals a reader has: they show which emotion is felt, whether two emotions are blended, and how strong each one is, from irritation to rage or unease to terror.",
-            "The universality claim is contested. A rival school of emotion research argues that facial movements do not map one to one onto emotions, and that the same scowl can mean anger, concentration or a bright sun, depending on context. Both camps agree on the parts that matter most for a reader: faces change with inner states, those changes are read against context, and what a person shows is shaped heavily by learned rules.",
+            "For a reader, the parts that matter most follow from this: faces change with inner states, those changes are read against context, and what a person shows is shaped heavily by learned rules.",
             "Gestures that stand for words, which researchers call **emblems**, are a different matter. The thumbs-up, the nod for yes, the circle of thumb and finger: these are learned, they vary by culture, and some reverse meaning across borders. The catalogue of behaviors used in Part 4 carries a field for exactly this, noting where a gesture carries a different meaning. When a reader treats an emblem as if it were a universal signal, the misreading is guaranteed."
           ]
         },
@@ -238,6 +242,7 @@ export default {
         },
         {
           "heading": "The table as a map",
+          "flag": "heuristic",
           "paragraphs": [
             "The **Behavioral Table of Elements** is a one-page catalogue of observable behaviors, designed by an interrogation trainer for law-enforcement and intelligence interviewers. Its author laid it out to resemble the periodic table, for a reason worth keeping in mind: just as chemical elements combine to form something, behaviors have to be combined before they form an opinion. A single cell, read alone, is the attribution error from Part 1 with a reference number attached.",
             "The table has two axes. Read from top to bottom, it follows the body: the head and face at the top, then the neck, shoulders, arms and hands, the torso, and the legs and feet near the bottom. Below the body sit two final rows for behaviors that happen outside it: how a person handles objects and furniture, and the verbal behaviors, such as the shape of an answer and the choice of words. Read from left to right, it runs from the least stress-related behaviors to the most. A behavior's position therefore tells you two things at a glance: where on the person it happens, and roughly how much it weighs.",
@@ -246,6 +251,7 @@ export default {
         },
         {
           "heading": "What a cell holds",
+          "flag": "heuristic",
           "paragraphs": [
             "Each cell carries fourteen fields, and together they form the **cell key**. There is a reference number for the cell's position and a short symbol used in notes, followed by the behavior's name. Three fields help you decide whether you are seeing what you think you are seeing. **Confirming gestures** are related behaviors that, when they appear alongside, support the cell's intended meaning. **Amplifying gestures** confirm it and add to it, sharpening the picture. **Conflicting behaviors** point to a different explanation: digital flexion, the curling of fingers inward, is read as stress, but digital flexion alongside an angry face is read as anger, not stress. The **microphysiological** field lists small physical details that measure intensity, such as the pale skin where a hand grips an arm hard.",
             "Four fields describe variation. The variable-factors field counts how many forms the behavior takes; the arm cross, for example, has four common forms that mean different things. The cultural-prevalence field notes where a gesture carries a different meaning or is more or less common, such as regions where a sideways head shake does not mean no. The sexual-propensity field notes whether men or women perform it more. The gesture-type field sorts every behavior into one of four types: open, closed, unsure or aggressive. The body-region field names where it happens.",
@@ -254,6 +260,7 @@ export default {
         },
         {
           "heading": "Colors and corrections",
+          "flag": "heuristic",
           "paragraphs": [
             "The table's colors encode its rules. Green cells hold the least stressful behaviors. Cells with a blue background are variable: breathing, for example, can be fast or slow. Turquoise cells mark facial expressions. Tan cells mark slight discomfort, yellow cells higher discomfort, and grey cells the behaviors with the highest rating, 4.0.",
             "Two kinds of colored lettering change a cell's value according to context. Red letters mark behaviors that are harmless alone but take on the highest rating, 4.0, when they appear in the same period as another 4.0 behavior. A yawn is the standard example: in a bored or tired person it is just a yawn, but in the same window as a high-rated verbal behavior it counts in full. Swallowing is another; dehydration, thirst, a baseline habit and some medications all produce it, which is exactly why it counts only in company. Blue letters mark behaviors that cold increases in everyone. In a cold room these cells are scored lower or ignored; the field guide's rule is that for every ten degrees below about 69 degrees Fahrenheit, closed gestures lose a point.",
@@ -262,6 +269,7 @@ export default {
         },
         {
           "heading": "Timing",
+          "flag": "heuristic",
           "paragraphs": [
             "Scoring happens per question and answer. The clock starts when the first word of the question leaves the questioner's mouth. **Before** runs from that moment until the answer begins; **during** is the answer itself; **after** runs from the end of the answer until someone speaks again. Each behavior is logged in the window where it appeared, and its cell says which window it usually belongs to. Hands clasping the knees and fingers curling while the question is still being asked, a stiff, formal denial during the answer, a hand going to the neck in the silence after: three windows, one response.",
             "Windows matter for two reasons. They tie every behavior to a stimulus, which is the anchor a cluster needs. And they help separate a reaction to the question from a reaction to something else. A behavior that appears before the answer, while the question is still landing, is a response to the question. A behavior that appears only after a long answer may be a response to what the person just heard themselves say, or simply to having finished talking. The interviewing literature adds a further caution: a behavior is only as valuable as the stimulus that caused it. A perfectly chronological account is scored high when it is volunteered, because rehearsed stories tend to come out that way, but it scores nothing when the interviewer asked for events in order."
@@ -269,6 +277,7 @@ export default {
         },
         {
           "heading": "A worked response",
+          "flag": "heuristic",
           "paragraphs": [
             "Take a single question in a procurement inquiry: \"Did you discuss the bid with the supplier before it was submitted?\" The answer is, \"No. I did not discuss it with them,\" delivered with a slight rise in pitch, a one-sided shrug of the right shoulder, a sideways head shake and a palm turned outward. The field guide's ratings give a non-contracting denial (\"did not\" where the person would normally say \"didn't\") 4.0, a single-sided shoulder shrug 4.0, a rise in vocal pitch against the person's baseline 4.0, the head shake 1.0 and the open palm 1.0. The total is 14.0.",
             "The author's threshold is that a response tallying more than 11 points across its question and answer period is likely deceptive; in his field guide, 12 counts as extremely deceptive. He also notes that ordinary slips in everyday speech tend to tally below 11, and that some people use many of the listed indicators in their normal speech and still stay below the line. On its face, then, this response crosses the line.",
@@ -284,6 +293,7 @@ export default {
         },
         {
           "heading": "Counting a movement once",
+          "flag": "heuristic",
           "paragraphs": [
             "A score is only as honest as its counting, and the commonest way to inflate a score is to count one movement several times. A person who twists in a hard chair to reach for a coat behind them turns the torso away, brings an arm across the body and shifts both feet, all in one motion. On the table, that is a torso turn, an arm barrier and foot withdrawal: three cells, several points, all from a single reach. This module calls the counting rule **kinematic independence**: count a cue only if it could have happened without the others. Three cues that one motion produced together are one cue. Three cues produced by separate systems (the voice rising, the lips pressing, the fingers curling) are three.",
             "The same logic applies to shared causes. A cold room produces arm crossing, hunched shoulders and hands wrapped around a cup together; they are one fact about the room, not three facts about the person. Confirming gestures are valuable precisely because they come from different places. When they share a cause, they confirm nothing."
@@ -291,6 +301,7 @@ export default {
         },
         {
           "heading": "The cost of thinking",
+          "flag": "heuristic",
           "paragraphs": [
             "One family of cells needs a special baseline of its own. The table lists a freeze, the near halt of the body's movement, as a high-stress behavior, on the reasoning that managing a deception leaves little mental energy for ordinary gesture. But Part 2 showed that illustrators fall and the body stills whenever someone is weighing words, recalling something hard or calculating. A person working out a prorated figure in their head, reconstructing a sequence of dates or translating into a second language will freeze, fix their eyes on a point and pause, with no stress at all. Fear produces a freeze too, for a different reason: the body stops moving to attend to a threat.",
             "The remedy is what this module calls a **cognitive baseline**: early in the conversation, ask a question that is hard but neutral, such as a calculation, a sequence to recall or a detail from months ago, and record what this person looks like when they are thinking honestly. Then, when a freeze appears later, you can compare it with their thinking face. A freeze that matches it, arrives with a hard question and lifts the moment the answer is found is load. A freeze that arrives with an easy question, comes with pressed lips or a hand to the neck, and lingers after the answer is something else."
@@ -298,8 +309,9 @@ export default {
         },
         {
           "heading": "What the score measures",
+          "flag": "heuristic",
           "paragraphs": [
-            "The score is a measurement of stress, discomfort and friction around one stimulus. It is not a measurement of guilt. Everything in Part 2 still applies: the honest person afraid of being disbelieved scores like a liar, the practiced liar with low stakes may score like an honest person, and the reader's suspicion raises the score of everyone in the room. The table's weights and its threshold come from one practitioner's field experience and have not been tested in published studies, so treat the number as a discipline for counting rather than as a probability.",
+            "The score is a measurement of stress, discomfort and friction around one stimulus. It is not a measurement of guilt. Everything in Part 2 still applies: the honest person afraid of being disbelieved scores like a liar, the practiced liar with low stakes may score like an honest person, and the reader's suspicion raises the score of everyone in the room. Read it as its author built it: a disciplined count of friction around one stimulus, set against a threshold.",
             "Used that way, the score is valuable. It makes you write down the stimulus, the window and each cue separately. It makes you check independence before you add. It makes you apply the room, the interviewer and the baseline before you look at the total. And it produces a record specific enough to test: this question, these cells, this window, this total, these corrections. The next module teaches the cues themselves, region by region, so that the cells you mark are the ones that were really there."
           ]
         }

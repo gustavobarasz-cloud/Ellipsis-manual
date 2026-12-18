@@ -97,7 +97,7 @@ Ideas from old Sanctuary that had no home, now placed:
 - S2.2: the callback and the inside joke (threads into shared history).
 - S2.3: affective versus cognitive empathy (with Supercommunicators Ch4 and 5); the end of bespoke empathy; answering a friend's concern with direct care ("answer the need, not the complaint"), received from Blue, pointing to Blue M5 P2 for the read; Pavlenko's closeness half from Brown (the shifting self across languages, emotional distance in a second language, language and memory, embodiment), with Black old Bk3 language-selves if Black ASK 1 is picked. The tactical half of Pavlenko stays out.
 - S3.3: Whyte's re-made words (anger as care, heartbreak).
-- S4.1: one plain evidence line for the mirror-neuron and right-hemisphere sync claims. BRAVE and the identity pillars are taught in Black M5 P2; S4.1 points back.
+- S4.1: teach the mirror-neuron and right-hemisphere sync claims as the authors present them and tag those sections `flag: "unverified"` (purple tag rule, Dec 18, in white-belt-build-notes.md). BRAVE and the identity pillars are taught in Black M5 P2; S4.1 points back.
 - S4.2: Bohm's proprioception of thought, beside suspension. Schismogenesis has one owner (Brown M2 P2); S4.2 and Black M3 point back.
 - S4.4: questioning the premise, before radical acceptance.
 - Care guardrails sent by Blue: one line each in the Track frame cautions.

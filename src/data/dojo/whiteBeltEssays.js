@@ -130,10 +130,10 @@ const WHITE_PART_ESSAYS_BASE = {
         },
         {
           heading: "The borrowed clock",
+          flag: "heuristic",
           paragraphs: [
             "Most pressure tactics borrow your clock. Some do it openly: an ultimatum with a deadline (\"sign in the next ten minutes or the deal is gone\"), a demand for an answer now (\"yes or no, right now\"). Some do it covertly: rapid questions so you never finish an answer, interrupting the moment you begin a reason, or filling every silence so that you never get one to think in. Some arrive as emotion: anger raised suddenly, or a show of hurt that makes any pause look cruel. The common feature is that the speed is imposed by the other person and serves them. A genuine emergency rarely needs your agreement in the next sixty seconds. A tactic often does, because it may not survive a minute of your thinking.",
             "The countdown answers this by returning the clock to you. Its fastest form is a single exhale in the silence after the push. The other person's statement lands, the space after it pulls at you to fill it, and instead you breathe out and let it arrive without throwing anything back. That one beat prevents you from matching their tempo, gives your next sentence a chance to come from the plan rather than the reflex, and reads to most listeners as composure. Speed is what the tactic depends on; a slow response takes its momentum away without a word being said.",
-            "A note on evidence: the well-studied benefits of slow breathing come from practice lasting minutes. That a single exhale in a live exchange calms the body is an extrapolation. What it reliably does is interrupt: it occupies the half second in which the old answer would have started.",
             "Because rushing is so often the tactic, \"take the time back\" makes a strong choice for step one. In words, it is a short sentence that refuses the other person's timetable without arguing about it: \"I'll give you an answer once I've seen the numbers.\" \"I don't decide things like this on the spot.\" \"Let me finish this point first.\" Module 5 develops the clean refusal and Module 6 what to do when the push comes again. Here the goal is narrower: that the first second after a push belongs to you.",
           ],
         },

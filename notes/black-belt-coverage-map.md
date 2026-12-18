@@ -30,6 +30,7 @@ Capstone counterpart: a multi-party room where logic has failed.
 ## Belt frame (Overview)
 - KEEP: the belt as integration; prerequisites stated, never re-taught: the codex and counter-moves (White Modules 4 and 6), the profile and room read basics (Blue), the Brown Script-Book (frames, labels, anchors, levers, BATNA).
 - DROP: `BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE` (Hughes "epistemic reference" panel), Epistemic Check boxes, evidence-tier columns (`evidenceCols`), "Office dojo / Personal dojo" names, `beltMeta` lines in dojo language, Sanctuary L4 pairing cards (`sanctuaryL4Pairing`), Layer 1/2/3 headings, source tables, page references, guardrail eyebrows.
+- Evidence: no evidence notes; tag heuristic or unverified sections with the purple tag (rule of Dec 18 in white-belt-build-notes.md).
 - KEEP: `dialectsV4` and `dialectGuides` (EN, Rioplatense, Spain) as script lines inside modules, relabelled "at work / in your personal life".
 
 ## Module 1 · The room (Bk1)

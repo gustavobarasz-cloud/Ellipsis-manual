@@ -17,6 +17,7 @@ export default {
       title: "Part 1: No Reasons Owed",
       sections: [
         {
+          flag: "heuristic",
           paragraphs: [
             "You decline something small. A sister asks you to host the holiday again; a colleague asks you to take a client call on your day off; a friend asks to borrow money for the third time this year. You say no, and the answer comes back in one word: \"Why?\" It sounds like a fair question, and most people answer it. \"I've hosted the last three years.\" \"This year everyone will bring food, so it's less work.\" \"It's not just the food, the apartment is small.\" \"We all fit in that apartment before.\" \"I'm also exhausted, it's been a long year.\" \"Everyone's exhausted. You're the one with the space. Honestly, it feels like you just don't want us there.\" Four exchanges in, the question is no longer whether you will host. It is whether you are a selfish person. You either agree to host, to prove you are not, or you spend the evening defending your character. The original no, a simple statement of what you wanted, has disappeared.",
             "The person asking may not be doing it on purpose. But the sequence is also a reliable technique, and people who use it deliberately do so because it works. It runs in three moves. First, **demand a reason**, which turns your preference into a claim. Second, **solve the reason**, which knocks out the claim's support and leaves you standing on nothing. Third, **attack whatever reason is left**, as weak, false or selfish, which moves the argument from the request to your character. Each move looks reasonable on its own. Together they convert a no into a negotiation you are losing, because you have accepted a premise you never examined: that your preference only counts if it can be justified to the person who wants something else.",
@@ -25,6 +26,7 @@ export default {
         },
         {
           heading: "The courtroom you did not agree to",
+          flag: "heuristic",
           paragraphs: [
             "Giving a reason feels like courtesy. Mechanically, it is a change of procedure. A bare preference (\"I'd rather not host this year\") is a report about you, and you are the only authority on it. A reason (\"because the apartment is too small\") is a claim about the world, and claims can be checked, weighed and rebutted by anyone. The moment you offer one, the other person is no longer hearing your answer. They are hearing your case, and you have invited them to rule on it.",
             "That shift has three consequences. The burden of proof moves to you: the no now stands only if your reasons hold up, and the other person decides whether they do. The no becomes only as strong as its weakest reason, because a skilled questioner ignores your best reason and goes after the thinnest. And every added reason enlarges the target. Three reasons are not three times as convincing as one. They are three surfaces to argue with, and the one that falls tends to take the others down with it, since a person caught with one flimsy excuse looks like a person who was making excuses all along.",
@@ -33,6 +35,7 @@ export default {
         },
         {
           heading: "The assertive rights",
+          flag: "heuristic",
           paragraphs: [
             "One school of assertiveness training, developed in the 1970s by a clinical psychologist for people who found refusing painful, answered this problem with a short list of what it called **assertive rights**. Each is a stance, not a legal claim, and the first is the foundation for the rest. You have the right to judge your own behavior, thoughts and emotions, and to take responsibility for what follows from them. From that come the others: the right to offer no reasons or excuses to justify your behavior; to judge whether you are responsible for finding solutions to other people's problems; to change your mind; to make mistakes and be responsible for them; to say \"I don't know\"; to be independent of other people's goodwill before dealing with them; to make decisions that are not strictly logical; to say \"I don't understand\"; and to say \"I don't care.\"",
             "The theory behind the list is what makes it useful against tactics. On this account, manipulation is not mainly lying or threat. It is the practice of getting you to accept an outside judge of your behavior: a set of rules about what a good son, a reasonable colleague or a loyal friend would do, which the other person then invokes to tell you what you ought to want. \"A team player would take the call.\" \"Family comes first.\" \"If you really cared, you'd make the time.\" None of these sentences argues that your preference is mistaken. They replace your judgment with a standard and appoint the speaker as its interpreter. Once you accept the standard, you have to justify your preference against it, and the courtroom is open.",
@@ -51,16 +54,17 @@ export default {
         },
         {
           heading: "What a reason does to a request",
+          flag: "unverified",
           paragraphs: [
             "If reasons weaken a refusal, they do something close to the opposite for a request, and one well-known study shows how. A researcher approached people waiting to use a library photocopier and asked to cut in. Some heard a request with no reason: \"Excuse me, I have five pages. May I use the machine?\" Some heard a real reason: \"...because I'm in a rush.\" And some heard a reason with no content at all: \"...because I have to make copies,\" which was true of everyone in line. For the small request, about six in ten let the person in when no reason was given. With the real reason, more than nine in ten did. With the empty reason, the figure was almost identical to the real one. The word *because*, followed by anything shaped like a reason, was doing the work.",
             "When the request was larger, twenty pages instead of five, the pattern changed. The empty reason did no better than no reason at all, with only about a quarter agreeing either way, while the real reason raised agreement to roughly four in ten. The researchers' reading was that people answer small, familiar requests on a kind of autopilot, matching the structure *request plus reason* rather than weighing the reason itself, and begin to listen to the content only when the stakes rise enough to wake them up.",
-            "A note on evidence: the study is old and small, and a later replication attempt did not reproduce the pattern cleanly. That people often go along with routine requests without weighing them holds up well; the exact power of an empty *because* is less certain.",
             "The implications for how other people get your yes are direct. First, a sentence shaped like a reason lowers resistance to a small ask even when it carries no information. \"Can you cover for me, because I really need this?\" \"Lend me the car, because you know how it is.\" \"Stay the whole week, because we're family.\" Each sounds like a reason and contains none. The defense is to listen for whether the *because* tells you anything you did not already know. Second, autopilot governs small asks, so a series of small ones can carry you a long way before your attention engages. A run of requests that are each too minor to examine deserves to be examined as a run.",
-            "Third, the study explains the trap at the start of this part. The same device that helps an asker by lulling the listener hurts a refuser, because a refusal is not routine. It wakes the other person up, and a person who is awake and wants something else will weigh, and contest, every reason you give. Nobody has run the photocopier design on refusals, so this asymmetry is an interpretation rather than a tested result, though it fits what most people observe.",
+            "Third, the study explains the trap at the start of this part. The same device that helps an asker by lulling the listener hurts a refuser, because a refusal is not routine. It wakes the other person up, and a person who is awake and wants something else will weigh, and contest, every reason you give.",
           ],
         },
         {
           heading: "One reason, at most",
+          flag: "heuristic",
           paragraphs: [
             "The module's first rule sits between those two positions. The assertive rights say that no reason is owed. Everyday relationships, and some cultures more than others, often hear a completely bare no as cold or withholding, and the photocopier research suggests that a reason does make a statement easier to accept. The rule is a deliberate compromise: **one reason, at most.** Enough to tell the other person something true about your situation, not enough to open a case.",
             "To stay clean, the one reason has to meet four conditions. It must be **true**, because a false reason is a liability that can be checked and exposed. It must be **short**: one clause, not a story. It must be **non-negotiable**, or, if it can be solved, you must be willing to accept the solution. Never give as your reason an obstacle whose removal would not change your answer, because the other person will remove it. And it should be **about you rather than about them**. \"I want a quiet weekend\" is about you, and can be disputed only by claiming to know your wants better than you do. \"Your kids wear me out\" is about them, and invites a fight you did not want.",
@@ -97,15 +101,16 @@ export default {
         },
         {
           heading: "\"I can't\" and \"I don't\"",
+          flag: "unverified",
           paragraphs: [
             "Researchers in consumer behavior tested the two most common refusal forms directly. In a series of experiments, people were asked to resist a temptation, such as an unhealthy snack or a lapse in a personal goal, using one of two phrasings. Some were told to say \"I can't\" (\"I can't eat that\"); others to say \"I don't\" (\"I don't eat that\"). Those using \"I don't\" resisted more successfully. In one study, as participants left, they were offered a choice between a candy bar and a granola bar, and the \"I don't\" group chose the healthier option noticeably more often. In a small longer study, people who used \"I don't\" to protect a personal goal over several days stuck with it more often than those who used \"I can't\" or no particular strategy.",
             "The researchers' explanation turns on what each phrase implies. \"I can't\" frames the refusal as **deprivation imposed from outside**: something I want but am prevented from having. It keeps the desire alive and puts the obstacle in charge. \"I don't\" frames it as **a choice that expresses who I am**: a settled rule, chosen and owned. People using it reported feeling more in control, and it was that sense of autonomy, rather than any extra willpower, that seemed to carry the effect.",
             "Carried into a conversation with another person, the logic gets sharper. \"I can't\" tells the listener that you would if you could, which makes the obstacle the subject and invites them to remove it. It is the grammatical form that sets up the problem-solving move from Part 1. \"I don't\" tells the listener that the matter is settled and the decision is yours, which leaves them nothing to fix. \"I can't take on extra projects this quarter\" opens a discussion of your workload. \"I don't take on projects without my manager's sign-off\" closes it, or sends it somewhere useful.",
-            "A note on evidence: the experiments tested people refusing their own temptations, not refusing other people, and the studies were small. That the same wording works when someone else is pressing you is a plausible extension, not a tested result. It does fit what most people notice in practice, that \"can't\" draws offers of help while \"don't\" draws either acceptance or a direct challenge.",
           ],
         },
         {
           heading: "The negotiability filter",
+          flag: "heuristic",
           paragraphs: [
             "Neither form is always right, and choosing well depends on one question: **if the obstacle disappeared, would you say yes?** If the honest answer is yes, \"I can't\" is accurate and you should use it. \"I can't make Thursday, I'm traveling\" correctly tells the other person that a different day might work, and if they offer one, you accept it. If the honest answer is no, then \"I can't\" is a disguise. You are hiding a preference behind a circumstance, and you will be cornered the moment someone removes the circumstance. Use a form that says what is true: \"I don't,\" \"I'd rather not,\" or a plain no.",
             "\"I don't\" has its own failure, the **bluff**. Telling a colleague \"I don't work weekends\" when you answer email every Sunday, or telling a relative \"I don't lend money\" when you have lent three times this year, states a rule your behavior contradicts. The other person knows the record and will treat the rule as an opening position. A bluffed rule is worse than no rule, because once it bends under pressure, both of you have learned that your rules bend. Say \"I don't\" only about a rule you actually keep, or one you are prepared to start keeping today.",
@@ -122,6 +127,7 @@ export default {
         },
         {
           heading: "Proposal, not plea",
+          flag: "heuristic",
           paragraphs: [
             "The module's second rule governs asking rather than refusing, though the two are one skill: both state where you stand. A **plea** is a request built to be refused safely. It opens by asking permission (\"Would it be okay if...\"), hedges the ask (\"maybe,\" \"possibly,\" \"if it's not too much trouble\"), shrinks it (\"just,\" \"a little,\" \"quickly\") and often apologizes in advance (\"Sorry, I know you're busy\"). By the time the request itself arrives, the listener has heard several invitations to say no, and the speaker has signaled that a no would be understood and accepted. A **proposal** states what you want and why it is fair, and then asks whether it works: \"I'd like to move our Friday meeting to Thursday, so Friday stays clear for the launch. Does two o'clock Thursday work?\"",
             "The difference is not politeness, since a proposal is perfectly polite. It is who holds the frame. A plea asks the other person to decide whether you are allowed to want something, which makes your want depend on their approval. A proposal treats your want as given and asks only about the arrangement. The listener can still refuse a proposal, but now they have to turn down a reasonable plan rather than wave away a nervous request, and the first is much harder to do casually.",
@@ -151,12 +157,12 @@ export default {
         },
         {
           heading: "The same no in three registers",
+          flag: "heuristic",
           paragraphs: [
             "Directness is not a fixed quantity. The same bare sentence reads as competent in one setting and cold in another, and anyone who works or lives across languages has to adjust the wrapping without diluting the no inside it.",
             "**US English, especially at work,** is relatively low-context: what is said is expected to carry the meaning. A crisp refusal or proposal reads as competence and respect for the other person's time, and heavy cushioning can read as uncertainty. The scripts above work as written.",
             "**Rioplatense Spanish** tends to carry more of the relationship in the sentence itself. Among friends and family, a flat \"No, gracias\" can sound cold or even offended, and a reason is often expected as a courtesy rather than as a justification. The clean version adds recognition before the no instead of reasons after it: \"¡Qué lindo que me invites! Esta vez paso.\" Voseo (\"podés,\" \"querés,\" \"tenés\") keeps the register informal, and \"¿Te sirve?\" is the natural check on a proposal. Invitations in many Spanish-speaking settings also follow a pattern of ritual insistence, in which a first refusal is expected and the host presses once or twice as a courtesy. Repeated asking there is not automatically a tactic. It may simply be the script. The triage from Module 4 applies: is this the custom, or the same push continuing past it?",
             "**The Spanish of Spain** generally tolerates more directness than the Río de la Plata, paired with brief warmth: \"Me encantaría, pero esta semana no puedo.\" \"No me apetece\" is an everyday and perfectly acceptable way to state a preference, closer in force to a plain English \"I'd rather not\" than its literal sense of \"it doesn't appeal to me\" suggests. The natural check on a proposal is \"¿Te viene bien?\" or \"¿Te va bien?\" rather than \"¿Te sirve?\". Vocabulary also shifts underneath you: *coger* is the ordinary verb for picking up a phone in Spain and is vulgar in Argentina, where *atender* does the job.",
-            "A note on evidence: these are generalizations, drawn from research on how refusals are made in different varieties of Spanish and English and from ordinary observation. They vary by region, age, class and the particular relationship, and they describe tendencies, not rules.",
             "Across all three registers the principle holds: adjust the warmth to the setting and keep the structure of the no. Recognition before a refusal is a courtesy. Reasons stacked after it are a plea.",
           ],
         },
@@ -181,6 +187,7 @@ export default {
         },
         {
           heading: "Needing their yes",
+          flag: "heuristic",
           paragraphs: [
             "People who study pressure have long observed that the side that needs the outcome more gives ground first, and that **neediness**, more than any lack of technique, drives early concessions. The same holds for a refusal. If you need the other person to approve of your no, to accept it gracefully and stay pleased with you, then your no carries a hidden request: *please be okay with this*. Every softener, every apology and every extra reason is a payment toward that request.",
             "The other person can hear it. Neediness is legible. It shows in the pause you cannot leave unfilled, in the reason offered before anyone asked for one, in the way your voice rises at the end of a refusal as if it were a question. And it changes their calculation. Someone who sees that your no depends on their acceptance has an easy strategy available: withhold the acceptance. Sigh, go quiet, look hurt, say \"Fine\" in the tone that means it is not. You will do the rest yourself, adding reasons and softening terms until you have talked yourself back to yes.",
@@ -210,10 +217,11 @@ export default {
         },
         {
           heading: "Real practice and its counterfeit",
+          flag: "heuristic",
           paragraphs: [
             "A ladder is only practice if each rung costs you something. Declining a telemarketer or ignoring a text from a stranger involves no refusal you find hard, so it teaches nothing. That is **avoidance dressed as practice**: it produces a feeling of progress while leaving the actual difficulty untouched. The test of a real rung is a flicker of dread before you do it, the small, specific reluctance that Module 3 traced back to your hooks. Choose the lowest rung that produces that flicker, not the lowest rung on the ladder.",
             "Expect the rungs to be uneven. Many people find rung 4 easier than rung 2, because a work refusal comes with an obvious reason and a small personal refusal does not. Others can refuse anyone at work and fold at once when a relative asks. The ladder's order is a default. Your real order is whatever your hooks make it.",
-            "A note on evidence: assertiveness training as a family of methods has reasonable research support for modest improvements in assertive behavior, and graded, rehearsed practice is a standard feature of it. This particular five-rung ladder is a design built on that principle, not a separately tested program.",
+            "Assertiveness training as a family of methods produces modest improvements in assertive behavior, and graded, rehearsed practice like this ladder is a standard feature of it.",
           ],
         },
         {
@@ -225,6 +233,7 @@ export default {
         },
         {
           heading: "Testing the big assumption",
+          flag: "heuristic",
           paragraphs: [
             "Module 3 ended with an immunity map: a commitment you sincerely hold, the behaviors that work against it, the worry those behaviors protect you from, the competing commitment that worry produces, and beneath it a **big assumption**, a belief held as simply true. *If I say no without a good reason, people will decide I'm selfish and pull away.* *If I say what I want first, I'll be seen as demanding.* *If I disappoint my family, I'll lose my place in it.* Big assumptions survive because the behaviors they produce keep them from ever being tested. If you always explain, you never find out what happens when you don't.",
             "The ladder is where that changes. A **safe-to-fail test** is a small, deliberate act that your big assumption predicts will go badly, carried out in conditions where, if it does go badly, the damage is limited and recoverable. Its purpose is not to disprove the assumption in one stroke. It is to collect real data in place of the assumption's forecast.",
@@ -254,6 +263,7 @@ export default {
         },
         {
           heading: "Calm mass and forward thrust",
+          flag: "heuristic",
           paragraphs: [
             "One practitioner account of authority frames the difference with a physical image. Most people who try to sound authoritative use **thrust**: volume, speed, an insistent stare, leaning forward, pressing the point. Thrust works like a rocket engine. It produces a great deal of force, burns fuel fast and provokes resistance in proportion to the push. The alternative is **calm mass**: unhurried movement, a settled posture, a voice that does not climb to compete, and no visible urgency to win approval. Mass does not push. It is simply hard to move.",
             "The image maps onto the status research. Thrust is the dominance route, usually attempted by people who lack the standing to sustain it, which is why it so often reads as anxiety in disguise. Mass is the bearing of prestige. In a refusal, thrust sounds like defending a position and mass sounds like reporting one. The person with mass does not need you to agree, and that, more than any single cue, is what reads as authority. It is the bodily form of the freedom described in Part 3.",
@@ -261,6 +271,7 @@ export default {
         },
         {
           heading: "The five pillars",
+          flag: "heuristic",
           paragraphs: [
             "The same account builds presence on five habits, which it calls pillars. Each has a visible form when it is present, a characteristic leak when it is missing, and a simple anchor you can use live.",
             "**Control** means control of yourself, not of other people. It shows in a slow breath, a calm rate of blinking, movements that start and stop smoothly and a willingness to let a silence stand. Its leak is fidgeting, rapid blinking and rushed words that fill every gap. Its anchor: pause one full beat before you answer, and move as though there is no hurry.",
@@ -268,11 +279,12 @@ export default {
             "**Leadership**, in this account, is the habit that produces followership without force: calm concern for the people around you, humility, a readiness to admit your own faults. Its leak is the opposite, putting others down, flexing credentials, reacting with heat. Its anchor in a hard conversation: state your position without putting the other person down or reaching for credentials.",
             "**Gratitude** means recognizing that the people you deal with are as limited, tired and complicated as you are. It dissolves the petty hostility, cynicism and scorekeeping that otherwise color your tone, and that a skilled pusher can provoke and then use against you (\"Why are you being so defensive?\"). Its anchor: answer this request, not the last five.",
             "**Enjoyment** is relaxed ease under pressure: a loose posture, an intact sense of humor, a tone that stays warm when things get tense. The account treats it as the clearest tell of someone with real options, since people who are cornered cannot enjoy anything. Its leak is the stiff, humorless rigidity of someone holding themselves together. Its anchor: keep your shoulders loose and your voice from tightening.",
-            "Taken together, the pillars describe someone who needs nothing from the exchange: settled in themselves, prepared, fair to the other person, free of hostility and at ease. You cannot fake that whole, but each pillar can be practiced, and each makes the others easier. A note on evidence: the pillars are practitioner teaching drawn from behavioral and interview work, not a research model. Several connect to better-studied findings, including the status research above, but the five as a set have not been tested.",
+            "Taken together, the pillars describe someone who needs nothing from the exchange: settled in themselves, prepared, fair to the other person, free of hostility and at ease. You cannot fake that whole, but each pillar can be practiced, and each makes the others easier.",
           ],
         },
         {
           heading: "Congruence before contact",
+          flag: "heuristic",
           paragraphs: [
             "The discipline pillar points to a principle worth naming on its own: **congruence before contact**. Inner conflict leaks. If you walk into a conversation unsure whether you mean your no, or carrying an obligation you have been avoiding, or privately suspecting that the other person is right, the conflict will show in your voice, your hands and your timing, however well you have rehearsed the words. Listeners notice a mismatch between what is said and how it is said, and when they are judging how you feel about your position, they tend to weight the how.",
             "So delivery starts before the conversation. Decide in private what you will and will not do, and why. Check that your no passes the negotiability filter from Part 2: if it is a \"can't\" that is really a \"don't,\" fix the sentence before you say it. Settle what you can of the loose obligations that would otherwise surface mid-conversation and hand the other person a lever (\"You still haven't sent me the thing from last month\"). And if you discover that you do not actually believe your own position, treat that as useful information. It is better to change the position than to deliver it badly.",
@@ -280,17 +292,18 @@ export default {
         },
         {
           heading: "Delivery",
+          flag: "heuristic",
           paragraphs: [
-            "Four adjustments carry most of the weight of a clean no. They are given here as practitioners teach them, with a note on evidence at the end.",
+            "Four adjustments carry most of the weight of a clean no.",
             "**Tempo slower.** Speak a little slower than you normally would, on the order of a tenth slower, not dramatically. Hurry signals that you want the moment to be over, which signals that you expect it to go badly. A slightly slower tempo says that you have time, and it gives each word more weight.",
             "**Deliberate hands.** Let your hands move less and more slowly, as if through water rather than fluttering. Quick, small and self-touching movements read as anxiety. Slow, purposeful gestures, or still hands resting in view, read as composure. Keep your head level over your shoulders rather than craning toward the other person.",
             "**Downward terminal inflection.** End your statements with the pitch falling, not rising. A rising ending turns a statement into a question: \"I can't take that on this week?\" asks for permission even though the words do not. A falling ending marks the sentence as finished. Of the four, this is the one that matters most for a refusal, and the one most people get wrong without knowing it.",
             "**A one-to-two-beat pause.** Before you answer a request, pause for one or two beats. After you deliver the no, stop. The pause before says that you are considering rather than reacting. The stop after hands the turn to the other person without giving them anything new to argue with. What to do when the silence stretches longer and they push again belongs to Module 6.",
-            "A note on evidence: research on the voice does find that statements ending on a rising pitch are heard as less certain, and hesitation and filler lower judged confidence. Speech rate is less simple: moderately fast speakers are often rated more competent, so \"slower\" is a practitioner rule aimed at hurry, not a research finding. The other specific prescriptions, such as how many beats to pause, are practitioner rules of thumb too.",
           ],
         },
         {
           heading: "Two ways to overcorrect",
+          flag: "heuristic",
           paragraphs: [
             "The first is **dominance overplay**. Having learned that hurry and pleading undermine a no, some people swing into thrust: a hard stare, a clipped tone, a stance that turns the refusal into a confrontation. The account explains why this backfires with the idea of an **autonomy margin**: each person has a limit to how much directive pressure they will accept before their own threat response fires, and the limit varies from person to person and from day to day. Push past it and what might have read as calm authority flips into a challenge, producing exactly the pushback, resentment and quiet resistance that the dominance research predicts. A no needs to be firm enough to be believed, not forceful enough to be fought.",
             "The second is **brittle stillness**. Having learned that fidgeting and filler leak anxiety, some people freeze into a statue: no expression, no movement, a flat voice. It looks controlled, but it reads as either judgment or suppressed fear, and it makes the other person feel evaluated or unsafe, which raises the temperature instead of lowering it. It is the bodily version of the suppression Module 1 warned about: composure on the outside, strain underneath. The enjoyment pillar is the counterweight. What you want is stillness with ease in it, not stillness held in place.",

@@ -25,14 +25,15 @@ export default {
         {
           "heading": "Four channels of evidence",
           "paragraphs": [
-            "Needs reach an observer through four channels, and each carries a different kind of signal. The first is **unprompted content**: what a person mentions that the conversation did not require. A question about a last role does not require a budget figure, and a question about the week does not require a sister. Answers to direct questions tell you about the question; the material a person adds tells you about the person. The profiling literature puts the bar high for this channel, claiming that most people reveal their needs within the first two minutes of ordinary talk, with six minutes as the worst case. Whether or not the timing holds for everyone, the principle behind it is sound: the additions arrive early because they are what the person most wants the listener to know.",
+            "Needs reach an observer through four channels, and each carries a different kind of signal. The first is **unprompted content**: what a person mentions that the conversation did not require. A question about a last role does not require a budget figure, and a question about the week does not require a sister. Answers to direct questions tell you about the question; the material a person adds tells you about the person. The profiling literature puts the bar high for this channel: most people reveal their needs within the first two minutes of ordinary talk, with six minutes as the worst case. The additions arrive early because they are what the person most wants the listener to know.",
             "The second channel is the **story**, and here the useful question is what the story is for. Every anecdote has a payoff, the moment the teller builds toward, and the payoff shows which reaction the story was designed to collect. A significance story pays off in impact: the deal that closed because of them, the room that went quiet when they spoke. An approval story pays off in a verdict from someone whose opinion matters: the boss who finally said it was good work. An acceptance story pays off in membership: the night the team stayed late together, the moment they were invited in. An intelligence story pays off in a realization or a correction: the flaw only they spotted, the expert they proved wrong. A pity story pays off in what was endured. A strength story pays off in a confrontation won or a refusal to back down. Two people can tell the same event, a project that was rescued at the last minute, and one will end on \"and the client asked for me by name\" while the other ends on \"and I'd been up for thirty hours with the flu.\" The event is shared; the payoff belongs to the teller.",
             "The third channel is the **complaint**. Complaints are especially informative because they describe a supply that did not arrive. Listen to what the grievance is about, beneath its surface topic. A complaint about being passed over or overlooked points to significance. A complaint about being criticized, second-guessed or not thanked points to approval. A complaint about being left out of the email, the dinner or the decision points to acceptance. A complaint that \"these idiots are running the place\" points to intelligence; the profiling literature singles out that kind of derogatory word about others as an intelligence tell. A complaint whose point is simply how bad it was, traffic, weather, health, workload, points to pity. A complaint about being told what to do, or about someone who \"thinks they can push me around\", points to strength.",
-            "The fourth channel is **behavior**: what a person does when choices are cheap. The same source that built the map lists behavioral indicators for each need, and several are observable in an ordinary week. People running on approval are described as less likely to send food back, argue with staff or ask for refunds, as asking permission where none is needed, and as paying compliments freely. People running on acceptance are described as doing favors, returning every friendly greeting, and changing their appearance to suit the setting. People running on strength are described as speaking louder than the situation needs, over-posturing, and being rude to people with no power over them, such as store employees. People running on significance are described as wanting to be first to decide in a group and steering talk toward themselves. The source also lists appearance markers for each need, from clothing and tattoos to the breed of dog a person keeps; those are the weakest part of the map, closer to stereotype than evidence, and a read that rests on them alone should not be written down."
+            "The fourth channel is **behavior**: what a person does when choices are cheap. The same source that built the map lists behavioral indicators for each need, and several are observable in an ordinary week. People running on approval are described as less likely to send food back, argue with staff or ask for refunds, as asking permission where none is needed, and as paying compliments freely. People running on acceptance are described as doing favors, returning every friendly greeting, and changing their appearance to suit the setting. People running on strength are described as speaking louder than the situation needs, over-posturing, and being rude to people with no power over them, such as store employees. People running on significance are described as wanting to be first to decide in a group and steering talk toward themselves. The source also lists appearance markers for each need, from clothing and tattoos to the breed of dog a person keeps, so a first impression can form before the person speaks and then be confirmed through the other three channels."
           ]
         },
         {
           "heading": "What the read looks like, need by need",
+          "flag": "heuristic",
           "paragraphs": [
             "Put the four channels together and each need produces a recognizable pattern in another person. The spoken tells from White Belt Module 3, Part 1 still apply and are not repeated; what the other channels add is where the stories end, what the complaints are about and what the person does when choices are cheap. Significance adds scale and position to answers, tells stories that end in the teller's impact, complains about being overlooked, and pulls toward going first and toward the center of the room. Approval tells stories that end in someone's verdict, complains about criticism, and avoids friction even when friction is justified. Acceptance tells stories about the team or the family, complains about exclusion, and visibly adjusts to whoever is present.",
             "Intelligence tells stories that end in a correction, complains about other people's competence, and asks whether you know something they know you do not. Pity adds hardship to neutral answers, tells stories that end in what was endured, makes complaints whose point is their size, and reacts strongly when hardship is answered with advice. Strength tells stories of getting one over on a large company or a senior figure, complains about being dictated to, and attends to pecking order.",
@@ -41,6 +42,7 @@ export default {
         },
         {
           "heading": "Primary and secondary in another person",
+          "flag": "heuristic",
           "paragraphs": [
             "The map holds that most people carry one dominant primary need and one dominant secondary need. In someone else, the way to separate them is by **breadth**. The primary need tends to appear across unrelated topics: it surfaces whether the person is talking about work, a holiday or a car repair. The secondary need tends to appear in particular domains, or to ride inside the primary as its vehicle. A sentence such as \"Whenever that team hits a technical wall, I'm the one they end up calling\" shows the layering well. It reads as intelligence and significance together. The content is expertise, but the payoff is being the one everyone has to come to. If that speaker's other stories also end in impact and position, significance is primary and intelligence is the currency it is paid in. If their other stories end in being right, the order reverses.",
             "Primary and secondary are also tied to setting. The source's own example is the executive who runs on significance at the office and turns into a pity case at home the moment he has a fever. Both reads are correct; they are reads of different rooms. So the profile records the setting in which a need was observed, and a read from a sales call does not transfer automatically to the same person's family dinner. When a person shows different needs in different settings, that is information about them, and it is worth noting which setting brings out which need, because the shift tells you where each need is safest for them to show."
@@ -48,6 +50,7 @@ export default {
         },
         {
           "heading": "The fear, and what it looks like when touched",
+          "flag": "heuristic",
           "paragraphs": [
             "Each need carries a fear, and White Belt Module 3 named them when you built your own hook profile. The list is not repeated here. What changes when the person is someone else is access: you cannot ask what they dread, so the fear has to be read from what happens when something touches it. Hold each fear as a governing theme rather than a script.",
             "In another person, the fear is rarely visible until something touches it. When it is touched, two things happen in sequence, and the sequence is what makes the fear readable. First comes a stress response tied to the stimulus: a cluster of the kind Module 1 taught you to score, appearing within seconds of the touch. The jaw sets, the lips compress, the voice rises or speeds up, a pacifying touch goes to the neck. Second comes a **recovery move** characteristic of the need, an attempt to restore the reaction that was threatened. A person running on intelligence who is corrected in a meeting often answers with sharper vocabulary, a reference to their training, or a question turned back on the corrector. A person running on approval who meets a cool response apologizes, qualifies, and checks the senior person's face. A person running on pity who is given advice instead of sympathy tells the story again, bigger. A person running on strength who is challenged gets louder and blunter, or goes very still and cold. A person running on acceptance who finds themselves out of step with the group reverses their position quickly and reaches for \"we\". A person running on significance who is ignored adds another credential, or withdraws from the conversation altogether.",
@@ -64,10 +67,10 @@ export default {
         },
         {
           "heading": "When the evidence is not about a need",
+          "flag": "heuristic",
           "paragraphs": [
             "Much of what sounds like a need is produced by the situation. A job interview asks candidates to describe their impact, so significance language is close to mandatory there; reading it as a need requires that it go beyond what the format demands, or that it persist after the format no longer asks for it. A grievance hearing invites complaint, so pity-shaped speech in that room tells you little. A role can supply the vocabulary: a lawyer citing precedent or an engineer correcting a specification is doing the job, and a correction aimed at a real error is not a bid. Professional rigor and a need for intelligence can look alike for a sentence or two; they separate on proportion and on the recovery move. The rigorous colleague corrects the error and moves on. The colleague with the need corrects the error, then corrects the tone of the person who made it.",
             "Culture also changes what the channels carry. In settings where modesty is the expected register, self-deprecation is good manners rather than a bid for contradiction. Where group identity is the default way of speaking, a steady \"we\" is grammar, not acceptance. Where describing hardship is how people show respect for the listener's patience, a complaint may not be a pity bid at all. Module 1's warning about display rules applies here in a different form: before reading a need, ask what the person's culture, role and situation would have them say anyway, and read only what goes beyond it.",
-            "A plain word on evidence: the six-need map is practitioner tradecraft built from years of teaching influence work, and its own author concedes it likely would not stand up to academic scrutiny. Treat it as a fast working lens with a known error rate, not as a test."
           ]
         },
         {
@@ -98,6 +101,7 @@ export default {
         },
         {
           "heading": "Four things to track",
+          "flag": "heuristic",
           "paragraphs": [
             "The first is **return**: the topic, theme or kind of story a person comes back to when the conversation has moved elsewhere. A return is stronger evidence than a first mention because it overcomes resistance. The investigator moved the talk to inventory and alarms; the father came back anyway. Count returns across topic changes, and note what the returning material is about at the level of the need. The father may be grief, which is no need at all, or it may be about standing: the family's reputation, the industry's respect. In the claimant's case, the detail that nobody took the family seriously points toward significance, guarded by the fear of being small or ridiculed.",
             "The second is **defense**: what draws effort when it is questioned. People defend what their needs depend on. Question the accuracy of a significance-driven person's figures and you may get a calm correction; question whether their contribution mattered and you get heat. Question an intelligence-driven person's role on the project and they may shrug; question their reasoning and they marshal sources. A defense tells you where the investment is, and the need is usually the investment.",
@@ -107,6 +111,7 @@ export default {
         },
         {
           "heading": "Heat out of proportion to the stakes",
+          "flag": "heuristic",
           "paragraphs": [
             "Every disagreement carries some practical stakes: money, time, a deadline, a decision that will or will not be made. It also carries emotional heat, which you can read from the clusters, the voice and the persistence of the topic. Usually the two scale together; a large decision produces more heat than a small one. When they come apart, and the heat is far larger than anything that actually depends on the outcome, the surplus has to come from somewhere. Very often it comes from a need. The outcome itself is small, but what it means to the person, being overruled, being left off, being treated as if they did not know, touches the fear that the need guards.",
             "The classic forms are easy to recognize once you look for them. A manager spends twenty minutes of a budget meeting on which team's name appears first in a slide title. A relative is still angry a year later about where they were seated at a wedding. A senior analyst writes three paragraphs in reply to a one-line correction of a footnote. A customer who received a full refund continues to escalate because the agent \"spoke to me like I was stupid\". In each case the practical matter is settled or trivial, and the heat is aimed at what the episode said about the person. Heat directed at someone who has no power over the outcome is an especially strong pointer, because it cannot be explained as an attempt to change the result. The customer's agent cannot do more than a full refund. The heat is about the exchange, not the money.",
@@ -124,6 +129,7 @@ export default {
         },
         {
           "heading": "Needs in a room",
+          "flag": "heuristic",
           "paragraphs": [
             "Group settings change both the evidence and the reading. Needs that are expressed one-to-one in stories and complaints are expressed in meetings through position, timing and attention. The profiling literature lists wanting to be first to make decisions in a group as a significance indicator, and you can watch for who speaks first on an open question, who summarizes, and who insists on the final word. Acceptance shows as agreement that tracks the senior person or the majority, and as quick adoption of whatever language the group has settled on. Approval shows as contributions phrased as questions, and as speakers who look to one particular person as soon as they finish. Module 2's confirmation glance is useful here: the face a person checks after speaking is often the face whose reaction they need. Intelligence shows as corrections, especially of peers. Pity shows as workload raised in any discussion of new work. Strength shows as resistance to direction, and as pushback that seems aimed at the person giving it rather than the content.",
             "An audience also amplifies needs that one-to-one talk leaves quiet, and suppresses others. A person who runs on approval with their manager alone may run on acceptance in front of the team, because now there is a group to belong to. A person who shows significance freely to a stranger may hide it among peers who would mock it. So a group read and a one-to-one read of the same person can both be right, and the difference between them is itself part of the profile.",
@@ -157,6 +163,7 @@ export default {
         },
         {
           "heading": "Six questions",
+          "flag": "heuristic",
           "paragraphs": [
             "The six styles are deviance, novelty, social, conformity, investment and necessity. Each is defined by its question, and the questions are worth learning word for word, because they are what you listen for.",
             "**Deviance** asks: *will this help me stand out or break cultural or social norms?* The deviance decision-maker chooses products, beliefs, friends, appearance and decor by whether the choice departs from what is normally accepted. Their reasons are framed against a norm: nobody else does this, everyone said it was a bad idea, it is not what people like me are supposed to do.",
@@ -169,6 +176,7 @@ export default {
         },
         {
           "heading": "The source's illustration",
+          "flag": "heuristic",
           "paragraphs": [
             "The profiling literature illustrates the map with six people choosing a phone case in the same shop aisle. The deviance chooser picks the case that stands out, an oversized novelty shape or bright lights. The novelty chooser picks the clearest, most minimal case, so that everyone can see the new phone underneath. The social chooser picks something that will draw attention and conversation, glitter or a team logo. The conformity chooser picks whatever looks most like what everyone else has. The necessity chooser, who has resisted replacing a cracked phone for months because it still works, picks the cheapest case or the one that will last forever. The investment chooser studies the cases a little longer than everyone else and picks the one that best protects the phone, which they also chose for its perceived return.",
             "The example is deliberately trivial, and that is its point. The claim is that the same filter runs on small choices and large ones, so a person's reasons for small choices are a cheap source of evidence about how they will approach large ones."
@@ -176,6 +184,7 @@ export default {
         },
         {
           "heading": "Neighbors and a second style",
+          "flag": "heuristic",
           "paragraphs": [
             "The six styles are arranged in an order, and the order carries meaning: each style shades into the ones next to it. The source's examples: a deviance decision-maker also weighs novelty; a novelty decision-maker leans toward social and deviance; a social decision-maker leans a little toward novelty and conformity. Continuing the order, conformity sits between social and investment, and investment between conformity and necessity. The arrangement makes sense of the questions. Deviance and novelty both care about departure from the ordinary; social and conformity both care about other people's view; investment and necessity both care about what the choice delivers.",
             "The source holds that most people share two of the six styles, and since each style shades into its neighbors, an adjacent pair is the natural first guess. So a decision read, like a need read, has a primary and a secondary. The primary is the question that appears most often and earliest in the person's reasons; the secondary is the one that appears when the primary has been satisfied, or in particular domains. A buyer who first asks how long a product lasts and then, once satisfied, asks whether colleagues in other firms use it is reading as investment with conformity second. When a person's two apparent styles are far apart on the map, say deviance and necessity, treat the read with suspicion and look for a domain split: the person may choose clothes by one question and equipment by another."
@@ -183,6 +192,7 @@ export default {
         },
         {
           "heading": "Hearing the style in reasons",
+          "flag": "heuristic",
           "paragraphs": [
             "The most reliable evidence for a decision style is the reasons a person gives for decisions already made. Past decisions are safe to talk about, people enjoy explaining them, and the explanation shows which question the choice had to pass. Ask why they chose this car, this city, this job, this school for their children, and listen to three things.",
             "First, listen to the **first reason**. People tend to lead with the reason that carried the decision, and later reasons are often added for completeness. \"It was the first model with the new engine\" leads with novelty even if fuel economy comes next. Second, listen to the **energy**: the reason the person elaborates, returns to or defends when you show mild interest. Third, listen to the **comparison class**. Deviance compares the choice against the norm. Novelty compares it against the old version. Social compares it against how others reacted. Conformity compares it against what peers did. Investment compares it against its cost. Necessity compares it against the alternatives, including doing nothing.",
@@ -191,9 +201,10 @@ export default {
         },
         {
           "heading": "Seeing the style",
+          "flag": "heuristic",
           "paragraphs": [
             "The source also claims that decision styles can be identified visually, from clothing, possessions and appearance, sometimes from across a room: the deviance chooser's deliberately unconventional look, the conformity chooser's clothing that matches everyone else in the same job and income bracket, the necessity chooser's well-kept old things, the investment chooser's durable, protective gear and inherited watch. Its examples include an interrogator who identifies a suspect as deviance from tattoos, dyed hair and piercings, and an intelligence officer who identifies a recruitment target as investment from a waterproof phone case, an older but well-made shirt and a watch passed down through the family.",
-            "Visual evidence is the weakest form here, for the same reason appearance markers were the weakest evidence for needs in Part 1. Possessions are shaped by income, workplace dress codes, gifts, inheritance and what was on sale, and a uniform says little about the person wearing it. Use appearance to form a first guess at most, and confirm it from reasons."
+            "Visual evidence is the fastest form, and the source uses it as a first identification that the person's reasons then confirm. Possessions are also shaped by income, workplace dress codes, gifts, inheritance and what was on sale, and a uniform reflects the job more than the wearer, so the read looks at what the person chose within those limits."
           ]
         },
         {
@@ -206,15 +217,16 @@ export default {
         },
         {
           "heading": "Limits of the map",
+          "flag": "heuristic",
           "paragraphs": [
-            "A plain word on evidence: the decision map is practitioner tradecraft with no published validation, and its strong claims, that it can be read across a room or that it decides confessions, rest on the author's field experience. There is also a well-established problem underneath any method built on stated reasons. One long-running line of research has shown that people's accounts of why they chose something are often reconstructions, produced after the fact and plausible rather than accurate. That does not ruin the method, because the decision map reads the style of the reasons, the question the person reaches for when explaining, not their truth. But it does mean a decision read is a read of how a person frames choices, which may differ from what actually moved them.",
+            "The decision map reads the style of a person's reasons, the question they reach for when explaining a choice, rather than whether the reasons give a complete account of what moved them. That matters because people's accounts of why they chose something are often put together after the fact, and the question a person reaches for while putting the account together is itself the style.",
             "Situations also impose styles. A person replacing a broken boiler in January is a necessity decision-maker that week, whatever they are otherwise. A buyer in a regulated industry may sound like conformity because the regulator requires precedent. As with needs, read only what goes beyond what the situation would make anyone say, and collect reasons from several decisions in different domains before writing a primary style."
           ]
         },
         {
           "heading": "Writing the decision read",
           "paragraphs": [
-            "A decision read names a primary and a secondary style, each with two or three past decisions and the reasons given for them, quoted, and the domain each decision came from. It notes whether the two styles are neighbors on the map, and if not, whether a domain split explains the gap. It notes any visual evidence separately and gives it no weight on its own. And it ends, like the need read, with a confidence word.",
+            "A decision read names a primary and a secondary style, each with two or three past decisions and the reasons given for them, quoted, and the domain each decision came from. It notes whether the two styles are neighbors on the map, and if not, whether a domain split explains the gap. It notes any visual evidence separately, as a first guess for the reasons to confirm. And it ends, like the need read, with a confidence word.",
             "The decision read joins the need read in the profile, but neither says anything about where the person locates control over what happens to them, or how steady they are when others push. A person can need approval and choose by investment, and still be anywhere from fully at the mercy of the people around them to largely unmoved by them. Part 4 takes up those two measures, and then assembles everything this module has read into one line."
           ]
         }
@@ -239,6 +251,7 @@ export default {
         },
         {
           "heading": "How locus sounds",
+          "flag": "heuristic",
           "paragraphs": [
             "Locus shows most clearly in grammar. In internal accounts, the speaker is the subject of the verbs that matter: *I decided, I missed it, I pushed for the transfer, I didn't prepare.* In external accounts, the important verbs belong to someone or something else, or to no one: *they cut the shift, it got decided, the market turned, things just happened, it wasn't meant to be.* The passive voice is a frequent marker, because it removes the agent from the sentence entirely. So are modal verbs of compulsion (\"I had to\", \"I couldn't\", \"there was no way\") where a choice was in fact available, and words of fortune: luck, timing, fate, the system, the powers that be.",
             "Pronouns, which Module 3 taught you to track, add a second layer. An external account often moves the responsibility into the third person (\"they\", \"management\", \"people like that\") while keeping the speaker as the one things happened to. An internal account keeps \"I\" attached to both the action and the result.",
@@ -255,6 +268,7 @@ export default {
         },
         {
           "heading": "The social stability scale",
+          "flag": "heuristic",
           "paragraphs": [
             "The **social stability scale**, as the profiling literature presents it, is a quick summary of a person's basic profile, built to be estimated in conversation after the needs have been identified. It has three columns, and each column is scored 1, 2 or 3.",
             "The first column is **locus of control**. A score of 1 is an external locus: the person uses victim language, assigns blame to external forces for life events, and feels out of control. A score of 2 is a locus that shifts depending on context: the person blames some events on circumstances and is able to take responsibility. A score of 3 is a completely internal locus: the person assumes responsibility for their life and takes action, and also assumes responsibility for the well-being of others in their social circle.",
@@ -265,6 +279,7 @@ export default {
         },
         {
           "heading": "Scoring in practice",
+          "flag": "heuristic",
           "paragraphs": [
             "The profile is written as the needs followed by the three scores in column order: locus, following, esteem. A person who runs on acceptance with intelligence second, whose locus shifts with context, who takes on the room's mood almost completely and whose esteem is average is written as the two needs, a colon, and then 2, 1, 2. The source's own needs list for the scale is drawn from an older and longer version of the map, which includes appreciation and admiration; in this belt you write the six needs you already use. The source expects a stability estimate within about five minutes of conversation once the needs are known, and a full placement within about ten.",
             "Each column has its own evidence. Locus comes from attributions, as above. Following behavior comes from watching emotion move through a room: whether the person's mood shifts when the group's does, whether their opinion moves toward the last speaker, whether they can hold a view against a strongly felt majority, and whether bad news from others sinks them or leaves them steady. Esteem comes from how the person handles criticism, mistakes and praise: whether they can say \"I got that wrong\" without collapse or counterattack, whether they ask for advice, and whether they fish for compliments or perform for an audience. The profiling literature pairs the scale with a rough chart of nonverbal and vocal behavior in three bands, timid, assertive and aggressive, from soft speech, frequent pauses and confirmation-seeking language at one end to forced loudness, glaring and invasion of personal space at the other. The chart is offered only as a rule of thumb when time is short, and it is most useful for the esteem column, since both outer bands fit a score of 1.",
@@ -273,8 +288,8 @@ export default {
         },
         {
           "heading": "What the scale is and is not",
+          "flag": "heuristic",
           "paragraphs": [
-            "A plain word on evidence: locus of control is one of the most studied constructs in personality research, but reading it from a few minutes of talk is the practitioner's shortcut and less tested. The social stability scale itself is unvalidated; its author's training material describes it as an estimate that relies on approximations, not a diagnostic tool, and expects the reader to get it wrong often while learning. Some popular claims attached to locus in the same literature, such as links to political party or to which kind of person suffers more depression, are contested and play no part in the reading here.",
             "The scale also inherits the problem of setting. A person's following behavior at a funeral is not their following behavior in a budget meeting, and esteem under a hostile boss is not esteem among friends. Score the setting you observed, record it, and treat scores from different settings as separate observations rather than averaging them into a single number."
           ]
         },

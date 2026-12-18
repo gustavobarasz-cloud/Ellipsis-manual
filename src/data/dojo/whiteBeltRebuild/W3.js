@@ -25,6 +25,7 @@ export default {
         },
         {
           "heading": "A need you can hear",
+          "flag": "heuristic",
           "paragraphs": [
             "The map comes from field practice in interrogation, intelligence and sales, where an interviewer may have minutes to work out what will move the person across the table. Its unit of analysis is not the personality but the exchange. A **social need**, in this sense, is a reaction a person wants from other people in order to feel secure: to be seen as important, to be approved of, to be included, and so on. Because the needs are about other people's reactions, they appear only in interaction. People rarely state them outright. They leak them in what they choose to mention, how they frame it, and what they do when the wanted reaction does not come.",
             "Two features of the model matter more than the list itself. First, each need is fear-based. It is described by the outcome it guards against as much as by what it seeks, and the fear is usually the more reliable guide: a person can want admiration lightly and dread being ignored intensely. Second, an unmet need behaves less like a preference and more like a **craving**. The person feels deprived until the reaction arrives, and when it does not, they escalate (more status talk, more apology, more of the story) or retreat (withdraw, sulk, go cold). A preference you can set aside for the sake of a goal. A craving pulls attention back toward itself, and it rewards whoever relieves it. That is the property that makes needs useful to anyone who wants to steer you: the person who supplies your craving becomes, for the length of the exchange, someone you are reluctant to disappoint.",
@@ -33,6 +34,7 @@ export default {
         },
         {
           "heading": "The primary three",
+          "flag": "heuristic",
           "paragraphs": [
             "**Significance** is the wish to feel that you matter, confirmed by how other people behave toward you. The private question is: *do people see that I make an impact?* The fear underneath is of being ignored, ridiculed, or made to feel small. When the need goes unmet, the person feels invisible and works to correct it, manufacturing conversations in which their standing can come up and flashing status until someone acknowledges it. The speech tells are casual mentions of scale: a large sum dropped as if it were trivial (\"it was only eighty thousand, so not a big deal\"), years of tenure, access to people or places most others do not have, an important name mentioned in passing.",
             "**Approval** is a search for permission and recognition from a particular person or authority. The private question is: *do I have their good opinion, and their permission?* The fear underneath is of dismissal, disapproval and contempt, of being judged and found wanting. When the need goes unmet, the result is acute insecurity: the person second-guesses themselves, offers compliments they do not mean in the hope of getting some back, and works harder for validation. The tells are self-deprecation nobody asked for (\"I'm terrible at these, but\"), apologies for things that need none, and requests for permission where none is required (\"would it be okay if I just mentioned one thing?\").",
@@ -41,6 +43,7 @@ export default {
         },
         {
           "heading": "Acceptance is not approval",
+          "flag": "heuristic",
           "paragraphs": [
             "Approval and acceptance are the two needs people most often confuse, and the difference determines which tactics will work on you. The line between them is **willingness to change yourself to be taken in.** Approval seeks a favorable verdict on who you already are, from a particular person whose opinion carries weight. Acceptance seeks admission, and will reshape behavior, speech, opinion or dress to get it. A person driven by approval wants the manager to say \"good work\". A person driven by acceptance wants to be the kind of person the team assumes is one of them, and will quietly adopt the team's views to stay that way.",
             "The practical consequence is that different moves pull each one. Approval is pulled by praise given and praise withheld: a warm \"you always come through for me\", then a cool silence when you disappoint. Acceptance is pulled by belonging offered and belonging threatened: \"people like us don't make a fuss about this\", \"nobody else seems to have a problem with it\", \"you'll be the only one missing from the photos.\" Consider someone who declines a group dinner and then sends two paragraphs of reasons. If what they dread is that the organizer will think less of them, that is approval. If what they dread is becoming the one outside the circle, and they would rather go than be that person, it is acceptance. Same message, different hook, different lever for anyone who wants them at that dinner."
@@ -48,6 +51,7 @@ export default {
         },
         {
           "heading": "The secondary three",
+          "flag": "heuristic",
           "paragraphs": [
             "**Intelligence** is the need to be *seen* as intelligent, which is not the same as a need for intelligence. A person can be curious and capable without it, and a person with it may care less about being right than about not being seen as wrong. The private question is: *do they see me as sharp?* The fear underneath is of being seen as dumb, being questioned, being called out. When the need goes unmet, or is threatened, the person becomes combative, arrogant or defensive under questioning; the map links this need to early scenes of being made to feel foolish. The tells are a complex word followed by a slight pause (checking whether it landed), institutions mentioned by name, a sentence that opens with \"actually\", and the urge to correct small errors that do not matter.",
             "**Pity** is a bid for others to confirm that you have it bad, or have it bad in a way few others do. The private question is: *do they see how hard this has been for me?* The fear underneath is of being disregarded, ignored, misunderstood or disbelieved. When the need goes unmet, and especially when the person is given advice instead of sympathy, they withdraw and then escalate the tale of misfortune until it gets the reaction it was built for. The tells are steady complaint about weather, traffic, health or workload (\"they gave me a week's project to finish in three days\"), and topping another person's hard story with a harder one.",
@@ -56,6 +60,7 @@ export default {
         },
         {
           "heading": "How the needs sit in a person",
+          "flag": "heuristic",
           "paragraphs": [
             "Everyone has all six to some degree; the map is concerned with which ones run the show. Most people carry one dominant primary need and one dominant secondary need, and the pair can shift by context. Someone may run on significance at work and on approval or pity at home, or on acceptance with old friends and intelligence with strangers. So a ranking is always a ranking *in a setting*, and the useful question is not \"which need am I?\" but \"which need was running in that exchange?\"",
             "The best way to rank is by speed of fear rather than by self-image. Ask which of the six fears reaches your body fastest: the flush when you are corrected in front of others, the drop in the stomach when someone you respect goes quiet, the heat when someone tells you what you are going to do. A need you admire in yourself may be weak; a need you would never claim may be the one that fires in under two seconds. Speed is the better witness, because it shows up before you have had time to tell a flattering story about it.",
@@ -63,13 +68,8 @@ export default {
           ]
         },
         {
-          "heading": "A note on evidence",
-          "paragraphs": [
-            "The six-need map is practitioner tradecraft, drawn from years of interviewing and persuasion work rather than from controlled research, and its structure has not been validated as such. It overlaps substantially with research on basic psychological needs, which finds broad needs for autonomy, competence and relatedness, and you can see those three inside strength, intelligence and acceptance. Treat it as a fast working lens for conversation, not as a personality test."
-          ]
-        },
-        {
           "heading": "How the hook is pulled",
+          "flag": "heuristic",
           "paragraphs": [
             "Once someone knows which need you are running on, they have two levers, and both are simple. The first is **supply**. They give you the reaction you crave, and you relax, open up, and become reluctant to do anything that would stop it coming. The compliment to the intelligence-driven analyst, the warm inclusion offered to the acceptance-driven newcomer, the sympathetic ear given to someone running on pity: each lowers scrutiny, because being fed a need feels like being understood. The request that follows lands on someone who does not want to lose the person who finally sees them.",
             "The second lever is **threat**. They touch the fear underneath, and you work to restore the reaction. A raised eyebrow at your numbers sends the intelligence-driven person into a ten-minute defense that concedes ground they never meant to give. A sigh and \"I just expected more from you\" sends the approval-driven person into apology and accommodation. \"You're the only holdout\" moves the acceptance-driven person faster than any argument. Neither lever needs to be clever. It only needs to be aimed at the right need, and people who know you well, relatives, partners and old friends above all, rarely miss. They have years of data on what makes you move, whether or not they have ever put it into words.",
@@ -105,6 +105,7 @@ export default {
         },
         {
           "heading": "Fighting without looking like it",
+          "flag": "heuristic",
           "paragraphs": [
             "Start with a word that has acquired a bad reputation: aggression. In the sense used here, **aggression** is simply the forceful pursuit of what one wants. It is not inherently bad. People fight for jobs, for their children, for their ideas and for a fair share, and most of that fighting is healthy. The trouble is not that people fight. The trouble is how some of them fight.",
             "**Covert aggression** is fighting to win, to gain advantage or to dominate, while concealing the aggressive intent behind an appearance of care, hurt, innocence, confusion or service. The covert aggressor knows, at least most of the time, what they want, and they go after it deliberately. What they hide is the fact that they are fighting at all. The colleague who keeps misunderstanding is not confused; the misunderstanding is the method. The brother whose face falls is not merely sad; the sadness ends the conversation about the money, every time.",
@@ -113,15 +114,16 @@ export default {
         },
         {
           "heading": "The fear-reading habit",
+          "flag": "heuristic",
           "paragraphs": [
             "Why is covert aggression so hard to see? Part of the answer lies in what most people have absorbed about human nature. A large strand of popular psychology grew out of clinical work with anxious, conflicted people, those whose problems came from too much fear, guilt and inhibition. Its central lesson was that difficult behavior is a defense. Underneath the hostile, manipulative or controlling person is a frightened one, and the right response is understanding: look past the behavior to the wound.",
             "That lesson is true of many people. The argument here is that it is not true of all of them, and that applying it to everyone has a cost. Some people who mistreat others are not primarily afraid. Their problem is not that they fight too little and hide too much fear; it is that they fight too much, and hide the fighting. Reading every such person as secretly wounded trains you to answer aggression with comfort, which is exactly what a covert aggressor is counting on. The sympathetic interpretation becomes their cover.",
             "This sits in some tension with Part 1, which describes every social need as guarded by a fear. The two claims are about different things. Part 1 describes ordinary people and what they reach for; this part describes behavior aimed at advantage. A person can have an approval need and also be fighting you for the account. The way through the tension is that you do not have to decide what is in their heart. Module 4 teaches you to triage a hard moment as style, blind spot or tactic without diagnosing anyone. Here the point is simpler: **you can respond to what a person does without first settling why they do it.**",
-            "A note on evidence: the covert-aggression account is clinical writing drawn from practice and illustrated with composite cases. \"Covert aggressor\" is a description of behavior, not a diagnostic category, and the claim that fear-based readings are overused is an argument from experience, not a settled research finding."
           ]
         },
         {
           "heading": "Why decent people get taken in",
+          "flag": "heuristic",
           "paragraphs": [
             "Four conditions make covert aggression effective, and they reinforce one another.",
             "**There is no smoking gun.** The aggression is not obvious. Your gut may register that something is off, but you cannot point to anything that would count as proof, even to yourself. \"He just looked hurt\" is not evidence of anything. So you overrule the gut in favor of the visible facts, and the visible facts were arranged for that purpose.",
@@ -132,6 +134,7 @@ export default {
         },
         {
           "heading": "The five vulnerabilities",
+          "flag": "heuristic",
           "paragraphs": [
             "From those conditions follow five traits that make a person easy to manipulate. Each one is a good quality pushed too far, or pointed at the wrong person, which is why people who have them rarely see them as weaknesses. Rate yourself on each from 1 (rarely) to 5 (often), but only after you have written episodes, as the practice section describes.",
             "**Naivete** is finding it too hard to believe that anyone could be as cunning, deliberate or ruthless as your gut is telling you. It is a kind of denial, and it tends to give way only after you have been taken advantage of repeatedly. In its healthy form it is good faith: assuming the best of someone on the first incident. It becomes a handle when the incident repeats and you keep arguing against your own perception. The red flag is the third identical \"misunderstanding\" that you still treat as an accident.",
@@ -143,9 +146,10 @@ export default {
         },
         {
           "heading": "Needs open handles",
+          "flag": "heuristic",
           "paragraphs": [
             "The five vulnerabilities are where Part 1's needs become usable by someone else. A need is what you crave; a vulnerability is the habit through which the craving can be steered. The pairings are not fixed, but some are common. An approval need tends to open over-conscientiousness: if you need a particular person's good opinion, you will search yourself for faults whenever they are displeased. An acceptance need tends to open emotional dependency: if belonging is what you crave, the threat of being outside will hold you in a bad pattern. An intelligence need often opens over-intellectualizing, because understanding a person's motive is also a way of demonstrating your own insight, and a clever explanation can feel more rewarding than a plain limit. A pity need can open naivete, because people who want their own hardship believed tend to extend the same belief to others.",
-            "Treat these pairings as guesses about yourself, to be confirmed or discarded against your episodes. What matters is the chain: a need, the habit it opens, and the tactic that walks through it."
+            "Check each pairing against your own episodes, keeping the ones they confirm. What matters is the chain: a need, the habit it opens, and the tactic that walks through it."
           ]
         },
         {
@@ -178,6 +182,7 @@ export default {
         },
         {
           "heading": "Not weak will",
+          "flag": "heuristic",
           "paragraphs": [
             "Researchers who spent decades studying how adults make sense of their experience noticed a pattern among people who sincerely wanted to change and could not. The failure was rarely about effort or information. Instead, alongside the goal they could state, there was a second goal, unstated and usually unconscious, that the troublesome behavior served perfectly. The researchers called the whole system an **immunity to change**: like the body's immune system, it protects you, and it rejects anything that threatens what it is protecting, including changes you genuinely want.",
             "The image they used is a driver with one foot on the gas and one on the brake. The gas is your stated goal: hold the boundary, give one reason, stop apologizing. The brake is the hidden commitment: never be seen as unreasonable, never cause a scene, never look selfish. Pressing harder on the gas does not help while the brake is down. It only burns more fuel and produces more frustration. What helps is finding the brake.",
@@ -186,6 +191,7 @@ export default {
         },
         {
           "heading": "Technical and adaptive change",
+          "flag": "heuristic",
           "paragraphs": [
             "A distinction makes clear when this matters. A **technical** challenge is one you can meet by adding a skill, a tool or a piece of information to the way you already think. If you keep forgetting to send a confirming email after a meeting, and nothing in you dreads sending it, a template and a calendar reminder will fix it. An **adaptive** challenge is one where your current way of thinking is part of the problem, so adding techniques fails because the system rejects them. You have the script for a clean refusal, you know it works, and you still find yourself adding three reasons and an apology, because something in you treats the clean refusal as dangerous.",
             "Most of what makes tactics work on you is adaptive. That is why the scripts in Module 5 and the counter-moves in Module 6 are necessary but not sufficient on their own: a script is a technical fix, and it will be quietly overridden wherever it collides with a hidden commitment. The useful test is the presence of dread. If you can picture doing the new behavior and feel nothing much, the problem is probably technical. If picturing it produces a flinch, a tight chest, a sudden list of reasons why this case is different, you have found an adaptive problem, and the map below is the tool for it."
@@ -193,6 +199,7 @@ export default {
         },
         {
           "heading": "The map, step by step",
+          "flag": "heuristic",
           "paragraphs": [
             "The immunity map is built in a fixed order. Each step uses the one before it, and skipping ahead tends to produce answers that sound right but do not explain anything.",
             "**One: the visible commitment.** Write something you are genuinely committed to now that is not fully realized. Not an aspiration, and not a \"should\" that someone else wants for you. The best source is your complaints, because you complain about what you care about. If you keep complaining that people walk over you, the commitment underneath might be: \"I am committed to holding a fair boundary with one reason and no apology.\" \"I should be more assertive\" is a weak entry; it is vague and borrowed. The strong entry is specific enough to observe.",
@@ -214,6 +221,7 @@ export default {
         },
         {
           "heading": "Why this explains the hook",
+          "flag": "heuristic",
           "paragraphs": [
             "This is where the map earns its place in a module about tactics. **A tactic that threatens what your competing commitment protects will pull you with the full force of the system.** If you are committed to never being seen as unreasonable, then \"I can't believe you're being so unreasonable about this\" is not just an unpleasant sentence. It is an alarm going off in the part of you that has organized much of your behavior around preventing exactly that verdict. You will give ground to make the alarm stop, and you will do it faster than any reasoning can intervene.",
             "The person applying the tactic does not need to see your map. They find it by trial. The accusation of selfishness that got a fast concession gets used again; the one that got a shrug does not. Over time, people who deal with you often, relatives, partners, longstanding colleagues, converge on the moves that hit your competing commitment, whether or not they could name it.",
@@ -222,16 +230,17 @@ export default {
         },
         {
           "heading": "Subject and object",
+          "flag": "heuristic",
           "paragraphs": [
             "The deeper idea behind the map is a distinction between what you are subject to and what you can hold as object. What you are **subject to**, you cannot see, because you see *through* it. It is not a belief you have; it is simply how things are. A big assumption starts this way. You do not experience \"if I don't explain, I'll be dismissed\" as a theory. You experience it as the obvious nature of other people. What is **object**, by contrast, you can look at, name, question and test. The map's work is to move the assumption from one to the other.",
             "The practical form of that shift is a sentence you can say to yourself mid-exchange: \"There's the 'if I don't explain, they'll dismiss me' rule again.\" The moment you can say it, the rule is something you are looking at rather than something you are looking through. That is real progress, but it is not the change. Insight alone rarely alters behavior; the people who changed in the original case reports were the ones who went on to observe the assumption in action, look for counter-examples, and run tests. **Naming the assumption is the beginning. Testing it is the change.**"
           ]
         },
         {
-          "heading": "Limits",
+          "heading": "Using the map well",
+          "flag": "heuristic",
           "paragraphs": [
-            "A note on evidence: the immunity map rests mostly on case reports from coaching and organizational work, alongside a separate and more empirical body of research on how adults' ways of making meaning develop. It is a well-designed tool, not a proven treatment.",
-            "The map also has structural limits. It assumes one worry and one competing commitment, while a real hook may involve several at once; if you find more than one, map the strongest first. It frames the competing commitment as personal, which can fit badly where obligation to family or group is a central value rather than a private fear. If what you are protecting is your family's peace or the harmony of a group you belong to, name it with respect (\"I am committed to keeping my family's peace\") and let the test ask a narrower question: does one small boundary actually break that peace, or only seem as if it would? And the big assumption is always a hypothesis, never a verdict on who you are.",
+            "A few adjustments help in use. A real hook may involve several worries and competing commitments at once; if you find more than one, map the strongest first. Where obligation to family or group is a central value rather than a private fear, the commitment may not be personal at all. If what you are protecting is your family's peace or the harmony of a group you belong to, name it with respect (\"I am committed to keeping my family's peace\") and let the test ask a narrower question: does one small boundary actually break that peace, or only seem as if it would? And the big assumption is always a hypothesis, never a verdict on who you are.",
             "Finally, this is a working tool for understanding why pressure moves you, not a form of therapy. If the history step opens something heavy, set it down, keep the map at the level of behaviors and tests, and take the heavier material to someone trained to hold it."
           ]
         },
@@ -256,14 +265,16 @@ export default {
         },
         {
           "heading": "From many needs to six",
+          "flag": "heuristic",
           "paragraphs": [
             "The six-need map is a condensed version of an earlier, longer one. In its first form the same practitioner list ran to well over a dozen needs (seventeen in one count), including admiration, uniqueness, success, attractiveness, appreciation, respect, caretaking, belonging, freedom and protection, alongside intelligence and pity. In live use, that many categories are too slow. An interviewer cannot hold seventeen hypotheses while also listening, and most of the finer distinctions do not change what will move the person. So the list was collapsed to the six that a conversation can track.",
             "The grouping follows the reaction each need wants. **Significance** absorbs admiration, uniqueness, success and attractiveness: all are versions of \"see that I stand out.\" **Approval** absorbs appreciation and respect: both are favorable verdicts from someone whose opinion counts. **Acceptance** absorbs belonging and caretaking: belonging directly, caretaking because the caretaker earns a secure place by being needed. **Strength or power** absorbs freedom and protection: both are about not being at anyone else's mercy. **Intelligence** and **pity** stay as they are. Pleasure and comfort, which appear on longer lists, are treated as state drives rather than social needs, because they do not depend on another person's reaction.",
-            "A note on evidence: this grouping is a practitioner's heuristic, not the result of statistical analysis, and the exact assignment of the longer list to the six is partly interpretive. It overlaps with research on basic psychological needs (autonomy, competence, relatedness) and with negotiation research on core concerns such as appreciation, affiliation, autonomy and status. The overlap suggests the six are tracking something real, even if the boundaries between them are rougher than the list implies."
+            "The six line up with research on basic psychological needs, which finds broad needs for autonomy, competence and relatedness, and with negotiation research on core concerns such as appreciation, affiliation, autonomy and status."
           ]
         },
         {
           "heading": "Needs as counterweights",
+          "flag": "heuristic",
           "paragraphs": [
             "The most useful idea in this part is that **a need is a counterweight to an insecurity.** Picture a lever. On one side sits a fear: of being ordinary, of being judged, of being outside, of looking foolish, of being disbelieved, of being pushed around. On the other side the person loads behavior that offsets it: credentials, apologies, loyalty displays, clever words, stories of hardship, a raised voice. The louder and more insistent the bid, the more weight there is on the other side. Someone who mentions their accomplishments every few minutes is not showing you how secure they are about significance. They are showing you how heavy the fear of insignificance is.",
             "Three consequences follow. First, the size of a bid is an estimate of the size of the fear. Second, supply and threat work on the same lever from opposite sides: feeding the need takes weight off the fear and produces relief, while touching the fear adds weight and produces effort to rebalance. Third, the place where a person appears most loudly secure is often the place where they are most hookable. The person who insists they cannot be pushed around can frequently be pushed, by anyone who knows to frame the push as a challenge to that claim."
@@ -271,13 +282,15 @@ export default {
         },
         {
           "heading": "The projection shortcut",
+          "flag": "heuristic",
           "paragraphs": [
-            "How does an influencer find someone's need quickly, when people rarely state it? One shortcut: **listen to the compliments they give.** People tend to hand others the exact validation they want for themselves. The person who keeps telling colleagues how smart their analysis is often wants to be seen as smart. The friend who constantly reassures everyone that they belong often fears not belonging. The relative who praises everyone's hard work and sacrifice may be asking, sideways, for recognition of their own. The mechanism is plausible on several counts: we notice in others what we value, we praise what we notice, and a compliment invites reciprocation in the same currency.",
-            "Turned inward, the shortcut becomes an audit. Write down the last several compliments you gave and look at what they reward: intelligence, effort, loyalty, toughness, achievement, endurance of hardship. Then add a second check, the sharpest recent flash of resentment you felt. Resentment usually marks a supply that was withheld: credit that went to someone else, praise that did not come, an invitation you did not get, an advice-giver who did not listen. Together the compliment you give and the resentment you feel point at the same need from both sides. Treat the result as a hypothesis to check against your Part 1 episodes, since the shortcut is a heuristic, not a law."
+            "How does an influencer find someone's need quickly, when people rarely state it? One shortcut: **listen to the compliments they give.** People tend to hand others the exact validation they want for themselves. The person who keeps telling colleagues how smart their analysis is often wants to be seen as smart. The friend who constantly reassures everyone that they belong often fears not belonging. The relative who praises everyone's hard work and sacrifice may be asking, sideways, for recognition of their own. Several things drive it: we notice in others what we value, we praise what we notice, and a compliment invites reciprocation in the same currency.",
+            "Turned inward, the shortcut becomes an audit. Write down the last several compliments you gave and look at what they reward: intelligence, effort, loyalty, toughness, achievement, endurance of hardship. Then add a second check, the sharpest recent flash of resentment you felt. Resentment usually marks a supply that was withheld: credit that went to someone else, praise that did not come, an invitation you did not get, an advice-giver who did not listen. Together the compliment you give and the resentment you feel point at the same need from both sides. Check the result against your Part 1 episodes."
           ]
         },
         {
           "heading": "Fear and hook, need by need",
+          "flag": "heuristic",
           "paragraphs": [
             "For each need, a skilled influencer has two kinds of move. A **feeding move** supplies the reaction the person craves, building rapport and making the influencer the source of supply. A **threatening move** touches the fear on the other side of the lever, producing effort to rebalance that can be steered toward a request.",
             "**Significance.** The fear is of being ordinary, invisible or replaceable. The feeding moves are asking for advice, giving public credit, treating the person as an exception (\"I wouldn't ask just anyone to take this on\"), and putting them in the spotlight. The threatening moves are status comparison, credit given to someone else, and being overlooked: \"I guess we'll find someone who has the time,\" or, in a family, \"your cousin always remembers to call.\" The target works to prove they matter, usually by doing the thing requested.",
@@ -290,6 +303,7 @@ export default {
         },
         {
           "heading": "How a professional steers with needs",
+          "flag": "heuristic",
           "paragraphs": [
             "Put together, the professional use of needs follows a sequence. **First, identify.** Listen for the tells from Part 1 and the compliments the person gives. Test a hypothesis with a small supply, a word of credit or a question that invites them to explain, and watch what happens: if they relax, lean in and talk more, the need is confirmed. **Second, supply early and generously.** Feed the need before anything is asked. This builds rapport, but it also establishes the influencer as the source, and people are reluctant to disappoint a source they have only just found. **Third, link the request to the need.** Frame compliance as the way to get more of what they crave: the significance-driven person will be the one who made it happen, the approval-driven person will have earned the trust, the acceptance-driven person will be part of the group that did it. **Fourth, if there is resistance, bring the fear closer.** Lightly, never so hard that it becomes obvious: a pause, a mention that others have agreed, a suggestion that perhaps this is too complex. Then offer the request as relief from the fear. **Fifth, keep supply uncertain.** Steady supply satisfies; intermittent supply keeps the craving alive and keeps the person reaching.",
             "Why does this work so well? Because a fed need feels like being understood, and being understood lowers scrutiny. Because a request attached to a need is defended by the need: once you have agreed as the expert, saying no later would mean admitting you were not. And because the fear on the other side of the lever is older and faster than any reasoning about the request itself.",
@@ -298,10 +312,10 @@ export default {
         },
         {
           "heading": "Using it",
+          "flag": "heuristic",
           "paragraphs": [
             "In this belt, the use is defensive, and it is precise. When a line lands hard, ask two questions: *which need does this feed, and which fear does it touch?* Supply arriving shortly before a request is a signal worth noticing in itself: the compliment, the warmth, the sympathy that comes just before the ask. You do not have to refuse the supply or distrust everyone who is kind to you. You only have to keep the supply and the request separate in your mind, so that accepting one does not commit you to the other. \"Thank you, that's kind. And no, I can't take it on this month.\"",
             "There is an outward use too, but it belongs later. Deliberate influence built on this knowledge is developed in Brown Belt. Blue Belt first trains you to read needs accurately in others, which depends on having mapped your own.",
-            "A note on evidence: the sequence above is presented as practitioners teach it, from interrogation and sales experience. The individual mechanisms have research analogues, such as the stronger pull of intermittent reward and the effect of reciprocity, but the full sequence has not been tested as a package."
           ]
         },
         {

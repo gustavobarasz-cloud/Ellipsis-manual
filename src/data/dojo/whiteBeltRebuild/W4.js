@@ -25,6 +25,7 @@ export default {
         },
         {
           heading: "Three readings of the same moment",
+          flag: "heuristic",
           paragraphs: [
             "A **style difference** is a habit of talking or acting, learned from family, region, language or profession, that the other person uses in good faith and that happens to mean something different to you than it means to them. Fast pace, overlap, bluntness, teasing, long silences and elaborate politeness all belong here. Nothing is being done *to* you. What it needs is adaptation or translation, and at most a light word about the difference. The wrong response is to treat it as disrespect.",
             "A **blind spot** is power used without noticing. The person acts in good faith, but their position, expertise or habit lets them decide something for you, close a topic or override a preference, and they do not register that they did. A manager reassigns your work in a group message. What it needs is to be named, factually and without accusation, with room for the other person to correct course. The wrong response is a cold boundary or a counter-attack, which treats a careless act as a hostile one and usually produces the hostility it assumed. Part 2 takes this branch in full.",
@@ -42,6 +43,7 @@ export default {
         },
         {
           heading: "The rule of repetition",
+          flag: "heuristic",
           paragraphs: [
             "Triage happens fast and on incomplete information, so it needs a default. The rule this module uses is simple: **one incident is style or blind spot. The same move again, with deniability built in, is a tactic.**",
             "The first half protects you from your own threat response. A single moment almost never carries enough information to separate a careless act from a deliberate one, and a mind primed for threat resolves ambiguity toward threat. Defaulting to the generous reading for a first incident costs little: you lose one round, and you gain a clean test. The second half protects you from your own generosity. When the same move returns, especially after you have named it, the explanation that it was an accident gets weaker each time. A habit of speech does not cluster around the moments when you ask for something. A blind spot, once pointed out, usually shifts at least a little. A tactic comes back, and it tends to come back in a form that can still be explained away: the \"misunderstanding\" about the deadline happens again, phrased differently.",
@@ -51,6 +53,7 @@ export default {
         },
         {
           heading: "The style branch: two ways of being polite",
+          flag: "heuristic",
           paragraphs: [
             "Most triage errors happen in the first branch, because style differences are invisible to the people inside them. Linguists who study recordings of everyday conversation describe a continuum between two broad styles, each a coherent way of being a good conversational partner.",
             "**High-involvement** style puts the emphasis on showing engagement. Speakers in this style leave short pauses between turns and find silence awkward, so they fill it. They talk along with the speaker, finishing sentences, asking quick questions and adding to the point in progress, which researchers call **cooperative overlap**. They give frequent, audible **listener responses** (\"right,\" \"no way,\" \"mm-hm\"), and they tend to talk faster, vary their pitch more and move quickly into personal topics. Every one of these says *I am with you.*",
@@ -62,6 +65,7 @@ export default {
         },
         {
           heading: "Overlap or takeover: the topic test",
+          flag: "heuristic",
           paragraphs: [
             "The style branch is also where tactics most often hide, because a takeover can be dressed as enthusiasm and a refusal as tact. One test separates them reliably enough to use live: **whose topic survives?** Cooperative overlap keeps your point alive. The person who finishes your sentence finishes *your* sentence, and the conversation continues where you were taking it. A takeover uses the same overlap to move the floor somewhere else. If a colleague talks over you only when you raise the budget risk, and every overlap ends with the conversation on their agenda, the fast pace is cover. That is diversion, one of the fifteen tactics in Part 3, wearing style as a costume.",
             "The same test applies to framing. A teasing culture teases everyone, including the person doing the teasing, and the teasing does not cluster around the moments you push back. A jab that arrives only when you disagree, followed by \"can't you take a joke?\" when you do not laugh, is doing a different job."
@@ -95,6 +99,7 @@ export default {
         },
         {
           heading: "Four kinds of power",
+          flag: "heuristic",
           paragraphs: [
             "Power, in the sense that matters here, is any way of getting another person to act differently than they otherwise would. A framework from leadership research distinguishes four kinds, and its central claim is that the *way* someone uses power, not only how much of it they hold, is something they can learn to see.",
             "**Unilateral power** gets others to conform through force, rule or position: deciding for someone, ordering, closing a topic by rank. The framework's claim about it is sharp. It can produce compliance, sometimes quickly, but it cannot produce real change in people or in organizations, because what is done under pressure tends to be dropped when the pressure lifts. It is also, the framework argues, a common reactive choice of people who feel powerless themselves. It has a legitimate place: in a genuine emergency, with no time to consult, someone has to decide, and a lead who cuts off debate ten minutes before a hard filing deadline is doing their job.",
@@ -102,7 +107,6 @@ export default {
             "**Logistical power** works through expertise, procedure and structure: who controls the schedule, the system, the policy, the technical knowledge. It becomes a blind spot when the policy or the data is used to end a conversation about preferences. \"That's the policy,\" or \"I know this area better,\" can be true and still be used to settle something that was not the speaker's to settle alone.",
             "**Mutual power**, which the framework also calls transforming power, is influence that stays open to being influenced in turn: asking real questions, stating your own view along with its reasons, inviting correction and being willing to change. It is the only kind the framework credits with producing lasting change, and it is the slowest and most demanding to use. Its own blind spot is overestimating how much openness the other person or the room can bear.",
             "These kinds map onto the habitual ways of acting under power described in Module 2. An opportunistic logic reaches readily for unilateral power. A diplomatic logic reaches for consent and goodwill. An expert logic reaches for procedure and knowledge. Module 2's Achiever mixes logistical and diplomatic power toward results, and the Individualist works mostly by changing how a situation is seen. The strategic logic that Module 2 described as the target is the one that can use mutual power on purpose. Under stress, people fall back, and their use of power falls back with them: a normally collaborative manager under deadline pressure starts deciding by message, and a person who usually persuades starts insisting. This is why a blind spot is so often a stress event rather than a character trait. It is the Module 2 fallback, seen from the other side.",
-            "A note on evidence: this typology comes from leadership theory built on case studies and practice, not from controlled experiments. Use it as a map of what kind of pressure is in play, not as a measurement."
           ]
         },
         {
@@ -121,6 +125,7 @@ export default {
         },
         {
           heading: "The three signals",
+          flag: "heuristic",
           paragraphs: [
             "You cannot see intent. Every move in the tactic codex is built precisely so that intent cannot be proved, and asking a person what they meant invites them to supply the answer that serves them best. What you can see is what happens around the move. Three signals separate the three readings well enough to act on.",
             "**One: does it repeat?** A style difference repeats in the same form with everyone: the fast talker is fast with their boss, their friends and the person at the counter. A blind spot repeats until someone names it, and then usually shifts. A tactic repeats, and when it is blocked it changes form rather than stopping. The shape changes; the payoff stays the same.",
@@ -157,6 +162,7 @@ export default {
       title: "Part 3: The Tactic Codex",
       sections: [
         {
+          flag: "heuristic",
           paragraphs: [
             "Some moves leave no fingerprints. You come out of a conversation having agreed to something you did not want, or having apologized for raising a problem that was not yours, or doubting a memory you were sure of an hour ago, and you cannot point to anything the other person did wrong. They did not shout. They did not threaten. They were hurt, or confused, or concerned, or full of praise. The pressure was real, and it was invisible.",
             "This is covert aggression: fighting for what you want while hiding the fight. Module 3 distinguished it from passive aggression, which resists by not acting (forgetting, delaying, sulking). Covert aggression is active and aimed at a goal; it simply works through means that can be denied. Clinicians describe a short recurring set of moves; the fifteen here cover most of what you will meet. Each does two jobs at once: it **conceals the aggressive intent**, and it **puts the other person on the defensive**. The concealment keeps you from naming the move. The defensiveness keeps you busy proving yourself instead of holding your ground.",
@@ -165,6 +171,7 @@ export default {
         },
         {
           heading: "Reality distortion",
+          flag: "heuristic",
           paragraphs: [
             "The first family attacks your hold on what happened. It works best on over-conscientious and over-intellectualizing people, who will reconsider their own memory before they will accuse someone of lying.",
             "**Lying by omission or distortion.** Outright lies are easy to catch; this kind is not. It tells the truth selectively: it leaves out the one fact that would change your decision, arranges true facts in a misleading order, or stays vague exactly where precision would commit the speaker. \"The client was happy with the draft\" (they were happy with the first half). It works because you check what was said, not what is missing, and every statement survives scrutiny. **The answer:** ask for the missing piece directly and specifically. \"What did they say about the second half?\" \"What else should I know before I sign off?\" Vagueness is answered with a narrower question, not with a broader suspicion.",
@@ -175,6 +182,7 @@ export default {
         },
         {
           heading: "Attention and blame",
+          flag: "heuristic",
           paragraphs: [
             "The second family moves the spotlight. Each move takes the focus off what the person did and puts it somewhere else: on another topic, on nothing at all, or on someone else. It works best on people who value being cooperative and agreeable in conversation.",
             "**Diversion.** Whenever the conversation reaches an uncomfortable point, it ends up somewhere else: a new problem, a complaint of their own, a joke, a story, a question about something unrelated. A close relative is **evasion**, a rambling, vague reply that sounds responsive and commits to nothing. Diversion works because conversation is cooperative by default. Following a change of topic is polite, and returning to the old one feels pushy. **The answer:** name the order and return. \"Let's finish this first, then I'm glad to talk about that.\" Repeat as often as needed. You do not have to refuse the new topic, only to put it second.",
@@ -184,6 +192,7 @@ export default {
         },
         {
           heading: "Moral and emotional hooks",
+          flag: "heuristic",
           paragraphs: [
             "The third family is the largest and, for conscientious people, the most effective. These moves recruit your own conscience, empathy or need for approval and turn it against your position. They work in proportion to how good a person you are trying to be.",
             "**Guilt-tripping.** \"I thought you were a team player.\" \"After everything I've done for you.\" \"If you really cared, you'd...\" The move suggests that holding your position makes you selfish, disloyal or unkind. It works because a conscientious person treats guilt as a reliable signal of wrongdoing, so producing the feeling produces the concession. **The answer:** keep your values and your position together, and do not let their claim about the first decide the second. \"I am a team player. And my answer is still no.\" Guilt is information to check later, not an instruction to follow now.",
@@ -195,6 +204,7 @@ export default {
         },
         {
           heading: "Direct and sweetened",
+          flag: "heuristic",
           paragraphs: [
             "The last family works on your nerve, either by raising the cost of resisting or by making resistance feel ungracious. It works best on people with low self-confidence and on people who depend heavily on a relationship's approval.",
             "**Covert intimidation.** A veiled threat: \"It'd be a shame if this affected your review.\" \"People who make trouble don't usually last here.\" \"I'd hate for the rest of the family to hear about this.\" Nothing is threatened outright, so nothing can be reported, but the consequence has been placed in the room. It works because it raises the cost of your position without the person having to own the threat. **The answer:** name it plainly and document it. \"It sounds like you're saying my review depends on this. Is that what you mean?\" Then write down what was said, when, and who heard it. A veiled threat loses most of its force once it has to be either stated or withdrawn.",
@@ -204,6 +214,7 @@ export default {
         },
         {
           heading: "Recognizing the family when you miss the move",
+          flag: "heuristic",
           paragraphs: [
             "You will usually not catch the exact move in real time. You will catch its effect, and the effect tells you the family. If you leave a conversation less sure of what happened than when you went in, look at reality distortion. If you leave without having discussed what you came to discuss, look at attention and blame. If you leave feeling like the guilty party for raising a problem, look at the moral and emotional hooks. If you leave having agreed in order to make the heat or the praise stop, look at the last family.",
             "Moves also travel in combinations. Playing the victim and vilifying the victim tend to arrive together; diversion often follows a rationalization that failed; seduction often follows guilt that was refused. A quick change of move when the first one is blocked is itself one of the clearest signs, because it is the persistence of function described in Part 1.",
@@ -237,8 +248,9 @@ export default {
         },
         {
           heading: "Four laws of behavior",
+          flag: "heuristic",
           paragraphs: [
-            "The first piece is a set of four working assumptions about people. They are offered not as scientific findings but as a stance which, held on purpose, removes the personal indignation that distorts observation.",
+            "The first piece is a set of four laws about people. Held on purpose, as a stance, they remove the personal indignation that distorts observation.",
             "**Everyone is insecure.** Every person you deal with carries some fear about whether they are adequate, respected, safe or wanted, and much of what they do is shaped by managing it. This includes the confident, the senior and the aggressive.",
             "**Everyone wears a mask.** People present a managed version of themselves, adjusted to the setting: the professional face at work, the agreeable face with in-laws, the capable face when afraid.",
             "**Everyone pretends not to wear one.** The mask is not admitted, often not even to oneself. People experience their presented self as simply who they are, and they expect others to take it that way.",
@@ -249,6 +261,7 @@ export default {
         },
         {
           heading: "Four lenses",
+          flag: "heuristic",
           paragraphs: [
             "The second piece is a sequence of four ways of looking at the same behavior. Each one is a step away from verdict and toward evidence.",
             "**Lens one: broken.** \"They're arrogant.\" \"He's shady.\" \"She's toxic.\" This is the default under provocation, and it is a moral verdict on the person. Its problem is not that it is unkind but that it ends the inquiry. Once the verdict is in, attention turns to confirming it, and every later act gets filed as more evidence. Never triage from this lens.",
@@ -270,7 +283,7 @@ export default {
           heading: "Why the lenses work: the attribution error",
           paragraphs: [
             "The lenses correct for one of the best-documented biases in social psychology, the **fundamental attribution error**: the tendency, when explaining someone else's behavior, to overweight their character and underweight their situation. In a classic line of experiments, people read essays arguing one side of a controversial question and were told plainly that the writers had been assigned their side. Readers still concluded that the writers believed what they had written. The situation was stated outright, and it was still discounted in favor of a trait.",
-            "The error bites hardest under the conditions in which triage happens: when you are busy, stressed or personally affected, and when the other person's behavior has cost you something. Lens one is the error spoken aloud. Lens three removes the trait words that carry it, and lens four forces the situation back into view by requiring explanations that do not depend on character. A note on evidence: the broader claim that people explain their *own* behavior by situation and other people's by character has held up less consistently in later reviews than the basic error itself. The safe conclusion is the narrow one: when you explain someone else, check that you have considered their situation."
+            "The error bites hardest under the conditions in which triage happens: when you are busy, stressed or personally affected, and when the other person's behavior has cost you something. Lens one is the error spoken aloud. Lens three removes the trait words that carry it, and lens four forces the situation back into view by requiring explanations that do not depend on character. The practical rule is simple: when you explain someone else, check that you have considered their situation."
           ]
         },
         {

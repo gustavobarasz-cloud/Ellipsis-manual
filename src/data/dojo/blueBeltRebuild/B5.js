@@ -78,10 +78,11 @@ export default {
         },
         {
           "heading": "Where the read goes wrong",
+          "flag": "heuristic",
           "paragraphs": [
             "The most common error, already noted, is writing down the position again and calling it an interest. The second is projection: assuming the other person wants what you would want in their place. A reader who cares about money will find financial interests everywhere; a reader who cares about recognition will see slights. Check each inferred interest against something the person actually said or did, not against what makes sense to you.",
             "Third, not every position covers a real interest. Some positions are tactical, stated high in order to be traded down, and reading a deep interest into an opening demand will mislead you. The tell is usually flexibility under the wrong pressure: a tactical position gives way to concessions on the same dimension, while a position that protects an interest gives way only when the interest is otherwise secured. Fourth, people can state a false interest as cover. \"It's a budget issue\" is a convenient interest to claim, because it is impersonal and hard to check. If a stated interest is never acted on (the budget issue that disappears when a different person makes the same request), the stated reason was probably not the operative one.",
-            "Finally, how directly people state interests varies with culture and setting. In some workplaces and families, an interest is never said outright; it is carried by what is left unsaid, by who is mentioned, or by a story that seems off the point. A reader trained on direct speakers will conclude that indirect speakers have no interests, when they have stated them clearly in a register the reader cannot hear. The evidence base here is practitioner experience: the position-interest distinction is one of the most widely taught ideas in negotiation, but its reliability as a reading tool has not been studied as such, and its accuracy in practice depends on how much you check."
+            "Finally, how directly people state interests varies with culture and setting. In some workplaces and families, an interest is never said outright; it is carried by what is left unsaid, by who is mentioned, or by a story that seems off the point. A reader trained on direct speakers will conclude that indirect speakers have no interests, when they have stated them clearly in a register the reader cannot hear."
           ]
         },
         {
@@ -104,6 +105,7 @@ export default {
         },
         {
           "heading": "Five concerns",
+          "flag": "heuristic",
           "paragraphs": [
             "The framework comes from teachers of negotiation who found that trying to track every emotion as it happens (in yourself and in the people across the table) is close to impossible, and proposed instead to attend to what produces them. **Core concerns** are human wants that matter to almost everyone in almost every negotiation, often unspoken but no less real than tangible interests. There are five: **appreciation, affiliation, autonomy, status and role.** Each describes how a person sees themselves in relation to others, which is what separates them from the other great sources of feeling, such as hunger, fatigue or pain.",
             "The five are not sharply separate. They blend into one another, and a single remark can touch two or three at once. The framework's authors compare them to the instruments in a quintet: no clean line divides what each contributes, but together they describe the music better than any one of them could.",
@@ -153,6 +155,7 @@ export default {
         },
         {
           "heading": "How a hit shows",
+          "flag": "heuristic",
           "paragraphs": [
             "Across all five, a met concern and an ignored one produce different emotions and different behavior. When concerns are met, people tend toward enthusiasm, relief, pride and calm, and toward cooperation, creativity and candor. When they are ignored, people tend toward anger, resentment, impatience, embarrassment, anxiety and envy, and toward four behaviors that matter more to a reader than the emotions themselves: they react against their own interests, they go it alone, they think rigidly, and they become more likely to deceive.",
             "Those four are observable. Reacting against their own interests is the rejection of a good offer from Part 1. Going it alone is the nurse keeping what she knew to herself. Rigid thinking is the same position restated with less and less flexibility. Deception is the stated reason that stops matching the behavior. When you see one of the four, the five concerns are the first place to look for the cause."
@@ -160,9 +163,10 @@ export default {
         },
         {
           "heading": "A lens, and its limits",
+          "flag": "heuristic",
           "paragraphs": [
             "The framework's authors describe the concerns as both a lens, for understanding what is happening, and a lever, for changing it. The lever belongs to the Brown Belt. The lens is what this module trains: a short checklist of sensitive areas, run on another person before, during and after an exchange. Before a meeting, ask which concerns the agenda is likely to touch for each person. During it, when someone's behavior changes, ask which concern the last remark or decision touched. Afterward, when a meeting went badly or surprisingly well, run the five to understand why.",
-            "The lens has limits. The concerns blend, so a single read rarely isolates just one. They are relational, so the same act lands differently depending on who does it: a peer making a decision alone hits autonomy where a manager making the same decision may not. The concerns themselves may be close to universal, but the behavior that meets or hits them varies with culture; addressing a senior colleague by first name is friendly in one office and an insult in another. And not every emotion has a concern behind it. Hunger, fatigue, pain and a fight at home this morning produce heat that looks the same from across the table. The five-concern framework is practitioner theory built from negotiation teaching and case experience; it has not been validated as five distinct factors, though it overlaps with research findings on needs for autonomy, competence and belonging and on the force of status in groups."
+            "The lens has limits. The concerns blend, so a single read rarely isolates just one. They are relational, so the same act lands differently depending on who does it: a peer making a decision alone hits autonomy where a manager making the same decision may not. The concerns themselves may be close to universal, but the behavior that meets or hits them varies with culture; addressing a senior colleague by first name is friendly in one office and an insult in another. And not every emotion has a concern behind it. Hunger, fatigue, pain and a fight at home this morning produce heat that looks the same from across the table."
           ]
         },
         {
@@ -184,9 +188,10 @@ export default {
         },
         {
           "heading": "Why emotion is hard to read directly",
+          "flag": "heuristic",
           "paragraphs": [
             "The negotiation literature that introduced the five core concerns did so because its authors concluded that reading emotions directly, as they happen, is beyond almost anyone in the middle of a dispute. Consider what it would require. You would have to watch for evidence of emotion in every person at the table, infer which of dozens of possible emotions each is feeling (irritated, humiliated, anxious, envious, resentful, and the rest), guess at the causes, which may be several and may have nothing to do with you (a fight with a spouse this morning), choose what to do, and then watch the effect, all while thinking about the substance of the deal. Its authors compare it to riding a bicycle while juggling and talking on the phone.",
-            "The deception literature adds two complications. First, people manage their faces. Display rules (Module 1) lead people to mask, neutralize or exaggerate what they feel, so the emotion you see is often the one the person has decided to show. Second, even when an emotion leaks through accurately, the face reports the feeling, not the reason. A flash of anger tells you that something angered the person. It does not say whether that something was you, the topic, the number on the page, or a memory the topic brought back. The popular idea that a trained observer can reliably read specific hidden emotions from fleeting facial expressions has weak support in controlled studies, and even where an expression is read correctly, the cause remains a guess.",
+            "The deception literature adds two complications. First, people manage their faces. Display rules (Module 1) lead people to mask, neutralize or exaggerate what they feel, so the emotion you see is often the one the person has decided to show. Second, even when an emotion leaks through accurately, the face reports the feeling, not the reason. A flash of anger tells you that something angered the person. It does not say whether that something was you, the topic, the number on the page, or a memory the topic brought back. Even where a fleeting expression is read correctly, the cause remains a guess.",
             "Emotions also travel. Anger in one person tends to produce anger in another, and the effect lingers: someone may still be reacting to your tone of five minutes ago after you have changed it. In the sponsorship meeting each lawyer's heat became the other's provocation, and within a few exchanges neither could have said what started it."
           ]
         },
@@ -206,6 +211,7 @@ export default {
         },
         {
           "heading": "Tracing a flare",
+          "flag": "heuristic",
           "paragraphs": [
             "Once you see a change, the trace has four steps.",
             "First, fix the moment of onset. Find the last thing said or done before the change began; Module 1's attention to timing, a reaction within seconds of a stimulus, applies directly. In the sponsorship meeting the chain's lawyer crossed his arms with his first words, immediately after her offer to keep doing what they had been doing. He arrived primed; her opening simply assumed that the past two years had gone well, and that assumption was the act.",
@@ -216,6 +222,7 @@ export default {
         },
         {
           "heading": "Three common shapes",
+          "flag": "heuristic",
           "paragraphs": [
             "Three visible changes account for most of what you will trace.",
             "**The flare of anger** is the loudest and the most often misread. It points most often to autonomy (something was decided for them), to status (they were put down, especially in front of others), or to appreciation (they were dismissed). Autonomy anger tends to be about process (\"nobody asked me\"); status anger tends to involve the audience (\"in front of the whole team\"); appreciation anger tends to involve effort (\"after everything I put into this\").",
@@ -242,9 +249,10 @@ export default {
         },
         {
           "heading": "Check the trace",
+          "flag": "heuristic",
           "paragraphs": [
             "A trace is a hypothesis, and the literature insists on checking it: even when you feel sure what caused someone's strong emotion, question the assumption. It tells a story to make the point. A man woke a surgeon he knew after midnight because his wife had a sharp pain in her right side and a fever. The surgeon told him to give her aspirin and go back to bed: he had removed her appendix years earlier, and no woman has a second appendix. True, the husband replied, but some men have a second wife.",
-            "The simplest check is a plain question asked to test the read, such as \"Was it something I said?\" or a neutral question about the topic that preceded the change, after which you watch whether the response repeats. Another is re-observation: if you believe a person's autonomy was hit by a unilateral decision, watch how they respond the next time a decision touches them. If the heat returns only when they are excluded, the trace holds; if it returns regardless, look elsewhere. Social psychologists have documented a general bias here: when we explain other people's behavior, we overweight what kind of person they are and underweight the pressures on them, so a trace that ends in \"she's just difficult\" deserves particular suspicion. The method of tracing emotion to concern is practitioner advice from negotiation teaching; it has not been tested as a technique for reading accuracy, and its value depends on the checking."
+            "The simplest check is a plain question asked to test the read, such as \"Was it something I said?\" or a neutral question about the topic that preceded the change, after which you watch whether the response repeats. Another is re-observation: if you believe a person's autonomy was hit by a unilateral decision, watch how they respond the next time a decision touches them. If the heat returns only when they are excluded, the trace holds; if it returns regardless, look elsewhere. Social psychologists have documented a general bias here: when we explain other people's behavior, we overweight what kind of person they are and underweight the pressures on them, so a trace that ends in \"she's just difficult\" deserves particular suspicion."
           ]
         },
         {
@@ -282,6 +290,7 @@ export default {
         },
         {
           "heading": "Hearing the role speak",
+          "flag": "heuristic",
           "paragraphs": [
             "The role and the person sound different, and the difference is audible in the language you learned to read in Module 3. When the role is speaking, the phrasing turns impersonal and repeatable: the same sentence delivered the same way whatever you say, appeals to policy, precedent, \"the board,\" \"my client\" or \"our position,\" and \"we\" meaning the institution rather than the people in the room. When the person is speaking, the first person singular returns, along with hedges, specific details, small admissions, and asides that begin \"honestly\" or \"between us.\"",
             "The most reliable test is the audience. Watch whether a stance changes when the constituents leave: in the corridor after the meeting, on the walk to the car park, in the informal call the next day. The two labor leaders in the adviser's office were not inconsistent people; they were people whose public role required a stance their private judgment did not. If a stance is identical in public and in private, it is probably the person's own. If it softens when the audience leaves, the role was doing much of the talking.",
@@ -290,6 +299,7 @@ export default {
         },
         {
           "heading": "Sudden resistance: role or person?",
+          "flag": "heuristic",
           "paragraphs": [
             "The most practical form of this reading comes when someone who has been cooperative suddenly resists. Two explanations compete, and they call for very different conclusions.",
             "The first is a **role or constituent constraint**: the person has reached the edge of what their role permits, or of what their constituents will accept. The signs are characteristic. The resistance appears at a predictable point, usually where the next step would need someone else's approval or would look bad to the people they answer to. It tends to stay polite and impersonal, and is often accompanied by discomfort or apology rather than heat. Any stress cluster is aimed at no one in the room. And the person is noticeably more flexible in private, or when the constraint is lifted (once the approval arrives, cooperation resumes as if nothing had happened).",
@@ -321,9 +331,10 @@ export default {
         },
         {
           "heading": "Limits of the read",
+          "flag": "heuristic",
           "paragraphs": [
             "Constituents can be real, and they can be a shield. \"My board will never approve that\" may describe a genuine constraint, or it may be an invented authority used to refuse without taking responsibility. Recognizing the second is part of reading. An invented constraint tends to be vague (no one can say what the board actually requires), it does not vary with the stakes (the board objects to everything equally), and it brings no visible friction, since there is nothing to reconcile. A real constraint can usually be specified, it bends predictably when the relevant condition changes, and the person shows some sign of being caught between two pressures.",
-            "You also cannot see constituents directly, so every read in this part is an inference from what the person says about them, how they behave when the audience changes, and where their resistance falls. A plain question can test the read without moving anyone, such as asking who else needs to be comfortable with a decision, and then noticing whether the answer is specific and whether the person relaxes once it is said. Negotiation research has long found that people who must answer to constituents bargain harder and concede less than people negotiating only for themselves, which supports the general point; reading which particular constituent is shaping a particular stance remains a judgment you have to check."
+            "You also cannot see constituents directly, so every read in this part is an inference from what the person says about them, how they behave when the audience changes, and where their resistance falls. A plain question can test the read without moving anyone, such as asking who else needs to be comfortable with a decision, and then noticing whether the answer is specific and whether the person relaxes once it is said. Negotiation research has long found that people who must answer to constituents bargain harder and concede less than people negotiating only for themselves."
           ]
         },
         {

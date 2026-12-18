@@ -30,7 +30,7 @@ Capstone counterpart: the Achiever (Belt System Flow, Nov 6), the action logic t
 - KEEP: prerequisites stated plainly and never re-taught: zeroing and the exhale (White Module 1), the plea versus the proposal, authority pillars and delivery (White Module 5), the codex (White Module 4), the profile, needs map and core concerns (Blue Modules 4 to 6).
 - DROP: the Promotion Project golden thread (Br1 to Br5 "Promotion Project Step N"). It is tailored to Gus's own promotion; the rule is author-fit examples for any reader. The step-by-step build of one real ask becomes the Script-Book's own thread instead.
 - DROP: "office dojo / personal dojo", Sanctuary pairings, care guardrails, Grid row quotes by stage (Grid: Diplomat × Reveal etc.) as eyebrows. Action-logic defaults appear in one paragraph where they help (Br4 P1, Br5 P1).
-- DROP: Lens cards, Limit labels, Layer 1/2/3 headings, "Author Completion", page references, "(Source: … as reported)". Evidence in one plain line where a claim is shaky (Decision 3).
+- DROP: Lens cards, Limit labels, Layer 1/2/3 headings, "Author Completion", page references, "(Source: … as reported)". Evidence notes: none. Teach each idea as the author presents it and tag the section `flag: "heuristic"` or `flag: "unverified"` (purple tag rule, Dec 18, in white-belt-build-notes.md; replaces Decision 3).
 
 ## Module 1 · The ask (Br1)
 - P1 face and face-work (old Br1 P1, Goffman): face as the value a person claims in an encounter; the line; face jointly held; avoidance, softening, correction; studied nonobservance; the rule of self-respect and the rule of considerateness. KEEP.

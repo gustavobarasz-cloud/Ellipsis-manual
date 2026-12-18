@@ -108,3 +108,15 @@ Note: the practice side's nine rungs for this part still name the original autho
 - Examples: whatever fits the original author's point (other readers will use this), not tailored to him.
 - Explain mechanism and limits, even if it adds a paragraph or two. College level, high substance, no filler.
 - Source books are in his Google Drive.
+
+## Heuristic and unverified claims: the purple tag (Gus, Dec 18, 2026)
+Gus's words: "For anything heuristic or not verified, you can keep under a purple banner on the title. But I do want the belts taught as the author would. I can make decisions with what I believe and how I apply."
+
+This replaces the earlier "one plain evidence line where a claim is shaky" rule (spine Decision 3) everywhere: White, Blue, Brown, Black and Sanctuary.
+- Teach every idea fully, as the author presents it, with the author's own figures. No "A note on evidence" lines, no hedges ("treat it as a working hypothesis", "no published validation", "the research does not support"), no rebuttal that argues against the author the section is teaching.
+- Mark the section instead. In the module data, add `flag: "heuristic"` or `flag: "unverified"` to the section object (`{ heading, flag, paragraphs }`). `EssayBody` renders it as a small purple tag on the section heading (`src/components/dojo/EvidenceFlag.jsx`), or above the first paragraph when the section has no heading. The read-aloud skips it.
+- **heuristic**: the central claim is a practitioner's or author's rule of thumb, map, typology or procedure taught as fact without published validation (the six needs, the decision map, interrogation and sales sequences, covert-aggression tactic lists).
+- **unverified**: the central claim rests on a study, figure or empirical claim that is contested, failed to replicate, or was not checked against the books or the research (the 54% detection figure, microexpression training, eye-direction rules, the eye-crinkle smile, distance norms, sensory preference, an author's own practice figures, priming and mirroring studies).
+- No flag for well-established findings, or for practice steps, transitions and summaries.
+- Where the research itself is the author's teaching (deception researchers saying no single cue signals a lie), keep it; that is the author's teaching, not a caveat.
+- Still kept: safety and scope limits (when to stop, when something belongs with a therapist). Those are not evidence notes.

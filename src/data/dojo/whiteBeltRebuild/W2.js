@@ -24,6 +24,7 @@ export default {
         },
         {
           heading: "Ways of acting, not types",
+          flag: "heuristic",
           paragraphs: [
             "An **action logic** is a habitual way of making sense of a situation and acting in it. Researchers built the idea on decades of work on how adults construct meaning, and turned it toward leadership and organizations: what a person attends to, how far ahead they look, what they treat as timely action, and how they try to make things happen. That last element, the characteristic way of using power, matters most for this belt, because pressure is an exercise of power and your response to it is one too.",
             "Three things an action logic is not. It is not a mood: it does not come and go with how you feel this afternoon, though how you feel can push you into an earlier one. It is not a personality type: types describe stable preferences that are neither better nor worse, while action logics form a developmental sequence in which each later logic can do what the earlier ones do and something more. And it is not a verdict on a person's worth. An action logic is assessed from many responses across many situations, and it describes a pattern of acting, not the person underneath it.",
@@ -32,6 +33,7 @@ export default {
         },
         {
           heading: "Six logics and the power each one uses",
+          flag: "heuristic",
           paragraphs: [
             "The framework names a longer sequence, but six logics cover almost everything you will meet in ordinary pressure. Each has a time horizon, a kind of power it trusts, a gift and a dark side. The framework names four kinds of power, which Module 4 takes up; the Achiever and the Individualist mix them. The descriptions below are of each logic at its most typical; real people mix them.",
             "**The Opportunist** treats the world as a field of threats and openings. What counts is winning this exchange, and the horizon is hours or days. Its power is **unilateral**: force, threat, seizing what is available before someone else does, and deception where it pays. Its gift is real: it acts decisively in an emergency and cuts through inertia. Its dark side is that short-term wins destroy trust, and that blame always points outward. Few adults live here, but almost everyone visits.",
@@ -45,11 +47,12 @@ export default {
         },
         {
           heading: "Home base and fallback",
+          flag: "heuristic",
           paragraphs: [
             "Your **home base** is the logic you use reliably when you are rested, resourced and not under threat. Your **fallback** is the earlier logic you retreat to when you are not. The framework is explicit about the conditions: people fall back when they feel insecure, when they are ill, angry or exhausted, and, tellingly, when they return to the family they grew up in, where the old roles are waiting and everyone knows their lines. A person with a sophisticated home base can, at a parent's kitchen table, find themselves negotiating like a teenager.",
             "One account in the literature describes a senior consultant whose home base sat late in the sequence but who dropped into Diplomat when tired. Late in a long day, with a client pressing, they would concede point after point to keep the meeting pleasant, \"giving away the store.\" The way back was not to become a different person at eleven at night. It was a rule: no significant decision after a certain hour, and a standard sentence asking for a night to sleep on it. The fallback still came. It just stopped deciding things.",
             "That example contains the whole method of this module. You do not get rid of a fallback. You learn its trigger, its inner sentence and its first physical sign, you learn what it costs, and you build a way back that works even when you are already halfway in.",
-            "Four fallbacks are common enough to describe in advance. Treat them as working hypotheses to rewrite in your own words, not as a menu to pick from.",
+            "Four fallbacks are common enough to describe in advance. Rewrite them in your own words as your entries come in, rather than picking from them as a menu.",
             "**The Expert drop.** Inner sentence: \"If I explain it clearly enough, they'll have to agree.\" You over-explain, add reasons, correct details nobody asked about. The cost is that you look defensive, and every added reason is one more thing to argue with.",
             "**The Diplomat drop.** Inner sentence: \"Would it be okay if...\" or \"I don't want to be a bother.\" You ask from below, soften, concede early. The cost is that your request becomes a favor, and favors are easy to refuse.",
             "**The withdrawal.** Inner sentence: \"It doesn't matter. I'll just watch.\" You go quiet, analyze, and step out of the exchange while your body stays in the chair. This is not one of the six logics. It borrows the Diplomat's silence and the detachment that later logics are prone to, and it is common enough to deserve its own name. The cost is that you disappear, the other person gets the outcome by default, and the hurt goes underground, where it does not stay quiet.",
@@ -67,16 +70,17 @@ export default {
         },
         {
           heading: "Where the pressure lands",
+          flag: "heuristic",
           paragraphs: [
             "A person pressing you does not need any of this vocabulary to use it. They learn by trial what comes out of you under pressure, and they repeat what works. Guilt works on the Diplomat drop because the Diplomat's power depends on staying in good standing, and guilt threatens exactly that. An endless series of \"but why?\" works on the Expert drop because each answer feels like progress and each one opens a new question. Provocation works on the Opportunist flash, because the flash ends the round with you looking like the aggressor. Silence and sulking work on the withdrawal, because a person who has already stepped out will not step back in to contest the outcome. Part 3 maps this in full. Here the point is the mechanism: **a tactic lands where your logic is weakest, and pressure is what moves you to that logic.**",
             "This is also why relatives, partners and old friends can be so effective at it. They have watched your fallbacks for years. A sibling who says \"you always make everything about you\" does not have to plan anything to send you into an explanation of your whole character. They have seen it work before, and the relationship makes the move harder to name while it is happening.",
           ],
         },
         {
-          heading: "The limits of the map",
+          heading: "Using the map well",
+          flag: "heuristic",
           paragraphs: [
-            "A note on evidence: the action-logic framework rests on theory, extensive case work and survey data, much of it gathered by the framework's own developers, and the measure behind it is a scored sentence-completion test. It is useful as a map and weak as a ranking. Critics object that ordering people by stage is hierarchical and can feel like a judgment, especially to the person being placed, and the objection has force.",
-            "Two rules follow. Describe behavior, never types: \"I dropped into the Diplomat move when she brought up money\" is useful; \"I'm a Diplomat\" and \"he's an Opportunist\" are not. And do not use the vocabulary on other people in the moment. Its job is to help you see your own drop, not to win an argument about someone else's.",
+            "Two rules govern how the map is used. Describe behavior, never types: \"I dropped into the Diplomat move when she brought up money\" is useful; \"I'm a Diplomat\" and \"he's an Opportunist\" are not. And do not use the vocabulary on other people in the moment. Its job is to help you see your own drop, not to win an argument about someone else's.",
             "There is also a cultural limit. What reads as Diplomat deference in one setting is ordinary courtesy in another, and an indirect request that looks like asking from below can be the expected form of a firm one. The question is never whether a behavior looks like a particular logic. It is whether you chose it, and could stop.",
           ],
         },
@@ -101,6 +105,7 @@ export default {
         },
         {
           heading: "How a stage is measured",
+          flag: "heuristic",
           paragraphs: [
             "The research behind stage frameworks does not ask people which stage they are, and it does not watch them in a single conversation. It uses **sentence completion**. A person is given a set of unfinished sentences, three dozen in the standard form, with stems such as \"When people criticize me...\" or \"A good boss...\", and writes whatever comes. A trained scorer then reads each completion not for its content but for its structure: how many perspectives it holds, whether it treats rules as absolute or as chosen, whether it can see its own frame, how it handles contradiction. The stage is read from the pattern across all the answers, because language shows how meaning is being made.",
             "Two results from this method matter here. First, a person's completions rarely all come out at one level. The developers of the measure report that a set of answers typically spreads across at least three levels. Second, the stage a person is assigned is the **center of gravity** of that spread: the level they use reliably, without special support, most of the time. Below it sits the **trailing edge**, the earlier level that shows up under stress. Above it sits the **leading edge**, the later level they reach on good days or with help.",
@@ -119,6 +124,7 @@ export default {
         },
         {
           heading: "The target sentence",
+          flag: "heuristic",
           paragraphs: [
             "The logic this module steers toward is the Strategist's, and its stance can be compressed into one question you can ask yourself in a live moment: **\"What's really happening here, and what do I want from it?\"**",
             "The question has two halves, and each does a separate job. The first half, *what's really happening here*, is a **frame check**. It asks you to step back from the content of the exchange and look at its shape: what kind of game this is, what the other person is doing, and what you are doing in response, including which fallback you have just started to drop into. It treats your own frame as a frame, which is the Strategist's distinctive move. The second half, *what do I want from it*, is an **agency check**. It returns you from observation to your own aims, which pressure is very good at erasing.",
@@ -129,10 +135,11 @@ export default {
         },
         {
           heading: "What the question does, and what it cannot",
+          flag: "heuristic",
           paragraphs: [
             "Why should a question help at all? One way to describe the shift is in terms of what you are looking *through* and what you are looking *at*. While you are inside a fallback, you see the situation through it: over-explaining feels like simply being accurate, conceding feels like simply being reasonable. Asking what is really happening puts the fallback in front of you, where it can be inspected and sometimes set down. A pattern you can look at is one you have some choice about. A pattern you are looking through chooses for you.",
             "The question also holds together what the fallbacks split apart. A Diplomat drop experiences caring about someone and refusing them as opposites, so it gives up the refusal to keep the care. An Opportunist flash makes the opposite trade. The Strategist's stance treats both as true at once: you can care about them and still refuse. Much of the force of guilt and flattery comes from making you feel you must choose between the relationship and your position. The question lets you see that the choice was imposed.",
-            "A note on evidence: the target sentence comes from descriptions of how a later stage tends to think, not from research showing that asking it changes anything. There is no evidence that rehearsing a stage's typical sentence moves you to that stage, and you should not treat your use of it as proof of anything about your development. What it can plausibly do is change one behavior in one moment, by interrupting a fallback and replacing its question with a better one. That is a modest claim, and the test at the end of this part is designed to check it in your own life.",
+            "The question's work is local. It changes one behavior in one moment, by interrupting a fallback and replacing its question with a better one. It is not a measure of your development, and using it well says nothing about your stage. The practice at the end of this part tracks that one-moment change in your own life.",
           ],
         },
         {
@@ -199,13 +206,15 @@ export default {
         },
         {
           heading: "Inner speech in more than one language",
+          flag: "unverified",
           paragraphs: [
             "For people who live in more than one language, inner experience has another dimension worth recording. Bilingual people commonly report inner speech in both languages, and which one appears tends to track the setting, the person being addressed or imagined, the topic and the emotional temperature. Research on emotion in multilingual speakers finds a fairly consistent asymmetry. The language learned first, the one in which a person was scolded, praised and comforted as a child, often carries more emotional immediacy, while a language learned later can offer more distance. Swearing, endearments and reprimands tend to land harder in the first language, and more memories tend to come back when the language matches the one in which they were laid down. In one line of studies, people deciding in a second language were less swayed by how a choice was framed, as if the foreign language took some of the heat out of it.",
-            "For the fallback map, this suggests a simple addition: note which language the sentence arrived in. Some bilingual people find that one fallback speaks one language and another speaks the other, the Diplomat drop arriving in the language of their family and the Expert drop in the language of their work, for instance. If that holds for you, the language itself becomes a tell, sometimes earlier than the content. A note on evidence: this particular pattern, fallback by language, is a reasonable extrapolation from the research on language and emotion, not a documented finding. Test it on your own entries before you rely on it.",
+            "For the fallback map, this suggests a simple addition: note which language the sentence arrived in. Some bilingual people find that one fallback speaks one language and another speaks the other, the Diplomat drop arriving in the language of their family and the Expert drop in the language of their work, for instance. If that holds for you, the language itself becomes a tell, sometimes earlier than the content. Check it against your own entries.",
           ],
         },
         {
           heading: "How each logic meets manipulation",
+          flag: "heuristic",
           paragraphs: [
             "Now turn the module outward. Each logic from Part 1 has a characteristic way of meeting a manipulator: what it sees, what it misses, how it gets caught, and what corrects it. These rows make up the guard column of the Guard Grid you will use at the end of the belt. Read them as patterns of response that anyone can fall into, and pay most attention to your fallback, because that is where you will be standing when it matters.",
             "**Opportunist: uses the tactics.** The Opportunist knows every trick because it uses them, and it assumes everyone else does too. It is hard to fool in the obvious ways and easy to pull into an exchange of tactics, because it reads every move as a move and answers in kind. The countermove is to notice your own temptation to manipulate back, and name it to yourself before acting on it.",
@@ -219,6 +228,7 @@ export default {
         },
         {
           heading: "Why the tactic lands on your fallback",
+          flag: "heuristic",
           paragraphs: [
             "Put the two halves of this module together and the central mechanism appears. Pressure moves you to your trailing edge. Each logic has a characteristic blind spot. So the tactics that work on you are the ones aimed at the blind spot of your fallback, not of your home base. A person whose home base is Achiever but who drops into Diplomat around family can be close to immune to guilt at work and helpless against it at a holiday dinner.",
             "The matching is fairly regular. Guilt, shaming, playing the victim and flattery of your goodness work on the Diplomat drop. An endless series of questions, a diversion into the fine print, a rationalization that invites debate, and flattery of your intelligence (\"you're the only one who'd understand the details\") work on the Expert drop. Provocation and public challenge work on the Achiever and on the Opportunist flash, because they lure you into escalating. A sympathetic backstory works on the Individualist's understanding. Silence, sulking and selective inattention work on the withdrawal, because they let the other person take the outcome while you are still deciding that it doesn't matter.",
