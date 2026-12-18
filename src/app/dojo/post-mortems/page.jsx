@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import whiteBeltData from "../../../data/dojo/whiteBelt.json";
 import { BLUE_REBUILD } from "../../../data/dojo/blueBeltRebuild";
-import brownBeltData from "../../../data/dojo/brownBelt.json";
+import { BROWN_REBUILD } from "../../../data/dojo/brownBeltRebuild";
 import blackBeltData from "../../../data/dojo/blackBelt.json";
 import DojoPostMortemClient from "../../../components/dojo/DojoPostMortemClient";
 
@@ -19,9 +19,9 @@ export default function DojoPostMortemsPage() {
       beltId: "blue",
       beltLabel: "Blue Belt",
     })),
-    ...(brownBeltData.weeks || []).map((w) => ({
-      id: w.id,
-      title: w.title,
+    ...Object.entries(BROWN_REBUILD).map(([id, rb]) => ({
+      id,
+      title: rb.module?.title || id,
       beltId: "brown",
       beltLabel: "Brown Belt",
     })),

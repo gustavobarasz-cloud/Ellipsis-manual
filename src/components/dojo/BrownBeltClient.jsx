@@ -2,85 +2,50 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Lock, Sparkles } from "lucide-react";
-import brownBeltData from "../../data/dojo/brownBelt.json";
-import { BROWN_WEEK_PAIRINGS } from "../../lib/shelves";
+import { ArrowLeft, ArrowRight, Lock, Printer, Sparkles } from "lucide-react";
 import { useWorkstation } from "../../context/WorkstationContext";
-import { BrownBeltModel } from "../pictorial/BrownBeltModels";
-import { OrigBlockRenderer, ProseMarkdown, RichInline } from "../shared/RichMarkdown";
+import { RichInline } from "../shared/RichMarkdown";
 import { ReadAloudSection } from "../shared/ReadAloudSection";
-import {
-  BrownBeltFridayWorkshop,
-  BrownBeltPartPractice,
-  BrownDialectDesk,
-  getBrownPracticeSummary,
-} from "./BrownBeltLabs";
-import { DOJO_EXTENDED_PARTS } from "../../data/dojo/chaseHughesIntegration";
 import { ExtendedPartView, useMergedGlossaryTerms } from "./ExtendedPartView";
+import { EssayBody } from "./EssayBody";
+import { BROWN_REBUILD } from "../../data/dojo/brownBeltRebuild";
+import { BROWN_PART_DIAGRAMS } from "../../data/dojo/brownBeltRebuild/diagrams";
 import {
-  InlineRungStepper,
-  PartModeToggle,
-  VoicePitchCheckWidget,
-} from "./PartPracticeWidgets";
+  BROWN_OVERVIEW,
+  BROWN_SCRIPT_BOOK,
+  BROWN_CAPSTONE,
+} from "../../data/dojo/brownBeltRebuild/belt";
+import { BrownPartTools, BrownScriptBook, getBrownToolsSummary } from "./BrownTools";
+import { BrownBeltModel } from "../pictorial/BrownBeltModels";
+
+// Pictorial models are shown only for modules whose model matches the rebuilt essays.
+const MODEL_READY = new Set([]);
+import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
 import {
   DojoDayTabBar,
   DojoPartPager,
-  DojoWeekRoadmapToggle,
-  EditorialAccordion,
   EditorialCallout,
+  EditorialTransfers,
 } from "./DojoWeekControls";
 
 const TABS = [
   { id: "INTRO", label: "Overview" },
-  { id: "Br1", label: "Br1 · Face & Ask" },
-  { id: "Br2", label: "Br2 · Two Tracks" },
-  { id: "Br3", label: "Br3 · Bilingual" },
-  { id: "Br4", label: "Br4 · Reveal" },
-  { id: "Br5", label: "Br5 · Steer" },
-  { id: "Br6", label: "Br6 · Repair" },
-  { id: "DIALECTS", label: "Dialect Desk" },
-  { id: "CAP", label: "Golden Thread" },
+  { id: "Br1", label: "Module 1 · The Ask" },
+  { id: "Br2", label: "Module 2 · Frames" },
+  { id: "Br3", label: "Module 3 · Disarm" },
+  { id: "Br4", label: "Module 4 · Draw Out" },
+  { id: "Br5", label: "Module 5 · Steer" },
+  { id: "Br6", label: "Module 6 · Levers" },
+  { id: "BOOK", label: "Script-Book" },
+  { id: "CAP", label: "Capstone" },
 ];
-
-const BROWN_PART_LABELS = {
-  Br1: {
-    P1: "Part 1 · Face-Work",
-    P2: "Part 2 · Politeness Weight",
-    P3: "Part 3 · Powerless Speech",
-  },
-  Br2: {
-    P1: "Part 1 · Message & Meta",
-    P2: "Part 2 · Content & Relation",
-    P3: "Part 3 · Accommodation",
-  },
-  Br3: {
-    P1: "Part 1 · Bilingual Emotion",
-    P2: "Part 2 · Key Words",
-    P3: "Part 3 · Accent & Pronouns",
-  },
-  Br4: {
-    P1: "Part 1 · 4 Parts of Speech",
-    P2: "Part 2 · Breadth & Depth",
-    P3: "Part 3 · Disclosure & Liking",
-  },
-  Br5: {
-    P1: "Part 1 · Inform / Consult",
-    P2: "Part 2 · What/How Questions",
-    P3: "Part 3 · Anchoring",
-  },
-  Br6: {
-    P1: "Part 1 · Dignity & Repair",
-    P2: "Part 2 · Effective Apologies",
-    P3: "Part 3 · Rupture & Repair",
-  },
-};
 
 const normalizePartParam = (d) => {
   if (!d) return null;
   if (d === "Mon" || d === "P1") return "P1";
   if (d === "Tue" || d === "P2") return "P2";
   if (d === "Wed" || d === "P3") return "P3";
-  if (d === "P4" || d === "P5") return d;
+  if (d === "P4" || d === "P5") return "P4";
   if (d === "Thu" || d === "Fri" || d === "Sat" || d === "Lab" || d === "Apply") {
     return "Apply";
   }
@@ -105,23 +70,17 @@ export default function BrownBeltClient() {
   const paramMode = searchParams.get("mode");
 
   const [activeTab, setActiveTab] = useState(
-    paramWeek && TABS.some((t) => t.id === paramWeek) ? paramWeek : "Br1"
+    paramWeek && TABS.some((t) => t.id === paramWeek) ? paramWeek : "INTRO"
   );
-  const [activeDay, setActiveDay] = useState(
-    normalizePartParam(paramDay) || "P1"
-  );
-  const [partMode, setPartMode] = useState(
-    paramMode === "practice" ? "practice" : "read"
-  );
+  const [activeDay, setActiveDay] = useState(normalizePartParam(paramDay) || "P1");
+  const [partMode, setPartMode] = useState(paramMode === "practice" ? "practice" : "read");
 
   useEffect(() => {
     if (paramWeek && TABS.some((t) => t.id === paramWeek)) {
       setActiveTab(paramWeek);
     }
     const norm = normalizePartParam(paramDay);
-    if (norm) {
-      setActiveDay(norm);
-    }
+    if (norm) setActiveDay(norm);
     setPartMode(paramMode === "practice" ? "practice" : "read");
   }, [paramWeek, paramDay, paramMode]);
 
@@ -145,74 +104,38 @@ export default function BrownBeltClient() {
   };
 
   const isWeek = /^Br[1-6]$/.test(activeTab);
-  const weekData = isWeek
-    ? (brownBeltData.weeks || []).find((w) => w.id === activeTab)
-    : null;
-  const pairing = isWeek ? BROWN_WEEK_PAIRINGS[activeTab] : null;
+  const rebuild = isWeek ? BROWN_REBUILD[activeTab] || null : null;
+  const mod = rebuild?.module || null;
+  const moduleNum = isWeek ? activeTab.slice(2) : "";
+  const moduleLabel = isWeek ? `Module ${moduleNum}` : "";
+  const partLabels = rebuild?.partLabels || {};
 
-  const partLabels = BROWN_PART_LABELS[activeTab] || {
-    P1: "Part 1",
-    P2: "Part 2",
-    P3: "Part 3",
-  };
-  const extendedParts = isWeek ? DOJO_EXTENDED_PARTS[activeTab] || [] : [];
   const dayTabs = [
-    { id: "P1", label: partLabels.P1 },
-    { id: "P2", label: partLabels.P2 },
-    { id: "P3", label: partLabels.P3 },
-    ...extendedParts.map((ep) => ({ id: ep.id, label: ep.tabLabel })),
+    { id: "P1", label: partLabels.P1 || "Part 1" },
+    { id: "P2", label: partLabels.P2 || "Part 2" },
+    { id: "P3", label: partLabels.P3 || "Part 3" },
+    { id: "P4", label: partLabels.P4 || "Part 4" },
     { id: "Apply", label: "Apply & Synthesis" },
   ];
 
   const validPartIds = new Set(dayTabs.map((d) => d.id));
   const effectiveDay = validPartIds.has(activeDay) ? activeDay : "P1";
-  const activeExtendedPart =
-    extendedParts.find((ep) => ep.id === effectiveDay) || null;
-
-  const isPartDay = ["P1", "P2", "P3"].includes(effectiveDay);
+  const isCorePart = ["P1", "P2", "P3"].includes(effectiveDay);
   const partIndex = effectiveDay === "P2" ? 1 : effectiveDay === "P3" ? 2 : 0;
-  const legacyDayKey =
-    effectiveDay === "P1" ? "Mon" : effectiveDay === "P2" ? "Tue" : "Wed";
+  const legacyDayKey = effectiveDay === "P1" ? "Mon" : effectiveDay === "P2" ? "Tue" : "Wed";
 
-  const currentPart = isPartDay ? weekData?.parts?.[partIndex] : null;
-  const deep = currentPart?.deep || null;
-
-  const partNoteKey = `brown:${activeTab}:${isPartDay ? legacyDayKey : effectiveDay}`;
+  const partEssay = isCorePart ? rebuild?.essays?.[effectiveDay] || null : null;
+  const partNoteKey = `brown:${activeTab}:${isCorePart ? legacyDayKey : effectiveDay}`;
   const partNoteVal = personalState?.partNotes?.[partNoteKey] || "";
+  const practiceSummary = isCorePart ? getBrownToolsSummary(activeTab, effectiveDay) || "Practice steps" : "";
 
-  const practiceSummary = isPartDay
-    ? getBrownPracticeSummary(activeTab, effectiveDay)
-    : "";
-
-  const roadmapItems = isWeek
-    ? [
-        ...(weekData?.map || []).slice(0, 3).map((item, idx) => {
-          const pId = ["P1", "P2", "P3"][idx] || "P1";
-          return {
-            id: pId,
-            label: partLabels[pId] || `Part ${idx + 1}`,
-            summary: item,
-            isExtended: false,
-          };
-        }),
-        ...extendedParts.map((ep) => ({
-          id: ep.id,
-          label: ep.tabLabel,
-          summary: ep.assemblySummary,
-          isExtended: true,
-        })),
-        {
-          id: "Apply",
-          label: "Apply & Synthesis",
-          summary: weekData?.deliv || "Deliverable, Connect & Argue, and Research",
-          isExtended: false,
-        },
-      ]
-    : [];
+  const p4Essay = rebuild?.essays?.P4 || null;
+  const p4Part = p4Essay ? { id: "P4", title: p4Essay.title, tabLabel: partLabels.P4 } : null;
+  const apply = rebuild?.apply || null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-7 space-y-5">
-      {/* Header */}
+      {/* Top Breadcrumb + Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <Link
@@ -223,7 +146,7 @@ export default function BrownBeltClient() {
             All Belts
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-            Brown Belt: Word, Reveal &amp; Steer
+            Brown Belt: Influence and Negotiate
           </h1>
         </div>
         <button
@@ -243,7 +166,7 @@ export default function BrownBeltClient() {
         </button>
       </div>
 
-      {/* Horizontal Module Nav */}
+      {/* Horizontal Module / Section Nav */}
       <div className="no-print flex gap-1.5 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
         {TABS.map((t) => {
           const active = activeTab === t.id;
@@ -264,300 +187,99 @@ export default function BrownBeltClient() {
         })}
       </div>
 
-      {/* OVERVIEW */}
+      {/* OVERVIEW TAB */}
       {activeTab === "INTRO" && (
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5 dark:border-slate-800 dark:bg-slate-900">
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="space-y-1">
             <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-              Brown Belt Architecture (v4.3 Native)
+              {BROWN_OVERVIEW.eyebrow}
             </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              “What reality are my words building?”
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              “{BROWN_OVERVIEW.question}”
             </h2>
-            <ReadAloudSection
-              id="brown:overview"
-              title="What reality are my words building?"
-              subtitle="Brown Belt · Overview"
-              compact
-            >
-              <p className="text-[15px] text-slate-600 leading-7 dark:text-slate-300">
-                White Belt steadied the body. Blue Belt read the person accurately and let them
-                feel met. Brown Belt trains linguistic craft: wrapping asks so dignity survives
-                without swallowing your proposal, splitting Message from Metamessage, holding
-                bilingual register across English / Rioplatense / Spanish, compressing 45-second
-                self-disclosure, steering processes aloud, and repairing micro-ruptures cleanly
-                without &ldquo;but&rdquo;.
-              </p>
-            </ReadAloudSection>
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 text-xs">
-              {(brownBeltData.weeks || []).map((w) => (
-                <button
-                  key={w.id}
-                  type="button"
-                  onClick={() => chooseTab(w.id)}
-                  className="text-left rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-amber-300 transition dark:border-slate-800 dark:bg-slate-950"
-                >
-                  <div className="font-mono text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                    Module {w.id} · {w.deliv}
-                  </div>
-                  <div className="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">
-                    {w.title}
-                  </div>
-                  <div className="mt-1 text-slate-500 leading-relaxed">{w.q}</div>
-                </button>
-              ))}
-            </div>
           </div>
-          <BrownDialectDesk />
-        </div>
+          <ReadAloudSection id="brown:overview" title={BROWN_OVERVIEW.question} subtitle="Brown Belt · Overview">
+            <EssayBody sections={BROWN_OVERVIEW.sections} glossaryTerms={glossaryTerms} />
+          </ReadAloudSection>
+          <div className="flex justify-end border-t border-slate-200 pt-4 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => chooseTab("Br1")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-amber-600"
+            >
+              Start Module 1
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </article>
       )}
 
-      {/* MODULE VIEW */}
-      {isWeek && weekData && (
+      {/* MODULE VIEWS (Br1-Br6) */}
+      {isWeek && mod && (
         <div className="space-y-5">
           {/* Compact Module Hero Header */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-              <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                Module {weekData.id} · {weekData.short}
-              </span>
-              {pairing?.sanctuaryModule && (
-                <Link
-                  href={`/sanctuary/${pairing.sanctuaryId}`}
-                  className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
-                >
-                  Sanctuary {pairing.sanctuaryModule} ↗
-                </Link>
-              )}
-              <Link
-                href={`/dojo/post-mortems?week=${activeTab}`}
-                className="rounded border border-teal-200 bg-teal-50/70 px-2 py-0.5 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
-              >
-                + Log Post-Mortem ↗
-              </Link>
-            </div>
-
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-                {weekData.title}
+              <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
+                Brown Belt
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white mt-0.5">
+                {moduleLabel}: {mod.title}
               </h2>
               <p className="text-sm font-medium text-slate-600 mt-1 dark:text-slate-300">
-                Core Question: “{weekData.q}”
+                Core Question: “{mod.question}”
               </p>
+              {mod.lead && (
+                <p className="text-sm text-slate-600 leading-relaxed mt-2 dark:text-slate-300">
+                  <RichInline text={mod.lead} glossaryTerms={glossaryTerms} />
+                </p>
+              )}
             </div>
-
-            {weekData.golden && (
-              <EditorialCallout tone="amber" label="Golden Thread">
-                {weekData.golden}
-              </EditorialCallout>
+            {mod.deliverable && (
+              <div className="border-t border-slate-100 pt-2.5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                <span className="font-mono font-bold text-slate-500 uppercase mr-2">Deliverable:</span>
+                {mod.deliverable}
+              </div>
             )}
-
-            <DojoWeekRoadmapToggle
-              items={roadmapItems}
-              activeDay={effectiveDay}
-              onSelectDay={selectPart}
-            />
           </div>
 
+          {/* Unified Part Sub-Tab Bar */}
           <div ref={lessonTopRef} className="scroll-mt-16 space-y-4">
-            <DojoDayTabBar
-              dayTabs={dayTabs}
-              activeDay={effectiveDay}
-              onSelectDay={selectPart}
-            />
-            <BrownBeltModel weekId={activeTab} />
+            <DojoDayTabBar dayTabs={dayTabs} activeDay={effectiveDay} onSelectDay={selectPart} />
+            {MODEL_READY.has(activeTab) && <BrownBeltModel weekId={activeTab} />}
           </div>
 
           {/* Core Parts (P1 / P2 / P3) */}
-          {currentPart && (
+          {isCorePart && partEssay && (
             <div className="space-y-6">
               <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                      {activeTab} · {partLabels[effectiveDay]} ·{" "}
-                      {deep?.author || currentPart.title}
+                      {moduleLabel} · {mod.title}
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-                      {currentPart.title}
+                      {partEssay.title}
                     </h3>
                   </div>
                 </div>
 
-                <PartModeToggle
-                  mode={partMode}
-                  onChange={setPartMode}
-                  practiceSummary={practiceSummary}
-                />
+                <PartModeToggle mode={partMode} onChange={setPartMode} practiceSummary={practiceSummary} />
 
                 {partMode === "read" ? (
                   <div className="space-y-6">
                     <ReadAloudSection
                       id={`brown:${activeTab}:${effectiveDay}`}
-                      contentKey={`brown:${activeTab}:${effectiveDay}`}
-                      title={currentPart.title}
-                      subtitle={`Brown Belt · ${activeTab} · ${partLabels[effectiveDay]}`}
+                      contentKey={`brown:${activeTab}:${effectiveDay}:essay`}
+                      title={partEssay.title}
+                      subtitle={`Brown Belt · ${moduleLabel} · ${mod.title}`}
                       className="space-y-6"
                     >
-                      {/* Deepened Layer 1 Mechanism & Evidence Table */}
-                      {deep?.l1Mechanism && (
-                        <div className="space-y-2.5">
-                          {deep.l1Title && (
-                            <div
-                              data-speak-block="heading"
-                              className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300"
-                            >
-                              {deep.l1Title}
-                            </div>
-                          )}
-                          <ProseMarkdown
-                            markdown={deep.l1Mechanism}
-                            glossaryTerms={glossaryTerms}
-                          />
-                        </div>
-                      )}
-
-                      {deep?.l1Head && deep?.l1Rows && (
-                        <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                          <table className="w-full border-collapse text-left text-[13px]">
-                            <thead>
-                              <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                                {deep.l1Head.map((h, hi) => (
-                                  <th
-                                    key={hi}
-                                    className="px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-500"
-                                  >
-                                    {h}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                              {deep.l1Rows.map((row, ri) => (
-                                <tr key={ri}>
-                                  {row.map((cell, ci) => (
-                                    <td
-                                      key={ci}
-                                      className={`px-3 py-2.5 align-top leading-relaxed ${
-                                        ci === 0
-                                          ? "font-semibold text-slate-900 dark:text-slate-100"
-                                          : "text-slate-600 dark:text-slate-300"
-                                      }`}
-                                    >
-                                      <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-
-                      {/* Deepened Layer 2 Execution Mechanism & Worked Examples */}
-                      {deep?.l2Mechanism && (
-                        <div className="space-y-1.5 border-t border-slate-200 pt-4 dark:border-slate-800">
-                          <div
-                            data-speak-block="heading"
-                            className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500"
-                          >
-                            Execution Mechanism
-                          </div>
-                          <ProseMarkdown
-                            markdown={deep.l2Mechanism}
-                            glossaryTerms={glossaryTerms}
-                          />
-                        </div>
-                      )}
-
-                      {Array.isArray(deep?.l2Examples) && deep.l2Examples.length > 0 && (
-                        <div className="space-y-3.5">
-                          {deep.l2Examples.map(([lbl, body, tone], ei) => {
-                            const calloutTone =
-                              tone === "non" ? "rose" : tone === "brown" ? "teal" : "indigo";
-                            return (
-                              <EditorialCallout key={ei} tone={calloutTone} label={lbl}>
-                                <RichInline text={body} glossaryTerms={glossaryTerms} />
-                              </EditorialCallout>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      {deep?.decisionRule && (
-                        <EditorialCallout tone="teal" label="Operational Decision Rule">
-                          <RichInline text={deep.decisionRule} glossaryTerms={glossaryTerms} />
-                        </EditorialCallout>
-                      )}
-
-                      {deep?.handoff && (
-                        <div className="text-xs text-slate-500 italic">
-                          <b>Module Handoff:</b>{" "}
-                          <RichInline text={deep.handoff} glossaryTerms={glossaryTerms} />
-                        </div>
-                      )}
-
-                      {deep?.l3Title && (
-                        <EditorialAccordion title={deep.l3Title} badge="Layer 3">
-                          <RichInline text={deep.l3Body} glossaryTerms={glossaryTerms} />
-                        </EditorialAccordion>
-                      )}
-
-                      {(currentPart.head || currentPart.notes) && (
-                        <EditorialAccordion
-                          title={`Canonical Reference Table (${currentPart.tableTitle || currentPart.title})`}
-                          badge="Source Table"
-                          badgeClassName="border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                        >
-                          <div className="space-y-3">
-                            {Array.isArray(currentPart.notes) &&
-                              currentPart.notes.length > 0 && (
-                                <OrigBlockRenderer
-                                  blocks={currentPart.notes}
-                                  glossaryTerms={glossaryTerms}
-                                />
-                              )}
-                            {currentPart.head && currentPart.rows && (
-                              <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                                <table className="w-full border-collapse text-left text-[13px]">
-                                  <thead>
-                                    <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                                      {currentPart.head.map((h, hi) => (
-                                        <th
-                                          key={hi}
-                                          className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
-                                        >
-                                          {h}
-                                        </th>
-                                      ))}
-                                    </tr>
-                                  </thead>
-                                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                                    {currentPart.rows.map((row, ri) => (
-                                      <tr key={ri}>
-                                        {row.map((cell, ci) => (
-                                          <td
-                                            key={ci}
-                                            className="px-3 py-2.5 align-top leading-relaxed"
-                                          >
-                                            <RichInline
-                                              text={cell}
-                                              glossaryTerms={glossaryTerms}
-                                            />
-                                          </td>
-                                        ))}
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                            )}
-                            {currentPart.guard && (
-                              <div className="text-xs text-slate-500">{currentPart.guard}</div>
-                            )}
-                          </div>
-                        </EditorialAccordion>
-                      )}
+                      <EssayBody
+                        sections={partEssay.sections}
+                        glossaryTerms={glossaryTerms}
+                        diagram={BROWN_PART_DIAGRAMS?.[activeTab]?.[effectiveDay] || null}
+                      />
                     </ReadAloudSection>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
@@ -567,7 +289,7 @@ export default function BrownBeltClient() {
                       <button
                         type="button"
                         onClick={() => setPartMode("practice")}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-teal-500"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-amber-600"
                       >
                         Switch to Practice
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -576,18 +298,14 @@ export default function BrownBeltClient() {
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <BrownBeltPartPractice weekId={activeTab} partId={effectiveDay} />
+                    <BrownPartTools weekId={activeTab} partId={effectiveDay} />
 
-                    <InlineRungStepper
-                      belt="brown"
-                      weekId={activeTab}
-                      partIndex={partIndex}
-                    />
+                    <InlineRungStepper belt="brown" weekId={activeTab} partIndex={partIndex} />
 
                     {/* Personal Part Note */}
                     <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
                       <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                        Personal Field Notes ({activeTab} · Part {partIndex + 1})
+                        Personal Field Notes ({moduleLabel} · Part {partIndex + 1})
                       </label>
                       {authenticated ? (
                         <textarea
@@ -599,7 +317,7 @@ export default function BrownBeltClient() {
                               partNotes: { ...prev.partNotes, [partNoteKey]: e.target.value },
                             }))
                           }
-                          placeholder="Write live rewrites, bilingual footing shifts, or steering notes..."
+                          placeholder="Log the move you used, the exact words and what happened..."
                           className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
                         />
                       ) : (
@@ -619,213 +337,223 @@ export default function BrownBeltClient() {
             </div>
           )}
 
-          {/* Extended Parts (P4 / P5) */}
-          {activeExtendedPart && (
+          {/* Part 4 */}
+          {effectiveDay === "P4" && p4Part && (
             <ExtendedPartView
               beltId="brown"
               weekId={activeTab}
-              part={activeExtendedPart}
+              part={p4Part}
+              essay={p4Essay}
+              practiceOverride={rebuild?.p4Practice || null}
+              practiceExtra={<BrownPartTools weekId={activeTab} partId="P4" />}
+              practiceExtraSummary={getBrownToolsSummary(activeTab, "P4")}
+              diagram={BROWN_PART_DIAGRAMS?.[activeTab]?.P4 || null}
               initialMode={partMode}
-              extraPractice={
-                activeTab === "Br1" && activeExtendedPart.id === "P4" ? (
-                  <VoicePitchCheckWidget
-                    title="Vocal Weight, Speed & Silence Check"
-                    prompt="Record 15–20 seconds delivering an ask aloud: cut speaking speed by 15%, drop tonal inflection downward on periods, and pause cleanly without filler syllables."
-                    targetSeconds={20}
-                  />
-                ) : null
-              }
-              extraPracticeSummary={
-                activeTab === "Br1" && activeExtendedPart.id === "P4"
-                  ? "Voice / Pitch Check"
-                  : ""
-              }
+              moduleLabel={`${moduleLabel} · ${mod.title}`}
             />
           )}
 
           {/* Apply & Synthesis */}
-          {effectiveDay === "Apply" && (
+          {effectiveDay === "Apply" && apply && (
             <div className="space-y-6">
-              <BrownBeltFridayWorkshop weekId={activeTab} />
-
-              {weekData.connect && (
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700">
-                    Synthesis · Connect &amp; Argue
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
+                    {moduleLabel} · Field Assignments
                   </div>
-                  <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-                    {weekData.connect.intro}
-                  </p>
-                  <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                    <table className="w-full border-collapse text-left text-[13px]">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                          {(weekData.connect.head || []).map((h, i) => (
-                            <th
-                              key={i}
-                              className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {(weekData.connect.rows || []).map((row, ri) => (
-                          <tr key={ri}>
-                            {row.map((cell, ci) => (
-                              <td key={ci} className="px-3 py-2.5 align-top leading-relaxed">
-                                <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-                    {(weekData.connect.notes || []).map((n, ni) => (
-                      <p key={ni} className="leading-relaxed">
-                        <RichInline text={n} glossaryTerms={glossaryTerms} />
-                      </p>
-                    ))}
-                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+                    {apply.title || mod.title}
+                  </h3>
                 </div>
-              )}
 
-              {weekData.research && (
+                {apply.drill && (
+                  <EditorialCallout tone="teal" label="Daily Practice Drill">
+                    <RichInline text={apply.drill} glossaryTerms={glossaryTerms} />
+                  </EditorialCallout>
+                )}
+
+                {(apply.office || apply.personal) && (
+                  <EditorialTransfers
+                    office={apply.office}
+                    personal={apply.personal}
+                    officeLabel="At Work"
+                    personalLabel="In Your Personal Life"
+                    glossaryTerms={glossaryTerms}
+                  />
+                )}
+              </div>
+
+              {apply.sections && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-indigo-700">
-                    Research Further
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700">
+                    {moduleLabel} · Putting it together
                   </div>
-                  <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-                    {weekData.research.intro}
-                  </p>
-                  <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
-                    <table className="w-full border-collapse text-left text-[13px]">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
-                          {(weekData.research.head || []).map((h, i) => (
-                            <th
-                              key={i}
-                              className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-500"
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {(weekData.research.rows || []).map((row, ri) => (
-                          <tr key={ri}>
-                            {row.map((cell, ci) => (
-                              <td key={ci} className="px-3 py-2.5 align-top leading-relaxed">
-                                <RichInline text={cell} glossaryTerms={glossaryTerms} />
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  <ReadAloudSection
+                    id={`brown:${activeTab}:apply`}
+                    contentKey={`brown:${activeTab}:apply`}
+                    title={`${moduleLabel} · Putting it together`}
+                    subtitle={`Brown Belt · ${mod.title}`}
+                    compact
+                  >
+                    <EssayBody sections={apply.sections} glossaryTerms={glossaryTerms} />
+                  </ReadAloudSection>
                 </div>
               )}
             </div>
           )}
 
-          <DojoPartPager
-            dayTabs={dayTabs}
-            activeDay={effectiveDay}
-            onSelectDay={selectDayAndScroll}
-          />
+          {/* Next steps */}
+          <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">Next steps</div>
+            <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+              <Link
+                href={`/dojo/post-mortems?week=${activeTab}`}
+                className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-1.5 font-medium text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+              >
+                Log a post-mortem ↗
+              </Link>
+              <button
+                type="button"
+                onClick={() => chooseTab("BOOK")}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+              >
+                Open the Script-Book
+              </button>
+            </div>
+          </div>
+
+          {/* Bottom Part Pager */}
+          <DojoPartPager dayTabs={dayTabs} activeDay={effectiveDay} onSelectDay={selectDayAndScroll} />
         </div>
       )}
 
-      {/* DIALECT DESK */}
-      {activeTab === "DIALECTS" && <BrownDialectDesk />}
-
-      {/* GOLDEN THREAD CAPSTONE */}
-      {activeTab === "CAP" && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5 dark:border-slate-800 dark:bg-slate-900">
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700">
-              Brown Belt Golden Thread · Executive Promotion Battle Card
+      {/* SCRIPT-BOOK VIEW */}
+      {activeTab === "BOOK" && (
+        <div className="space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-3 dark:border-slate-800 dark:bg-slate-900">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
+              Belt Deliverable
             </div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              Connecting All 6 Brown Belt Deliverables Into Live Authority
-            </h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{BROWN_SCRIPT_BOOK.title}</h2>
+            <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">
+              <RichInline text={BROWN_SCRIPT_BOOK.intro} glossaryTerms={glossaryTerms} />
+            </p>
           </div>
+          <BrownScriptBook rebuild={BROWN_REBUILD} />
+        </div>
+      )}
 
-          <div className="space-y-3 text-xs">
-            {(brownBeltData.weeks || []).map((w) => {
-              const checked = Boolean(
-                personalState?.brownBelt?.capstoneChecks?.[w.id]
-              );
-              return (
-                <div
-                  key={w.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-start gap-3 dark:border-slate-800 dark:bg-slate-950"
-                >
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={(e) => {
-                      if (!authenticated) {
-                        setPasscodeModalOpen(true);
-                        return;
-                      }
-                      updatePersonalState((prev) => ({
-                        ...prev,
-                        brownBelt: {
-                          ...prev.brownBelt,
-                          capstoneChecks: {
-                            ...prev.brownBelt.capstoneChecks,
-                            [w.id]: e.target.checked,
-                          },
-                        },
-                      }));
-                    }}
-                    className="mt-1 h-4 w-4 accent-amber-600"
-                  />
-                  <div>
-                    <div className="font-mono font-bold text-slate-900 dark:text-slate-100">
-                      {w.id} · {w.deliv}
-                    </div>
-                    <p className="mt-1 text-slate-600 dark:text-slate-300">{w.golden}</p>
-                  </div>
+      {/* CAPSTONE VIEW */}
+      {activeTab === "CAP" && (
+        <div className="space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700">
+                  Brown Belt Capstone
                 </div>
-              );
-            })}
-          </div>
-
-          <div className="space-y-2 pt-2">
-            <label className="block font-mono text-[10px] uppercase text-slate-500">
-              Brown Belt Capstone Debrief
-            </label>
-            {authenticated ? (
-              <textarea
-                rows={4}
-                value={personalState?.brownBelt?.capstoneDebrief || ""}
-                onChange={(e) =>
-                  updatePersonalState((prev) => ({
-                    ...prev,
-                    brownBelt: {
-                      ...prev.brownBelt,
-                      capstoneDebrief: e.target.value,
-                    },
-                  }))
-                }
-                placeholder="Record your live Promotion Ask outcome, bilingual wins, and rupture-to-repair reflection..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
-              />
-            ) : (
+                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Three Observable Belt Tests</h2>
+              </div>
               <button
                 type="button"
-                onClick={() => setPasscodeModalOpen(true)}
-                className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
+                onClick={() => window.print()}
+                className="no-print inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs font-medium text-slate-700 hover:bg-slate-100"
               >
-                Unlock Personal Notes to Save Debrief
+                <Printer className="h-3.5 w-3.5" />
+                Print Field Brief
               </button>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed dark:text-slate-300">{BROWN_CAPSTONE.intro}</p>
+
+            <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60">
+                    <th className="p-3 font-mono text-[10px] uppercase text-slate-500">Done</th>
+                    <th className="p-3 font-mono text-[10px] uppercase text-slate-500">Test</th>
+                    <th className="p-3 font-mono text-[10px] uppercase text-slate-500">Setting</th>
+                    <th className="p-3 font-mono text-[10px] uppercase text-slate-500">Observable Pass Criteria</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {BROWN_CAPSTONE.tests.map((t) => {
+                    const checked = Boolean(personalState?.brownBelt?.capstoneChecks?.[t.id]);
+                    return (
+                      <tr key={t.id}>
+                        <td className="p-3">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={(e) => {
+                              if (!authenticated) {
+                                setPasscodeModalOpen(true);
+                                return;
+                              }
+                              updatePersonalState((prev) => ({
+                                ...prev,
+                                brownBelt: {
+                                  ...prev.brownBelt,
+                                  capstoneChecks: {
+                                    ...(prev.brownBelt?.capstoneChecks || {}),
+                                    [t.id]: e.target.checked,
+                                  },
+                                },
+                              }));
+                            }}
+                            className="h-4 w-4 accent-amber-600"
+                          />
+                        </td>
+                        <td className="p-3 font-semibold">{t.name}</td>
+                        <td className="p-3 text-slate-500">{t.setting}</td>
+                        <td className="p-3 text-slate-600 dark:text-slate-300">{t.pass}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {BROWN_CAPSTONE.artifacts && (
+              <EditorialCallout tone="indigo" label="What you carry forward">
+                <RichInline text={BROWN_CAPSTONE.artifacts} glossaryTerms={glossaryTerms} />
+              </EditorialCallout>
+            )}
+
+            <div className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                Capstone Debrief
+              </label>
+              {BROWN_CAPSTONE.debriefPrompt && (
+                <p className="text-xs text-slate-600 leading-relaxed dark:text-slate-300">{BROWN_CAPSTONE.debriefPrompt}</p>
+              )}
+              {authenticated ? (
+                <textarea
+                  rows={4}
+                  value={personalState?.brownBelt?.capstoneDebrief || ""}
+                  onChange={(e) =>
+                    updatePersonalState((prev) => ({
+                      ...prev,
+                      brownBelt: { ...prev.brownBelt, capstoneDebrief: e.target.value },
+                    }))
+                  }
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPasscodeModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                >
+                  <Lock className="h-3 w-3" />
+                  Unlock Personal Notes to Write the Debrief
+                </button>
+              )}
+            </div>
+
+            {BROWN_CAPSTONE.ready && (
+              <p className="text-sm text-slate-700 leading-relaxed dark:text-slate-300">
+                <RichInline text={BROWN_CAPSTONE.ready} glossaryTerms={glossaryTerms} />
+              </p>
             )}
           </div>
         </div>

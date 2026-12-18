@@ -1440,7 +1440,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Structuring elicitation using Primacy and Recency memory biases: opening broad, narrowing to sensitive topics in the middle, and widening back out to neutral topics at the close.",
     absorbedSynonyms: [],
     relatedTerms: ["elicitation-probe", "controlled-regression"],
-    dojoRoute: { href: "/dojo/brown?week=Br4&day=P4", label: "Brown · Br4 (Part 4)" },
+    dojoRoute: { href: "/dojo/brown?week=Br4&day=P3", label: "Brown · Module 4, Part 3" },
   },
   "gestural-markers-7": {
     id: "gestural-markers-7",
@@ -1453,7 +1453,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Subtle directional hand gestures (OP, OMP, SP, SFP, EP, IP, GP) linking emotional adjectives spatially to the operator, subject, external space, or physical documents.",
     absorbedSynonyms: [],
     relatedTerms: ["linguistic-priming-and-presupposition", "persuasion-radar-trip"],
-    dojoRoute: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Br2 (Part 4)" },
+    dojoRoute: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Module 2, Part 4" },
   },
   "fic-sequence": {
     id: "fic-sequence",
@@ -1466,7 +1466,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Initial attention-capture progression: narrowing floodlight attention into Focus, attaching personal Interest, and opening a Curiosity loop before presenting substance.",
     absorbedSynonyms: [],
     relatedTerms: ["attentional-gate-ras-framing", "pattern-interrupt", "relevance-bridge"],
-    dojoRoute: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Br2 (Part 4)" },
+    dojoRoute: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Module 2, Part 4" },
   },
   "deficit-awareness": {
     id: "deficit-awareness",
@@ -1479,7 +1479,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Questions engineered to surface acute discontent or regret right before offering an activation path—effective in sales/influence yet prone to Psychological Reactance if coercive.",
     absorbedSynonyms: [],
     relatedTerms: ["behavioral-double-bind", "psychological-reactance", "evergreen-safeguard"],
-    dojoRoute: { href: "/dojo/brown?week=Br5&day=P4", label: "Brown · Br5 (Part 4)" },
+    dojoRoute: { href: "/dojo/brown?week=Br6&day=P1", label: "Brown · Module 6, Part 1" },
   },
   "behavioral-entrainment": {
     id: "behavioral-entrainment",
@@ -1492,7 +1492,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Gradually escalating small physical or verbal agreements (such as 'Yes-Sets' or small directional shifts) so following becomes the low-resistance default.",
     absorbedSynonyms: [],
     relatedTerms: ["compliance-ladder", "activation-threshold", "silent-non-compliance"],
-    dojoRoute: { href: "/dojo/brown?week=Br5&day=P4", label: "Brown · Br5 (Part 4)" },
+    dojoRoute: { href: "/dojo/brown?week=Br6&day=P2", label: "Brown · Module 6, Part 2" },
   },
   "emotive-fractionation": {
     id: "emotive-fractionation",
@@ -1530,9 +1530,9 @@ export const LEGACY_MODULE_TO_DOJO_ROUTE = {
   M05: { href: "/dojo/blue?week=B4&day=P1", label: "Blue · Module 4, Part 1" },
   M06: { href: "/dojo/blue?week=B4&day=P3", label: "Blue · Module 4, Part 3" },
   M07: { href: "/dojo/blue?week=B6&day=P1", label: "Blue · Module 6, Part 1" },
-  M08: { href: "/dojo/brown?week=Br4&day=P4", label: "Brown · Br4 (Part 4)" },
-  M09: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Br2 (Parts 4–5)" },
-  M10: { href: "/dojo/brown?week=Br5&day=P4", label: "Brown · Br5 (Part 4)" },
+  M08: { href: "/dojo/brown?week=Br4&day=P3", label: "Brown · Module 4, Part 3" },
+  M09: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Module 2, Part 4" },
+  M10: { href: "/dojo/brown?week=Br6&day=P2", label: "Brown · Module 6, Part 2" },
   M11: { href: "/dojo/black?week=EPISTEMIC", label: "Black · Epistemic Ref" },
   M12: { href: "/dojo/black?week=Bk6&day=P4", label: "Black · Bk6 (Part 4)" },
 };

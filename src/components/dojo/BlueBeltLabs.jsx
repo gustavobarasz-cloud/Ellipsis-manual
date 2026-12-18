@@ -466,7 +466,7 @@ function BlueB4ConversationLab() {
   );
 }
 
-function BlueB5LabelLab() {
+export function BlueB5LabelLab() {
   const { authenticated, personalState, updatePersonalState, setPasscodeModalOpen } =
     useWorkstation();
   const prompts = blueBeltData.labs?.B5_prompts || [];
@@ -499,7 +499,7 @@ function BlueB5LabelLab() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            B5 Part 1 Practice · Voss Label + Empathy Boundary Drill
+            Module 3 Part 1 · Label Drill
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
             Name What Is Under the Surface Without Yielding Your Line

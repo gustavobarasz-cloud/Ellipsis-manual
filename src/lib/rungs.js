@@ -1,7 +1,7 @@
 import { WHITE_REBUILD } from "../data/dojo/whiteBeltRebuild";
 import whiteBeltData from "../data/dojo/whiteBelt.json";
 import { BLUE_REBUILD } from "../data/dojo/blueBeltRebuild";
-import brownBeltData from "../data/dojo/brownBelt.json";
+import { BROWN_REBUILD } from "../data/dojo/brownBeltRebuild";
 import blackBeltData from "../data/dojo/blackBelt.json";
 
 export const BELT_LIST = [
@@ -20,7 +20,7 @@ export const BELT_LIST = [
   {
     id: "brown",
     label: "Brown",
-    theme: "Word, Reveal & Steer",
+    theme: "Influence and Negotiate",
     weekIds: ["Br1", "Br2", "Br3", "Br4", "Br5", "Br6"],
   },
   {
@@ -102,18 +102,16 @@ export function getBeltWeekData(beltId, weekId) {
   }
 
   if (resolvedBelt === "brown") {
-    const wk =
-      (brownBeltData.weeks || []).find((w) => w.id === targetWeek) ||
-      brownBeltData.weeks?.[0];
+    const rb = BROWN_REBUILD[targetWeek] || BROWN_REBUILD.Br1;
     return {
       beltId: "brown",
       beltMeta,
-      weekId: wk?.id || targetWeek,
-      weekTitle: wk?.title || wk?.name || targetWeek,
-      parts: (wk?.parts || []).map((p, idx) => ({
-        title: p.title || `Part ${idx + 1}`,
+      weekId: BROWN_REBUILD[targetWeek] ? targetWeek : "Br1",
+      weekTitle: rb.module?.title || targetWeek,
+      parts: ["P1", "P2", "P3"].map((pid, idx) => ({
+        title: rb.essays?.[pid]?.title || rb.partLabels?.[pid] || `Part ${idx + 1}`,
         dayLabel: `Part ${idx + 1}`,
-        rungs: (p.rungs || []).map((r) => ({
+        rungs: (rb.rungs?.[pid] || []).map((r) => ({
           name: r.name || "",
           md: r.md || "",
         })),

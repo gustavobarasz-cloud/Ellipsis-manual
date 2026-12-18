@@ -580,7 +580,7 @@ export function FaceWeightAndAskTreeWidget() {
   } else if (W <= 12) {
     strat = `Negative Politeness · Full Autonomy Wrap (W = ${W}/15)`;
     why =
-      "High power gap or high imposition (like a Promotion Ask). Protect their freedom to choose while keeping your proposal verb unhedged.";
+      "High power gap or high imposition (a large request to someone senior). Protect their freedom to choose while keeping your proposal verb unhedged.";
     sample = dl.autonomy;
   } else {
     strat = `Off-Record Probe or Pre-Framing (W = ${W}/15)`;

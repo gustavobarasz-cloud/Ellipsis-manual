@@ -110,7 +110,7 @@ export function BrownDialectDesk({ focusWeekId = null }) {
 // ----------------------------------------------------------------------------
 // DISCRETE PART-AWARE BROWN BELT LAB WIDGETS
 // ----------------------------------------------------------------------------
-function BrownBr1LinterLab() {
+export function BrownBr1LinterLab() {
   const { authenticated, personalState, updatePersonalState, setPasscodeModalOpen } =
     useWorkstation();
   const [previewAsk, setPreviewAsk] = useState(
@@ -144,10 +144,10 @@ function BrownBr1LinterLab() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-            Br1 Part 3 Practice · Face-Wrap &amp; Hedge Linter
+            Module 1 Part 2 · Ask Rewriter
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Keep the Proposal Intact Inside a Calibrated Autonomy Wrap
+            Keep the ask intact inside one wrap
           </h3>
         </div>
         <span
@@ -218,7 +218,7 @@ function BrownBr1LinterLab() {
   );
 }
 
-function BrownBr2TwoTrackLab() {
+export function BrownBr2TwoTrackLab() {
   const scenarios = brownBeltData.labs?.br2Scenarios || [];
   const [br2Idx, setBr2Idx] = useState(0);
   const [br2Picked, setBr2Picked] = useState(null);
@@ -229,10 +229,10 @@ function BrownBr2TwoTrackLab() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-            Br2 Part 1 Practice · Two-Track Message vs. Metamessage Simulator
+            Module 2 Part 1 · Two-Track Lab
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Accept the Surface Message, Break the Covert Battle Frame
+            Accept the message, decline the metamessage
           </h3>
         </div>
         <span className="font-mono text-xs text-slate-500 tabular-nums">
@@ -314,7 +314,7 @@ function BrownBr2TwoTrackLab() {
   );
 }
 
-function BrownBr3KeywordsLab() {
+export function BrownBr3KeywordsLab() {
   const { authenticated, personalState, updatePersonalState, setPasscodeModalOpen } =
     useWorkstation();
   const words = brownBeltData.labs?.br3Words || [];
@@ -396,7 +396,7 @@ function BrownBr3KeywordsLab() {
   );
 }
 
-function BrownBr4CompressorLab() {
+export function BrownBr4CompressorLab() {
   const { authenticated, personalState, updatePersonalState, setPasscodeModalOpen } =
     useWorkstation();
   const [br4LocalPlan, setBr4LocalPlan] = useState("");
@@ -406,10 +406,10 @@ function BrownBr4CompressorLab() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
         <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-          Br4 Part 1 Practice · Torbert 45-Second 4-Part Compressor &amp; 5-Rung Reveal
+          Module 4 Part 4 · The 45-Second Compressor
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          Frame → Advocate → Illustrate → Inquire (Under 45 Seconds)
+          Frame, advocate, illustrate, inquire, in under 45 seconds
         </h3>
       </div>
 
@@ -448,14 +448,14 @@ function BrownBr4CompressorLab() {
             setBr4LocalPlan(v);
           }
         }}
-        placeholder="Draft your 45-second 4-part executive pitch OR map your 5-rung graduated reveal ladder here..."
+        placeholder="Draft your 45-second four-part version here..."
         className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-950"
       />
     </div>
   );
 }
 
-function BrownBr5QuestionLab() {
+export function BrownBr5QuestionLab() {
   const items = brownBeltData.labs?.br5QDrill || [];
   const [br5Idx, setBr5Idx] = useState(0);
   const [br5ShowWhy, setBr5ShowWhy] = useState(true);
@@ -466,10 +466,10 @@ function BrownBr5QuestionLab() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-            Br5 Part 2 Practice · Calibrated “Why → What/How” Question Reframer
+            Module 5 Part 2 · Why to What and How
           </div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Replace Threatening ‘Why’ Questions With Collaborative Steering
+            Turn an accusing why into a calibrated what or how
           </h3>
         </div>
         <span className="font-mono text-xs text-slate-500 tabular-nums">
@@ -492,7 +492,7 @@ function BrownBr5QuestionLab() {
               onClick={() => setBr5ShowWhy((s) => !s)}
               className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
             >
-              {br5ShowWhy ? "Hide Reframe" : "Reveal Voss What/How Reframe"}
+              {br5ShowWhy ? "Hide Reframe" : "Show the what/how version"}
             </button>
             <button
               type="button"
