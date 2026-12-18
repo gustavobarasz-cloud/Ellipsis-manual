@@ -28,3 +28,7 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Google Drive local research inbox staging
+.drive-research-inbox/
+

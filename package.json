@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "drive:status": "node scripts/sync-drive.mjs status",
+    "drive:push": "node scripts/sync-drive.mjs push",
+    "drive:pull-research": "node scripts/sync-drive.mjs pull-research",
+    "test:drive-sync": "node --test scripts/sync-drive.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

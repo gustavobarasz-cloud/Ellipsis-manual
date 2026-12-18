@@ -1,0 +1,107 @@
+name: Sync to Google Drive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-google-drive
+  cancel-in-progress: false
+
+jobs:
+  mirror-to-drive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Google Drive sync secret
+        id: check_config
+        env:
+          RCLONE_GDRIVE_TOKEN: ${{ secrets.RCLONE_GDRIVE_TOKEN }}
+        run: |
+          if [ -z "$RCLONE_GDRIVE_TOKEN" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Google Drive sync waiting for secret::Add repository secret RCLONE_GDRIVE_TOKEN to activate automatic push-to-Drive mirroring. See docs/GOOGLE_DRIVE_SYNC.md."
+            {
+              echo "### Google Drive Sync Waiting for One-Time Token"
+              echo ""
+              echo "The workflow ran cleanly, and automatic Drive mirroring will activate as soon as the \`RCLONE_GDRIVE_TOKEN\` secret is added to this repository."
+              echo ""
+              echo "See \`docs/GOOGLE_DRIVE_SYNC.md\` for the 3-step setup."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve Drive repo-mirror folder ID
+        id: target
+        if: steps.check_config.outputs.configured == 'true'
+        env:
+          OVERRIDE_FOLDER_ID: ${{ vars.DRIVE_REPO_MIRROR_FOLDER_ID }}
+        run: |
+          FOLDER_ID="${OVERRIDE_FOLDER_ID:-$(jq -r '.repoMirrorFolderId' drive-sync.config.json)}"
+          if [ -z "$FOLDER_ID" ] || [ "$FOLDER_ID" = "null" ]; then
+            echo "::error::Could not determine repoMirrorFolderId from drive-sync.config.json"
+            exit 1
+          fi
+          echo "folder_id=$FOLDER_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Install rclone
+        if: steps.check_config.outputs.configured == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rclone
+
+      - name: Export git-tracked files
+        id: export_tree
+        if: steps.check_config.outputs.configured == 'true'
+        run: |
+          rm -rf /tmp/repo-mirror-export
+          mkdir -p /tmp/repo-mirror-export
+          git archive --format=tar HEAD | tar -x -C /tmp/repo-mirror-export
+          FILE_COUNT=$(find /tmp/repo-mirror-export -type f | wc -l)
+          echo "file_count=$FILE_COUNT" >> "$GITHUB_OUTPUT"
+          echo "Exported $FILE_COUNT tracked files for Google Drive sync."
+
+      - name: Mirror repository to Google Drive
+        if: steps.check_config.outputs.configured == 'true'
+        env:
+          RCLONE_CONFIG_GDRIVE_TYPE: drive
+          RCLONE_CONFIG_GDRIVE_SCOPE: drive
+          RCLONE_CONFIG_GDRIVE_ROOT_FOLDER_ID: ${{ steps.target.outputs.folder_id }}
+          RCLONE_CONFIG_GDRIVE_TOKEN: ${{ secrets.RCLONE_GDRIVE_TOKEN }}
+          OPT_CLIENT_ID: ${{ secrets.RCLONE_GDRIVE_CLIENT_ID }}
+          OPT_CLIENT_SECRET: ${{ secrets.RCLONE_GDRIVE_CLIENT_SECRET }}
+        run: |
+          if [ -n "$OPT_CLIENT_ID" ]; then
+            export RCLONE_CONFIG_GDRIVE_CLIENT_ID="$OPT_CLIENT_ID"
+          fi
+          if [ -n "$OPT_CLIENT_SECRET" ]; then
+            export RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$OPT_CLIENT_SECRET"
+          fi
+
+          rclone sync /tmp/repo-mirror-export gdrive: \
+            --checksum \
+            --fast-list \
+            --transfers 8 \
+            --checkers 8 \
+            --drive-use-trash=true \
+            --stats-one-line \
+            -v
+
+          rm -rf /tmp/repo-mirror-export
+
+      - name: Write sync summary
+        if: steps.check_config.outputs.configured == 'true'
+        run: |
+          {
+            echo "### Google Drive Mirror Updated"
+            echo ""
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+            echo "- **Tracked files synced:** ${{ steps.export_tree.outputs.file_count }}"
+            echo "- **Target folder:** https://drive.google.com/drive/folders/${{ steps.target.outputs.folder_id }}"
+          } >> "$GITHUB_STEP_SUMMARY"
