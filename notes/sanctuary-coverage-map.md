@@ -101,7 +101,7 @@ Ideas from old Sanctuary that had no home, now placed:
 - S4.4: questioning the premise, before radical acceptance.
 - Care guardrails sent by Blue: one line each in the Track frame cautions.
 
-Old items now dropped on purpose (DROP, kept here): "the middle ear literally shifts" (overstated reading of Porges); the Us-versus-Them bubble and the spontaneous steer (tactics, would break the track rule); the four-door hub (Option A arc chosen; B and C absorbed into S2.4 and S3.4); the Fast-Track flow as a whole (its parts sit in S2.2 to S2.4); Hughes's late-night FM DJ voice (tactical, Brown M3 if anywhere). Polyvagal neuroception and the social engagement system: one plain line in S1.1, since White M1 P3 teaches only the vagal brake.
+Old items now dropped on purpose (DROP, kept here): "the middle ear literally shifts" (overstated reading of Porges); the Us-versus-Them bubble and the spontaneous steer (tactics, would break the track rule); the four-door hub (Option A arc chosen; B and C absorbed into S2.4 and S3.4); the Fast-Track flow as a whole (its parts sit in S2.2 to S2.4); the Nov outline's late-night FM DJ voice, which is Voss's (tactical, Brown M3 if anywhere). Polyvagal neuroception and the social engagement system: one plain line in S1.1, since White M1 P3 teaches only the vagal brake.
 
 Settle while writing:
 - Micro-friction (Nov outline option C in S3.2) against the outline's own "never manufacture friction to test a friend". Suggested: keep naming friction that is already there; drop deliberate micro-friction.
