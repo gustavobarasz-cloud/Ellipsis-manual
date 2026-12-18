@@ -1,0 +1,32 @@
+# What left the Blue Belt, and where it goes
+
+Build note for the Brown Belt and Sanctuary rebuilds. Made Dec 18, 2026. Gus's decision (Dec 12): Blue is reading only; negotiation and elicitation go to Brown; all bonding material goes to Sanctuary; no repeats across tracks. Nothing below was deleted from the code or data: the old text stays in `src/data/dojo/blueBelt.json` and `src/data/dojo/chaseHughesIntegration.js`, and the old components stay in `src/components/dojo/BlueBeltLabs.jsx`. The Blue pages simply stop showing them.
+
+## To Brown (influence and negotiation)
+- Old B5 P1: tactical empathy labels ("It seems like…"), the accusation audit, the 60-second label drill and its lab (`BlueB5LabelLab`, `labs.B5_prompts`).
+- Old B4 P3: looping (reflect, check, correct) as a negotiation move.
+- Old B5 P4: rapid rapport, mirroring, pacing and leading, priming as things you do (Blue keeps only spotting them done to you). Training Planner drill TP1-W28-31.
+- Old B3 P4: impact validation (answering a need). Training Planner drill TP1-W25 keeps its need-listening half in Blue.
+- Old B3 drills: the "good" and "bad" response lines in `labs.B3_drills` (answering the need beneath a position).
+- Old B2 drills: the check-back label lines in `labs.B2_drills`.
+- FATE (focus, authority, tribe, emotion), used to steer attention. Not found in the source books pulled from Drive, so Blue drops it; Brown should verify before using it.
+- 6MX Chapter 8 elicitation and Chapter 14 compliance (never in Blue; noted so Brown picks them up).
+- The Bilingual & Register Calibration Desk (`BlueDialectSwitcher`, `dialects` in blueBelt.json): its boundary, label, accusation-audit and looping lines.
+- Capstone old test 1 pass line "at least one label followed by a full pause".
+
+## To Sanctuary (closeness)
+- Old B4 P1 three conversations (practical, emotional, social) and the Fixer Trap lab (`BlueB4ConversationLab`, `labs.B4_drills`). Sanctuary L2.
+- Old B4 P2 deep questions. Sanctuary L2.
+- Old B5 P2 empathy across difference. Sanctuary L2.
+- Old B5 P3 empathy versus compassion, the self-other boundary. Sanctuary L4.
+- Old B6, all of it: warmth and competence, the liking gap, escalating disclosure and the ping, going first, the initiation traffic-light lab (`BlueB6TrafficLightLab`, `labs.B6_drills`). Sanctuary L2.
+- The Bond column of the Blue grid (`gridStages[].bond`).
+- The register desk's warmth-ping and invite lines.
+- Care guardrails per module (`weeks[].guardrail`) and Sanctuary pairing links (`BLUE_WEEK_PAIRINGS`).
+- Capstone old test 3 (one real initiation).
+
+## Repeats to remove elsewhere
+- Sanctuary S2.2 "core concerns listening" repeats Blue Module 5 Part 2. Drop it from Sanctuary when Sanctuary is rebuilt; point back to Blue if needed.
+
+## Dropped
+- Epistemic Check boxes and evidence tiers (one plain line where the evidence is weak), author eyebrows, page references, deepening notes.
