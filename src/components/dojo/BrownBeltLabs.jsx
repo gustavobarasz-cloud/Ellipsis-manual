@@ -324,7 +324,7 @@ export function BrownBr3KeywordsLab() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
         <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-          Br3 Part 2 Practice · Wierzbicka Cultural Keywords &amp; Translation Strip
+          Black Belt Module 2 Part 4 · Key Words Lab
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           How One Word Carries Different Weights Across US, Rioplatense &amp; Spain

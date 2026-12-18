@@ -14,12 +14,10 @@ export default function DojoIndexPage() {
           Four Progressive Mastery Belts
         </h1>
         <p className="max-w-3xl text-sm text-slate-600 leading-relaxed dark:text-slate-300">
-          Built for deliberate skill acquisition across corporate rooms (at work) and
-          personal life. Every belt integrates 24 modules, 648 Socratic 9-Rung
-          contemplation prompts, and 24 playable pictorial models with Chase Hughes&apos;s{" "}
-          <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and <em>Training Planner 1</em>{" "}
-          (integrated 6MX/Ellipsis parts, 12 interactive simulators, 52-week drills, 29-card Master Codex,
-          and Black Belt Epistemic Audits).
+          Four belts, each six modules of four parts: essays to read, then drills, labs and
+          practice prompts to use them at work and in your personal life. White Belt guards you,
+          Blue Belt reads people, Brown Belt moves the conversation, and Black Belt runs all of it
+          in a live room with several people and something real at stake.
         </p>
 
         {/* Quick Action Bar */}
@@ -29,7 +27,7 @@ export default function DojoIndexPage() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-200"
           >
             <Shield className="h-3.5 w-3.5" />
-            Master Codex (29) ↗
+            The Codex ↗
           </Link>
           <Link
             href="/dojo/post-mortems"
@@ -44,13 +42,6 @@ export default function DojoIndexPage() {
           >
             <Grid className="h-3.5 w-3.5" />
             Read Grid ↗
-          </Link>
-          <Link
-            href="/dojo/black?week=EPISTEMIC"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Epistemic Audits ↗
           </Link>
         </div>
       </div>

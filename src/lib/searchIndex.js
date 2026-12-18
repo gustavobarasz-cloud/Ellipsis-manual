@@ -5,6 +5,7 @@ import { WHITE_REBUILD } from "../data/dojo/whiteBeltRebuild";
 import { BLUE_REBUILD } from "../data/dojo/blueBeltRebuild";
 import { BROWN_REBUILD } from "../data/dojo/brownBeltRebuild";
 import blackBeltData from "../data/dojo/blackBelt.json";
+import { BLACK_REBUILD } from "../data/dojo/blackBeltRebuild";
 import sanctuaryData from "../data/sanctuary.json";
 import {
   BELT_STAGE_FOR_BLACK_CODEX_ID,
@@ -111,33 +112,36 @@ export function getSearchIndex() {
     });
   }
 
-  // 4. Black Belt Weeks, Parts & 7 Seams (Bk1-Bk6 + 18 Parts)
-  for (const wk of blackBeltData.weeks || []) {
+  // 4. Black Belt Modules & Parts (Bk1-Bk6, four parts each)
+  for (const [wkId, rb] of Object.entries(BLACK_REBUILD)) {
+    const modTitle = rb.module?.title || wkId;
     items.push({
-      id: `dojo-bkb-${wk.id}`,
+      id: `dojo-bkb-${wkId}`,
       wing: "Belts · Black Belt",
-      code: wk.id,
-      title: wk.title,
-      subtitle: wk.lead,
-      href: `/dojo/black?week=${wk.id}`,
-      keywords: `${wk.id} black belt systems bridges ${wk.title} ${wk.lead} ${wk.deliverableName || ""}`.toLowerCase(),
+      code: `Module ${wkId.slice(2)}`,
+      title: modTitle,
+      subtitle: rb.module?.question || "",
+      href: `/dojo/black?week=${wkId}`,
+      keywords: `${wkId} black belt integrate room ${modTitle} ${rb.module?.question || ""}`.toLowerCase(),
     });
-    (wk.parts || []).forEach((part, idx) => {
-      const pCode = `P${part.n || idx + 1}`;
+    ["P1", "P2", "P3", "P4"].forEach((pCode) => {
+      const essayTitle = rb.essays?.[pCode]?.title;
+      if (!essayTitle) return;
       items.push({
-        id: `dojo-bkb-${wk.id}-${pCode}`,
+        id: `dojo-bkb-${wkId}-${pCode}`,
         wing: "Belts · Black Belt",
-        code: `${wk.id} · ${pCode}`,
-        title: part.title,
-        subtitle: part.layer2?.rule || wk.lead,
-        href: `/dojo/black?week=${wk.id}&day=${pCode}`,
-        keywords: `${wk.id} ${pCode} black belt ${part.title || ""} ${part.layer1 || ""} ${part.layer2?.rule || ""}`.toLowerCase(),
+        code: `Module ${wkId.slice(2)} · Part ${pCode.slice(1)}`,
+        title: essayTitle,
+        subtitle: modTitle,
+        href: `/dojo/black?week=${wkId}&day=${pCode}`,
+        keywords: `${wkId} ${pCode} black belt ${essayTitle} ${rb.partLabels?.[pCode] || ""}`.toLowerCase(),
       });
     });
   }
 
   // 5. Integrated 6MX / Ellipsis / Training Planner Extended Weekly Parts
   for (const [wkId, parts] of Object.entries(DOJO_EXTENDED_PARTS || {})) {
+    if (/^(Br|Bk)/.test(wkId)) continue; // Brown and Black were rebuilt; their old extended parts are not shown
     const beltInfo = getBeltForWeekId(wkId);
     for (const part of parts || []) {
       items.push({
@@ -165,51 +169,24 @@ export function getSearchIndex() {
     });
   }
 
-  // 7. Black Belt Epistemic Audits (Extreme Chapters Reference)
-  for (const sec of BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE.sections || []) {
-    items.push({
-      id: `bb-epistemic-${sec.id}`,
-      wing: "Belts · Epistemic Audits",
-      code: `AUDIT · ${sec.verdictLabel || sec.verdict || "BK"}`,
-      title: sec.heading,
-      subtitle: sec.whatSurvives || sec.bookClaims,
-      href: "/dojo/black?week=EPISTEMIC",
-      keywords: `epistemic audit black belt extreme mkultra monarch hypnosis fractionation amnesia ${sec.heading} ${sec.bookClaims} ${sec.scientificAudit} ${sec.whatSurvives}`.toLowerCase(),
-    });
-  }
-
   // 8. Unified Master Codex (29 Entries)
   const mergedCodex = [
     ...(blackBeltData.initialCodex || []).map((c) => ({
       ...c,
       beltStage: c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
     })),
-    ...(UNIFIED_CODEX_ADDITIONS || []),
   ];
   for (const entry of mergedCodex) {
     items.push({
       id: `master-codex-${entry.id}`,
-      wing: "Master Codex",
+      wing: "The Codex",
       code: `CODEX-${entry.id}`,
       title: entry.name,
-      subtitle: `${entry.beltStage} Belt · ${entry.tradition} · ${entry.remedy}`,
+      subtitle: `${entry.tradition} · ${entry.remedy}`,
       href: `/dojo/black?week=CODEX&q=${encodeURIComponent(entry.name)}`,
-      keywords: `master codex ${entry.beltStage} ${entry.name} ${entry.tradition} ${entry.context} ${entry.harm} ${entry.remedy} ${entry.ethical}`.toLowerCase(),
+      keywords: `codex ${entry.beltStage} ${entry.name} ${entry.tradition} ${entry.context} ${entry.harm} ${entry.remedy} ${entry.ethical}`.toLowerCase(),
     });
   }
-
-  // 9. Black Belt 7 Cross-Module Seams
-  (blackBeltData.seams || []).forEach((seam, idx) => {
-    items.push({
-      id: `bb-seam-${idx}`,
-      wing: "Black Belt Seams",
-      code: `SEAM ${idx + 1}`,
-      title: seam.title,
-      subtitle: seam.resolution,
-      href: "/dojo/black?week=SEAMS",
-      keywords: `black belt seam ${seam.title} ${seam.tension} ${seam.resolution}`.toLowerCase(),
-    });
-  });
 
   // 10. Field Post-Mortems Tool
   items.push({

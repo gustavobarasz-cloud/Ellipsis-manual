@@ -3079,7 +3079,7 @@
   "initialCodex": [
     {
       "id": 1,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Seduction (Intellect Flattery)",
       "context": "Right before a favor, scope creep, or boundary push.",
       "range": "Mild praise to calculated grooming.",
@@ -3090,7 +3090,7 @@
     },
     {
       "id": 2,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Rationalization",
       "context": "After a missed deadline, broken agreement, or boundary cross.",
       "range": "Plausible excuse to elaborate moral justification.",
@@ -3101,7 +3101,7 @@
     },
     {
       "id": 3,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Diversion",
       "context": "When accountability or a direct question gets uncomfortable.",
       "range": "Topic drift to sudden counter-criticism.",
@@ -3112,7 +3112,7 @@
     },
     {
       "id": 4,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Covert Intimidation",
       "context": "High-stakes work or relational tension where open threats would backfire.",
       "range": "Subtle sigh/coldness to veiled 'it'd be a shame if...'",
@@ -3123,7 +3123,7 @@
     },
     {
       "id": 5,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Guilt-Tripping",
       "context": "When you say no or state a preference that inconveniences someone.",
       "range": "'I thought you were a team player' to martyr stories.",
@@ -3134,7 +3134,7 @@
     },
     {
       "id": 6,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Shaming (Dressed as a Joke)",
       "context": "Group meetings or social circles where status is contested.",
       "range": "Playful jab to cutting sarcasm with plausible deniability.",
@@ -3145,7 +3145,7 @@
     },
     {
       "id": 7,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Playing the Victim",
       "context": "Right after you raise a legitimate concern or boundary.",
       "range": "Hurt tone to full role-reversal where you end up comforting them.",
@@ -3156,7 +3156,7 @@
     },
     {
       "id": 8,
-      "tradition": "Simon",
+      "tradition": "White Belt · Module 4",
       "name": "Vilifying the Victim",
       "context": "When you hold a firm boundary and get recast as the aggressor.",
       "range": "'You're being rigid/hostile' to public reframing.",
@@ -3167,7 +3167,7 @@
     },
     {
       "id": 9,
-      "tradition": "Hughes",
+      "tradition": "Brown Belt · Module 6",
       "name": "Compliance Ladder (Foot-in-the-Door)",
       "context": "Sales, scope creep, or progressive favors.",
       "range": "Tiny harmless yeses leading to a major concession.",
@@ -3178,7 +3178,7 @@
     },
     {
       "id": 10,
-      "tradition": "Hughes",
+      "tradition": "Brown Belt · Module 2",
       "name": "Autopilot Disengagement",
       "context": "Busy hallways, rapid handoffs, or routine approvals.",
       "range": "Casual 'quick sign-off' to deliberate pattern interrupt.",
@@ -3189,7 +3189,7 @@
     },
     {
       "id": 11,
-      "tradition": "Hughes",
+      "tradition": "Brown Belt · Module 6",
       "name": "Authority & Status Signaling",
       "context": "Meetings where credentials, jargon, or rank are flashed early.",
       "range": "Name-dropping to intimidating technical jargon.",
@@ -3200,7 +3200,7 @@
     },
     {
       "id": 12,
-      "tradition": "Hughes",
+      "tradition": "Brown Belt · Module 4",
       "name": "Linguistic Harvesting",
       "context": "Early rapport-building where your exact words are echoed back later.",
       "range": "Active listening to mirroring your values to steer you.",
@@ -3211,7 +3211,7 @@
     },
     {
       "id": 13,
-      "tradition": "Cialdini",
+      "tradition": "Brown Belt · Module 6",
       "name": "Uninvited Reciprocity",
       "context": "Unsolicited favors, gifts, or concessions followed by an ask.",
       "range": "Small coffee/favor to disproportionate obligation.",
@@ -3222,7 +3222,7 @@
     },
     {
       "id": 14,
-      "tradition": "Cialdini",
+      "tradition": "Brown Belt · Module 6",
       "name": "Commitment & Consistency Trap",
       "context": "'Since you said X earlier, you have to agree to Y now.'",
       "range": "Gentle reminder to rigid trap.",
@@ -3233,7 +3233,7 @@
     },
     {
       "id": 15,
-      "tradition": "Cialdini",
+      "tradition": "Brown Belt · Module 6",
       "name": "Manufactured Social Proof",
       "context": "'Everyone else on the team already signed off on this.'",
       "range": "Casual consensus claim to herd pressure.",
@@ -3244,7 +3244,7 @@
     },
     {
       "id": 16,
-      "tradition": "Cialdini",
+      "tradition": "Brown Belt · Module 6",
       "name": "Artificial Scarcity",
       "context": "'This slot/offer disappears at 5 PM today.'",
       "range": "Retail countdown to career/deal ultimatum.",
@@ -3255,7 +3255,7 @@
     },
     {
       "id": 17,
-      "tradition": "Voss",
+      "tradition": "Brown Belt · Module 5",
       "name": "False Deadlines & Exploding Offers",
       "context": "Contract talks, hiring, or urgent stakeholder escalations.",
       "range": "Soft end-of-day nudge to rigid ultimatum.",
@@ -3266,7 +3266,7 @@
     },
     {
       "id": 18,
-      "tradition": "Voss",
+      "tradition": "Brown Belt · Module 6",
       "name": "Forced Binary Framing",
       "context": "'Either we do it my way today or the whole project fails.'",
       "range": "Narrow two-option menu to hostile ultimatum.",
@@ -3277,7 +3277,7 @@
     },
     {
       "id": 19,
-      "tradition": "Greene",
+      "tradition": "Black Belt · Module 4",
       "name": "Sophisticated Passive-Aggression",
       "context": "Indirect resistance disguised as forgetfulness, lateness, or helplessness.",
       "range": "Occasional 'forgot' to chronic quiet sabotage.",
@@ -3288,7 +3288,7 @@
     },
     {
       "id": 20,
-      "tradition": "Greene",
+      "tradition": "Black Belt · Module 4",
       "name": "Envy Disguised as Critique",
       "context": "Hyper-critical nitpicking right after you share a win or proposal.",
       "range": "Subtle coldness to relentless fault-finding.",
@@ -3300,86 +3300,128 @@
   ],
   "steeringScenarios": [
     {
-      "title": "Scenario 1 · The Office Triangle",
-      "prompt": "A colleague DMs you before a sprint review: 'Carlos is dropping the ball again on the data pipeline, and everyone knows it—can you back me up when I bring it up?'",
+      "title": "Scenario 1 · The request for backup",
+      "prompt": "A colleague messages you before a sprint review: 'Carlos is dropping the ball again on the data pipeline, and everyone knows it. Can you back me up when I bring it up?'",
       "options": [
         {
-          "label": "A. 'Sure, I've noticed he's slow too—let's push him in the meeting.'",
+          "label": "A. 'Sure, I've noticed he's slow too. Let's push him in the meeting.'",
           "good": false,
           "feedback": "Joins the triangle and turns a workflow issue into a public ambush."
         },
         {
-          "label": "B. 'I don't want to get in the middle between you two—have you flagged the dependency directly with Carlos first?'",
+          "label": "B. 'I don't want to get in the middle between you two. Have you raised the dependency with Carlos directly?'",
           "good": true,
-          "feedback": "Clean Bowen de-triangling: refuses to carry third-party complaints and invites direct one-to-one contact."
+          "feedback": "Refuses the courier role and routes the contact back to the two people it belongs to."
         },
         {
-          "label": "C. 'You're triangulating me right now, which is a classic Bowen defense.'",
+          "label": "C. 'You're triangulating me right now, which is a classic defense.'",
           "good": false,
-          "feedback": "Uses clinical jargon as a weapon—triggers defensiveness instead of shifting the pattern."
+          "feedback": "Attacks the game with jargon, which produces defensiveness and changes nothing in the circuit."
         }
       ]
     },
     {
-      "title": "Scenario 2 · Overfunctioning Rescue",
+      "title": "Scenario 2 · The silence that waits for you",
       "prompt": "Your team goes silent every time ownership of the weekly client summary comes up, waiting for you to volunteer as usual.",
       "options": [
         {
-          "label": "A. Step in and say, 'I'll just put it together tonight so we don't miss it.'",
+          "label": "A. 'I'll put it together tonight so we don't miss it.'",
           "good": false,
-          "feedback": "Classic overfunctioning—keeps the rest of the room passive."
+          "feedback": "Joins the pattern: your overfunctioning keeps the rest of the room passive."
         },
         {
-          "label": "B. 'I've covered the summary the last month, and I'm stepping back from it this cycle. Who is taking ownership for Friday?'",
+          "label": "B. 'I've covered the summary for the last month, and I'm stepping back this cycle. Who's taking it for Friday?'",
           "good": true,
-          "feedback": "Changes your own part cleanly without lecturing anyone, creating space for shared functioning."
+          "feedback": "Changes only your own part, without lecturing anyone, and leaves a question the room must answer."
         },
         {
           "label": "C. Say nothing and let the deadline fail without warning anyone.",
           "good": false,
-          "feedback": "Silent cut-off/passive resistance rather than transparent systemic steering."
+          "feedback": "Withdraws: a silent cut-off that costs you when the summary is missed and teaches the room nothing."
         }
       ]
     },
     {
-      "title": "Scenario 3 · Low-Readiness Defense Room",
-      "prompt": "In a tense cross-team meeting, two managers are trading veiled blame over Q3 delays. The room is heated and defensive.",
+      "title": "Scenario 3 · Blame across the table",
+      "prompt": "In a tense cross-team meeting, two managers are trading veiled blame over third-quarter delays. The room is heated and defensive.",
       "options": [
         {
-          "label": "A. 'Let's pause—both teams are operating from Defense and identity politics right now.'",
+          "label": "A. 'Let's pause. Both teams are being defensive and tribal right now.'",
           "good": false,
-          "feedback": "Overestimates room readiness; naming 'Defense' in a heated room sounds like an attack."
+          "feedback": "Names too much, too bluntly, in a room not ready to hear it; it lands as an attack."
         },
         {
-          "label": "B. 'I notice we're spending our time on what slipped last week rather than how we protect next Friday's milestone—does that fit, or is there a blocker we need to clear first?'",
+          "label": "B. 'I notice we're spending our time on what slipped last week rather than how we protect next Friday's milestone. Does that fit, or is there a blocker we need to clear first?'",
           "good": true,
-          "feedback": "Calibrated to low readiness: names the pattern lightly without blame, proposes a practical frame, and invites correction."
+          "feedback": "Names the pattern lightly, proposes a practical frame and invites correction."
         },
         {
-          "label": "C. Stay completely silent for the entire hour.",
+          "label": "C. Stay silent for the rest of the hour.",
           "good": false,
-          "feedback": "Safe in the moment, but misses a low-risk framing move."
+          "feedback": "Safe in the moment, but leaves the room to its pattern and misses a low-risk framing move."
         }
       ]
     },
     {
-      "title": "Scenario 4 · Personal Triangle in Friendship",
-      "prompt": "Over coffee, your friend spends 20 minutes venting about how another mutual friend always cancels plans, asking you to 'tell them how inconsiderate they are.'",
+      "title": "Scenario 4 · The sibling who recruits you",
+      "prompt": "Before a family call about your mother's care, your sister messages: 'Our brother never visits. When it comes up tonight, tell him how unfair it is to the rest of us.'",
       "options": [
         {
-          "label": "A. Agree to pass the message along gently so nobody gets mad.",
+          "label": "A. Agree to raise it gently so the call stays calm.",
           "good": false,
-          "feedback": "Makes you the emotional courier and keeps the triangle alive."
+          "feedback": "Makes you the courier and keeps the triangle running, with you holding her complaint."
         },
         {
-          "label": "B. 'It sounds frustrating to feel brushed off. I care about both of you, so I'm not going to carry messages—what would it take to tell them directly?'",
+          "label": "B. 'I can hear how worn out you are. I'm not going to speak for you on this, but I'll back a plan where we each say what we can do.'",
           "good": true,
-          "feedback": "Validates the feeling (Blue Belt) while stepping out of the triangle (Black Belt)."
+          "feedback": "Steps out of the triangle and turns a complaint about a person into a proposal the whole group can work on."
         },
         {
-          "label": "C. Lecture them about how they're avoiding conflict.",
+          "label": "C. 'You always do this. Talk to him yourself.'",
           "good": false,
-          "feedback": "Unsolicited diagnosis—breaks warmth and triggers armor."
+          "feedback": "Attacks the sender, adds a new grievance and leaves the call more tense than before."
+        }
+      ]
+    },
+    {
+      "title": "Scenario 5 · The deadline in the group chat",
+      "prompt": "In a wedding-planning group chat, the organizer posts: 'Venue needs deposits from all of us by tonight or we lose the date. I've already paid mine!' Two people send money within minutes.",
+      "options": [
+        {
+          "label": "A. 'This feels like pressure. Why is everything always last minute with you?'",
+          "good": false,
+          "feedback": "Attacks the organizer in front of the group and turns a process question into a quarrel."
+        },
+        {
+          "label": "B. Pay immediately so you don't look difficult.",
+          "good": false,
+          "feedback": "Gives the urgency and the social proof exactly what they were built to extract."
+        },
+        {
+          "label": "C. 'Happy to pay my share. Can you post the venue's message with the deadline so we all see the terms? I'll send it as soon as I've read them.'",
+          "good": true,
+          "feedback": "Keeps your commitment, asks for the record without accusation and sets your own time."
+        }
+      ]
+    },
+    {
+      "title": "Scenario 6 · The agenda that ends too soon",
+      "prompt": "At a homeowners' association meeting, the chair has placed the special assessment you oppose last on the agenda. With ten minutes left, the chair says: 'Sounds like we're broadly agreed. Let's vote.'",
+      "options": [
+        {
+          "label": "A. 'Before we call it, can we hear from the people who haven't spoken? Ten minutes may not be enough for a vote this size.'",
+          "good": true,
+          "feedback": "A process question asked calmly in front of the room; hard to refuse because it asks only for fairness."
+        },
+        {
+          "label": "B. 'You buried this item on purpose so nobody could argue.'",
+          "good": false,
+          "feedback": "Accuses the chair of intent, which invites defense and rallies the room around them."
+        },
+        {
+          "label": "C. Vote no and complain to neighbors afterward.",
+          "good": false,
+          "feedback": "Withdraws from the process and moves the real meeting to the corridor, where you have no record."
         }
       ]
     }
@@ -3451,33 +3493,51 @@
   "dropRope": [
     {
       "id": 1,
-      "tactic": "Flattery → Lopsided Ask",
-      "prompt": "“Honestly, you're the only person sharp enough to untangle this—can you absorb my Q3 audit tonight?”",
-      "exit": "“Thanks for saying that. I can't take on the Q3 audit tonight—let's look at priorities tomorrow at 10.”"
+      "tactic": "Flattery followed by a lopsided ask",
+      "prompt": "\"Honestly, you're the only person sharp enough to untangle this. Can you take my third-quarter audit tonight?\"",
+      "exit": "\"Thanks for saying that. I can't take on the audit tonight. Let's look at priorities together tomorrow at ten.\""
     },
     {
       "id": 2,
-      "tactic": "Shifting the Goalposts",
-      "prompt": "“I know we said Tuesday, but leadership actually meant the full client deck, not just the draft.”",
-      "exit": "“Our Monday email locked the draft for Tuesday. If we're expanding to the full deck, delivery moves to Thursday—which do you prefer?”"
+      "tactic": "Shifting the goalposts",
+      "prompt": "\"I know we said Tuesday, but leadership actually meant the full client deck, not just the draft.\"",
+      "exit": "\"Monday's email locked the draft for Tuesday. If we're expanding to the full deck, delivery moves to Thursday. Which do you prefer?\""
     },
     {
       "id": 3,
-      "tactic": "Manufactured Urgency",
-      "prompt": "“If you don't sign off by 4 PM today, we'll have to move ahead without your team's input.”",
-      "exit": "“I notice we're being pushed to sign off before verifying the revised figures. I'll review tonight and confirm by 10 AM tomorrow.”"
+      "tactic": "Manufactured urgency",
+      "prompt": "\"If you don't sign off by four today, we'll have to move ahead without your team's input.\"",
+      "exit": "\"I notice we're being pushed to sign off before the revised figures are checked. I'll review tonight and confirm by ten tomorrow.\""
     },
     {
       "id": 4,
-      "tactic": "Guilt-Tripping / Score-Keeping",
-      "prompt": "“After everything I covered for you last month, I thought you were a team player.”",
-      "exit": "“I appreciate your help last month, and I'm still not able to take on weekend scope this week.”"
+      "tactic": "Guilt and score-keeping",
+      "prompt": "\"After everything I covered for you last month, I thought you were a team player.\"",
+      "exit": "\"I appreciate your help last month, and I'm still not able to take on weekend work this week.\""
     },
     {
       "id": 5,
-      "tactic": "Off-Record Pressure Against Policy",
-      "prompt": "“Just between us, leave that exception off the summary so we don't spook the committee.”",
-      "exit": "“I'm not comfortable leaving a material exception off the record—I'll include it neutrally with our mitigation note, and follow up in writing.”"
+      "tactic": "Off-record pressure",
+      "prompt": "\"Just between us, leave that exception off the summary so we don't spook the committee.\"",
+      "exit": "\"I'm not comfortable leaving a material exception off the record. I'll include it neutrally with our mitigation note and follow up in writing.\""
+    },
+    {
+      "id": 6,
+      "tactic": "Insult framed as a joke",
+      "prompt": "\"Well, if anyone knows about missing deadlines, it's you.\" (Laughter around the table.)",
+      "exit": "(A two-beat pause.) \"The vendor's delivery slipped. I'll have a revised date to the group by Thursday.\""
+    },
+    {
+      "id": 7,
+      "tactic": "False anchor",
+      "prompt": "\"Everyone in the family agrees the cabin's worth about half the appraisal, so let's start there.\"",
+      "exit": "\"I'd rather start from the two valuations. Once we have the second one, we can all look at the range together.\""
+    },
+    {
+      "id": 8,
+      "tactic": "Shaming in front of the group",
+      "prompt": "\"I'm surprised you'd even raise money at a time like this. Some of us actually care about Dad.\"",
+      "exit": "\"I care about him too, and the costs are part of caring for him. I'd like us to look at them together before we decide.\""
     }
   ],
   "gridStages": [

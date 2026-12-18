@@ -201,7 +201,7 @@ export function ScriptCard({ card, register }) {
   );
 }
 
-function ScriptCards({ scripts }) {
+export function ScriptCards({ scripts, heading = "Lines for your Script-Book" }) {
   const [register, setRegister] = useState("en");
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -210,7 +210,7 @@ function ScriptCards({ scripts }) {
           <div className="font-mono text-[10px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Script Cards ({scripts.length})
           </div>
-          <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">Lines for your Script-Book</h4>
+          <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">{heading}</h4>
         </div>
         <RegisterPicker value={register} onChange={setRegister} />
       </div>

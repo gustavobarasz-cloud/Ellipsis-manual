@@ -1505,7 +1505,7 @@ export const NEW_GLOSSARY_TERMS = {
       "Rapidly oscillating between high emotional tension and calm relief to fatigue executive scrutiny; requires early chain-breaking and pausing decisions out of the room.",
     absorbedSynonyms: [],
     relatedTerms: ["cognitive-overload-freeze", "rebound-scrutiny", "counter-manipulation-inoculation"],
-    dojoRoute: { href: "/dojo/black?week=Bk5&day=P4", label: "Black · Bk5 (Part 4)" },
+    dojoRoute: { href: "/dojo/black?week=Bk4&day=P4", label: "Black · Module 4, Part 4" },
   },
   "the-ellipsis-progression": {
     id: "the-ellipsis-progression",
@@ -1518,7 +1518,7 @@ export const NEW_GLOSSARY_TERMS = {
       "EM's end-to-end compliance pipeline (FIC & Follow → Surrender → Dissociation → Delivery → Scarcity → Deprogram → Call to Action → Install Compliance); countered earliest at Steps 2–4.",
     absorbedSynonyms: [],
     relatedTerms: ["counter-manipulation-inoculation", "constraint-verification", "evergreen-safeguard"],
-    dojoRoute: { href: "/dojo/black?week=Bk5&day=P4", label: "Black · Bk5 (Part 4)" },
+    dojoRoute: { href: "/dojo/black?week=Bk4&day=P4", label: "Black · Module 4, Part 4" },
   },
 };
 
@@ -1533,6 +1533,6 @@ export const LEGACY_MODULE_TO_DOJO_ROUTE = {
   M08: { href: "/dojo/brown?week=Br4&day=P3", label: "Brown · Module 4, Part 3" },
   M09: { href: "/dojo/brown?week=Br2&day=P4", label: "Brown · Module 2, Part 4" },
   M10: { href: "/dojo/brown?week=Br6&day=P2", label: "Brown · Module 6, Part 2" },
-  M11: { href: "/dojo/black?week=EPISTEMIC", label: "Black · Epistemic Ref" },
-  M12: { href: "/dojo/black?week=Bk6&day=P4", label: "Black · Bk6 (Part 4)" },
+  M11: { href: "/dojo/black?week=Bk4&day=P4", label: "Black · Module 4, Part 4" },
+  M12: { href: "/dojo/black?week=Bk5&day=P4", label: "Black · Module 5, Part 4" },
 };

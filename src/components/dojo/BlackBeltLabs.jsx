@@ -118,7 +118,7 @@ export function SteeringSimulatorWidget() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-blue-700 dark:text-blue-400">
-            Interactive Simulator · De-Triangling &amp; Frame Shifting
+            Module 6 Part 2 · Steering Simulator
           </div>
           <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             {cur.title}
@@ -160,7 +160,7 @@ export function SteeringSimulatorWidget() {
               : "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200"
           }`}
         >
-          <strong>{picked.good ? "✓ Clean Systemic Move:" : "✗ Systemic Trap:"}</strong>{" "}
+          <strong>{picked.good ? "✓ Steers the room:" : "✗ Feeds the pattern:"}</strong>{" "}
           {picked.feedback}
         </div>
       )}
@@ -188,10 +188,10 @@ export function DropRopeTrainerWidget() {
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
       <div>
         <div className="font-mono text-[10px] uppercase tracking-widest text-rose-700 dark:text-rose-400">
-          Drop-the-Rope Counter-Pressure Deck (v4.3 Merged)
+          Module 6 Part 2 · Drop the Rope
         </div>
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          5 Clean Exits Under Manipulative Leverage
+          {(blackBeltData.dropRope || []).length} clean exits under pressure
         </h3>
       </div>
 
@@ -452,7 +452,7 @@ export function BlackBeltCodexExplorer() {
       ...c,
       beltStage: c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
     }));
-    return [...base, ...UNIFIED_CODEX_ADDITIONS];
+    return base;
   }, []);
 
   const customCodex = useMemo(() => {
@@ -496,10 +496,10 @@ export function BlackBeltCodexExplorer() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600">
-              Master 6-Field Systemic Codex ({filtered.length} / {allEntries.length})
+              The Full Codex ({filtered.length} / {allEntries.length})
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              Covert Plays, Asymmetric Remedies &amp; Operator Shadows
+              Every tactic, its counter and its open version
             </h2>
           </div>
 
@@ -545,7 +545,7 @@ export function BlackBeltCodexExplorer() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search tactics, remedies, belt stages, ethical counterparts..."
+              placeholder="Search tactics, counters, belts..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-950"
             />
           </div>
@@ -580,7 +580,7 @@ export function BlackBeltCodexExplorer() {
                 <input
                   value={draft.tradition}
                   onChange={(e) => setDraft({ ...draft, tradition: e.target.value })}
-                  placeholder="Tradition (e.g., Hughes, Corporate)"
+                  placeholder="Where it is taught (e.g., Brown Belt · Module 6)"
                   className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 dark:border-slate-800 dark:bg-slate-900"
                 />
                 <select
@@ -723,9 +723,9 @@ export function BlackBeltCodexExplorer() {
               <div><b>1. Context:</b> {c.context}</div>
               <div><b>2. Range:</b> {c.range}</div>
               <div className="text-rose-800 dark:text-rose-300"><b>3. Harm:</b> {c.harm}</div>
-              <div className="text-teal-800 dark:text-teal-300"><b>4. Clean Remedy:</b> {c.remedy}</div>
-              <div><b>5. Ethical Counterpart:</b> {c.ethical}</div>
-              <div className="text-amber-800 dark:text-amber-300"><b>6. Operator Shadow:</b> {c.temptation}</div>
+              <div className="text-teal-800 dark:text-teal-300"><b>4. Counter:</b> {c.remedy}</div>
+              <div><b>5. The open version:</b> {c.ethical}</div>
+              <div className="text-amber-800 dark:text-amber-300"><b>6. Your temptation:</b> {c.temptation}</div>
             </div>
           </div>
         ))}

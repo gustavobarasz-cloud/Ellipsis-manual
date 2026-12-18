@@ -25,7 +25,7 @@ const BELT_GROUPS = [
   { beltId: "white", beltLabel: "White Belt · Guard & Regulate" },
   { beltId: "blue", beltLabel: "Blue Belt · Read" },
   { beltId: "brown", beltLabel: "Brown Belt · Influence and Negotiate" },
-  { beltId: "black", beltLabel: "Black Belt · Systems & Bridges" },
+  { beltId: "black", beltLabel: "Black Belt · Integrate Under Real Stakes" },
 ];
 
 export default function DojoPostMortemClient({ weekList = [] }) {
