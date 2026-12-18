@@ -173,7 +173,7 @@ export function getSearchIndex() {
   const mergedCodex = [
     ...(blackBeltData.initialCodex || []).map((c) => ({
       ...c,
-      beltStage: c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
+      beltStage: (c.tradition || "").split(" ")[0] || c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
     })),
   ];
   for (const entry of mergedCodex) {

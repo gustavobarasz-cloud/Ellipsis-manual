@@ -450,7 +450,7 @@ export function BlackBeltCodexExplorer() {
   const seedCodex = useMemo(() => {
     const base = (blackBeltData.initialCodex || []).map((c) => ({
       ...c,
-      beltStage: c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
+      beltStage: (c.tradition || "").split(" ")[0] || c.beltStage || BELT_STAGE_FOR_BLACK_CODEX_ID[c.id] || "Black",
     }));
     return base;
   }, []);
