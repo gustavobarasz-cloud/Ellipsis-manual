@@ -23,7 +23,9 @@ import MindPalaceStage from "./MindPalaceStage";
 import CalibrationLabCard from "./CalibrationLabCard";
 import MentalismProse from "./MentalismProse";
 import { HeuristicBanner, PurpleTagBadge } from "./HeuristicBanner";
-import { useMentalismState } from "./useMentalismState";
+import AtelierHudBar from "./AtelierHudBar";
+import { awardMentalismProgress, useMentalismState } from "./useMentalismState";
+import { playHitChime, playMissThud } from "../../lib/forgeAudio";
 
 const DOJO_LINK_MAP = {
   B1: "/dojo/blue?week=B1",
@@ -102,17 +104,26 @@ export default function MentalismCurriculumClient() {
   };
 
   const handleSelectLabOption = (labId, opt) => {
-    updateMentalism((prev) => ({
-      ...prev,
-      labProgress: {
-        ...prev.labProgress,
-        [labId]: {
-          selectedKey: opt.key,
-          isCorrect: Boolean(opt.isCorrect),
-          updatedAt: new Date().toISOString(),
+    const soundEnabled = state?.game?.soundEnabled !== false;
+    if (soundEnabled) {
+      if (opt.isCorrect) playHitChime(4);
+      else playMissThud();
+    }
+    awardMentalismProgress(updateMentalism, {
+      xpGain: opt.isCorrect ? 50 : 5,
+      questId: opt.isCorrect ? "transfer" : null,
+      patchState: (prev) => ({
+        ...prev,
+        labProgress: {
+          ...prev.labProgress,
+          [labId]: {
+            selectedKey: opt.key,
+            isCorrect: Boolean(opt.isCorrect),
+            updatedAt: new Date().toISOString(),
+          },
         },
-      },
-    }));
+      }),
+    });
   };
 
   const handleResetLab = (labId) => {
@@ -146,6 +157,20 @@ export default function MentalismCurriculumClient() {
   };
 
   const setSynthesisGate = (value) => {
+    const prevCount = countSentences(state?.synthesisGates?.[resolvedModId] || "");
+    const nextCount = countSentences(value);
+    const justCompleted = prevCount < 4 && nextCount >= 4;
+    if (justCompleted) {
+      awardMentalismProgress(updateMentalism, {
+        xpGain: 150,
+        questId: "transfer",
+        patchState: (prev) => ({
+          ...prev,
+          synthesisGates: { ...prev.synthesisGates, [resolvedModId]: value },
+        }),
+      });
+      return;
+    }
     updateMentalism((prev) => ({
       ...prev,
       synthesisGates: {
@@ -170,6 +195,8 @@ export default function MentalismCurriculumClient() {
       persistenceMode={persistenceMode}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-24">
+        <AtelierHudBar state={state} updateMentalism={updateMentalism} />
+
         {/* Track Selector */}
         <section className="space-y-3">
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

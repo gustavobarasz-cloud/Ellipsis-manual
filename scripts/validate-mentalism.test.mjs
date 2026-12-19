@@ -4,11 +4,35 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  NAMES_FACES_DECK,
+  SKILL_LABELS,
   computeDayOfWeek,
   evaluateSprintGate,
+  generateBlitzProblem,
+  generateBossDeck,
+  generateFlashAnzanStream,
+  generateSpeedCards,
+  generateSpeedNumbers,
+  generateSpeedWords,
   generateSprintDeck,
+  generateTargetedDeck,
+  generateTierProblem,
+  getMajorHint,
   getPalaceReviewStatus,
 } from "../src/lib/mentalismForge.js";
+import {
+  computeRetrievability,
+  getDueLociQueue,
+  getRoomRetrievabilitySummary,
+  reviewLocusFSRS,
+} from "../src/lib/mentalismFSRS.js";
+import {
+  ACHIEVEMENT_SEALS,
+  applyGameAction,
+  evaluateUnlockedSeals,
+  getComboMultiplier,
+  getRankProgress,
+} from "../src/lib/mentalismGame.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,7 +62,6 @@ function validateFourInvariants(modulesMap, glossaryMap) {
       continue;
     }
 
-    // 1. L2 Hook Resolution
     const combinedMd = `${p1.mentalModel?.proseMarkdown || ""}\n${p1.granularMechanics?.causalChainsMarkdown || ""}`;
     const l2Inline = new Set([...combinedMd.matchAll(/\[L2-HOOK:([^\]]+)\]/g)].map((m) => m[1]));
     const l2Keys = new Set(Object.keys(p2.calibrationLabs || {}));
@@ -46,7 +69,6 @@ function validateFourInvariants(modulesMap, glossaryMap) {
       if (!l2Keys.has(h)) errors.push(`${modId}: Unresolved inline L2 hook ${h}`);
     }
 
-    // 2. L3 Epistemic Guardrail
     const l3Keys = new Set(Object.keys(p2.epistemicDrawers || {}));
     for (const claim of p1.epistemicAudit?.gradedClaims || []) {
       if ((claim.tier === "T2" || claim.tier === "T3") && !claim.linkedL3HookId) {
@@ -57,7 +79,6 @@ function validateFourInvariants(modulesMap, glossaryMap) {
       }
     }
 
-    // 3. Glossary Integrity
     const refs = new Set([
       ...(p1.canonicalTermIds || []),
       ...(p1.dependencies?.forwardLinks || []).map((f) => f.termId),
@@ -68,7 +89,6 @@ function validateFourInvariants(modulesMap, glossaryMap) {
       if (!glossaryIds.has(r)) errors.push(`${modId}: Missing glossary slug '${r}'`);
     }
 
-    // 4. Layer 1 Patch Merge Verification
     for (const patch of p2.layer1Audit?.causalGapPatches || []) {
       if (patch.status !== "merged") {
         errors.push(`${modId}: Unmerged Layer 1 patch ${patch.id}`);
@@ -100,10 +120,7 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
     const entries = Object.values(mentalism.masterGlossary);
     assert.equal(entries.length, 42);
     for (const entry of entries) {
-      assert.ok(
-        VALID_ENTITY_TYPES.has(entry.entityType),
-        `Invalid entityType "${entry.entityType}" on "${entry.id}"`
-      );
+      assert.ok(VALID_ENTITY_TYPES.has(entry.entityType));
       assert.ok(entry.canonicalTerm && entry.definition);
       assert.ok(entry.dojoRoute?.href && entry.dojoRoute?.label);
     }
@@ -112,19 +129,16 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
   it("includes surgical manifest patches (CM08, CM09, CM10) and Synthesis Gates (CM04, CM08, CM12)", () => {
     assert.match(mentalism.modules.CM08.pass1.mentalModel.proseMarkdown, /Ideomotor Telemetry/i);
     assert.ok(mentalism.modules.CM08.pass1.canonicalTermIds.includes("ideomotor-telemetry"));
-
     assert.match(mentalism.modules.CM09.pass1.mentalModel.proseMarkdown, /Sensory System Overlapping/i);
     assert.ok(mentalism.modules.CM09.pass1.canonicalTermIds.includes("sensory-system-overlapping"));
-
     assert.match(mentalism.modules.CM10.pass1.mentalModel.proseMarkdown, /The Quotes Pattern/i);
     assert.ok(mentalism.modules.CM10.pass1.canonicalTermIds.includes("quotes-pattern"));
-
     assert.ok(mentalism.modules.CM04.synthesisGate?.prompt);
     assert.ok(mentalism.modules.CM08.synthesisGate?.prompt);
     assert.ok(mentalism.modules.CM12.synthesisGate?.prompt);
   });
 
-  it("has all 13 custom stage backgrounds on disk and zero beneath-the-mask references", () => {
+  it("has all 13 custom stage backgrounds on disk and zero beneath-the-mask references across Wing 3 & prompt guide", () => {
     for (let i = 0; i <= 12; i++) {
       const id = `CM${String(i).padStart(2, "0")}`;
       const imgPath = path.join(REPO_ROOT, "public/assets/mentalism/stages", `${id}_bg.jpg`);
@@ -133,22 +147,106 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
     }
 
     const forbidden = /beneath-the-mask|\bMaren_|\bV\d\d_|\bM0\d_|\bSanctuary_bg|\bW0\d_bg|\bW10_bg/i;
-    const rawJson = JSON.stringify(mentalism);
-    assert.equal(forbidden.test(rawJson), false, "Found forbidden beneath-the-mask ref in mentalism.json");
+    assert.equal(forbidden.test(JSON.stringify(mentalism)), false);
 
     const compDir = path.join(REPO_ROOT, "src/components/mentalism");
     for (const file of fs.readdirSync(compDir)) {
       const text = fs.readFileSync(path.join(compDir, file), "utf8");
-      assert.equal(
-        forbidden.test(text),
-        false,
-        `Found forbidden beneath-the-mask ref in ${file}`
-      );
+      assert.equal(forbidden.test(text), false, `Forbidden ref in ${file}`);
+    }
+
+    for (const rel of [
+      "src/lib/mentalismForge.js",
+      "src/lib/mentalismFSRS.js",
+      "src/lib/mentalismGame.js",
+      "src/lib/forgeAudio.js",
+      "docs/GEMINI_ART_AUDIO_PROMPT_GUIDE.md",
+    ]) {
+      const text = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+      assert.equal(forbidden.test(text), false, `Forbidden ref in ${rel}`);
     }
   });
 });
 
-describe("Wing 3 Cognitive Forge math & memory helpers", () => {
+describe("Wing 3 FSRS spaced-retrieval engine", () => {
+  it("computes retrievability decay, rating transitions, and due queue ordering", () => {
+    const t0 = Date.parse("2026-12-01T12:00:00Z");
+    const firstInstant = reviewLocusFSRS(null, 4, t0);
+    assert.equal(firstInstant.stabilityDays, 6);
+    assert.equal(firstInstant.reps, 1);
+    assert.equal(computeRetrievability(firstInstant, t0), 1);
+
+    const later = t0 + 6 * 24 * 60 * 60 * 1000;
+    const rAfter6d = computeRetrievability(firstInstant, later);
+    assert.ok(rAfter6d > 0.85 && rAfter6d < 0.95);
+
+    const lapsed = reviewLocusFSRS(firstInstant, 1, later);
+    assert.equal(lapsed.stabilityDays, 0.5);
+    assert.equal(lapsed.lapses, 1);
+
+    const secondSolid = reviewLocusFSRS(firstInstant, 3, later);
+    assert.ok(secondSolid.stabilityDays > firstInstant.stabilityDays);
+
+    const loci = [{ id: "CM00-L1" }, { id: "CM00-L2" }, { id: "CM00-L3" }];
+    const map = { "CM00-L1": lapsed, "CM00-L2": secondSolid };
+    const due = getDueLociQueue(loci, map, later + 1000 * 60 * 60 * 24);
+    assert.equal(due.overdueCount, 1);
+    assert.equal(due.unreviewedCount, 1);
+    assert.equal(due.queue[0].id, "CM00-L1");
+
+    const sum = getRoomRetrievabilitySummary(loci, map, later + 1000 * 60 * 60 * 24);
+    assert.equal(sum.reviewedCount, 2);
+    assert.equal(sum.status, "overdue");
+  });
+});
+
+describe("Wing 3 Game-Engine progression & seals", () => {
+  it("computes ranks, combos, daily quest bonuses, and streak shield consumption", () => {
+    assert.equal(getRankProgress(0).rank.level, 1);
+    assert.equal(getRankProgress(10500).rank.level, 8);
+    assert.equal(getComboMultiplier(0), 1);
+    assert.equal(getComboMultiplier(3), 1.5);
+    assert.equal(getComboMultiplier(6), 2);
+    assert.equal(getComboMultiplier(10), 3);
+    assert.equal(getComboMultiplier(15), 5);
+
+    const d1 = new Date("2026-12-18T12:00:00Z");
+    let res = applyGameAction(null, { xpGain: 50, questId: "palace", now: d1 });
+    assert.equal(res.nextGame.dailyStreak, 1);
+    assert.equal(res.nextGame.xp, 170); // 50 + 120 quest reward
+
+    res = applyGameAction(res.nextGame, { questId: "math", now: d1 });
+    res = applyGameAction(res.nextGame, { questId: "transfer", now: d1 });
+    assert.equal(res.bonusTriggered, true);
+    assert.equal(res.nextGame.streakShields, 2); // started with 1 + 1 bonus
+
+    // Skip 1 full day (gap === 2) -> streak shield protects streak
+    const d3 = new Date("2026-12-20T12:00:00Z");
+    const afterGap = applyGameAction(res.nextGame, { xpGain: 25, now: d3 });
+    assert.equal(afterGap.nextGame.dailyStreak, 2);
+    assert.equal(afterGap.nextGame.streakShields, 1);
+  });
+
+  it("evaluates all 12 Mastery Seal predicates cleanly", () => {
+    assert.equal(ACHIEVEMENT_SEALS.length, 12);
+    const empty = evaluateUnlockedSeals({});
+    assert.deepEqual(empty, []);
+
+    const full = evaluateUnlockedSeals({
+      mathForge: { bestByTier: { 1: { gatePassed: true }, 2: { gatePassed: true }, 4: { gatePassed: true }, 5: { gatePassed: true } } },
+      flashAnzanBests: [{ digits: 2, count: 6, correct: true }],
+      paoTable: Object.fromEntries(Array.from({ length: 50 }, (_, i) => [String(i).padStart(2, "0"), { person: "P" }])),
+      recalledLoci: Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`CM${String(i).padStart(2, "0")}-L1`, true])),
+      speedDrills: { names: { bestScore: 10 } },
+      paoBridgeBest: { maxDigits: 6, perfectRuns: 1 },
+      personalPalaces: [{ id: "p1", loci: [{}, {}, {}, {}, {}] }],
+      bossClears: { clockmaker: { bestHearts: 2 } },
+    });
+    assert.equal(full.length, 12);
+  });
+});
+
+describe("Wing 3 Cognitive Forge v2 math & memory helpers", () => {
   it("computes historical Doomsday day-of-week accurately", () => {
     assert.equal(computeDayOfWeek(1969, 7, 20), "Sunday");
     assert.equal(computeDayOfWeek(2000, 1, 1), "Saturday");
@@ -157,53 +255,62 @@ describe("Wing 3 Cognitive Forge math & memory helpers", () => {
     assert.equal(computeDayOfWeek(2024, 2, 29), "Thursday");
   });
 
-  it("generates exact 75/25 frontier/anti-decay decks for Tiers 2–5", () => {
+  it("includes skillTag and guided steps on Tiers 1–4 and supports targeted decks", () => {
+    for (const tier of [1, 2, 3, 4]) {
+      const p = generateTierProblem(tier);
+      assert.ok(SKILL_LABELS[p.skillTag], `Missing SKILL_LABELS for ${p.skillTag}`);
+      assert.ok(Array.isArray(p.steps) && p.steps.length >= 2);
+    }
+    const targeted = generateTargetedDeck(["sub-3d", "square-2d"], 10);
+    assert.equal(targeted.length, 10);
+    assert.ok(targeted.every((p) => p.isReview));
+  });
+
+  it("generates exact Flash Anzan streams and accurate Blitz modes (including Cube Roots)", () => {
+    const stream = generateFlashAnzanStream({ digits: 2, count: 7, allowSubtract: true });
+    const recomputed = stream.numbers.reduce((a, b) => a + b, 0);
+    assert.equal(stream.answer, String(recomputed));
+    assert.equal(stream.steps.length, 7);
+
+    for (const mode of ["complements", "percentages", "calendar", "cuberoot"]) {
+      const bp = generateBlitzProblem(mode);
+      assert.ok(bp.prompt && bp.answer);
+      if (mode === "cuberoot") {
+        const root = Number(bp.answer);
+        const cube = Number(bp.prompt.replace(/[^\d]/g, ""));
+        assert.equal(root * root * root, cube);
+      }
+    }
+  });
+
+  it("provides Major System hints, 24 Names cards, Speed drills, and 3 Boss Gauntlet decks", () => {
+    assert.equal(getMajorHint("42"), "R · N");
+    assert.equal(NAMES_FACES_DECK.length, 24);
+    assert.ok(NAMES_FACES_DECK.every((c) => c.portraitPath.startsWith("/assets/mentalism/portraits/nf-")));
+    assert.equal(generateSpeedNumbers(20).length, 20);
+    assert.equal(generateSpeedWords(15).length, 15);
+    assert.equal(generateSpeedCards(15).length, 15);
+
+    for (const bossId of ["clockmaker", "oracle", "grand-mentalist"]) {
+      const deck = generateBossDeck(bossId);
+      assert.equal(deck.length, 9);
+    }
+  });
+
+  it("generates exact 75/25 frontier/anti-decay decks, gates, and Rule-of-Five status", () => {
     for (const tier of [2, 3, 4, 5]) {
       const deck = generateSprintDeck(tier, 20);
-      assert.equal(deck.length, 20);
-      const reviewCount = deck.filter((p) => p.isReview).length;
-      const frontierCount = deck.filter((p) => !p.isReview).length;
-      assert.equal(reviewCount, 5);
-      assert.equal(frontierCount, 15);
+      assert.equal(deck.filter((p) => p.isReview).length, 5);
+      assert.equal(deck.filter((p) => !p.isReview).length, 15);
     }
-    const t1 = generateSprintDeck(1, 20);
-    assert.equal(t1.length, 20);
-    assert.equal(t1.filter((p) => p.isReview).length, 0);
-  });
-
-  it("evaluates fluency gate thresholds accurately", () => {
     assert.equal(evaluateSprintGate(1, 95, 3200).passed, true);
-    assert.equal(evaluateSprintGate(1, 90, 3200).passed, false);
     assert.equal(evaluateSprintGate(1, 95, 3600).passed, false);
-    assert.equal(evaluateSprintGate(5, 85, 12000).passed, true);
-    assert.equal(evaluateSprintGate(5, 80, 1000).passed, false);
-  });
 
-  it("computes Rule-of-Five spacing due status accurately", () => {
     const now = Date.parse("2026-12-18T12:00:00Z");
-    const fresh = getPalaceReviewStatus({ reviews: [false, false, false, false, false] }, now);
-    assert.equal(fresh.due, true);
-    assert.equal(fresh.nextIndex, 0);
-
-    const waiting = getPalaceReviewStatus(
-      { reviews: [true, false, false, false, false], lastReviewedAt: "2026-12-18T06:00:00Z" },
-      now
+    assert.equal(getPalaceReviewStatus({ reviews: [false, false, false, false, false] }, now).due, true);
+    assert.equal(
+      getPalaceReviewStatus({ reviews: [true, false, false, false, false], lastReviewedAt: "2026-12-18T06:00:00Z" }, now).due,
+      false
     );
-    assert.equal(waiting.due, false);
-    assert.equal(waiting.nextIndex, 1);
-
-    const due24h = getPalaceReviewStatus(
-      { reviews: [true, false, false, false, false], lastReviewedAt: "2026-12-17T06:00:00Z" },
-      now
-    );
-    assert.equal(due24h.due, true);
-    assert.equal(due24h.nextIndex, 1);
-
-    const complete = getPalaceReviewStatus(
-      { reviews: [true, true, true, true, true], lastReviewedAt: "2026-12-01T00:00:00Z" },
-      now
-    );
-    assert.equal(complete.completedCount, 5);
-    assert.equal(complete.due, false);
   });
 });

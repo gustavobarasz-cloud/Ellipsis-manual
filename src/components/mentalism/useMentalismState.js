@@ -1,6 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useWorkstation } from "../../context/WorkstationContext";
+import {
+  applyGameAction,
+  createDefaultGameState,
+  evaluateUnlockedSeals,
+} from "../../lib/mentalismGame";
 
 const GUEST_STORAGE_KEY = "bi_mentalism_guest_v1";
 
@@ -16,6 +21,16 @@ export function createDefaultMentalismState() {
     mathForge: { unlockedTier: 1, bestByTier: {}, history: [] },
     paoTable: {},
     palaceDecay: {},
+    // v2 Game-Engine & FSRS fields (all backward-compatible)
+    fsrsLoci: {},
+    skillStats: {},
+    blitzBests: {},
+    flashAnzanBests: [],
+    bossClears: {},
+    personalPalaces: [],
+    speedDrills: {},
+    paoBridgeBest: { maxDigits: 0, perfectRuns: 0 },
+    game: createDefaultGameState(),
   };
 }
 
@@ -48,7 +63,60 @@ export function mergeMentalismState(incoming) {
     },
     paoTable: { ...base.paoTable, ...(incoming.paoTable || {}) },
     palaceDecay: { ...base.palaceDecay, ...(incoming.palaceDecay || {}) },
+    fsrsLoci: { ...base.fsrsLoci, ...(incoming.fsrsLoci || {}) },
+    skillStats: { ...base.skillStats, ...(incoming.skillStats || {}) },
+    blitzBests: { ...base.blitzBests, ...(incoming.blitzBests || {}) },
+    flashAnzanBests: Array.isArray(incoming.flashAnzanBests)
+      ? incoming.flashAnzanBests
+      : base.flashAnzanBests,
+    bossClears: { ...base.bossClears, ...(incoming.bossClears || {}) },
+    personalPalaces: Array.isArray(incoming.personalPalaces)
+      ? incoming.personalPalaces
+      : base.personalPalaces,
+    speedDrills: { ...base.speedDrills, ...(incoming.speedDrills || {}) },
+    paoBridgeBest: {
+      ...base.paoBridgeBest,
+      ...(incoming.paoBridgeBest || {}),
+    },
+    game: {
+      ...base.game,
+      ...(incoming.game || {}),
+      dailyQuests: {
+        ...base.game.dailyQuests,
+        ...(incoming.game?.dailyQuests || {}),
+      },
+      unlockedSeals: Array.isArray(incoming.game?.unlockedSeals)
+        ? incoming.game.unlockedSeals
+        : base.game.unlockedSeals,
+    },
   };
+}
+
+// Atomic helper that applies state patches, XP, Daily Quests, and Mastery Seal checks
+export function awardMentalismProgress(
+  updateMentalism,
+  { xpGain = 0, questId = null, patchState = null } = {}
+) {
+  updateMentalism((prev) => {
+    const patched =
+      typeof patchState === "function"
+        ? patchState(prev)
+        : patchState
+          ? { ...prev, ...patchState }
+          : prev;
+    const { nextGame } = applyGameAction(patched.game, { xpGain, questId });
+    const withGame = { ...patched, game: nextGame };
+    const seals = Array.from(
+      new Set([
+        ...(nextGame.unlockedSeals || []),
+        ...evaluateUnlockedSeals(withGame),
+      ])
+    );
+    return {
+      ...withGame,
+      game: { ...nextGame, unlockedSeals: seals },
+    };
+  });
 }
 
 // Persists to WorkstationContext (Vercel Blob + localStorage) when unlocked,

@@ -167,6 +167,24 @@ export function createDefaultPersonalState() {
       mathForge: { unlockedTier: 1, bestByTier: {}, history: [] },
       paoTable: {},
       palaceDecay: {},
+      fsrsLoci: {},
+      skillStats: {},
+      blitzBests: {},
+      flashAnzanBests: [],
+      bossClears: {},
+      personalPalaces: [],
+      speedDrills: {},
+      paoBridgeBest: { maxDigits: 0, perfectRuns: 0 },
+      game: {
+        xp: 0,
+        dailyStreak: 0,
+        lastActiveDate: null,
+        streakShields: 1,
+        dailyQuests: {},
+        unlockedSeals: [],
+        soundEnabled: true,
+        ambientTrack: "off",
+      },
     },
   };
 }
@@ -292,6 +310,32 @@ function mergePersonalState(incoming) {
       },
       paoTable: { ...base.mentalism.paoTable, ...(ment.paoTable || {}) },
       palaceDecay: { ...base.mentalism.palaceDecay, ...(ment.palaceDecay || {}) },
+      fsrsLoci: { ...base.mentalism.fsrsLoci, ...(ment.fsrsLoci || {}) },
+      skillStats: { ...base.mentalism.skillStats, ...(ment.skillStats || {}) },
+      blitzBests: { ...base.mentalism.blitzBests, ...(ment.blitzBests || {}) },
+      flashAnzanBests: Array.isArray(ment.flashAnzanBests)
+        ? ment.flashAnzanBests
+        : base.mentalism.flashAnzanBests,
+      bossClears: { ...base.mentalism.bossClears, ...(ment.bossClears || {}) },
+      personalPalaces: Array.isArray(ment.personalPalaces)
+        ? ment.personalPalaces
+        : base.mentalism.personalPalaces,
+      speedDrills: { ...base.mentalism.speedDrills, ...(ment.speedDrills || {}) },
+      paoBridgeBest: {
+        ...base.mentalism.paoBridgeBest,
+        ...(ment.paoBridgeBest || {}),
+      },
+      game: {
+        ...base.mentalism.game,
+        ...(ment.game || {}),
+        dailyQuests: {
+          ...base.mentalism.game.dailyQuests,
+          ...(ment.game?.dailyQuests || {}),
+        },
+        unlockedSeals: Array.isArray(ment.game?.unlockedSeals)
+          ? ment.game.unlockedSeals
+          : base.mentalism.game.unlockedSeals,
+      },
     },
   };
 }
