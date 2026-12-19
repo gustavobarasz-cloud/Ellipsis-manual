@@ -54,6 +54,10 @@ function SealMedallion({ seal, unlocked }) {
   const [imgErr, setImgErr] = useState(false);
   const Icon = SEAL_ICONS[seal.iconKey] || Award;
 
+  useEffect(() => {
+    setImgErr(false);
+  }, [seal.imagePath]);
+
   return (
     <div
       className={`flex items-center gap-3 rounded-xl border p-3 transition ${
@@ -63,17 +67,17 @@ function SealMedallion({ seal, unlocked }) {
       }`}
     >
       <div
-        className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 ${
+        className={`flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 ${
           unlocked
             ? "border-amber-400 bg-gradient-to-br from-amber-100 to-violet-100 text-amber-800 shadow-sm dark:from-amber-900/50 dark:to-violet-900/50 dark:text-amber-200"
             : "border-slate-300 bg-slate-100 text-slate-400 dark:border-slate-700 dark:bg-slate-800"
         }`}
       >
-        {!imgErr && unlocked ? (
+        {!imgErr ? (
           <img
             src={seal.imagePath}
             alt={seal.title}
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover ${unlocked ? "" : "grayscale opacity-55"}`}
             onError={() => setImgErr(true)}
           />
         ) : (

@@ -35,6 +35,10 @@ function PersonaAvatar({ card, hiddenName = false, size = "lg" }) {
   const [imgErr, setImgErr] = useState(false);
   const dim = size === "lg" ? "h-24 w-24 rounded-3xl text-2xl" : "h-12 w-12 rounded-xl text-sm";
 
+  useEffect(() => {
+    setImgErr(false);
+  }, [card?.portraitPath]);
+
   return (
     <div
       className={`flex shrink-0 items-center justify-center overflow-hidden font-bold text-white shadow-md ${dim}`}
@@ -44,7 +48,7 @@ function PersonaAvatar({ card, hiddenName = false, size = "lg" }) {
         <img
           src={card.portraitPath}
           alt={hiddenName ? "Mystery portrait" : card.name}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-top"
           onError={() => setImgErr(true)}
         />
       ) : (

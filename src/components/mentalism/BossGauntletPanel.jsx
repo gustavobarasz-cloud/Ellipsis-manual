@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Heart, RotateCcw, ShieldAlert, Skull, Swords, Trophy } from "lucide-react";
 import { BOSS_ENCOUNTERS } from "../../lib/mentalismGame";
 import { generateBossDeck } from "../../lib/mentalismForge";
@@ -15,16 +15,20 @@ const ACCENT_RING = {
 function BossCard({ boss, cleared, onStart }) {
   const [imgErr, setImgErr] = useState(false);
 
+  useEffect(() => {
+    setImgErr(false);
+  }, [boss.backdropPath]);
+
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div
-        className={`relative h-36 overflow-hidden border-b bg-gradient-to-br ${ACCENT_RING[boss.accent] || ACCENT_RING.violet}`}
+        className={`relative h-40 overflow-hidden border-b bg-gradient-to-br ${ACCENT_RING[boss.accent] || ACCENT_RING.violet}`}
       >
         {!imgErr && (
           <img
             src={boss.backdropPath}
             alt={boss.title}
-            className="h-full w-full object-cover opacity-55"
+            className="h-full w-full object-cover opacity-75"
             onError={() => setImgErr(true)}
           />
         )}
@@ -77,6 +81,11 @@ export default function BossGauntletPanel({ state, updateMentalism }) {
   const [cueChoice, setCueChoice] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [outcome, setOutcome] = useState(null); // victory | defeat
+  const [activeBackdropErr, setActiveBackdropErr] = useState(false);
+
+  useEffect(() => {
+    setActiveBackdropErr(false);
+  }, [activeBoss?.backdropPath]);
 
   const startBoss = (boss) => {
     setActiveBoss(boss);
@@ -175,31 +184,42 @@ export default function BossGauntletPanel({ state, updateMentalism }) {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-950 px-5 py-4 text-white dark:border-slate-800">
-        <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-amber-400">
-            Boss Encounter · Stage {Math.min(idx + 1, deck.length)} / {deck.length}
+      <div className="relative overflow-hidden border-b border-slate-200 bg-slate-950 px-5 py-4 text-white dark:border-slate-800">
+        {!activeBackdropErr && activeBoss.backdropPath && (
+          <img
+            src={activeBoss.backdropPath}
+            alt={activeBoss.title}
+            className="absolute inset-0 h-full w-full object-cover opacity-40"
+            onError={() => setActiveBackdropErr(true)}
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/85" />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-amber-400">
+              Boss Encounter · Stage {Math.min(idx + 1, deck.length)} / {deck.length}
+            </div>
+            <h2 className="text-lg font-bold">{activeBoss.title}</h2>
           </div>
-          <h2 className="text-lg font-bold">{activeBoss.title}</h2>
-        </div>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1" aria-label={`${hearts} shields left`}>
-            {Array.from({ length: activeBoss.hearts }).map((_, i) => (
-              <Heart
-                key={i}
-                className={`h-5 w-5 ${
-                  i < hearts ? "fill-rose-500 text-rose-500" : "text-slate-700"
-                }`}
-              />
-            ))}
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1" aria-label={`${hearts} shields left`}>
+              {Array.from({ length: activeBoss.hearts }).map((_, i) => (
+                <Heart
+                  key={i}
+                  className={`h-5 w-5 ${
+                    i < hearts ? "fill-rose-500 text-rose-500" : "text-slate-700"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveBoss(null)}
+              className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:bg-slate-800"
+            >
+              Retreat
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setActiveBoss(null)}
-            className="rounded-lg border border-slate-700 px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:bg-slate-800"
-          >
-            Retreat
-          </button>
         </div>
       </div>
 

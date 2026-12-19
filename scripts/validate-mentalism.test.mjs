@@ -28,6 +28,7 @@ import {
 } from "../src/lib/mentalismFSRS.js";
 import {
   ACHIEVEMENT_SEALS,
+  BOSS_ENCOUNTERS,
   applyGameAction,
   evaluateUnlockedSeals,
   getComboMultiplier,
@@ -164,6 +165,39 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
     ]) {
       const text = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
       assert.equal(forbidden.test(text), false, `Forbidden ref in ${rel}`);
+    }
+  });
+
+  it("has all 3 boss JPEGs, 12 seal PNGs, and 24 portrait JPEGs on disk with valid format headers", () => {
+    const readHead = (relWebPath) => {
+      const fullPath = path.join(REPO_ROOT, "public", relWebPath.replace(/^\//, ""));
+      assert.ok(fs.existsSync(fullPath), `Missing asset: ${fullPath}`);
+      const fd = fs.openSync(fullPath, "r");
+      try {
+        const buf = Buffer.alloc(8);
+        fs.readSync(fd, buf, 0, 8, 0);
+        return buf;
+      } finally {
+        fs.closeSync(fd);
+      }
+    };
+
+    assert.equal(BOSS_ENCOUNTERS.length, 3);
+    for (const boss of BOSS_ENCOUNTERS) {
+      const head = readHead(boss.backdropPath);
+      assert.deepEqual([...head.subarray(0, 3)], [0xff, 0xd8, 0xff], `Not JPEG: ${boss.backdropPath}`);
+    }
+
+    assert.equal(ACHIEVEMENT_SEALS.length, 12);
+    for (const seal of ACHIEVEMENT_SEALS) {
+      const head = readHead(seal.imagePath);
+      assert.deepEqual([...head.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47], `Not PNG: ${seal.imagePath}`);
+    }
+
+    assert.equal(NAMES_FACES_DECK.length, 24);
+    for (const card of NAMES_FACES_DECK) {
+      const head = readHead(card.portraitPath);
+      assert.deepEqual([...head.subarray(0, 3)], [0xff, 0xd8, 0xff], `Not JPEG: ${card.portraitPath}`);
     }
   });
 });
