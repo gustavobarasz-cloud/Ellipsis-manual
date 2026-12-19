@@ -5,8 +5,18 @@ import tier3 from "./tier3.json";
 import tier4 from "./tier4.json";
 import tier5 from "./tier5.json";
 import tier6 from "./tier6.json";
+import mentalismBundle from "./mentalism.json";
 
-export const DEFAULT_TIER_BUNDLES = [tier1, tier2, tier3, tier4, tier5, tier6];
+export const MENTALISM_BUNDLE = mentalismBundle;
+export const DEFAULT_TIER_BUNDLES = [
+  tier1,
+  tier2,
+  tier3,
+  tier4,
+  tier5,
+  tier6,
+  mentalismBundle,
+];
 
 export function mergeCurriculumBundles(bundles) {
   if (!bundles || bundles.length === 0) {
@@ -31,15 +41,18 @@ export function mergeCurriculumBundles(bundles) {
       modulesMap[mId] = mod;
     }
 
-    // Smart merge glossary (prefer authoritative introducing module)
+    // Smart merge glossary (preserve earlier tier's primary route; attach secondaryRoute on overlap)
     for (const [slug, entry] of Object.entries(b.masterGlossary || {})) {
       if (!mergedGlossary[slug]) {
         mergedGlossary[slug] = { ...entry };
       } else {
         const existing = mergedGlossary[slug];
         const isAuthoritative = modIdsInBundle.has(entry.introducedInModule);
-        const primary = isAuthoritative ? { ...entry } : { ...existing };
-        const secondary = isAuthoritative ? existing : entry;
+        const existingIsEarlierWing =
+          existing.source !== "Wing 3" && entry.source === "Wing 3";
+        const keepExisting = existingIsEarlierWing || !isAuthoritative;
+        const primary = keepExisting ? { ...existing } : { ...entry };
+        const secondary = keepExisting ? entry : existing;
 
         const related = Array.from(
           new Set([...(primary.relatedTerms || []), ...(secondary.relatedTerms || [])])
@@ -47,6 +60,9 @@ export function mergeCurriculumBundles(bundles) {
         if (related.length > 0) primary.relatedTerms = related;
         if (!primary.absorbedSynonyms && secondary.absorbedSynonyms) {
           primary.absorbedSynonyms = secondary.absorbedSynonyms;
+        }
+        if (existingIsEarlierWing && entry.dojoRoute) {
+          primary.secondaryRoute = entry.dojoRoute;
         }
         mergedGlossary[slug] = primary;
       }
@@ -135,4 +151,8 @@ ${p1.granularMechanics?.causalChainsMarkdown || ""}`;
 
 export function loadDefaultCurriculum() {
   return mergeCurriculumBundles(DEFAULT_TIER_BUNDLES);
+}
+
+export function loadMentalismCurriculum() {
+  return mentalismBundle;
 }

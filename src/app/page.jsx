@@ -23,11 +23,12 @@ export default function HomePage() {
     <AtlasHomeClient
       telemetry={{
         weeks: 24,
-        simulators: Object.keys(db.modules || {}).length || 12,
+        simulators: Object.keys(db.modules || {}).filter((id) => id.startsWith("M")).length || 12,
         codexCount,
         glossaryTerms,
         rungs: totalRungs,
         sanctuaryModules,
+        mentalismModules: Object.keys(db.modules || {}).filter((id) => id.startsWith("CM")).length || 13,
         pictorialModels: 28,
       }}
     />

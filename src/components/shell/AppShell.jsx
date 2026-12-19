@@ -32,6 +32,11 @@ const NAV_ITEMS = [
     match: (p) => p.startsWith("/sanctuary"),
   },
   {
+    href: "/mentalism",
+    label: "Mentalism",
+    match: (p) => p.startsWith("/mentalism"),
+  },
+  {
     href: "/glossary",
     label: "Glossary",
     match: (p) => p.startsWith("/glossary"),
@@ -78,7 +83,7 @@ export default function AppShell({ children }) {
                   Behavioral Atlas
                 </div>
                 <div className="hidden sm:block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Belts · Sanctuary · Glossary
+                  Belts · Sanctuary · Mentalism · Glossary
                 </div>
               </div>
             </Link>

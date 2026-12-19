@@ -7,6 +7,7 @@ import { BROWN_REBUILD } from "../data/dojo/brownBeltRebuild";
 import blackBeltData from "../data/dojo/blackBelt.json";
 import { BLACK_REBUILD } from "../data/dojo/blackBeltRebuild";
 import { SANCTUARY_STAGES, SANCTUARY_PART_IDS } from "../data/sanctuaryRebuild";
+import mentalismData from "../data/mentalism.json";
 import {
   BELT_STAGE_FOR_BLACK_CODEX_ID,
   BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE,
@@ -227,7 +228,33 @@ export function getSearchIndex() {
     }
   }
 
-  // 12. Merged Canonical Glossary (93 terms)
+  // 12. Wing 3: Cognitive Mentalism & Linguistics (CM00–CM12 + Cognitive Forge)
+  const trackLabelById = Object.fromEntries(
+    (mentalismData.tiers || []).map((t) => [t.id, `${t.code}: ${t.title}`])
+  );
+  for (const mod of Object.values(mentalismData.modules || {})) {
+    const trackLabel = trackLabelById[mod.trackId] || "Mentalism";
+    items.push({
+      id: `mentalism-${mod.id}`,
+      wing: "Mentalism · Wing 3",
+      code: mod.id,
+      title: mod.title,
+      subtitle: `${mod.roomName} — ${mod.pocketQuestion}`,
+      href: `/mentalism?module=${mod.id}`,
+      keywords: `mentalism wing 3 cognitive linguistics ${mod.id} ${mod.title} ${mod.roomName} ${trackLabel} ${mod.pocketQuestion} ${(mod.pass1?.canonicalTermIds || []).join(" ")}`.toLowerCase(),
+    });
+  }
+  items.push({
+    id: "mentalism-forge",
+    wing: "Mentalism · Cognitive Forge",
+    code: "FORGE",
+    title: "The Cognitive Forge (Math & Memory)",
+    subtitle: "Math Forge Tiers 1–5 (Chalkboard Mode) + 00–99 PAO Builder, Names & Faces, Rule-of-Five Tracker",
+    href: "/mentalism/forge",
+    keywords: "cognitive forge math forge memory forge mental math doomsday pao names faces rule of five chalkboard tier".toLowerCase(),
+  });
+
+  // 13. Merged Canonical Glossary
   const mergedGlossary = {
     ...(db.masterGlossary || {}),
     ...(NEW_GLOSSARY_TERMS || {}),

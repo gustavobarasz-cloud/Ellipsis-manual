@@ -156,6 +156,18 @@ export function createDefaultPersonalState() {
         test: "",
       },
     },
+    mentalism: {
+      scratchpad: { l1: "", l2: "", l3: "", l4: "", l5: "" },
+      anchors: {},
+      recalledLoci: {},
+      labProgress: {},
+      practiceChecks: {},
+      rungNotes: {},
+      synthesisGates: { CM04: "", CM08: "", CM12: "" },
+      mathForge: { unlockedTier: 1, bestByTier: {}, history: [] },
+      paoTable: {},
+      palaceDecay: {},
+    },
   };
 }
 
@@ -167,6 +179,7 @@ function mergePersonalState(incoming) {
   const brb = incoming.brownBelt || {};
   const bkb = incoming.blackBelt || {};
   const sanc = incoming.sanctuary || {};
+  const ment = incoming.mentalism || {};
   return {
     ...base,
     ...incoming,
@@ -249,6 +262,36 @@ function mergePersonalState(incoming) {
       markers: { ...base.sanctuary.markers, ...(sanc.markers || {}) },
       journal: Array.isArray(sanc.journal) ? sanc.journal : base.sanctuary.journal,
       rim: { ...base.sanctuary.rim, ...(sanc.rim || {}) },
+    },
+    mentalism: {
+      ...base.mentalism,
+      ...ment,
+      scratchpad: { ...base.mentalism.scratchpad, ...(ment.scratchpad || {}) },
+      anchors: { ...base.mentalism.anchors, ...(ment.anchors || {}) },
+      recalledLoci: { ...base.mentalism.recalledLoci, ...(ment.recalledLoci || {}) },
+      labProgress: { ...base.mentalism.labProgress, ...(ment.labProgress || {}) },
+      practiceChecks: {
+        ...base.mentalism.practiceChecks,
+        ...(ment.practiceChecks || {}),
+      },
+      rungNotes: { ...base.mentalism.rungNotes, ...(ment.rungNotes || {}) },
+      synthesisGates: {
+        ...base.mentalism.synthesisGates,
+        ...(ment.synthesisGates || {}),
+      },
+      mathForge: {
+        ...base.mentalism.mathForge,
+        ...(ment.mathForge || {}),
+        bestByTier: {
+          ...base.mentalism.mathForge.bestByTier,
+          ...(ment.mathForge?.bestByTier || {}),
+        },
+        history: Array.isArray(ment.mathForge?.history)
+          ? ment.mathForge.history
+          : base.mentalism.mathForge.history,
+      },
+      paoTable: { ...base.mentalism.paoTable, ...(ment.paoTable || {}) },
+      palaceDecay: { ...base.mentalism.palaceDecay, ...(ment.palaceDecay || {}) },
     },
   };
 }
@@ -546,6 +589,21 @@ export function WorkstationProvider({ children }) {
         `  - 2. ${entry.line2}`,
         `  - 3. ${entry.line3}`
       );
+    }
+    const gateEntries = Object.entries(
+      personalState.mentalism?.synthesisGates || {}
+    ).filter(([, v]) => v && v.trim());
+    const mentRungEntries = Object.entries(
+      personalState.mentalism?.rungNotes || {}
+    ).filter(([, v]) => v && v.trim());
+    if (gateEntries.length > 0 || mentRungEntries.length > 0) {
+      lines.push("", "## Wing 3: Cognitive Mentalism & Linguistics");
+      for (const [k, v] of gateEntries) {
+        lines.push(`- **Synthesis Gate (${k})**: ${v.trim()}`);
+      }
+      for (const [k, v] of mentRungEntries) {
+        lines.push(`- **Rung ${k}**: ${v.trim()}`);
+      }
     }
     const blob = new Blob([lines.join("\n")], { type: "text/markdown" });
     const url = URL.createObjectURL(blob);

@@ -24,6 +24,17 @@ export const ENCYCLOPEDIA_WINGS = [
     badge: "4 Stages · 16 Parts",
   },
   {
+    id: "mentalism",
+    name: "Cognitive Mentalism & Linguistics",
+    subtitle: "Perceptual Acuity, Attentional Psychology, Conversational Trance & Cognitive Forge",
+    description:
+      "Onboarding Memory Craft primer plus 3 psychological tracks (CM00–CM12) paired with a 13-Room 2.5D Mind Palace and a dual Math + Memory Cognitive Forge.",
+    href: "/mentalism",
+    status: "active",
+    accent: "violet",
+    badge: "Primer + 3 Tracks · 13 Rooms · Cognitive Forge",
+  },
+  {
     id: "power-dynamics",
     name: "Power Dynamics",
     subtitle: "Institutional Leverage & Coalition Architecture",

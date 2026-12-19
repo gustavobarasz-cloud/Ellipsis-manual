@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Brain,
   Compass,
   Feather,
   Layers,
@@ -20,18 +21,21 @@ import { SANCTUARY_STAGES } from "../../data/sanctuaryRebuild";
 const WING_ICONS = {
   dojo: Compass,
   sanctuary: Feather,
+  mentalism: Brain,
   "power-dynamics": Layers,
 };
 
 const WING_STYLE = {
   teal: "border-teal-200 hover:border-teal-300 dark:border-teal-900/60",
   indigo: "border-indigo-200 hover:border-indigo-300 dark:border-indigo-900/60",
+  violet: "border-violet-200 hover:border-violet-300 dark:border-violet-900/60",
   amber: "border-dashed border-slate-300 dark:border-slate-700",
 };
 
 const WING_BADGE = {
   teal: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
   indigo: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+  violet: "bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800",
   amber: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
 };
 
@@ -86,8 +90,9 @@ export default function AtlasHomeClient({ telemetry }) {
             <p className="text-base text-slate-600 leading-relaxed dark:text-slate-300">
               An executive encyclopedia built for visual thinking: embodied communication
               craft united with <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and{" "}
-              <em>Training Planner 1</em> inside <strong>Communication Mastery</strong>, alongside
-              the closeness track in <strong>The Sanctuary</strong>.
+              <em>Training Planner 1</em> inside <strong>Communication Mastery</strong>, the closeness
+              track in <strong>The Sanctuary</strong>, and{" "}
+              <strong>Cognitive Mentalism &amp; Linguistics</strong> ({telemetry.mentalismModules || 13} Mind Palace rooms + Cognitive Forge).
             </p>
           </div>
         </div>
@@ -101,7 +106,7 @@ export default function AtlasHomeClient({ telemetry }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-4 w-4 text-slate-400" />
-              Search 24 belt modules (White–Black + 6MX/Ellipsis), {telemetry.sanctuaryModules} Sanctuary parts, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
+              Search 24 belt modules, {telemetry.sanctuaryModules} Sanctuary parts, {telemetry.mentalismModules || 13} Mentalism rooms + Forge, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
             </span>
             <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
               ⌘K
