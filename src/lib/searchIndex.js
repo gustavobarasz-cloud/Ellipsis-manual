@@ -6,7 +6,7 @@ import { BLUE_REBUILD } from "../data/dojo/blueBeltRebuild";
 import { BROWN_REBUILD } from "../data/dojo/brownBeltRebuild";
 import blackBeltData from "../data/dojo/blackBelt.json";
 import { BLACK_REBUILD } from "../data/dojo/blackBeltRebuild";
-import sanctuaryData from "../data/sanctuary.json";
+import { SANCTUARY_STAGES, SANCTUARY_PART_IDS } from "../data/sanctuaryRebuild";
 import {
   BELT_STAGE_FOR_BLACK_CODEX_ID,
   BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE,
@@ -199,26 +199,30 @@ export function getSearchIndex() {
     keywords: "field post-mortems debrief log encounter shadow counter-move signal".toLowerCase(),
   });
 
-  // 11. Sanctuary Layers & Modules (L1-L4, S1.1-S4.3)
-  for (const layer of sanctuaryData.layers || []) {
+  // 11. Sanctuary stages and parts (L1-L4, P1-P4)
+  for (const st of SANCTUARY_STAGES) {
+    const d = st.data || {};
     items.push({
-      id: `sanc-layer-${layer.id}`,
+      id: `sanc-stage-${st.id}`,
       wing: "Sanctuary",
-      code: layer.id,
-      title: layer.name,
-      subtitle: layer.shift,
-      href: `/sanctuary/${layer.id}`,
-      keywords: `${layer.id} sanctuary ${layer.name} ${layer.shift} ${layer.intro}`.toLowerCase(),
+      code: `Stage ${st.n}`,
+      title: `Stage ${st.n} · ${d.stage?.title || ""}`,
+      subtitle: d.stage?.question || "",
+      href: `/sanctuary/${st.id}`,
+      keywords: `sanctuary stage ${st.n} ${d.stage?.title || ""} ${d.stage?.question || ""}`.toLowerCase(),
     });
-    for (const mod of layer.modules || []) {
+    for (const p of SANCTUARY_PART_IDS) {
+      const essay = d.essays?.[p] || {};
+      const label = d.partLabels?.[p] || "";
+      const headings = (essay.sections || []).map((sec) => sec.heading || "").join(" ");
       items.push({
-        id: `sanc-mod-${mod.id}`,
+        id: `sanc-part-${st.id}-${p}`,
         wing: "Sanctuary",
-        code: mod.id,
-        title: mod.title,
-        subtitle: mod.authors,
-        href: `/sanctuary/${layer.id}#${mod.id}`,
-        keywords: `${mod.id} ${layer.id} sanctuary ${mod.title} ${mod.authors} ${mod.stanceRule || ""}`.toLowerCase(),
+        code: `S${st.n}.${p.slice(1)}`,
+        title: label || essay.title || p,
+        subtitle: `Stage ${st.n} · ${d.stage?.title || ""}`,
+        href: `/sanctuary/${st.id}?part=${p}`,
+        keywords: `sanctuary stage ${st.n} ${d.stage?.title || ""} ${d.stage?.question || ""} ${label} ${essay.title || ""} ${headings}`.toLowerCase(),
       });
     }
   }

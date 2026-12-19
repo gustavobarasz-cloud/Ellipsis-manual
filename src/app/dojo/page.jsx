@@ -98,12 +98,6 @@ export default function DojoIndexPage() {
                     {tag}
                   </span>
                 ))}
-                <Link
-                  href={`/sanctuary/${stage.sanctuaryLayerId}`}
-                  className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
-                >
-                  Sanctuary {stage.sanctuaryLayerId} ↗
-                </Link>
               </div>
             </div>
 

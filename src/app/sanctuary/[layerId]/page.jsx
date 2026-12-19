@@ -1,12 +1,22 @@
+import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
-import sanctuaryData from "../../../data/sanctuary.json";
+import { getSanctuaryStage } from "../../../data/sanctuaryRebuild";
 import SanctuaryLayerClient from "../../../components/sanctuary/SanctuaryLayerClient";
 
 export default function SanctuaryLayerPage({ params }) {
-  const layerId = (params?.layerId || "").toUpperCase();
-  const layer = (sanctuaryData.layers || []).find((l) => l.id === layerId);
-  if (!layer) {
+  const stage = getSanctuaryStage(params?.layerId);
+  if (!stage) {
     notFound();
   }
-  return <SanctuaryLayerClient layer={layer} />;
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl p-8 font-mono text-xs text-slate-400">
+          Loading Sanctuary...
+        </div>
+      }
+    >
+      <SanctuaryLayerClient stage={stage} />
+    </Suspense>
+  );
 }

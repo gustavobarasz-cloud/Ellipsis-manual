@@ -15,6 +15,7 @@ import {
 import { ENCYCLOPEDIA_WINGS, MASTERY_STAGES } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { getRungEntry } from "../../lib/rungs";
+import { SANCTUARY_STAGES } from "../../data/sanctuaryRebuild";
 
 const WING_ICONS = {
   dojo: Compass,
@@ -62,9 +63,6 @@ export default function AtlasHomeClient({ telemetry }) {
     personalState?.completedDrills || {}
   ).filter(Boolean).length;
   const postMortemsCount = (personalState?.postMortems || []).length;
-  const markersNoticed = Object.values(
-    personalState?.sanctuary?.markers || {}
-  ).filter(Boolean).length;
   const rungsWritten = Object.values(personalState?.rungNotes || {}).filter(
     (v) => v && v.trim().length > 0
   ).length;
@@ -88,8 +86,8 @@ export default function AtlasHomeClient({ telemetry }) {
             <p className="text-base text-slate-600 leading-relaxed dark:text-slate-300">
               An executive encyclopedia built for visual thinking: embodied communication
               craft united with <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and{" "}
-              <em>Training Planner 1</em> inside <strong>Communication Mastery</strong>, alongside an
-              I–Thou boundary firewall in <strong>The Sanctuary</strong>.
+              <em>Training Planner 1</em> inside <strong>Communication Mastery</strong>, alongside
+              the closeness track in <strong>The Sanctuary</strong>.
             </p>
           </div>
         </div>
@@ -103,7 +101,7 @@ export default function AtlasHomeClient({ telemetry }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-4 w-4 text-slate-400" />
-              Search 24 belt modules (White–Black + 6MX/Ellipsis), 13 Sanctuary modules, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
+              Search 24 belt modules (White–Black + 6MX/Ellipsis), {telemetry.sanctuaryModules} Sanctuary parts, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
             </span>
             <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
               ⌘K
@@ -193,12 +191,6 @@ export default function AtlasHomeClient({ telemetry }) {
                 {postMortemsCount}
               </Link>
             </div>
-            <div>
-              Sanctuary Markers:{" "}
-              <strong className="text-teal-700 tabular-nums dark:text-teal-300">
-                {markersNoticed} / {telemetry.sanctuaryModules}
-              </strong>
-            </div>
           </div>
         )}
       </section>
@@ -285,10 +277,10 @@ export default function AtlasHomeClient({ telemetry }) {
       <section className="space-y-4">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-widest text-slate-500">
-            Cross-Wing Alignment
+            The two tracks
           </div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            4-Stage Mastery Spine (Belts ↔ Sanctuary)
+            Four belts, and four Sanctuary stages
           </h2>
         </div>
 
@@ -306,12 +298,14 @@ export default function AtlasHomeClient({ telemetry }) {
                   Communication Mastery (Craft + 6MX &amp; Ellipsis)
                 </th>
                 <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
-                  The Sanctuary (I–Thou)
+                  The Sanctuary
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {MASTERY_STAGES.map((stage) => (
+              {MASTERY_STAGES.map((stage, stageIdx) => {
+                const sanc = SANCTUARY_STAGES[stageIdx];
+                return (
                 <tr
                   key={stage.id}
                   className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
@@ -352,15 +346,18 @@ export default function AtlasHomeClient({ telemetry }) {
                     </div>
                   </td>
                   <td className="px-4 py-3.5 align-top">
-                    <Link
-                      href={`/sanctuary/${stage.sanctuaryLayerId}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-medium text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
-                    >
-                      {stage.sanctuaryLayerId}: {stage.sanctuaryTitle} →
-                    </Link>
+                    {sanc && (
+                      <Link
+                        href={`/sanctuary/${sanc.id}`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-medium text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200"
+                      >
+                        Stage {sanc.n} · {sanc.data?.stage?.title} →
+                      </Link>
+                    )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

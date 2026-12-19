@@ -900,7 +900,7 @@ export const DOJO_EXTENDED_PARTS = {
       officeTransfer:
         "When an exhausted stakeholder is ready to sign a messy 3-year deal at 6 PM just to clear their plate, hold the Evergreen Safeguard: 'Let's sleep on the SLA terms and finalize clean at 9 AM.'",
       personalTransfer:
-        "Keep the Sanctuary firewall solid—leave tactical profiling and framing outside your front door so close relationships stay grounded in I–Thou presence.",
+        "Leave tactical profiling and framing outside your front door, so your close relationships stay places where you meet the person.",
       commonTrap:
         "Mistaking short-term agreement in the room for long-term relational trust—blindness to Trust-Decay Lag ruins reputations slowly and irreversibly.",
       epistemicNote: {

@@ -1,0 +1,132 @@
+# Sanctuary build notes
+
+Notes for Gus, kept out of the reader pages. Written Dec 19, 2026, when Sanctuary was rewritten on the approved map (`notes/sanctuary-coverage-map.md`) and published live.
+
+## How it was built
+- Same method as the belts: the four stages drafted in parallel from a Sanctuary drafting brief (adapted from the belt brief; kept outside the repo with the other prompts), then four independent checkers who did not write it (sources for Stages 1-2, sources for Stages 3-4, coverage and repeats, rules and Spanish). 81 checker fixes applied, plus four by hand.
+- Source books read as text: the three bonding books, deep listening, the art of loving, the myth of normal, parts work, dialogue, Bowen, Bateson, Tannen, Hold Me Tight, Mating in Captivity, Benjamin, Winnicott, Whyte, Anam Cara, Mindsight, Polyvagal, Buber, Kegan and Lahey, In Over Our Heads (partial scan), Torbert, the Nov I-Thou outline and Gus's own Kegan-and-love notes. My Grandmother's Hands could not be downloaded (Drive flags the file); it is used only as a one-line pointer to White Module 1.
+- Reader data: `src/data/sanctuaryRebuild/` (S1-S4 stage files, tools, diagrams, overview, labs). The old `src/data/sanctuary.json` is no longer rendered; it stays in the repo as the record of the old track.
+- Pages: `/sanctuary` (overview, the four stages, five one-line cautions, the Sanctuary Journal) and `/sanctuary/L1`-`L4` with part tabs (`?part=P1`-`P4`, `?part=CLOSE`). Each part: essay with its diagram, stance rule, worked example, non-example, a quiet marker you can tick, a reflection (pick, then read why; no score), words to try in three registers (US English, Rioplatense, Spain), and field practices.
+- Labs, rebuilt for Sanctuary with no scores, counters or right/wrong colours: Stage 2 Part 3 "Which conversation is this?" (from Blue's old fixer-trap lab), Stage 2 Part 4 going first and reading what comes back (from Blue's old traffic-light lab, now three readings in words), Stage 3 Part 4 renovation phase by phase (from Brown's old renovation simulator, with the "Mastery" note and colour labels gone).
+- The Sanctuary Journal is new: four fields (what happened between us, which stage it touched, what armor showed up, what I did next). It is stored only in this browser's local storage, never synced, and hidden until the app is unlocked. Old three-line entries from the synced state still show, read-only, under "Earlier entries".
+- Removed: the Relational Immunity Map (White Module 3 teaches the map), the marker counter, the belt-pairing labels and links (Sanctuary header, White Belt companion link, the Communication Mastery page, the home page spine), and every "I-Thou" label on reader pages, the home page and the site description. The read-aloud bar on Sanctuary pages hides its "3 / 12" position counter.
+
+## Decisions made while writing (for Gus to keep or swap)
+- Lines come in three registers (US English, Rioplatense, Spain), personal life only; the old register desk's office register is not carried.
+- Every source on hand was checked; claims from books not on hand (rupture-repair research, the self-disclosure studies, language and emotion, construct-aware stages, warm data, the complex domain, third-culture research) are written from reliable knowledge and tagged where they carry a figure or study.
+- The appreciation-language idea (how a person takes in care) is taught with a heuristic tag, not a line saying the evidence is weak.
+- Named methods kept as the books name them: Thread Theory, Story Stack, Social Game Plan, Charisma Scale, the Highlighter, the Franklin effect, the three couples-therapy loops. "Fixer Trap" is the old app's own term for answering an emotional conversation with a practical one; kept as a plain label.
+- Dropped as the map suggested: deliberately made-up friction, labels of validation with a friend, passive aggression from a friend (White and Brown teach it), the pocket line "Am I a bridge here, or a code-switcher?" (Black ledger #6), the astronaut-screening story (its own notes say parts don't match), the CIA dinner (a tactical setting).
+- Some Rioplatense lines localise the setting (mate for tea).
+
+## Open
+- The confidant test still sits in Black's gauntlet, and Black Module 3 Part 3 keeps a friendship example (Black ledger #191, #107): small Black cleanups for later.
+- "Empathy" is defined in Stage 2 Part 3 and used again in Stage 4 Part 1, where the compassion research gives it a narrower sense (feeling with, which can tip into empathic distress). A checker noted the two uses could read slightly differently.
+
+## Purple tags
+- Stage 1 Part 1, "One intention": heuristic
+- Stage 1 Part 1, "Listen now, correct later": heuristic
+- Stage 1 Part 1, "Bracing and yielding": unverified
+- Stage 1 Part 1, "Silencing the fixer": heuristic
+- Stage 1 Part 1, "Staying with what cannot be fixed": heuristic
+- Stage 1 Part 1, "The person, not the parts": heuristic
+- Stage 1 Part 1, "Loving speech, and the check": heuristic
+- Stage 1 Part 2, "Armor in close quarters": heuristic
+- Stage 1 Part 2, "How each logic bonds": heuristic
+- Stage 1 Part 2, "Being loved or being real": heuristic
+- Stage 1 Part 2, "Protectors": heuristic
+- Stage 1 Part 2, "Thanked, not fought": heuristic
+- Stage 1 Part 2, "Their armor is temporary too": heuristic
+- Stage 1 Part 3, "Love as something you do": heuristic
+- Stage 1 Part 3, "Two who remain two": heuristic
+- Stage 1 Part 3, "The fear underneath": heuristic
+- Stage 1 Part 3, "Not plugging the hole": heuristic
+- Stage 1 Part 3, "Being seen": heuristic
+- Stage 1 Part 3, "What others actually notice": unverified
+- Stage 1 Part 3, "Safe to fail": heuristic
+- Stage 1 Part 4, "The slow tail at the front door": heuristic
+- Stage 1 Part 4, "Why am I opening my mouth?": unverified
+- Stage 1 Part 4, "Arriving": heuristic
+- Stage 1 Part 4, "Control with warmth": heuristic
+- Stage 1 Part 4, "The switch, felt": heuristic
+- Stage 1 Part 4, "State over script": heuristic
+- Stage 2 Part 1, "The chemistry of warmth": unverified
+- Stage 2 Part 1, "Going first, in four sizes": heuristic
+- Stage 2 Part 1, "Warmth you can see": heuristic
+- Stage 2 Part 1, "Warmth you can hear": heuristic
+- Stage 2 Part 1, "Where you meet them": heuristic
+- Stage 2 Part 2, "Sparks instead of scripts": heuristic
+- Stage 2 Part 2, "Hot buttons and names": heuristic
+- Stage 2 Part 2, "Three marks of a deep question": heuristic
+- Stage 2 Part 2, "Highlighting": heuristic
+- Stage 2 Part 2, "Expectation's pull": unverified
+- Stage 2 Part 2, "Threads": heuristic
+- Stage 2 Part 2, "Stories and callbacks": heuristic
+- Stage 2 Part 3, "Three conversations": heuristic
+- Stage 2 Part 3, "The matching principle": heuristic
+- Stage 2 Part 3, "Helped, hugged or heard?": heuristic
+- Stage 2 Part 3, "Feeling with, and thinking with": heuristic
+- Stage 2 Part 3, "Who are we, between two friends": heuristic
+- Stage 2 Part 4, "Reciprocating vulnerability": heuristic
+- Stage 2 Part 4, "The ping and the pause": heuristic
+- Stage 2 Part 4, "The validity of the shallows": heuristic
+- Stage 2 Part 4, "Asking for help lets them in": heuristic
+- Stage 2 Part 4, "Depth in one sitting, depth by presence": heuristic
+- Stage 3 Part 1, "Why the first fight matters": heuristic
+- Stage 3 Part 1, "Two ways to fail the test": heuristic
+- Stage 3 Part 1, "Good enough, and the repair": heuristic
+- Stage 3 Part 1, "What repaired ruptures do": unverified
+- Stage 3 Part 1, "The raw spot under the fight": heuristic
+- Stage 3 Part 1, "Three loops": heuristic
+- Stage 3 Part 1, "Repair between people who love each other": heuristic
+- Stage 3 Part 2, "A no that costs nothing": heuristic
+- Stage 3 Part 2, "The direct bid": heuristic
+- Stage 3 Part 2, "The naked boundary": heuristic
+- Stage 3 Part 2, "Why friction grows in the dark": heuristic
+- Stage 3 Part 2, "The action, not the person": heuristic
+- Stage 3 Part 2, "The check-in afterward": heuristic
+- Stage 3 Part 3, "Two needs in every bond": heuristic
+- Stage 3 Part 3, "The bid inside the complaint": heuristic
+- Stage 3 Part 3, "Pacing as compassion": heuristic
+- Stage 3 Part 3, "The dysregulated word": heuristic
+- Stage 3 Part 3, "Un-naming": heuristic
+- Stage 3 Part 3, "Whose voice is that?": heuristic
+- Stage 3 Part 3, "Words re-made": heuristic
+- Stage 3 Part 3, "In writing": unverified
+- Stage 3 Part 4, "The invisible contract": heuristic
+- Stage 3 Part 4, "First, the self-audit": heuristic
+- Stage 3 Part 4, "The resentment audit": heuristic
+- Stage 3 Part 4, "Letting a real preference show": heuristic
+- Stage 3 Part 4, "The pivot to what is felt": heuristic
+- Stage 3 Part 4, "The meta-conversation": heuristic
+- Stage 4 Part 1, "The holding environment": heuristic
+- Stage 4 Part 1, "The mirror, when asked": heuristic
+- Stage 4 Part 1, "Feeling felt, staying two": heuristic
+- Stage 4 Part 1, "The resonance circuits": unverified
+- Stage 4 Part 1, "Empathy is not compassion": unverified
+- Stage 4 Part 1, "Compassion as an attitude": heuristic
+- Stage 4 Part 1, "Care in a form they can take in": heuristic
+- Stage 4 Part 1, "The threshold witness": heuristic
+- Stage 4 Part 2, "Reading the dance": heuristic
+- Stage 4 Part 2, "Why loops run away": heuristic
+- Stage 4 Part 2, "Naming as love": heuristic
+- Stage 4 Part 2, "Suspension": heuristic
+- Stage 4 Part 2, "Proprioception of thought": heuristic
+- Stage 4 Part 2, "Warm data": heuristic
+- Stage 4 Part 2, "The shared design problem": heuristic
+- Stage 4 Part 2, "The double-loop conversation": heuristic
+- Stage 4 Part 3, "The family as one emotional system": heuristic
+- Stage 4 Part 3, "Differentiation of self": heuristic
+- Stage 4 Part 3, "Cutoff is not freedom": heuristic
+- Stage 4 Part 3, "A calm presence in the storm": heuristic
+- Stage 4 Part 3, "Stepping out of a family triangle": heuristic
+- Stage 4 Part 3, "Between two worlds": heuristic
+- Stage 4 Part 3, "Third-culture childhoods": heuristic
+- Stage 4 Part 3, "Known by both worlds": unverified
+- Stage 4 Part 4, "The secret project": heuristic
+- Stage 4 Part 4, "Compassionate detachment": heuristic
+- Stage 4 Part 4, "Questioning the premise": heuristic
+- Stage 4 Part 4, "The complex domain": heuristic
+- Stage 4 Part 4, "Every map is a map": heuristic
+- Stage 4 Part 4, "The unitive stance as a practice": heuristic
+- Stage 4 Part 4, "Seasons, not a ladder": heuristic

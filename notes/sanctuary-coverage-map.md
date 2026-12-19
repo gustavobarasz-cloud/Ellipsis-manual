@@ -113,3 +113,6 @@ Settle while writing:
 - Labels of validation with a friend (#122, #175): suggested DROP from Sanctuary, since labels belong to Brown M3 P1 and S1.1's non-example warns against them.
 
 The core-concerns part stays out (Blue M5 P2 teaches it; Blue flagged the overlap and this map already dropped it).
+
+## Built
+Written and published Dec 19, 2026. See `notes/sanctuary-build-notes.md` for how it was built, decisions and the purple-tag list.

@@ -2,14 +2,14 @@ import AtlasHomeClient from "../components/atlas/AtlasHomeClient";
 import { loadDefaultCurriculum } from "../data/loadCurriculum";
 import { NEW_GLOSSARY_TERMS, UNIFIED_CODEX_ADDITIONS } from "../data/dojo/chaseHughesIntegration";
 import blackBeltData from "../data/dojo/blackBelt.json";
-import sanctuaryData from "../data/sanctuary.json";
+import { SANCTUARY_STAGES } from "../data/sanctuaryRebuild";
 import { getTotalRungsCount } from "../lib/rungs";
 
 export default function HomePage() {
   const db = loadDefaultCurriculum();
   const totalRungs = getTotalRungsCount();
-  const sanctuaryModules = (sanctuaryData.layers || []).reduce(
-    (sum, l) => sum + (l.modules?.length || 0),
+  const sanctuaryModules = SANCTUARY_STAGES.reduce(
+    (sum, s) => sum + Object.keys(s.data?.essays || {}).length,
     0
   );
   const glossaryTerms =

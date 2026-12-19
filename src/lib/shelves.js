@@ -15,13 +15,13 @@ export const ENCYCLOPEDIA_WINGS = [
   {
     id: "sanctuary",
     name: "The Sanctuary",
-    subtitle: "Parallel I–Thou Relational Track",
+    subtitle: "The closeness track",
     description:
-      "4 layers (13 modules) devoted to un-armoring, deep listening, and wholehearted presence with friends and family so corporate tactics never bleed home.",
+      "Four stages of a friendship as it grows: presence, from stranger to friend, the stress test, and the confidant. Listening, warmth, repair and holding a whole life, for friends, family and partners.",
     href: "/sanctuary",
     status: "active",
     accent: "indigo",
-    badge: "4 Layers · 13 Modules · Native v2",
+    badge: "4 Stages · 16 Parts",
   },
   {
     id: "power-dynamics",
@@ -49,7 +49,7 @@ export const MASTERY_STAGES = [
       "Composure under pressure, your own fallbacks and hooks, the fifteen covert tactics, the clean no, and holding the line.",
     integratedTags: ["Body Under Fire", "Fallback Map", "Tactic Codex", "Clean No"],
     sanctuaryLayerId: "L1",
-    sanctuaryTitle: "The Inner Sanctuary (S1.1–S1.3)",
+    sanctuaryTitle: "Stage 1 · Presence (four parts)",
   },
   {
     id: "blue",
@@ -63,7 +63,7 @@ export const MASTERY_STAGES = [
       "Baselines and clusters, the body channel by channel, voice and words, needs and decision style, positions and interests, and a six-minute profile you check before you trust.",
     integratedTags: ["Baseline & Cluster", "Body & Voice", "Needs & Decision Map", "Quadrant & Compass"],
     sanctuaryLayerId: "L2",
-    sanctuaryTitle: "The I–Thou Encounter (S2.1–S2.3)",
+    sanctuaryTitle: "Stage 2 · From stranger to friend (four parts)",
   },
   {
     id: "brown",
@@ -77,7 +77,7 @@ export const MASTERY_STAGES = [
       "The ask and its weight, frames and the hidden track, labels and mirrors, drawing out and elicitation, calibrated questions, anchors and the walk-away, the levers of persuasion, and a Script-Book in three registers.",
     integratedTags: ["The Ask & Frames", "Labels & Mirrors", "Elicitation", "Anchors & Levers"],
     sanctuaryLayerId: "L3",
-    sanctuaryTitle: "Poetics of Connection (S3.1–S3.4)",
+    sanctuaryTitle: "Stage 3 · The stress test (four parts)",
   },
   {
     id: "black",
@@ -91,7 +91,7 @@ export const MASTERY_STAGES = [
       "Reading the room and its floor, brokering between groups, naming the pattern, the full codex with inoculation and the eight-step sequence, deadlock with several parties, and running a live room.",
     integratedTags: ["Room & Broker", "Name the Pattern", "The Full Codex", "Deadlock & Live"],
     sanctuaryLayerId: "L4",
-    sanctuaryTitle: "The Relational Ecosystem (S4.1–S4.3)",
+    sanctuaryTitle: "Stage 4 · The confidant (four parts)",
   },
 ];
 

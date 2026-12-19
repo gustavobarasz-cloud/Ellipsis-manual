@@ -13,6 +13,7 @@ export function ReadAloudSection({
   subtitle = "",
   contentKey = id,
   compact = false,
+  quiet = false,
   className = "",
   children,
 }) {
@@ -216,11 +217,13 @@ export function ReadAloudSection({
               )}
             </button>
 
+            {!quiet && (
             <span className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
               {isThisActive
                 ? `${status === "paused" ? "Paused" : "Reading"} ${currentIndex + 1} / ${totalInSession}`
                 : durationLabel}
             </span>
+            )}
 
             {isThisActive && (
               <button

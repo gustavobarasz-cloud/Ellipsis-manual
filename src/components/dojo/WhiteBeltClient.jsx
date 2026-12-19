@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Lock, Printer, Sparkles } from "lucide-react";
 import whiteBeltData from "../../data/dojo/whiteBelt.json";
-import { WHITE_WEEK_PAIRINGS } from "../../lib/shelves";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { WhiteBeltModel } from "../pictorial/WhiteBeltModels";
 import { OrigBlockRenderer, RichInline } from "../shared/RichMarkdown";
@@ -177,13 +176,8 @@ export default function WhiteBeltClient() {
           : {}),
       }
     : null;
-  // Sanctuary is no longer paired module by module with the belts.
-  const pairing = isWeek && !rebuild.module ? WHITE_WEEK_PAIRINGS[activeTab] : null;
   const moduleNum = isWeek ? activeTab.slice(1) : "";
   const moduleLabel = isWeek ? `Module ${moduleNum}` : "";
-  const sanctuaryName = pairing?.sanctuaryModule
-    ? (orig.sanctuaryLayer1?.modules || []).find((m) => m.id === pairing.sanctuaryModule)?.name
-    : null;
 
   const partLabels = {
     ...(WHITE_PART_LABELS[activeTab] || { P1: "Part 1", P2: "Part 2", P3: "Part 3" }),
@@ -699,14 +693,6 @@ export default function WhiteBeltClient() {
               >
                 Log a post-mortem ↗
               </Link>
-              {pairing?.sanctuaryModule && (
-                <Link
-                  href={`/sanctuary/${pairing.sanctuaryId}`}
-                  className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
-                >
-                  Sanctuary companion{sanctuaryName ? `: ${sanctuaryName}` : ""} ↗
-                </Link>
-              )}
             </div>
           </div>
 
