@@ -270,7 +270,7 @@ export default function MindPalaceStage({
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
         {!imgFailed ? (
           <img
-            src={module.stageBg}
+            src={module.stageAssets?.bg || module.stageBg}
             alt={`${module.roomName} — ${module.id} Mind Palace stage`}
             className={`h-full w-full object-cover transition duration-500 ${
               fogMode ? "brightness-[0.36] saturate-50 blur-[1.5px]" : ""

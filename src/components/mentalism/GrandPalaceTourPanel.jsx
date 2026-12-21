@@ -44,7 +44,7 @@ function buildAllLoci() {
         ...spot,
         moduleId: modId,
         roomName: mod.roomName,
-        stageBg: mod.stageBg,
+        stageBg: mod.stageAssets?.bg || mod.stageBg,
         locusNumber: idx + 1,
       });
     });

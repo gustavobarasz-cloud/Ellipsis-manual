@@ -142,9 +142,20 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
   it("has all 13 custom stage backgrounds on disk and zero beneath-the-mask references across Wing 3 & prompt guide", () => {
     for (let i = 0; i <= 12; i++) {
       const id = `CM${String(i).padStart(2, "0")}`;
-      const imgPath = path.join(REPO_ROOT, "public/assets/mentalism/stages", `${id}_bg.jpg`);
+      const imgPath = path.join(REPO_ROOT, "public/assets/mentalism-stages", `${id}_bg.jpg`);
       assert.ok(fs.existsSync(imgPath), `Missing stage background: ${imgPath}`);
-      assert.equal(mentalism.modules[id].stageBg, `/assets/mentalism/stages/${id}_bg.jpg`);
+      const fd = fs.openSync(imgPath, "r");
+      try {
+        const buf = Buffer.alloc(3);
+        fs.readSync(fd, buf, 0, 3, 0);
+        assert.deepEqual([...buf], [0xff, 0xd8, 0xff], `Not JPEG: ${imgPath}`);
+      } finally {
+        fs.closeSync(fd);
+      }
+      const expected = `/assets/mentalism-stages/${id}_bg.jpg`;
+      assert.equal(mentalism.modules[id].stageAssets?.bg, expected);
+      assert.equal(mentalism.modules[id].stageAssets?.fg, undefined);
+      assert.equal(mentalism.modules[id].stageBg, expected);
     }
 
     const forbidden = /beneath-the-mask|\bMaren_|\bV\d\d_|\bM0\d_|\bSanctuary_bg|\bW0\d_bg|\bW10_bg/i;

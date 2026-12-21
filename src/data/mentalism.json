@@ -779,7 +779,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "B1",
       "roomName": "The Grand Atelier Threshold",
-      "stageBg": "/assets/mentalism/stages/CM00_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM00_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM00_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM00-L1",
@@ -996,7 +999,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "B1",
       "roomName": "The Baseline Courtyard",
-      "stageBg": "/assets/mentalism/stages/CM01_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM01_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM01_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM01-L1",
@@ -1205,7 +1211,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "B2",
       "roomName": "The Sub-Basement Intake",
-      "stageBg": "/assets/mentalism/stages/CM02_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM02_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM02_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM02-L1",
@@ -1422,7 +1431,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "B3",
       "roomName": "The Instinct Hall",
-      "stageBg": "/assets/mentalism/stages/CM03_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM03_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM03_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM03-L1",
@@ -1639,7 +1651,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "B4",
       "roomName": "The Archive of Forks",
-      "stageBg": "/assets/mentalism/stages/CM04_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM04_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM04_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM04-L1",
@@ -1860,7 +1875,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "W3",
       "roomName": "The Hall of Mirrors",
-      "stageBg": "/assets/mentalism/stages/CM05_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM05_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM05_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM05-L1",
@@ -2077,7 +2095,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "W4",
       "roomName": "The Scarcity Gallery",
-      "stageBg": "/assets/mentalism/stages/CM06_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM06_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM06_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM06-L1",
@@ -2294,7 +2315,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "W5",
       "roomName": "The Gilded Ballroom",
-      "stageBg": "/assets/mentalism/stages/CM07_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM07_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM07_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM07-L1",
@@ -2511,7 +2535,10 @@
       "heuristicBanner": false,
       "dojoCrossLink": "W6",
       "roomName": "The Glass Summit",
-      "stageBg": "/assets/mentalism/stages/CM08_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM08_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM08_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM08-L1",
@@ -2733,7 +2760,10 @@
       "heuristicBanner": true,
       "dojoCrossLink": "Br1",
       "roomName": "The Hearth Atrium",
-      "stageBg": "/assets/mentalism/stages/CM09_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM09_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM09_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM09-L1",
@@ -2951,7 +2981,10 @@
       "heuristicBanner": true,
       "dojoCrossLink": "Br2",
       "roomName": "The Parable Cloister",
-      "stageBg": "/assets/mentalism/stages/CM10_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM10_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM10_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM10-L1",
@@ -3169,7 +3202,10 @@
       "heuristicBanner": true,
       "dojoCrossLink": "Br3",
       "roomName": "The Hall of 14 Drivers",
-      "stageBg": "/assets/mentalism/stages/CM11_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM11_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM11_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM11-L1",
@@ -3386,7 +3422,10 @@
       "heuristicBanner": true,
       "dojoCrossLink": "Br4",
       "roomName": "The Obsidian Boardroom",
-      "stageBg": "/assets/mentalism/stages/CM12_bg.jpg",
+      "stageBg": "/assets/mentalism-stages/CM12_bg.jpg",
+      "stageAssets": {
+        "bg": "/assets/mentalism-stages/CM12_bg.jpg"
+      },
       "hotspots": [
         {
           "id": "CM12-L1",

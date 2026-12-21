@@ -356,7 +356,10 @@ function parseModule(fileName, rawMd, patches, order) {
     heuristicBanner: Boolean(meta.heuristicBanner),
     dojoCrossLink: meta.dojoCrossLink || null,
     roomName,
-    stageBg: `/assets/mentalism/stages/${modId}_bg.jpg`,
+    stageBg: `/assets/mentalism-stages/${modId}_bg.jpg`,
+    stageAssets: {
+      bg: `/assets/mentalism-stages/${modId}_bg.jpg`,
+    },
     hotspots,
     practiceTransfer,
     rungs,
