@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import powerStudioData from "../../data/power-studio.json";
-import { MASK_IMAGE_MAP } from "../../lib/salonData";
+import { MASK_IMAGE_MAP, SALON_ROOMS } from "../../lib/salonData";
 import MentalismShell from "../mentalism/MentalismShell";
 import AtelierHudBar from "../mentalism/AtelierHudBar";
 import MentalismProse from "../mentalism/MentalismProse";
@@ -51,7 +51,8 @@ export default function PowerStudioReaderClient() {
   }, [activeModule.maskId]);
 
   const maskImg = activeModule.maskId ? MASK_IMAGE_MAP[activeModule.maskId] : null;
-  const isLiveRoom = ["atrium", "pd03-siren"].includes(activeModule.salonRoomId);
+  const liveRoom = SALON_ROOMS[activeModule.salonRoomId] || null;
+  const isLiveRoom = Boolean(liveRoom);
   const salonHref = isLiveRoom
     ? `/mentalism/salon?room=${activeModule.salonRoomId}`
     : "/mentalism/salon";
@@ -86,7 +87,7 @@ export default function PowerStudioReaderClient() {
               className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-amber-500 transition"
             >
               <DoorOpen className="h-4 w-4" />
-              {isLiveRoom ? `Enter ${activeModule.salonRoomId === "pd03-siren" ? "Siren's Parlor" : "Central Atrium"}` : "Enter Nine-Room Salon"}
+              {isLiveRoom ? `Enter ${liveRoom.title}` : "Enter Nine-Room Salon"}
             </Link>
           </div>
 

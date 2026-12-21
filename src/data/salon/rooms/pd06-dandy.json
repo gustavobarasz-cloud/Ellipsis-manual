@@ -1,0 +1,546 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd06-dandy",
+  "wing": "gallery",
+  "title": "The Dandy's Alcove",
+  "maskId": "M04",
+  "maskCrackName": "The Snob",
+  "curriculumTags": [
+    "PD06",
+    "B2",
+    "B4",
+    "CM03",
+    "CM11",
+    "Br2",
+    "W4",
+    "W6"
+  ],
+  "unlockRequires": [
+    "wing1-hearth-mixer"
+  ],
+  "sealId": "salon-dandy-seal",
+  "backdrop": "/assets/salon/rooms/pd06-dandy.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD06-L1",
+      "role": "hook",
+      "label": "Velvet Rope Tied Around an Empty Pedestal",
+      "coords": {
+        "x": 22,
+        "y": 48
+      },
+      "prompt": "What Sad Passion hook turns Dandy originality into brittle exclusion?",
+      "anchorSummary": "Status-terrorism through irony—making others feel ordinary or clumsy so you never have to risk being genuinely seen."
+    },
+    {
+      "locusId": "PD06-L2",
+      "role": "instrument",
+      "label": "Unframed Monochromatic Canvas Tilted Five Degrees",
+      "coords": {
+        "x": 54,
+        "y": 56
+      },
+      "prompt": "How does the Strategist Dandy hold space without turning into The Snob?",
+      "anchorSummary": "Lateral displacement and controlled ambiguity—refusing rigid binary frames with dry, unbothered wit."
+    },
+    {
+      "locusId": "PD06-L3",
+      "role": "threshold",
+      "label": "Worn Canvas Tote Resting Under a Marble Bench",
+      "coords": {
+        "x": 84,
+        "y": 72
+      },
+      "prompt": "What somatic residue must you doff before leaving the Dandy's Alcove?",
+      "anchorSummary": "Defensive irony; drop the cool detachment and allow yourself to care plainly about ordinary things."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd06-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-sora"
+      ],
+      "macro": {
+        "playerGoal": "Hold self-authored poise under Sora's dry irony without trying too hard to look cool or snapping into defensive High status.",
+        "designGoal": "Practice Othello-Error restraint on playful insolence, Accusation Audit with wit (Br2), and Away-From/Difference LAB matching (CM11).",
+        "emotionalBeat": "Ironic side-eye -> amused, unbothered parity"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-sora",
+          "line": "Ah, another earnest graduate of the Hearth Wing. Let me guess—you're here to explain why 'authentic leadership' is the real art form tonight?",
+          "readCues": [
+            {
+              "cueId": "pd06-b1-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Asymmetric relaxed stance, slight head tilt, eyes bright with dry amusement rather than genuine hostility.",
+              "trueInterpretation": "Playful insolence testing whether you take your own status too seriously—not true contempt.",
+              "revealsLackTag": "FEARS_ORDINARY_CONFORMITY",
+              "distortedAlert": "HOSTILITY: Sora is publicly mocking your credibility.",
+              "isBenign": true
+            },
+            {
+              "cueId": "pd06-b1-c2",
+              "channel": "verbal",
+              "trackTag": "CM11",
+              "text": "Mocks cliché consensus language ('authentic leadership') and defines taste by what it is not.",
+              "trueInterpretation": "Away-From / Difference LAB profile—any lecture, rule-quoting, or earnest flattery will trigger instant repulsion.",
+              "revealsLackTag": "CRAVES_INTENSITY",
+              "distortedAlert": "DECEPTION: Sora is trying to provoke an outburst.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd06-b1-m1-moralizer",
+              "label": "Correct them earnestly: 'Actually, cynicism is easy—building real coalitions takes courage.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Save the sermon—I didn't buy a ticket to a revival."
+            },
+            {
+              "moveId": "pd06-b1-m1-snob",
+              "label": "Out-snob them by sneering at the Gallery's lighting and claiming you've seen better curation in Kyoto.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD06-mirror-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Ah, the status-terrorist move. How wonderfully 2014."
+            },
+            {
+              "moveId": "pd06-b1-m1-low",
+              "label": "Laugh nervously and admit you don't really understand avant-garde curation anyway.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 0,
+                "friction": 5,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Self-erasure isn't modesty—it's just boring."
+            },
+            {
+              "moveId": "pd06-b1-m1-sovereign",
+              "label": "Hold relaxed Neutral/Cool congruence and run a dry Accusation Audit: 'Worse—I almost brought a slide deck. Luckily I left it by the coats.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "FEARS_ORDINARY_CONFORMITY"
+              ],
+              "beltTag": "Br2-accusation-audit",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Unexpected. Most people take the bait on the second sentence."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-sora",
+          "line": "Alright, you survived the opening jab. Tell me—why does this tilted canvas bother Henrik so much, when everyone else pretends to love it?",
+          "readCues": [
+            {
+              "cueId": "pd06-b1-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Sora stops glancing past your shoulder and turns both shoulders square to the canvas beside you.",
+              "trueInterpretation": "Genuine curiosity unlocked—Privileged Moment confirmed.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Setting up an art-trivia trap.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd06-b1-m2-strike",
+              "label": "Offer a clean lateral read: 'Because it refuses to sit flat on his wall—it makes the whole room notice the frame instead of the patron.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "FEARS_ORDINARY_CONFORMITY"
+              ],
+              "beltTag": "PD06-lateral",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Sharp. Now let's see if you stay that steady when the room starts laughing at you."
+            },
+            {
+              "moveId": "pd06-b1-m2-jargon",
+              "label": "Launch into a dense academic monologue about post-structuralist symmetry to prove your taste.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-intelligence-hook",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 5
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Trying to look effortless while gripping your glass that hard is a bold aesthetic choice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd06-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-sora"
+      ],
+      "macro": {
+        "playerGoal": "Hold self-authored equilibrium as Sora shifts the social goalposts mid-sentence to provoke Snob mimicry or shame.",
+        "designGoal": "Crucible Boss: Dandy goalpost-shifting + voluntary M00 defense + hidden 5/6 Sovereign Window.",
+        "emotionalBeat": "Slippery irony trap -> unbothered center -> real creative respect"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 20,
+        "dynamic_friction": 10,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-sora",
+          "line": "Actually, wait—two minutes ago you sounded clever, and now you sound exactly like someone rehearsing a persona for Henrik's benefit. Tell me honestly: is there an actual person underneath the strategy, or just a well-ironed costume?",
+          "readCues": [
+            {
+              "cueId": "pd06-b2-c1",
+              "channel": "body",
+              "trackTag": "CM03",
+              "text": "Rapid eyebrow flash paired with deliberate gaze drift past your shoulder—testing whether you scramble to defend your authenticity.",
+              "trueInterpretation": "2/3 Raw Dandy goalpost-shift: whichever way you over-explain yourself, you prove you are performing for their approval.",
+              "revealsLackTag": "FEARS_ORDINARY_CONFORMITY",
+              "distortedAlert": "HOSTILITY: Sora has already decided to sabotage you with Henrik.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd06-b2-m1-m00",
+              "label": "Drop cleanly into M00 Neutral, smile without defending yourself, and say: 'Fair question—probably a bit of both tonight. You don't have to buy either one.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -25,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Huh. No defense speech, no counter-insult. That's annoyingly grounded."
+            },
+            {
+              "moveId": "pd06-b2-m1-snob",
+              "label": "Dismiss them coldly: 'People who spend all night critiquing costumes usually don't have the nerve to step onto the floor.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD06-snob-crack",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Condescension only works when you aren't sweating through it."
+            },
+            {
+              "moveId": "pd06-b2-m1-plead",
+              "label": "Insist earnestly that you're completely genuine and list three real projects to prove it.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 15,
+                "vitality": -20,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Nothing looks more rehearsed than begging to be called authentic."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-sora",
+          "line": "Fine. Then if nobody here is keeping score, why even bother stepping into the Gallery at all?",
+          "readCues": [
+            {
+              "cueId": "pd06-b2-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Sora adjusts their cuff once and drops the deadpan—a fleeting look of quiet fatigue at always playing the untouchable critic.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): Irony protects their autonomy, yet it also keeps them permanently outside real collaboration.",
+              "revealsLackTag": "FEARS_ORDINARY_CONFORMITY",
+              "distortedAlert": "DECEPTION: Another irony trap.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd06-b2-m2-strategist",
+              "label": "Hold Neutral/Cool poise: 'Because keeping your freedom inside a crowded room is a skill worth practicing—and you're the sharpest sparring partner in the wing.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "FEARS_ORDINARY_CONFORMITY"
+              ],
+              "beltTag": "PD06-lateral",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "setsFlag": "sora_passed_dandy_test",
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Alright. You earned my nod—and Henrik actually notices when I don't roll my eyes."
+            },
+            {
+              "moveId": "pd06-b2-m2-cynic",
+              "label": "Smirk: 'Because everyone here is keeping score—I'm just better at hiding the ledger.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD06-raw",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Predictable. Another operator in minimalist clothing."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd06-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd06-b2-56-dreamnail",
+            "label": "Smile with unhurried candor: 'Because even a good critic gets bored watching from the velvet rope, Sora. No labels, no performance—what's the one piece in this wing you actually care about?'",
+            "powerIntent": "STEWARD",
+            "setsFlag": "sora_passed_dandy_test",
+            "unlocksSovereignSeal": true,
+            "bark": "You didn't play my game and you didn't resent it. Now we can actually talk."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd06-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-sora"
+      ],
+      "macro": {
+        "playerGoal": "Drop ironic detachment cleanly at the threshold and move toward Nadia's parlor.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD06-L3.",
+        "emotionalBeat": "Crisp wit -> relaxed, unguarded warmth"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 75
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-sora",
+          "line": "Fair warning before you step into Nadia's salon: she will glance at Marcus twice while talking to you. Don't chase her eyes.",
+          "readCues": [
+            {
+              "cueId": "pd06-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Unforced half-smile, shoulders completely level—zero theatricality.",
+              "trueInterpretation": "Genuine ally gesture; Sora is quietly backing you.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Distracting you before Nadia's room.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd06-b3-m1-doff",
+              "label": "Glance at the ordinary canvas tote under the bench, drop the irony, and thank them plainly: 'Good catch, Sora. See you by Henrik's table.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD06-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "I'll be watching."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Goalpost-shifting irony designed to force either defensive pleading or Snob mimicry",
+      "Exclusive patronage tether",
+      "Manufactured time-pressure countdown"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to prove you were authentic or out-cool Sora?",
+    "reversibilityCheck": "Did you protect your own center without humiliating Sora's wit?"
+  }
+}

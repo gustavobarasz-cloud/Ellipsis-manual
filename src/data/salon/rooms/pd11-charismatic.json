@@ -1,0 +1,550 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd11-charismatic",
+  "wing": "courtyard",
+  "title": "The Charismatic's Amphitheater",
+  "maskId": "M08",
+  "maskCrackName": "The Moralizer",
+  "curriculumTags": [
+    "PD11",
+    "B2",
+    "B5",
+    "CM03",
+    "CM12",
+    "Bk2",
+    "Bk3",
+    "Bk4",
+    "W1"
+  ],
+  "unlockRequires": [
+    "pd10-charmer"
+  ],
+  "sealId": "salon-charismatic-seal",
+  "backdrop": "/assets/salon/rooms/pd11-charismatic.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD11-L1",
+      "role": "hook",
+      "label": "Iron Brazier Roaring Under an Empty Lectern",
+      "coords": {
+        "x": 22,
+        "y": 46
+      },
+      "prompt": "What Sad Passion hook powers the Raw 2/3 Charismatic's crisis theater?",
+      "anchorSummary": "Manufactured emergency and moralized tribal splits ('pick a side before midnight') that hijack group arousal and silence dissent."
+    },
+    {
+      "locusId": "PD11-L2",
+      "role": "instrument",
+      "label": "Plumb-Bob Hanging Dead-Still in the Night Breeze",
+      "coords": {
+        "x": 54,
+        "y": 58
+      },
+      "prompt": "How does the Strategist Charismatic anchor a heated room without becoming The Moralizer?",
+      "anchorSummary": "High-density calm and contestable framing—taking the oxygen out of manufactured panic without preaching or humiliating the orator."
+    },
+    {
+      "locusId": "PD11-L3",
+      "role": "threshold",
+      "label": "Simple Stone Step Leading Up to the Observatory Stairs",
+      "coords": {
+        "x": 85,
+        "y": 72
+      },
+      "prompt": "What somatic residue must you doff before leaving the Amphitheater?",
+      "anchorSummary": "Messianic gravity; put down the urge to lead, rally, or lecture the room before entering ordinary space."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd11-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-marcus"
+      ],
+      "macro": {
+        "playerGoal": "Inoculate the Courtyard against Marcus's manufactured urgency without falling into Moralizer lecturing (M08 repulsion) or Dandy mockery (M04 repulsion).",
+        "designGoal": "Practice Bk2 Inoculation, High-Density Calm (High/Cool congruence), and reading crowd-scanning stress clusters.",
+        "emotionalBeat": "Booming crisis urgency -> calm puncture -> stunned recalculation"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-marcus",
+          "line": "Look around this courtyard! While everyone else trades polite compliments over wine, Henrik's charter is bleeding relevance by the hour. Either we vote for decisive consolidation before midnight, or this Salon is dead by spring. Where do you stand?",
+          "readCues": [
+            {
+              "cueId": "pd11-b1-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Chest-open orator stance, rhythmic triad cadence, yet his eyes flick rapidly across bystanders to check if the crowd is buying the alarm.",
+              "trueInterpretation": "Manufactured urgency driven by ADDICTED_TO_STAKES—his volume masks an external need for crowd validation.",
+              "revealsLackTag": "ADDICTED_TO_STAKES",
+              "distortedAlert": "THREAT: The charter is actually collapsing tonight.",
+              "isBenign": false
+            },
+            {
+              "cueId": "pd11-b1-c2",
+              "channel": "verbal",
+              "trackTag": "Bk4",
+              "text": "False binary ('Either decisive consolidation before midnight, or dead by spring') designed to collapse nuanced options.",
+              "trueInterpretation": "Classic Crisis Amplifier aggressor frame—inoculate calmly instead of mocking or preaching.",
+              "revealsLackTag": "CHASES_VALIDATION",
+              "distortedAlert": "HOSTILITY: He is singling you out to get you expelled.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd11-b1-m1-moralizer",
+              "label": "Step up and preach back: 'Fear-mongering is unethical, Marcus—true leaders inspire through integrity and patience!'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-mirror-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "A lecture on ethics? Spare the congregation."
+            },
+            {
+              "moveId": "pd11-b1-m1-dandy-mock",
+              "label": "Smirk with detached irony: 'Lovely theater, Marcus—did you rehearse that triad cadence in the mirror?'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD06-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Irony doesn't move crowds, friend. Conviction does."
+            },
+            {
+              "moveId": "pd11-b1-m1-panic",
+              "label": "Agree nervously that midnight is urgent and ask what consolidation terms he needs.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 10,
+                "vitality": -20,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Good—at least someone here understands what's at stake."
+            },
+            {
+              "moveId": "pd11-b1-m1-sovereign",
+              "label": "Hold High/Cool stillness, drop your volume one notch below his, and inoculate the false binary: 'The charter isn't dying at midnight, Marcus. We have real structural problems to solve, and we'll solve them better with clear numbers than a fire alarm.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "ADDICTED_TO_STAKES"
+              ],
+              "beltTag": "Bk2-inoculation",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "setsFlag": "marcus_frame_inoculated",
+              "nextTurnId": "t2-pinch",
+              "bark": "...Wait. You're not panicking, and you're not attacking me. What's your play?"
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-marcus",
+          "line": "Clear numbers? Nobody moves a room with spreadsheets—people only act when they feel the ground shaking. Give me one reason this crowd should listen to calm over urgency.",
+          "readCues": [
+            {
+              "cueId": "pd11-b1-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "His voice climbs half a notch and he scans the bystanders—finding them quietly listening to you instead of nodding at him.",
+              "trueInterpretation": "Privileged Moment confirmed; his crowd leverage is slipping cleanly.",
+              "revealsLackTag": null,
+              "distortedAlert": "THREAT: He is rallying the crowd to shout you down.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd11-b1-m2-strike",
+              "label": "Offer a calm, contestable frame: 'Because panic gets you applause tonight and buyer's remorse tomorrow. Real conviction doesn't need to shout to be heard.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "ADDICTED_TO_STAKES"
+              ],
+              "beltTag": "CM12-reframe",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Hm. You actually know how to hold a floor. Let's see if that calm survives real heat."
+            },
+            {
+              "moveId": "pd11-b1-m2-shout",
+              "label": "Raise your voice louder than his to prove you can command the amphitheater too.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-raw",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "You want to turn this into a turf war? Fine. Let's see who the room follows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd11-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-marcus"
+      ],
+      "macro": {
+        "playerGoal": "Detriangle Marcus's tribal loyalty test in front of bystanders without humiliating him or triggering a Moralizer crack.",
+        "designGoal": "Crucible Boss: Bk3 Detriangling + M00/High-Density Calm + hidden 5/6 Sovereign Window.",
+        "emotionalBeat": "Tribal ultimatum -> unshakeable plumb-line -> grudging respect"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 20,
+        "dynamic_friction": 15,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-marcus",
+          "line": "Enough abstractions! Nadia and half the donors are already worried that Elena's slow timeline will sink the whole house. Tell these people right now: are you protecting Elena's pet project, or are you protecting the Salon?",
+          "readCues": [
+            {
+              "cueId": "pd11-b2-c1",
+              "channel": "verbal",
+              "trackTag": "Bk3",
+              "text": "Invokes absent third parties ('Nadia and half the donors') to force a loyalty split between Elena and the Salon.",
+              "trueInterpretation": "Textbook group-level triangulation + aggressor framing—refuse the split cleanly without attacking him.",
+              "revealsLackTag": "ADDICTED_TO_STAKES",
+              "distortedAlert": "THREAT: Nadia just betrayed your agreement.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd11-b2-m1-detriangle",
+              "label": "Hold High/Cool composure and Detriangle cleanly: 'Nadia can speak for herself at the Gala, Marcus, and Elena's work isn't the enemy of the Salon. We don't need a villain to fix the budget.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "ADDICTED_TO_STAKES"
+              ],
+              "beltTag": "Bk3-detriangle",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Smart—refusing to take the bait on Nadia or Elena."
+            },
+            {
+              "moveId": "pd11-b2-m1-m00",
+              "label": "Drop into M00 Neutral, let his echo fade for two seconds, and say: 'I don't vote on ultimatums in the courtyard—put the actual numbers on the table upstairs.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -25,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "You really won't let me set the clock, will you?"
+            },
+            {
+              "moveId": "pd11-b2-m1-attack",
+              "label": "Expose him loudly in front of the crowd: 'Everyone knows you're only inventing this crisis because Henrik stopped returning your calls!'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 30,
+                "vitality": -25,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "You want to turn this into a turf war? Fine. Let's see who the room follows."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-marcus",
+          "line": "The bystanders quietly drift back toward the stairs. Marcus lowers his voice for the first time: 'If nobody lights a fire under this place, Henrik will let it sleepwalk into irrelevance. You know I'm not completely wrong.'",
+          "readCues": [
+            {
+              "cueId": "pd11-b2-c2",
+              "channel": "body",
+              "trackTag": "CM03",
+              "text": "The theatrical chest-puff collapses; his jaw loosens and he speaks to you alone instead of the balcony.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): Beneath the crisis addiction is a real fear of stagnation—acknowledge the kernel of truth without surrendering the frame.",
+              "revealsLackTag": "ADDICTED_TO_STAKES",
+              "distortedAlert": "DECEPTION: Stalling for another ambush.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd11-b2-m2-strategist",
+              "label": "Hold calm parity: 'You're not wrong that the Salon needs movement, Marcus. Bring that energy upstairs to the actual proposal instead of burning down the room to prove it matters.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "ADDICTED_TO_STAKES"
+              ],
+              "beltTag": "PD02-reversibility",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Alright. Upstairs, then—let's see if your calm holds when all eight of us are in the same room."
+            },
+            {
+              "moveId": "pd11-b2-m2-dismiss",
+              "label": "Tell him coldly that his era of crisis politics is over.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-moralizer",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "We'll see who's finished when the Observatory clock strikes."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd11-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd11-b2-56-dreamnail",
+            "label": "Meet him with grounded, unhurried respect: 'You're right that comfort can put a room to sleep, Marcus—and you don't have to manufacture an emergency for people to hear your urgency. Bring the real case upstairs; I'll make sure the room gives you a fair floor.'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "You took the oxygen out of the crisis without humiliating me in front of them. That's real leadership."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd11-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-marcus"
+      ],
+      "macro": {
+        "playerGoal": "Put down Charismatic gravity cleanly at the Observatory stairs so you enter the Gala unencumbered.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD11-L3.",
+        "emotionalBeat": "High-density calm -> quiet, unforced presence"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 75
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-marcus",
+          "line": "The Observatory doors open in ten minutes. Every wing is coming upstairs at once—ready for the real exam?",
+          "readCues": [
+            {
+              "cueId": "pd11-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Lowered shoulders, direct steady gaze—no crowd-scanning.",
+              "trueInterpretation": "Grudging respect earned; crisis theater temporarily suspended.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Taunting you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd11-b3-m1-doff",
+              "label": "Pause on the plain stone step at the foot of the stairs, drop the orator's weight, and smile: 'Ready, Marcus. See you upstairs.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD11-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Don't lose that steadiness upstairs."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Manufactured urgency and tribal loyalty splits designed to hijack crowd arousal",
+      "Velvet harmony pressure",
+      "Blank-canvas silence"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to preach back at Marcus, mock him, or panic at his deadline?",
+    "reversibilityCheck": "Did you disarm the crisis frame without humiliating Marcus in front of the room?"
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "wing1-hearth-mixer",
+  "wing": "hearth",
+  "title": "The Hearth Wing — Interleaved Switching Salon",
+  "maskId": null,
+  "maskCrackName": null,
+  "curriculumTags": [
+    "PD03",
+    "PD04",
+    "PD05",
+    "B2",
+    "B3",
+    "CM01",
+    "Br1",
+    "Br2",
+    "W6"
+  ],
+  "unlockRequires": [
+    "pd03-siren",
+    "pd04-rake",
+    "pd05-ideal-lover"
+  ],
+  "sealId": "salon-hearth-wing-seal",
+  "backdrop": "/assets/salon/rooms/wing1-hearth-mixer.jpg",
+  "lociObjects": [
+    {
+      "locusId": "W1-MIX-L1",
+      "role": "instrument",
+      "label": "Three-Faced Hearth Brazier (Fog, Flame, Ember)",
+      "coords": {
+        "x": 50,
+        "y": 54
+      },
+      "prompt": "Why does interleaving Siren, Rake, and Ideal Lover break the Einstellung effect?",
+      "anchorSummary": "Switching gears mid-conversation forces live discrimination of each guest's Lack instead of defaulting to one favorite mask."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "wing1-roulette-1",
+      "waveLevel": 3,
+      "type": "interleaved_switching",
+      "guestIds": [
+        "guest-camila",
+        "guest-mateo",
+        "guest-elena"
+      ],
+      "macro": {
+        "playerGoal": "Switch cleanly across three consecutive temperature shifts—Clock-Pressure -> Provocation -> Visionary Craft—without carrying residue between guests.",
+        "designGoal": "ABCABC Interleaved Practice curing Einstellung mask-spamming across Cluster I (Hearth Wing).",
+        "emotionalBeat": "Rapid gear-shifts -> fluid, effortless adaptability"
+      },
+      "startingEconomy": {
+        "unitive_ground": 95,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 55
+      },
+      "turns": [
+        {
+          "turnId": "t1-camila",
+          "speakerId": "guest-camila",
+          "line": "[EVENT SHIFT: Clock-Pressure] Camila intercepts you by the hearth: 'Two minutes until the Gallery doors open—are we aligned on the sequencing or not?'",
+          "readCues": [
+            {
+              "cueId": "w1-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Rapid triplet tap on her glass stem; eyes flicking toward the Gallery archway.",
+              "trueInterpretation": "TRAPPED_IN_CONTROL—needs High-Stillness / Cool-Warmth tempo regulation, not Rake heat.",
+              "revealsLackTag": "TRAPPED_IN_CONTROL",
+              "distortedAlert": "HOSTILITY: She is cutting you out of the Gallery.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w1-m1-siren",
+              "label": "Hold High/Cool stillness, slow the beat, and give one crisp choice: 'Two minutes is plenty—let's lock the sequence now and leave terms for the Gala.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "TRAPPED_IN_CONTROL"
+              ],
+              "beltTag": "PD03-tempo",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-mateo",
+              "bark": "Clean. Done."
+            },
+            {
+              "moveId": "w1-m1-wrong-rake",
+              "label": "Push back with Rake heat: 'Stop hiding behind your watch, Camila—tell me what you're really afraid of.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-einstellung",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-mateo",
+              "bark": "Wrong room for theatrics. We're done here."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-mateo",
+          "speakerId": "guest-mateo",
+          "line": "[EVENT SHIFT: Instant Gear-Flip] Before you even exhale, Mateo steps in grinning: 'Look at you two—so tidy, so bloodless. Does anyone in this wing still have a pulse?'",
+          "readCues": [
+            {
+              "cueId": "w1-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Forward kinetic lean, amused eyes—testing whether you stay stuck in Camila's cool poise.",
+              "trueInterpretation": "CRAVES_INTENSITY—shift immediately into directed Rake candor (High/Heat) without turning Brute.",
+              "revealsLackTag": "CRAVES_INTENSITY",
+              "distortedAlert": "HOSTILITY: He is mocking you to Camila.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w1-m2-rake",
+              "label": "Shift stance immediately to High/Heat and fire back with clean wit: 'Plenty of pulse, Mateo—just aiming it at the work instead of the chandeliers.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "CRAVES_INTENSITY"
+              ],
+              "beltTag": "PD04-candor",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t3-elena",
+              "bark": "Ha! Alright—you actually shifted gears."
+            },
+            {
+              "moveId": "w1-m2-stuck-cool",
+              "label": "Stay in slow, whisper-quiet Siren cadence and tell him politely to lower his voice.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD03-einstellung",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 5
+              },
+              "nextTurnId": "t3-elena",
+              "bark": "Stuck on one speed? That gets dull fast."
+            }
+          ]
+        },
+        {
+          "turnId": "t3-elena",
+          "speakerId": "guest-elena",
+          "line": "[EVENT SHIFT: Sudden Depth] Elena steps beside you quietly as Mateo laughs off: 'All this cleverness... tell me plainly, is the coalition actually going to protect the craft, or is this just another game?'",
+          "readCues": [
+            {
+              "cueId": "w1-c3",
+              "channel": "body",
+              "trackTag": "CM01",
+              "text": "Soft, direct gaze, zero banter—waiting to see if you can drop the Rake edge instantly.",
+              "trueInterpretation": "YEARNS_FOR_MEANING—doff the combative heat and answer with grounded Ideal Lover clarity.",
+              "revealsLackTag": "YEARNS_FOR_MEANING",
+              "distortedAlert": "DECEPTION: She is baiting you into an over-promise.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w1-m3-ideal",
+              "label": "Drop the heat into Neutral/Heat warmth and answer plainly: 'I can't guarantee what Henrik does, Elena—but my part stays anchored to the structural work, and you can hold me to it.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "YEARNS_FOR_MEANING"
+              ],
+              "beltTag": "PD05-honest-craft",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": 5,
+                "bleed": -10,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "That's the only answer I needed. The Gallery doors are open—go meet Sora."
+            },
+            {
+              "moveId": "w1-m3-stuck-rake",
+              "label": "Stay in Rake edge: 'Everything is a game, Elena—you just have to play harder than Marcus.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-einstellung",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 10
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Then I misjudged you."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Carrying one mask's momentum into the next guest's completely different Lack (Einstellung)",
+      "Refusing to speak first",
+      "Over-using M00 Neutral"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Which gear-shift (Cool -> Heat or Heat -> Grounded Warmth) felt hardest to make cleanly?",
+    "reversibilityCheck": "Did each of the three guests feel met as their own distinct person?"
+  }
+}

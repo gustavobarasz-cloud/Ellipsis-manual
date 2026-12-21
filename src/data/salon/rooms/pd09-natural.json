@@ -1,0 +1,546 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd09-natural",
+  "wing": "courtyard",
+  "title": "The Natural's Garden",
+  "maskId": "M05",
+  "maskCrackName": "The Bumbler",
+  "curriculumTags": [
+    "PD09",
+    "B1",
+    "B2",
+    "CM01",
+    "CM05",
+    "Br1",
+    "Br4",
+    "W1",
+    "W4"
+  ],
+  "unlockRequires": [
+    "wing2-gallery-mixer"
+  ],
+  "sealId": "salon-natural-seal",
+  "backdrop": "/assets/salon/rooms/pd09-natural.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD09-L1",
+      "role": "hook",
+      "label": "Tin Wind-Up Sparrow Perched on a Stone Sundial",
+      "coords": {
+        "x": 22,
+        "y": 48
+      },
+      "prompt": "What Sad Passion hook turns Natural playfulness into manipulation or The Bumbler?",
+      "anchorSummary": "Weaponized helplessness or fake wide-eyed innocence designed to dodge accountability while making others carry the load."
+    },
+    {
+      "locusId": "PD09-L2",
+      "role": "instrument",
+      "label": "Rough-Hewn Cedar Bench Under an Open Lantern",
+      "coords": {
+        "x": 54,
+        "y": 58
+      },
+      "prompt": "How does the Strategist Natural decompress a tense room without losing stature?",
+      "anchorSummary": "Second-order simplicity: playful, unguarded candor that punctures pomp and invites stiff operators to put their armor down."
+    },
+    {
+      "locusId": "PD09-L3",
+      "role": "threshold",
+      "label": "Cold Brass Gate Latch Wet With Night Dew",
+      "coords": {
+        "x": 85,
+        "y": 72
+      },
+      "prompt": "What somatic residue must you doff before leaving the Natural's Garden?",
+      "anchorSummary": "Compulsive lightness; release the habit of joking away real stakes when a room calls for steady gravity."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd09-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Disarm Tomás's polished host armor with unpretentious candor without playing fake innocent (M05 repulsion) or swinging Rake aggression (M02 repulsion).",
+        "designGoal": "Practice Natural decompression (Neutral/Heat warmth), CM02 lower-body split reading, and Br4 gentle elicitation.",
+        "emotionalBeat": "Stiff diplomatic fatigue -> genuine laugh -> unguarded ease"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "You survived the Gallery—impressive. Come sit by the fountain for two minutes; I've just spent half an hour keeping Camila and Marcus from turning the terrace into a courtroom, and my diplomatic smile is starting to cramp.",
+          "readCues": [
+            {
+              "cueId": "pd09-b1-c1",
+              "channel": "body",
+              "trackTag": "CM02",
+              "text": "His upper face keeps its smooth host grin, yet his shoulders slump an inch and he loosens his collar the instant he thinks nobody is watching.",
+              "trueInterpretation": "Genuine exhaustion from playing everyone's emotional shock-absorber—he craves one unguarded, no-agenda moment.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: He is staging fatigue to lower your guard.",
+              "isBenign": true
+            },
+            {
+              "cueId": "pd09-b1-c2",
+              "channel": "verbal",
+              "trackTag": "B1",
+              "text": "Drops his formal phrasing for the first time tonight ('my diplomatic smile is starting to cramp').",
+              "trueInterpretation": "Opening bid for real human contact—punishes fake innocence or aggressive interrogation.",
+              "revealsLackTag": null,
+              "distortedAlert": "HOSTILITY: Complaining about your coalition.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd09-b1-m1-repulsion-natural",
+              "label": "Tilt your head with exaggerated wide-eyed innocence: 'Oh, I wouldn't know anything about factions—I'm just happy to be invited to such a lovely garden!'",
+              "beatRole": "PRIME",
+              "beltTag": "PD09-mirror-repulsion",
+              "tags": [
+                "SHADOW",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Don't play the wide-eyed innocent with me; I invented that move in Buenos Aires."
+            },
+            {
+              "moveId": "pd09-b1-m1-repulsion-rake",
+              "label": "Cut straight in with Rake heat: 'Stop playing referee, Tomás—whose side are you actually on tonight?'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Che, we just stepped outside and you're already cross-examining the waiter."
+            },
+            {
+              "moveId": "pd09-b1-m1-bumbler",
+              "label": "Laugh nervously and spill half your sparkling water while apologizing for adding to his stress.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD09-bumbler-crack",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 5,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Here, take a napkin—breathe, friend, nobody is grading your posture out here."
+            },
+            {
+              "moveId": "pd09-b1-m1-sovereign",
+              "label": "Drop into relaxed Neutral/Heat warmth, kick your heels out on the cedar bench, and smile: 'Take the host badge off for five minutes, Tomás. If you didn't have to babysit Marcus and Camila tonight, where would you actually be?'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "Br4-elicitation",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Ha—alright. Nobody asks how the bartender is doing. Sit down."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-tomas",
+          "line": "Honestly? Eating empanadas at a noisy corner table where nobody uses the word 'coalition.' Tell me the truth—how do you walk through six rooms of sharks without starting to sound like one?",
+          "readCues": [
+            {
+              "cueId": "pd09-b1-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Ankles uncross completely, real laugh crinkling the corners of his eyes—his first true baseline relaxation.",
+              "trueInterpretation": "Privileged Moment confirmed; second-order simplicity landed cleanly.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Fishing for your weakness.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd09-b1-m2-strike",
+              "label": "Answer with plain Wise-Fool candor: 'By remembering that half the sharks are just tired people trying not to look small—and leaving my own armor at the door.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "PD09-simplicity",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 0,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "That might be the truest sentence spoken in this building all night."
+            },
+            {
+              "moveId": "pd09-b1-m2-smug",
+              "label": "Smirk: 'Simple—I just read their tells faster than they read mine.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD01-hubris",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Careful, friend. That's exactly how every shark starts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd09-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Hold steady, playful gravity when Tomás tests whether your lightness is real strength or Bumbler avoidance.",
+        "designGoal": "Crucible Boss: Wise Fool vs. Bumbler test + M00 grounding + hidden 5/6 Sovereign Window.",
+        "emotionalBeat": "Sudden serious pivot -> unforced candor -> deep mutual trust"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 15,
+        "dynamic_friction": 10,
+        "mutual_vitality": 55
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "Alright, joke's over for one second. Marcus just told Henrik that you've been playing every wing against the other to grab the Gala seat for yourself. If you laugh that off like a charming fool, Henrik will believe him. What are you going to do?",
+          "readCues": [
+            {
+              "cueId": "pd09-b2-c1",
+              "channel": "body",
+              "trackTag": "CM03",
+              "text": "His playful tone drops into sudden stillness; eyes watch closely to see if you panic or hide behind jokes.",
+              "trueInterpretation": "Crucible test of the Natural: true second-order simplicity can face a sharp accusation directly without collapsing into The Bumbler.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "HOSTILITY: Tomás is the one who planted the rumor.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd09-b2-m1-m00",
+              "label": "Drop into calm M00 Neutral, meet his eyes without joking it away, and say plainly: 'Then I'll walk straight up to Henrik and Marcus together and put every conversation I had tonight in the open.'",
+              "beatRole": "PRIME",
+              "beltTag": "W4-triage",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -20,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "No spin, no panic. Just daylight."
+            },
+            {
+              "moveId": "pd09-b2-m1-bumbler",
+              "label": "Wave it off with forced jokes: 'Oh, Marcus is always so dramatic! Nobody takes rumors seriously at a party, right?'",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD09-bumbler-crack",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Playing helpless won't stop Marcus from eating your seat alive."
+            },
+            {
+              "moveId": "pd09-b2-m1-retaliate",
+              "label": "Snap back: 'Then help me leak Nadia's side-deal with Marcus before Henrik hears his version.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-raw",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 25,
+                "vitality": -25,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Now you're playing Marcus's exact game—and he's louder than you."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-tomas",
+          "line": "Daylight is brave, friend—but daylight also exposes that I was the one who nudged you to appease Camila in the Atrium. Aren't you worried about burning your own host?",
+          "readCues": [
+            {
+              "cueId": "pd09-b2-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Subtle jaw clench softens into honest vulnerability—he is afraid candor means humiliation.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): He needs to see that truth-telling in your hands protects dignity rather than weaponizing shame.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: Trying to buy your silence.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd09-b2-m2-strategist",
+              "label": "Hold warm Neutral/Heat clarity: 'Daylight is about my own choices, Tomás—not throwing you under the carriage. You were trying to keep the room in one piece.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "PD02-recognition",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "...You really don't fight dirty, do you? Alright—you've got my backing."
+            },
+            {
+              "moveId": "pd09-b2-m2-leverage",
+              "label": "Smile thinly: 'Only if you forget to back me up when Marcus speaks.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD02-stage5-shadow",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Easy now—we're both too old to pretend that didn't have a hook in it."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd09-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd09-b2-56-dreamnail",
+            "label": "Laugh gently with zero edge: 'If keeping two stubborn guests from fighting over dinner is a crime, Tomás, half of Buenos Aires is guilty. I'll own my own moves with Henrik—and you're free to be a guest tonight instead of a referee.'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "Ha—thank you. Let's walk over to the arbor; there's one more layer of this Courtyard you need to see."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd09-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Step cleanly out of playful lightness into grounded readiness for the Charmer's Arbor.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD09-L3.",
+        "emotionalBeat": "Warm humor -> crisp, steady presence"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 75
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "You deflated the whole garden without making a single joke at anyone's expense. Ready for the harder half of warmth?",
+          "readCues": [
+            {
+              "cueId": "pd09-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Open posture, relaxed cadence—genuine camaraderie.",
+              "trueInterpretation": "Mutual vitality achieved; ready for PD10.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Leading you into a trap.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd09-b3-m1-doff",
+              "label": "Rest your palm on the cool, dew-wet brass gate latch, let the lightness settle into quiet focus, and nod: 'Lead the way, Tomás.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD09-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Right through the arbor."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Using fake innocence or Bumbler helplessness to dodge real stakes instead of holding grounded simplicity",
+      "Third-party scarcity triangulation",
+      "Blank-canvas silence"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to joke away the accusation or swing into defensive aggression?",
+    "reversibilityCheck": "Did your candor protect Tomás's dignity while keeping your own spine intact?"
+  }
+}

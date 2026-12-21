@@ -1,0 +1,545 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd05-ideal-lover",
+  "wing": "hearth",
+  "title": "The Ideal Lover's Conservatory",
+  "maskId": "M03",
+  "maskCrackName": "The Suffocator",
+  "curriculumTags": [
+    "PD05",
+    "B3",
+    "B4",
+    "CM01",
+    "CM10",
+    "Br1",
+    "W2",
+    "W6"
+  ],
+  "unlockRequires": [
+    "pd04-rake"
+  ],
+  "sealId": "salon-ideal-lover-seal",
+  "backdrop": "/assets/salon/rooms/pd05-ideal-lover.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD05-L1",
+      "role": "hook",
+      "label": "Silver-Gilt Mirror Warping the Viewer's Silhouette",
+      "coords": {
+        "x": 20,
+        "y": 44
+      },
+      "prompt": "What Sad Passion hook turns Ideal Lover attunement into manipulation?",
+      "anchorSummary": "Counterfeit mirroring—reflecting someone's deepest fantasy back at them solely to extract compliance or funding."
+    },
+    {
+      "locusId": "PD05-L2",
+      "role": "instrument",
+      "label": "Unfinished Timber Arch Held by a Single Mortise Joint",
+      "coords": {
+        "x": 54,
+        "y": 56
+      },
+      "prompt": "How does the Strategist Ideal Lover elevate a room without over-promising?",
+      "anchorSummary": "Specific, unhurried perception of the other's real craft paired with honest boundaries about what you can and cannot build."
+    },
+    {
+      "locusId": "PD05-L3",
+      "role": "threshold",
+      "label": "Terracotta Pot of Ordinary Soil by the Glass Door",
+      "coords": {
+        "x": 84,
+        "y": 72
+      },
+      "prompt": "What somatic residue must you doff before leaving the Conservatory?",
+      "anchorSummary": "Messianic over-investment; put down the urge to be anyone's perfect reflection and return to your own solid ground."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd05-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-elena"
+      ],
+      "macro": {
+        "playerGoal": "Earn Elena's genuine engagement by perceiving her actual architectural craft rather than flattering her checkbook.",
+        "designGoal": "Practice CM01 specific observation, B3 pronoun-distance detection, and avoiding Suffocator over-eagerness.",
+        "emotionalBeat": "Polite glass wall -> quiet, unmistakable recognition"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-elena",
+          "line": "Everyone who steps into this conservatory tells me my pavilion is 'visionary.' One gets tired of adjectives. What did you actually see when you walked under the archway?",
+          "readCues": [
+            {
+              "cueId": "pd05-b1-c1",
+              "channel": "verbal",
+              "trackTag": "B3",
+              "text": "Uses distancing pronoun ('One gets tired') and her polite smile stays strictly in the lower half of her face.",
+              "trueInterpretation": "She has emotionally stepped behind glass because transactional operators keep feeding her generic praise.",
+              "revealsLackTag": "YEARNS_FOR_MEANING",
+              "distortedAlert": "HOSTILITY: She is preparing to reject your proposal outright.",
+              "isBenign": true
+            },
+            {
+              "cueId": "pd05-b1-c2",
+              "channel": "visual",
+              "trackTag": "CM01",
+              "text": "Her fingertips rest beside an exposed, unvarnished timber mortise joint rather than the gilded ceiling.",
+              "trueInterpretation": "She cares about structural honesty and human utility, not prestige ornament.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "DECEPTION: She is hiding a structural flaw.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd05-b1-m1-suffocator",
+              "label": "Tell her it's the most breathtaking space you've ever entered and that you share her exact lifelong dream.",
+              "beatRole": "PRIME",
+              "beltTag": "PD05-suffocator",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 5
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Give me air—devotion that demands repayment is just a leash."
+            },
+            {
+              "moveId": "pd05-b1-m1-coquette",
+              "label": "Shrug coolly and say you barely noticed the archway—you're only here to see who else is bidding.",
+              "beatRole": "WITHDRAW",
+              "beltTag": "PD07-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Hot and cold games? I left that behind in my twenties."
+            },
+            {
+              "moveId": "pd05-b1-m1-shadow5",
+              "label": "Mirror her exact words back with hushed reverence and promise to make her legacy immortal if she backs your wing.",
+              "beatRole": "PRIME",
+              "beltTag": "PD02-stage5-shadow",
+              "tags": [
+                "SHADOW",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 10,
+                "vitality": -10,
+                "frictionRate": 10
+              },
+              "setsFlag": "elena_overpromised_pd05",
+              "nextTurnId": "t2-pinch",
+              "bark": "Please don't tell me what I'm dreaming of just to steer where I sign."
+            },
+            {
+              "moveId": "pd05-b1-m1-sovereign",
+              "label": "Hold calm Neutral/Heat warmth and name one concrete detail: 'You left the timber joint unvarnished so the load-bearing work stays visible—most patrons hide the joinery.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "YEARNS_FOR_MEANING"
+              ],
+              "beltTag": "Br1-tactical-empathy",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "You actually noticed the structural joint, not just the gold leaf."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-elena",
+          "line": "Rare eye. Now be honest with me—if we worked together, what part of my vision would you actually push back on?",
+          "readCues": [
+            {
+              "cueId": "pd05-b1-c3",
+              "channel": "verbal",
+              "trackTag": "B3",
+              "text": "Pronoun shifts from 'one' to 'we' and her fingertips relax flat against the cedar table.",
+              "trueInterpretation": "Genuine trust shift—she is testing whether you are a real collaborator or a flattering mirror.",
+              "revealsLackTag": null,
+              "distortedAlert": "THREAT: She is testing for disloyalty.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd05-b1-m2-strike",
+              "label": "Use an Isomorphic Metaphor (CM10) with clean honesty: 'An arch needs opposing weight to stand—your timeline is too fast for the foundation to cure. I'd slow Phase One by a month.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "YEARNS_FOR_MEANING"
+              ],
+              "beltTag": "CM10-isomorphic",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Finally, someone who argues with the blueprint instead of praising the brochure."
+            },
+            {
+              "moveId": "pd05-b1-m2-agree",
+              "label": "Tell her you wouldn't change a single line—her vision is already complete.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 10,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 5
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Then I don't need a partner; I already own several mirrors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd05-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-elena"
+      ],
+      "macro": {
+        "playerGoal": "Resist Elena's seductive invitation to become her sole savior/confidant without breaking warmth or over-promising.",
+        "designGoal": "Crucible Boss: Ideal Lover fusion trap (Stage 5 Shadow temptation), M00 boundary, and 5/6 Sovereign Window.",
+        "emotionalBeat": "Intoxicating pedestal -> grounded honesty -> equal partnership"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 20,
+        "dynamic_friction": 5,
+        "mutual_vitality": 55
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-elena",
+          "line": "You're the only person in this building who actually understands what I'm trying to build. If you promise right now to dedicate your entire season exclusively to my wing—no Camila, no Tomás—I'll fund everything you need tonight.",
+          "readCues": [
+            {
+              "cueId": "pd05-b2-c1",
+              "channel": "verbal",
+              "trackTag": "PD05",
+              "text": "Elevated idealization ('the only person who understands') paired with an exclusivity tether cutting off your other relationships.",
+              "trueInterpretation": "2/3 Ideal Lover golden cage: seductive devotion that trades your autonomy for patronage.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "OPPORTUNITY: Accept immediately—she is offering full backing.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd05-b2-m1-m00",
+              "label": "Drop cleanly into M00 Neutral, hold warm eye contact, and set a Clean No: 'I care about this work, Elena, and I won't trade away my independence to earn a check.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -25,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "You know how rare it is for someone to turn down a blank check in this room?"
+            },
+            {
+              "moveId": "pd05-b2-m1-overpromise",
+              "label": "Accept the exclusive pledge immediately to lock in her funding before the Gala.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD05-overpromise",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 15,
+                "vitality": -25,
+                "frictionRate": 12
+              },
+              "setsFlag": "elena_overpromised_pd05",
+              "nextTurnId": "t2-squeeze",
+              "bark": "We'll see if your devotion survives the first disagreement."
+            },
+            {
+              "moveId": "pd05-b2-m1-cold",
+              "label": "Pull back coldly and tell her she's trying to buy a servant, not a collaborator.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "If you mistake fear of betrayal for tyranny, we have nothing left to discuss."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-elena",
+          "line": "Then how do I know you won't compromise the blueprint the moment Henrik or Marcus leans on you?",
+          "readCues": [
+            {
+              "cueId": "pd05-b2-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Her chin drops slightly from its guarded lift; voice loses its aristocratic polish for a single syllable.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): She isn't demanding ownership—she is afraid of being left alone with another compromised project.",
+              "revealsLackTag": "YEARNS_FOR_MEANING",
+              "distortedAlert": "DECEPTION: Guilt-trip tactic.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd05-b2-m2-strategist",
+              "label": "Answer cleanly: 'Because if I won't bend my boundaries for your funding tonight, you already know I won't bend them for Henrik tomorrow.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "YEARNS_FOR_MEANING"
+              ],
+              "beltTag": "Br2-frame-break",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "...That is the cleanest proof anyone has offered me all year."
+            },
+            {
+              "moveId": "pd05-b2-m2-reassure",
+              "label": "Swear you will never disappoint her and will clear every decision with her first.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD05-suffocator",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 8
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Give me air—devotion that demands repayment is just a leash."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd05-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd05-b2-56-dreamnail",
+            "label": "Meet her as an ordinary equal: 'You don't get certainty by locking the doors, Elena—you get it by working with people who are free to walk out and choose to stay. Let's build the first phase on open terms.'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "You didn't try to be my mirror. You showed up as a real person—let's build something."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd05-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-elena"
+      ],
+      "macro": {
+        "playerGoal": "Release Ideal Lover elevation cleanly and step out on ordinary ground.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD05-L3.",
+        "emotionalBeat": "Warm resonance -> grounded simplicity"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 75
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-elena",
+          "line": "The Gallery Wing is next—Sora and Nadia don't play with warmth the way we do here. Keep your footing.",
+          "readCues": [
+            {
+              "cueId": "pd05-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Genuine full-face smile reaching her eyes; relaxed open posture.",
+              "trueInterpretation": "Authentic alliance without fusion.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Subtle warning to intimidate you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd05-b3-m1-doff",
+              "label": "Touch the rim of the terracotta pot by the door, let go of the grand vision for a moment, and smile: 'Good reminder—see you at the Gala, Elena.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD05-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "See you at the Gala."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Idealized exclusivity trading autonomy for patronage",
+      "Artificial time-pressure countdown",
+      "Public status humiliation"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to over-promise or become Elena's perfect mirror?",
+    "reversibilityCheck": "Did both of you remain free to say no without losing warmth?"
+  }
+}

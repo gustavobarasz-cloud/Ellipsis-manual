@@ -39,11 +39,11 @@ export const ENCYCLOPEDIA_WINGS = [
     name: "Power Studio & Nine-Room Salon",
     subtitle: "Ground, Witness, Sovereign Form & Live Transfer Simulation",
     description:
-      "13 modules (PD00–PD12) covering contextual status physics, the Ethic of Aliveness, and the nine archetypal masks—paired with Phase 1 of the Unified Nine-Room Salon.",
+      "13 modules (PD00–PD12) covering contextual status physics, the Ethic of Aliveness, and the nine archetypal masks—paired with the Three-Wing Unified Nine-Room Salon (13 live rooms, 33 FSRS loci).",
     href: "/mentalism/salon",
     status: "active",
     accent: "amber",
-    badge: "13 Modules (PD00–12) · Nine-Room Salon",
+    badge: "13 Modules (PD00–12) · 3-Wing Salon (13 Rooms)",
   },
 ];
 

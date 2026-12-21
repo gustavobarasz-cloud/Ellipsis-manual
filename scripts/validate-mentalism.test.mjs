@@ -274,12 +274,29 @@ describe("Wing 3 Game-Engine progression & seals", () => {
     assert.equal(afterGap.nextGame.streakShields, 1);
   });
 
-  it("evaluates all 13 Mastery Seal predicates cleanly (12 Mentalism + 1 Salon)", () => {
+  it("evaluates all 24 Mastery Seal predicates cleanly (12 Mentalism + 12 Salon)", () => {
     assert.equal(MENTALISM_SEALS.length, 12);
-    assert.equal(SALON_SEALS.length, 1);
-    assert.equal(ACHIEVEMENT_SEALS.length, 13);
+    assert.equal(SALON_SEALS.length, 12);
+    assert.equal(ACHIEVEMENT_SEALS.length, 24);
     const empty = evaluateUnlockedSeals({});
     assert.deepEqual(empty, []);
+
+    const salonClearedRooms = Object.fromEntries(
+      [
+        "pd03-siren",
+        "pd04-rake",
+        "pd05-ideal-lover",
+        "wing1-hearth-mixer",
+        "pd06-dandy",
+        "pd07-coquette",
+        "pd08-star",
+        "wing2-gallery-mixer",
+        "pd09-natural",
+        "pd10-charmer",
+        "pd11-charismatic",
+        "wing3-courtyard-mixer",
+      ].map((id) => [id, { standard: true }])
+    );
 
     const full = evaluateUnlockedSeals({
       mathForge: { bestByTier: { 1: { gatePassed: true }, 2: { gatePassed: true }, 4: { gatePassed: true }, 5: { gatePassed: true } } },
@@ -290,10 +307,11 @@ describe("Wing 3 Game-Engine progression & seals", () => {
       paoBridgeBest: { maxDigits: 6, perfectRuns: 1 },
       personalPalaces: [{ id: "p1", loci: [{}, {}, {}, {}, {}] }],
       bossClears: { clockmaker: { bestHearts: 2 } },
-      salon: { clearedRooms: { "pd03-siren": { standard: true } } },
+      salon: { clearedRooms: salonClearedRooms },
     });
-    assert.equal(full.length, 13);
+    assert.equal(full.length, 24);
     assert.ok(full.includes("salon-siren-seal"));
+    assert.ok(full.includes("salon-courtyard-wing-seal"));
   });
 });
 

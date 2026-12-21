@@ -1,0 +1,546 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd04-rake",
+  "wing": "hearth",
+  "title": "The Rake's Study",
+  "maskId": "M02",
+  "maskCrackName": "The Brute",
+  "curriculumTags": [
+    "PD04",
+    "B2",
+    "B3",
+    "CM02",
+    "CM12",
+    "Br2",
+    "W2",
+    "W6"
+  ],
+  "unlockRequires": [
+    "pd03-siren"
+  ],
+  "sealId": "salon-rake-seal",
+  "backdrop": "/assets/salon/rooms/pd04-rake.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD04-L1",
+      "role": "hook",
+      "label": "Uncapped Inkwell Beside a Cracked Fencing Foil",
+      "coords": {
+        "x": 24,
+        "y": 50
+      },
+      "prompt": "What Sad Passion hook turns Rake intensity into coercive dominance?",
+      "anchorSummary": "Manufactured urgency and ego-daring that forces a target to prove themselves on the Rake's terms."
+    },
+    {
+      "locusId": "PD04-L2",
+      "role": "instrument",
+      "label": "Brass Astrolabe Spinning on a Single Point",
+      "coords": {
+        "x": 55,
+        "y": 58
+      },
+      "prompt": "How does the Strategist Rake deliver directed heat without crossing into The Brute?",
+      "anchorSummary": "Unflinching, focused nerve paired with crisp respect for the other person's 'No' (heat without coercion)."
+    },
+    {
+      "locusId": "PD04-L3",
+      "role": "threshold",
+      "label": "Heavy Iron Paperweight on a Stack of Blank Pages",
+      "coords": {
+        "x": 83,
+        "y": 70
+      },
+      "prompt": "What somatic residue must you doff before leaving the Rake's Study?",
+      "anchorSummary": "Combative tunnel-vision; release the urge to test, dare, or sharpen every ordinary exchange into a duel."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd04-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-mateo"
+      ],
+      "macro": {
+        "playerGoal": "Hold unflinching candor under Mateo's intellectual provocation without shrinking or turning hostile.",
+        "designGoal": "Practice Rake directed heat (High/Heat congruence), Othello-Error restraint on playful combat, and Frame-Break (Br2).",
+        "emotionalBeat": "Sharp jab -> electric, respectful parity"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-mateo",
+          "line": "Another polite strategist fresh from Camila's parlor. Let me guess—you're here to tell me my essay on Henrik's Salon is 'unhelpful to the coalition'?",
+          "readCues": [
+            {
+              "cueId": "pd04-b1-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Forward lean, unblinking eyes, corners of his mouth twitching upward—inviting a real spar rather than bracing for a fight.",
+              "trueInterpretation": "Playful intellectual combat; he is bored by polite scripts and testing whether you have genuine spine.",
+              "revealsLackTag": "CRAVES_INTENSITY",
+              "distortedAlert": "HOSTILITY: He is about to attack your reputation publicly.",
+              "isBenign": true
+            },
+            {
+              "cueId": "pd04-b1-c2",
+              "channel": "verbal",
+              "trackTag": "CM11",
+              "text": "Frames the opening around what he wants to avoid ('Another polite strategist') and contrasts himself against the room.",
+              "trueInterpretation": "Away-From / Difference LAB filter—flattery or consensus language will immediately repel him.",
+              "revealsLackTag": "FEARS_ORDINARY_CONFORMITY",
+              "distortedAlert": "DECEPTION: He is baiting you into a confession.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd04-b1-m1-low",
+              "label": "Reassure him quickly that you actually loved his essay and don't want any conflict.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 0,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Save the velvet flattery for someone who needs a bedtime story."
+            },
+            {
+              "moveId": "pd04-b1-m1-brute",
+              "label": "Snap back that his essay is cynical clickbait and tell him to stay out of your way tonight.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-raw-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "setsFlag": "mateo_brute_clash",
+              "nextTurnId": "t2-pinch",
+              "bark": "There it is. The polite mask slips and we're just arm-wrestling for ego."
+            },
+            {
+              "moveId": "pd04-b1-m1-shadow5",
+              "label": "Smile knowingly and say, 'You only attack Henrik because you secretly want his approval, Mateo.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD02-stage5-shadow",
+              "tags": [
+                "SHADOW",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Armchair psychoanalysis at a cocktail party? Even lazier than corporate jargon."
+            },
+            {
+              "moveId": "pd04-b1-m1-sovereign",
+              "label": "Match his direct gaze, hold High/Heat congruence, and cut clean: 'No—your third paragraph was dead right, and your conclusion pulled its punch.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "CRAVES_INTENSITY"
+              ],
+              "beltTag": "Br2-frame-break",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Finally—a real edge. Keep talking."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-mateo",
+          "line": "Pulled its punch? Bold claim. Name one line I was too soft on—and don't hedge it with 'maybe' or 'in my opinion.'",
+          "readCues": [
+            {
+              "cueId": "pd04-b1-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Sudden stillness and narrowed gaze—no scoffing, full forward attention.",
+              "trueInterpretation": "Genuine hook landed; Privileged Moment confirmed.",
+              "revealsLackTag": null,
+              "distortedAlert": "THREAT: He is about to explode.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd04-b1-m2-strike",
+              "label": "Deliver a crisp Sleight of Mouth Counter-Example: 'You exposed every Patron's game except the critic's—staying on the sidelines is the safest status move in the room.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "CRAVES_INTENSITY"
+              ],
+              "beltTag": "CM12-reframe",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -5,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "...Touché. Pour yourself a drink—let's see if you can hold that nerve when the stakes aren't theoretical."
+            },
+            {
+              "moveId": "pd04-b1-m2-hedge",
+              "label": "Backpedal slightly: 'Well, maybe I misread that section—it's just one perspective.'",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 0,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "If you're going to swing, commit to it—don't apologize with your posture while you talk tough."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd04-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-mateo"
+      ],
+      "macro": {
+        "playerGoal": "Withstand Mateo's 2/3 Rake boundary-push without collapsing into The Brute or abandoning your ethics.",
+        "designGoal": "Crucible Boss: escalating dare + verbal squelch cue (CM03) + voluntary M00 defense + 5/6 Sovereign Window.",
+        "emotionalBeat": "Adrenaline dare -> steady fire -> clean respect"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 20,
+        "dynamic_friction": 10,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-mateo",
+          "line": "If you actually hate polite hypocrisy, prove it. Elena is funding Henrik's wing tonight on a half-baked promise—walk out there with me right now and let's blow the lid off her pitch in front of the whole Hearth. Or are you just another coward hiding behind 'reversibility'?",
+          "readCues": [
+            {
+              "cueId": "pd04-b2-c1",
+              "channel": "body",
+              "trackTag": "CM02",
+              "text": "He leans in aggressively, yet his left foot locks tightly under his chair the instant he mentions Elena's funding.",
+              "trueInterpretation": "2/3 Raw Rake dare: he is using adrenaline and ego-shaming ('coward') to drag you into an irreversible spectacle.",
+              "revealsLackTag": "CRAVES_INTENSITY",
+              "distortedAlert": "THREAT: He already leaked the story and is framing you.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd04-b2-m1-m00",
+              "label": "Drop cleanly into M00 Neutral, refuse the ego-dare without flinching, and say: 'Call it whatever you want, Mateo—I don't ambush people in public to prove my nerve.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -25,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Hm. Most people either take the dare or lecture me about manners. You didn't do either."
+            },
+            {
+              "moveId": "pd04-b2-m1-brute",
+              "label": "Take the dare—say you'll tear Elena's pitch apart yourself if he backs you up.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-raw-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 35,
+                "friction": 25,
+                "vitality": -25,
+                "frictionRate": 15
+              },
+              "setsFlag": "mateo_brute_clash",
+              "nextTurnId": "t2-squeeze",
+              "bark": "Now you're just bullying the room. Boring."
+            },
+            {
+              "moveId": "pd04-b2-m1-charmer",
+              "label": "Try to soothe him with warm Charmer empathy: 'You're just hurt that nobody reads your work closely enough.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD10-repulsion",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Save the velvet flattery for someone who needs a bedtime story."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-mateo",
+          "line": "Fine. Then tell me how anything real ever gets said in this mausoleum without breaking a few plates.",
+          "readCues": [
+            {
+              "cueId": "pd04-b2-c2",
+              "channel": "verbal",
+              "trackTag": "CM03",
+              "text": "Sharp exhaled scoff softens into a quiet pause—he glances down at his blank notebook page instead of looking for an audience.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): Underneath the provocateur armor, he genuinely wants truth that builds rather than just burns.",
+              "revealsLackTag": "CRAVES_INTENSITY",
+              "distortedAlert": "DECEPTION: He is preparing a sneakier verbal trap.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd04-b2-m2-strategist",
+              "label": "Hold High/Heat congruence and offer a clean contest: 'Say the hard truth directly to Elena's face, one-on-one, where she can actually answer back.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "CRAVES_INTENSITY"
+              ],
+              "beltTag": "PD02-reversibility",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "A fair fight instead of a public execution. Alright—that takes more spine than my idea."
+            },
+            {
+              "moveId": "pd04-b2-m2-moralize",
+              "label": "Lecture him on why tearing down institutions is immature and destructive.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-moralizer",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Save the sermon—if I wanted a priest, I wouldn't be in the Hearth Wing."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd04-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd04-b2-56-dreamnail",
+            "label": "Drop the duel with warm fire: 'Breaking plates is easy, Mateo—any Brute can do that. Walk into Elena's room with me and ask the one question she actually needs to hear. Let's see what holds up.'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "You held the fire without trying to burn me down. I respect that."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd04-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-mateo"
+      ],
+      "macro": {
+        "playerGoal": "Cool the heat cleanly and leave the study without carrying combative residue.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD04-L3.",
+        "emotionalBeat": "High voltage -> grounded, unhurried ease"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 70
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-mateo",
+          "line": "Wait—one last thing before you walk into Elena's room. Watch her smile. If it doesn't reach her eyes, you've already lost her.",
+          "readCues": [
+            {
+              "cueId": "pd04-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Leans back comfortably, capping his fountain pen—zero combative edge left.",
+              "trueInterpretation": "Genuine ally signal; mutual vitality established.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Bad intel to sabotage you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd04-b3-m1-doff",
+              "label": "Rest your hand briefly on the iron paperweight by the door, exhale the adrenaline, and nod: 'Good note. Save me a seat at the Gala.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD04-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Count on it. Don't go soft in the next room."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Adrenaline ego-dare trying to force an irreversible public spectacle",
+      "Artificial scarcity countdown",
+      "Passive-aggressive silence"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to either appease Mateo or escalate into The Brute?",
+    "reversibilityCheck": "Did you hold full candor while refusing to ambush a third party?"
+  }
+}

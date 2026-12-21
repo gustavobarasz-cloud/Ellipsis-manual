@@ -1,0 +1,535 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd07-coquette",
+  "wing": "gallery",
+  "title": "The Coquette's Salon",
+  "maskId": "M06",
+  "maskCrackName": "The Reactor",
+  "curriculumTags": [
+    "PD07",
+    "B2",
+    "B3",
+    "CM02",
+    "Br3",
+    "W6",
+    "Bk3"
+  ],
+  "unlockRequires": [
+    "pd06-dandy"
+  ],
+  "sealId": "salon-coquette-seal",
+  "backdrop": "/assets/salon/rooms/pd07-coquette.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD07-L1",
+      "role": "hook",
+      "label": "Silver Thermostat Dial Locked Behind Smoked Glass",
+      "coords": {
+        "x": 24,
+        "y": 46
+      },
+      "prompt": "What Sad Passion hook powers the Raw 2/3 Coquette's Thermostat Tyranny?",
+      "anchorSummary": "Intermittent reinforcement and triangulation—alternating electric warmth with abrupt withdrawal to hijack the target's nervous system."
+    },
+    {
+      "locusId": "PD07-L2",
+      "role": "instrument",
+      "label": "Silk Ribbon Anchored to Two Balanced Brass Weights",
+      "coords": {
+        "x": 54,
+        "y": 60
+      },
+      "prompt": "How does the Strategist Coquette use elastic space without manipulating?",
+      "anchorSummary": "Self-contained pacing: giving genuine presence first (PRIME) and stepping back cleanly without punishing or triangulating."
+    },
+    {
+      "locusId": "PD07-L3",
+      "role": "threshold",
+      "label": "Open Pocket Watch Resting Face-Up on the Sill",
+      "coords": {
+        "x": 84,
+        "y": 72
+      },
+      "prompt": "What somatic residue must you doff before leaving the Coquette's Salon?",
+      "anchorSummary": "Calculated withholding; put down the habit of rationing warmth or measuring who cares less."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd07-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-nadia"
+      ],
+      "macro": {
+        "playerGoal": "Hold elastic self-containment while Nadia runs hot-cold pacing and tests the Absence Rule.",
+        "designGoal": "Practice PRIME-before-WITHDRAW, Br3 Mirror, and resisting needy Ideal Lover pursuit (repulsion mask M03).",
+        "emotionalBeat": "Warm pull -> sudden chill -> unbothered equilibrium"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-nadia",
+          "line": "I've been waiting to meet you all evening—Camila said you were the only one with real discipline. Oh, excuse me one second... she glances warmly across the room toward Marcus—I promised him I'd hear his bid before the gallery closes.",
+          "readCues": [
+            {
+              "cueId": "pd07-b1-c1",
+              "channel": "body",
+              "trackTag": "CM02",
+              "text": "Despite claiming she is leaving to talk to Marcus, her lead foot remains angled squarely toward you.",
+              "trueInterpretation": "Classic Coquette triangulation test—she isn't truly exiting; she is measuring whether you chase or bristle.",
+              "revealsLackTag": "CHASES_VALIDATION",
+              "distortedAlert": "DECEPTION: She has already closed the deal with Marcus.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd07-b1-m1-chase",
+              "label": "Step closer immediately and promise you'll beat whatever Marcus is offering if she stays.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD05-repulsion",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 15,
+                "vitality": -20,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Don't suffocate me with certainty before we've even had a drink."
+            },
+            {
+              "moveId": "pd07-b1-m1-cold-withdraw",
+              "label": "Turn your back abruptly without saying a word to prove you can play colder than she can.",
+              "beatRole": "WITHDRAW",
+              "requiresPrimed": true,
+              "beltTag": "PD07-mirror-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Two can play the vanishing act—and I have much better patience than you."
+            },
+            {
+              "moveId": "pd07-b1-m1-reactor",
+              "label": "Say stiffly: 'If Marcus is more interesting, by all means don't let me keep you.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD07-reactor-crack",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Sulking isn't mystery, darling. It's just loud."
+            },
+            {
+              "moveId": "pd07-b1-m1-sovereign",
+              "label": "Hold warm, unbothered Neutral/Cool poise and Mirror lightly: 'Hear his bid—I'll be right by the bronze sculpture if you want to compare notes after.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "CHASES_VALIDATION"
+              ],
+              "beltTag": "Br3-mirror",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Interesting... you didn't chase when I stepped back."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-nadia",
+          "line": "Marcus can wait five minutes. You're unusually calm for someone negotiating in the Gallery—what's your actual angle on the brokerage terms?",
+          "readCues": [
+            {
+              "cueId": "pd07-b1-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Sudden warmth spike; she turns completely away from Marcus and sets her champagne flute down beside you.",
+              "trueInterpretation": "Privileged Moment achieved—your unbothered boundary broke the initial hot-cold pull.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Baiting you into revealing your bottom line.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd07-b1-m2-strike",
+              "label": "Now that you are PRIMED, use a clean elastic pause: state your core boundary in one sentence, then leave space for her to step toward it.",
+              "beatRole": "WITHDRAW",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "CHASES_VALIDATION"
+              ],
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Clean boundaries. Almost too clean—let's see how you handle real scarcity."
+            },
+            {
+              "moveId": "pd07-b1-m2-overshare",
+              "label": "Immediately lay out every concession you're willing to make to keep her smiling.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 5
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Careful—when you put everything on the table unasked, nothing stays valuable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd07-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-nadia"
+      ],
+      "macro": {
+        "playerGoal": "Dismantle Nadia's Thermostat Tyranny and third-party triangulation without turning cold or petty.",
+        "designGoal": "Crucible Boss: full triangulation bid + M00 Queen Victoria circuit breaker + hidden 5/6 Sovereign Window.",
+        "emotionalBeat": "Triangulated scarcity -> crisp refusal -> direct, transparent deal"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 20,
+        "dynamic_friction": 10,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-nadia",
+          "line": "Look, I like you—truly. That's why I'm warning you: Marcus just offered me exclusive brokerage rights if I cut Camila out of the Gallery wing. Convince me right now why I should pick you instead of him, or I'm signing his card tonight.",
+          "readCues": [
+            {
+              "cueId": "pd07-b2-c1",
+              "channel": "body",
+              "trackTag": "CM03",
+              "text": "Micro-tightening around the corners of her mouth while watching your face intently for jealousy or panic.",
+              "trueInterpretation": "2/3 Thermostat Tyrant triangulation: forcing two bidders to compete so she holds all status without showing her own hand.",
+              "revealsLackTag": "CHASES_VALIDATION",
+              "distortedAlert": "THREAT: Marcus already signed the contract.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd07-b2-m1-m00",
+              "label": "Drop cleanly into M00 (Queen Victoria Circuit Breaker), refuse the bidding war, and say: 'If Marcus's offer fits what you want, sign his card, Nadia—I don't audition against third parties.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -25,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "...You really aren't going to bid against him, are you?"
+            },
+            {
+              "moveId": "pd07-b2-m1-triangulate-back",
+              "label": "Counter-triangulate: 'Funny—Elena just offered me a cleaner deal anyway, so maybe you're the one who should convince me.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD07-raw",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Two can play the vanishing act—and I have much better patience than you."
+            },
+            {
+              "moveId": "pd07-b2-m1-beg",
+              "label": "Attack Marcus's character and plead with her to choose your coalition instead.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -25,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Jealousy looks terrible under gallery lighting."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-nadia",
+          "line": "Everyone in brokerage keeps a second door open. If I put my cards flat on the table with you, what stops you from walking out?",
+          "readCues": [
+            {
+              "cueId": "pd07-b2-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Her elliptical phrasing vanishes; shoulders settle lower and her gaze stays steady on yours for three full seconds.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): Behind the scarcity broker mask, she fears losing leverage the moment she is straightforward.",
+              "revealsLackTag": "CHASES_VALIDATION",
+              "distortedAlert": "DECEPTION: She is stalling for Marcus.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd07-b2-m2-strategist",
+              "label": "Hold Neutral/Cool composure: 'Nothing stops either of us from walking out—that's what makes a real yes worth something when we shake hands.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "CHASES_VALIDATION"
+              ],
+              "beltTag": "PD02-reversibility",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "setsFlag": "nadia_triangulation_broken",
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "No cages, no countdowns. Alright—I'll deal with you straight."
+            },
+            {
+              "moveId": "pd07-b2-m2-dominate",
+              "label": "Tell her she has no better option in the room and needs to commit now.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Corner me and I'll sign Marcus's card out of sheer principle."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd07-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd07-b2-56-dreamnail",
+            "label": "Drop the temperature games with warm clarity: 'You don't need a second bidder to hold weight in this room, Nadia. Let's drop Marcus from the middle of the table and talk plainly about what makes this deal good for both of us.'",
+            "powerIntent": "STEWARD",
+            "setsFlag": "nadia_triangulation_broken",
+            "unlocksSovereignSeal": true,
+            "bark": "Alright. No third parties, no timers. Tell me what you actually want."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd07-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-nadia"
+      ],
+      "macro": {
+        "playerGoal": "Step out of elastic pacing cleanly and leave zero hot-cold residue behind.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD07-L3.",
+        "emotionalBeat": "Clean tension -> open, straightforward ease"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 75
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-nadia",
+          "line": "Henrik is waiting by the far colonnade. Don't fill his silences—that's where everyone else trips.",
+          "readCues": [
+            {
+              "cueId": "pd07-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Direct, unhurried gaze with zero glances across the room.",
+              "trueInterpretation": "Triangulation dropped; clean mutual respect.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Misdirecting you about Henrik.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd07-b3-m1-doff",
+              "label": "Glance at the open pocket watch on the sill, let go of pacing games, and answer plainly: 'Appreciate the straight talk, Nadia. See you at the Gala.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD07-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "See you there—straight terms only."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Intermittent reinforcement and third-party triangulation forcing a bidding war",
+      "Playful ironic goalpost-shifting",
+      "Adrenaline ego-dare"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to chase Nadia's attention or retaliate with petty coldness?",
+    "reversibilityCheck": "Did you remove the third party from the table while leaving Nadia completely free to choose?"
+  }
+}

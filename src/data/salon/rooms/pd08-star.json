@@ -1,0 +1,511 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd08-star",
+  "wing": "gallery",
+  "title": "The Star's Colonnade",
+  "maskId": "M09",
+  "maskCrackName": "The Hollow Mirage",
+  "curriculumTags": [
+    "PD08",
+    "B1",
+    "B2",
+    "CM01",
+    "Br5",
+    "W1",
+    "W4"
+  ],
+  "unlockRequires": [
+    "pd07-coquette"
+  ],
+  "sealId": "salon-star-seal",
+  "backdrop": "/assets/salon/rooms/pd08-star.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD08-L1",
+      "role": "hook",
+      "label": "Backlit Marble Silhouette Behind Frosted Glass",
+      "coords": {
+        "x": 22,
+        "y": 44
+      },
+      "prompt": "What Sad Passion hook turns Star mystique into the Hollow Mirage?",
+      "anchorSummary": "Weaponized distance—cultivating unreadable aloofness so others project greatness onto you while you avoid real contact."
+    },
+    {
+      "locusId": "PD08-L2",
+      "role": "instrument",
+      "label": "Single Unlit Taper Candle in a Tall Bronze Holder",
+      "coords": {
+        "x": 54,
+        "y": 56
+      },
+      "prompt": "How does the Strategist Star command gravity without freezing the room?",
+      "anchorSummary": "Economy of gesture and comfortable silence—holding three unhurried beats without rushing to perform or intimidate."
+    },
+    {
+      "locusId": "PD08-L3",
+      "role": "threshold",
+      "label": "Pair of Mud-Dusted Walking Boots by the Courtyard Arch",
+      "coords": {
+        "x": 85,
+        "y": 74
+      },
+      "prompt": "What somatic residue must you doff before leaving the Star's Colonnade?",
+      "anchorSummary": "Pedestal stiffness; step off the marble frame and re-enter ordinary human warmth before entering the Courtyard."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd08-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-henrik"
+      ],
+      "macro": {
+        "playerGoal": "Hold three beats of comfortable silence in front of Henrik without rambling, flattering, or stiffening into a Hollow Mirage.",
+        "designGoal": "Practice Othello-Error restraint on neutral stillness, economy of gesture, and rejecting sycophantic Charmer praise (repulsion mask M07).",
+        "emotionalBeat": "Heavy silence -> steady gravity -> quiet curiosity"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-henrik",
+          "line": "Henrik turns slowly from the colonnade window, studies you for four completely silent seconds without smiling, and says nothing.",
+          "readCues": [
+            {
+              "cueId": "pd08-b1-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Completely neutral face, relaxed hands, thumb resting still on his signet ring—zero micro-signs of contempt or impatience.",
+              "trueInterpretation": "Blank-canvas Star stillness; he is waiting to see if you project disapproval onto his quiet and start babbling.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "HOSTILITY: He already dislikes you and wants you gone.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd08-b1-m1-ramble",
+              "label": "Fill the silence quickly with a rehearsed speech praising his legacy and thanking him for hosting.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD10-repulsion",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Flattery is the cheapest currency in this room. Keep it."
+            },
+            {
+              "moveId": "pd08-b1-m1-mirage",
+              "label": "Stare back like a marble statue and refuse to speak first to prove you have higher status.",
+              "beatRole": "WITHDRAW",
+              "beltTag": "PD08-mirror-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Another monument posing for applause. I have enough statues in the courtyard."
+            },
+            {
+              "moveId": "pd08-b1-m1-sovereign",
+              "label": "Hold three comfortable beats in Neutral/Cool stillness, breathe easily, then nod once: 'Quiet corner of the building, Henrik. Good view of the whole floor.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "W1-ground",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "setsFlag": "henrik_silence_held",
+              "nextTurnId": "t2-pinch",
+              "bark": "Good. You didn't rush to fill the quiet."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-henrik",
+          "line": "Everyone downstairs wants my signature before midnight. Tell me in one plain sentence—what are you actually testing in my house tonight?",
+          "readCues": [
+            {
+              "cueId": "pd08-b1-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Slight forward tilt of his head—his rarest cue of genuine curiosity.",
+              "trueInterpretation": "Privileged Moment confirmed; he is ready for a spare, unembellished answer.",
+              "revealsLackTag": null,
+              "distortedAlert": "THREAT: He is cross-examining you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd08-b1-m2-strike",
+              "label": "Answer with economy of words: 'Whether a coalition can hold real weight here without anyone having to shrink or bluff.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "Br5-warm-dissent",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Spare. Clear. Stay a moment—I have a harder question."
+            },
+            {
+              "moveId": "pd08-b1-m2-grand",
+              "label": "Deliver a sweeping speech about revolutionizing the Salon's future.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 8
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Too many adjectives. Try again when you've edited it down to facts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd08-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-henrik"
+      ],
+      "macro": {
+        "playerGoal": "Disagree cleanly with the Salon's Real Decider without collapsing into deference or Hollow Mirage stiffness.",
+        "designGoal": "Crucible Boss: Star pedestal test + Warm Dissent (Br5) + hidden 5/6 Sovereign Window (teases Wing III Natural candor).",
+        "emotionalBeat": "Awe-inducing distance -> grounded dissent -> human-to-human recognition"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 20,
+        "dynamic_friction": 10,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-henrik",
+          "line": "I built this Salon on a simple law: mystery preserves authority. The moment a leader becomes ordinary and transparent, the room devours them. Surely someone studying power understands that.",
+          "readCues": [
+            {
+              "cueId": "pd08-b2-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Thumb slowly rubs his signet ring while he watches whether you nod along to flatter his philosophy.",
+              "trueInterpretation": "2/3 Star Pedestal Test: he is testing if you have genuine independent spine or just mirror power.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "HOSTILITY: Disagreeing will get you banned from the Gala.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd08-b2-m1-dissent",
+              "label": "Hold calm Neutral/Cool ground and offer Warm Dissent: 'Mystery buys you quiet, Henrik—it also leaves you surrounded by people talking to your statue instead of telling you the truth.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "Br5-warm-dissent",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "...Nobody has said that to me in ten years."
+            },
+            {
+              "moveId": "pd08-b2-m1-agree",
+              "label": "Nod respectfully and affirm that mystery is indeed the highest law of leadership.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 10,
+                "friction": 15,
+                "vitality": -20,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "You are trying to sound like an equal while waiting for my permission to breathe."
+            },
+            {
+              "moveId": "pd08-b2-m1-attack",
+              "label": "Dismiss his entire Salon as an outdated museum built for his own ego.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Rudeness is not candor. It is merely noise."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-henrik",
+          "line": "And if I step down from the pedestal, who in this building actually holds the room together when Marcus lights a fire?",
+          "readCues": [
+            {
+              "cueId": "pd08-b2-c2",
+              "channel": "body",
+              "trackTag": "CM01",
+              "text": "For a single breath, his formal shoulders settle and he looks genuinely weary of carrying the room alone.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): His aloofness is armor against isolation, not arrogance.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "DECEPTION: Testing whether you'll volunteer to replace him.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd08-b2-m2-strategist",
+              "label": "Answer steadily: 'You don't lose your weight by letting equals share the load, Henrik. Keep your seat—just let the room breathe.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "PD02-reversibility",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Measured. We will see how that holds at the Observatory Gala."
+            },
+            {
+              "moveId": "pd08-b2-m2-seize",
+              "label": "Step forward boldly: 'Then step aside and let me handle Marcus tonight.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD08-ambition",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Ambition without patience is merely another fire."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd08-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd08-b2-56-dreamnail",
+            "label": "Drop all formality with quiet, ordinary warmth: 'You don't have to be a monument to be respected, Henrik. Come down to the Courtyard later—no speeches, just one honest conversation before Marcus turns the Gala into a stage.'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "Most people talk to my reputation. You actually spoke to me."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd08-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-henrik"
+      ],
+      "macro": {
+        "playerGoal": "Step cleanly off the Star's marble geometry and transition toward the Courtyard Wing.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD08-L3.",
+        "emotionalBeat": "Still stature -> grounded, ordinary footing"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 75
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-henrik",
+          "line": "The Courtyard Wing is open. Tomás is waiting out there—and out there, distance won't save you.",
+          "readCues": [
+            {
+              "cueId": "pd08-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Brief, genuine nod of equal-to-equal respect.",
+              "trueInterpretation": "Mutual recognition established with the Real Decider.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Dismissing you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd08-b3-m1-doff",
+              "label": "Notice the mud-dusted walking boots by the arch, relax your shoulders out of marble poise, and smile: 'Good—I'm ready for fresh air, Henrik.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD08-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "I'll see you at the Observatory."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Blank-canvas silence and pedestal distance tempting sycophancy or Hollow Mirage stiffness",
+      "Third-party triangulation",
+      "Playful ironic goalpost-shifting"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to fill the silence or posture back at Henrik?",
+    "reversibilityCheck": "Did you disagree with the Real Decider while honoring his dignity?"
+  }
+}

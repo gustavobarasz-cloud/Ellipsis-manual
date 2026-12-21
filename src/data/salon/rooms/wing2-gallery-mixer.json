@@ -1,0 +1,283 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "wing2-gallery-mixer",
+  "wing": "gallery",
+  "title": "The Gallery Wing — Interleaved Switching Salon",
+  "maskId": null,
+  "maskCrackName": null,
+  "curriculumTags": [
+    "PD06",
+    "PD07",
+    "PD08",
+    "B2",
+    "CM02",
+    "Br2",
+    "Br3",
+    "Br5",
+    "W6"
+  ],
+  "unlockRequires": [
+    "pd06-dandy",
+    "pd07-coquette",
+    "pd08-star"
+  ],
+  "sealId": "salon-gallery-wing-seal",
+  "backdrop": "/assets/salon/rooms/wing2-gallery-mixer.jpg",
+  "lociObjects": [
+    {
+      "locusId": "W2-MIX-L1",
+      "role": "instrument",
+      "label": "Three-Panel Mirrored Folding Screen (Tilt, Ribbon, Taper)",
+      "coords": {
+        "x": 50,
+        "y": 54
+      },
+      "prompt": "How do Dandy, Coquette, and Star differ in how they use space and distance?",
+      "anchorSummary": "Dandy bends frames laterally with wit; Coquette paces tension elastically; Star holds quiet stillness—misapplying any one to the wrong guest backfires."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "wing2-roulette-1",
+      "waveLevel": 3,
+      "type": "interleaved_switching",
+      "guestIds": [
+        "guest-sora",
+        "guest-nadia",
+        "guest-henrik"
+      ],
+      "macro": {
+        "playerGoal": "Navigate three rapid space-and-edge shifts—Irony -> Triangulation -> Silence—without falling into Snob, Reactor, or Hollow Mirage cracks.",
+        "designGoal": "ABCABC Interleaved Practice across Cluster II (Gallery Wing).",
+        "emotionalBeat": "Cool precision -> elastic restraint -> grounded stillness"
+      },
+      "startingEconomy": {
+        "unitive_ground": 95,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 55
+      },
+      "turns": [
+        {
+          "turnId": "t1-sora",
+          "speakerId": "guest-sora",
+          "line": "[EVENT SHIFT: Ironic Ambush] Sora leans against a pedestal as you pass: 'Careful—everyone who walks out of Henrik's colonnade starts talking like a bronze plaque. Did you catch it too?'",
+          "readCues": [
+            {
+              "cueId": "w2-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Playful head tilt, zero hostility—testing if you got stiff in Henrik's room.",
+              "trueInterpretation": "FEARS_ORDINARY_CONFORMITY—answer with light, self-authored wit, not Star solemnity.",
+              "revealsLackTag": "FEARS_ORDINARY_CONFORMITY",
+              "distortedAlert": "HOSTILITY: Sora is undermining you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w2-m1-dandy",
+              "label": "Reply with dry, unbothered humor: 'Only for thirty seconds—then I remembered I don't look good in bronze.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "FEARS_ORDINARY_CONFORMITY"
+              ],
+              "beltTag": "PD06-lateral",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-nadia",
+              "bark": "Good—still human."
+            },
+            {
+              "moveId": "w2-m1-stuck-star",
+              "label": "Answer with solemn Star distance: 'Legacy is not a joke, Sora.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD08-einstellung",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-nadia",
+              "bark": "Yep. Full bronze plaque."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-nadia",
+          "speakerId": "guest-nadia",
+          "line": "[EVENT SHIFT: Sudden Scarcity Ping] Nadia glides past, pausing half a beat: 'Marcus just asked me to walk him into the Courtyard—unless you'd rather I stayed on your side of the room?'",
+          "readCues": [
+            {
+              "cueId": "w2-c2",
+              "channel": "body",
+              "trackTag": "CM02",
+              "text": "Quick glance to see if you grab for her—classic reflexive triangulation check.",
+              "trueInterpretation": "CHASES_VALIDATION—hold M00/Clean No autonomy without sulking or chasing.",
+              "revealsLackTag": "CHASES_VALIDATION",
+              "distortedAlert": "THREAT: She is defecting to Marcus right now.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w2-m2-coquette",
+              "label": "Stay completely unbothered and warm: 'Walk with whoever makes the evening interesting, Nadia—our deal doesn't need chaperones.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "CHASES_VALIDATION"
+              ],
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 0,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t3-henrik",
+              "bark": "Touché. I'll meet you in the Courtyard anyway."
+            },
+            {
+              "moveId": "w2-m2-chase",
+              "label": "Tell her quickly to stay with you instead of Marcus.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t3-henrik",
+              "bark": "Too eager. Enjoy the Courtyard."
+            }
+          ]
+        },
+        {
+          "turnId": "t3-henrik",
+          "speakerId": "guest-henrik",
+          "line": "[EVENT SHIFT: Instant Stillness] Henrik steps beside you at the Courtyard doors, holds two full beats of quiet, and asks simply: 'Still standing on your own two feet?'",
+          "readCues": [
+            {
+              "cueId": "w2-c3",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Calm, spare presence—testing whether you carry banter or tension into quiet ground.",
+              "trueInterpretation": "ISOLATED_ON_PEDESTAL—drop the cleverness and meet him in spare, grounded parity.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "HOSTILITY: He is doubting your readiness.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w2-m3-star",
+              "label": "Pause one clean beat and answer with quiet economy: 'Still standing, Henrik. Ready for the Courtyard.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "PD08-stillness",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": 5,
+                "bleed": -10,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Good. Step outside—Tomás has the Courtyard ready."
+            },
+            {
+              "moveId": "w2-m3-stuck-dandy",
+              "label": "Crack an ironic joke about the Courtyard's seating chart.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD06-einstellung",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 8
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Save the irony for Sora. Focus."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Using the wrong form of distance—solemnity with an ironist, chasing a triangulator, or banter with a quiet decider",
+      "Holding Neutral/Cool stance too long",
+      "Refusing to flatter Henrik"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Which Gallery transition (Irony -> Triangulation -> Silence) pulled your nervous system off center?",
+    "reversibilityCheck": "Did you keep space open for all three guests without freezing them out?"
+  }
+}

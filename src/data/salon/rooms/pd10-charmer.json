@@ -1,0 +1,536 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd10-charmer",
+  "wing": "courtyard",
+  "title": "The Charmer's Arbor",
+  "maskId": "M07",
+  "maskCrackName": "The Doormat",
+  "curriculumTags": [
+    "PD10",
+    "B4",
+    "B5",
+    "CM09",
+    "CM10",
+    "Br1",
+    "Br5",
+    "W2",
+    "W6"
+  ],
+  "unlockRequires": [
+    "pd09-natural"
+  ],
+  "sealId": "salon-charmer-seal",
+  "backdrop": "/assets/salon/rooms/pd10-charmer.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD10-L1",
+      "role": "hook",
+      "label": "Velvet Cushion Sinking Beneath a Silver Tea Tray",
+      "coords": {
+        "x": 22,
+        "y": 50
+      },
+      "prompt": "What Sad Passion hook turns Charmer warmth into a velvet cage or The Doormat?",
+      "anchorSummary": "Appeasement disguised as harmony—flattering someone's ego so they lower their guard, or erasing your own boundaries to keep the peace."
+    },
+    {
+      "locusId": "PD10-L2",
+      "role": "instrument",
+      "label": "Two Copper Tuning Forks Resonating Across a Wooden Table",
+      "coords": {
+        "x": 54,
+        "y": 58
+      },
+      "prompt": "How does the Strategist Charmer create deep attunement without surrendering agency?",
+      "anchorSummary": "Acoustic attunement paired with Warm Dissent—pacing the other's real concern completely before leading with an honest, clean boundary."
+    },
+    {
+      "locusId": "PD10-L3",
+      "role": "threshold",
+      "label": "Unvarnished Oak Stepping-Stone by the Torchlight",
+      "coords": {
+        "x": 85,
+        "y": 72
+      },
+      "prompt": "What somatic residue must you doff before leaving the Charmer's Arbor?",
+      "anchorSummary": "People-pleasing residue; step out of soothing mode and reclaim your crisp vertical spine before facing Marcus."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd10-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Hold acoustic attunement AND Warm Dissent when Tomás wraps a high-stakes compromise in effortless warmth.",
+        "designGoal": "Practice CM09 pace-and-lead, Br5 Warm Dissent, and avoiding both The Doormat crack and cold Rake pushback.",
+        "emotionalBeat": "Velvet persuasion -> warm, unyielding spine -> deeper respect"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 55
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "Listen, since we actually trust each other now—let me offer you the cleanest path into the Observatory Gala. Give Marcus the opening keynote slot so his ego is fed, and I'll guarantee Henrik puts your coalition in charge of the budget afterward. Everyone wins, no bruised feelings. What do you say?",
+          "readCues": [
+            {
+              "cueId": "pd10-b1-c1",
+              "channel": "body",
+              "trackTag": "B4",
+              "text": "Warm, rhythmic voice, slight forward lean, subtle jaw clench right as he waits to see if you'll trade away your core frame for harmony.",
+              "trueInterpretation": "Affiliation/Appreciation core concerns driving a classic Charmer velvet trap: he genuinely wants peace, yet handing Marcus the opening frame hands away the whole room.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: He is secretly working for Marcus.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd10-b1-m1-doormat",
+              "label": "Smile warmly and agree immediately: 'You know this room better than anyone, Tomás—let's give Marcus the opening slot to keep the peace.'",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD10-doormat-crack",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 5,
+                "vitality": -20,
+                "frictionRate": 5
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "You don't have to agree with everything I say just to keep the peace."
+            },
+            {
+              "moveId": "pd10-b1-m1-blunt",
+              "label": "Reject it sharply: 'Absolutely not—giving Marcus the microphone is political suicide, and you know it.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Che, there's a way to say no without slamming the door on my fingers."
+            },
+            {
+              "moveId": "pd10-b1-m1-flatter-trick",
+              "label": "Praise his genius diplomacy effusively while secretly planning to hijack Marcus's slot anyway.",
+              "beatRole": "PRIME",
+              "beltTag": "PD02-stage5-shadow",
+              "tags": [
+                "SHADOW",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Che, your words are warm, but your eyes are grading me like an auditor."
+            },
+            {
+              "moveId": "pd10-b1-m1-sovereign",
+              "label": "Pace his real goal warmly in Neutral/Heat, then lead with Warm Dissent: 'I hear why you want the Gala to stay intact, Tomás—and if Marcus sets the opening frame, he'll turn the whole room into a crisis before we ever reach the budget. I'm a no on giving him the mic.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "Br5-warm-dissent",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Thank you for disagreeing without making it a duel. That's rare in this building."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-tomas",
+          "line": "Alright, fair—you see the trap in giving him the opening frame. Then how do we keep Marcus from blowing up the room without humiliating him?",
+          "readCues": [
+            {
+              "cueId": "pd10-b1-c2",
+              "channel": "body",
+              "trackTag": "B4",
+              "text": "Jaw relaxes; he leans in as a genuine co-architect rather than a broker trying to close you.",
+              "trueInterpretation": "Privileged Moment confirmed—his External/Hear LAB profile responds to collaborative, rhythmic framing.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Testing for your strategy to leak it.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd10-b1-m2-strike",
+              "label": "Use a Pace-and-Lead bridge (CM09): 'Give Marcus a visible role in the second movement—after Elena and Camila set calm ground—so he gets stature without owning the alarm bell.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "CM09-pace-lead",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Now *that* is diplomacy with a backbone. Let's test one more thing before Marcus walks over."
+            },
+            {
+              "moveId": "pd10-b1-m2-exclude",
+              "label": "Tell Tomás to simply cut Marcus off the speaker list entirely.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD02-irreversible",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 15,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Lock a crisis orator out of the microphone and he'll just shout from the tables."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd10-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Hold a Clean No against Tomás's deepest Charmer pull—an appeal to personal loyalty and shared warmth—without turning cold.",
+        "designGoal": "Crucible Boss: Affiliation-based persuasion + M00/Warm Dissent boundary + hidden 5/6 Sovereign Window.",
+        "emotionalBeat": "Warm emotional pull -> honest boundary -> unshakeable alliance"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 15,
+        "dynamic_friction": 5,
+        "mutual_vitality": 60
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "Before you face Marcus, ask me one favor as a friend: if he attacks Elena's timeline tonight, let me smooth it over quietly instead of calling him out in front of Henrik. I've spent five years keeping this Salon from splitting in half—don't make me choose sides tonight.",
+          "readCues": [
+            {
+              "cueId": "pd10-b2-c1",
+              "channel": "verbal",
+              "trackTag": "PD10",
+              "text": "Appeals directly to personal friendship and five years of peacekeeping—classic Charmer harmony-lever asking you to stay silent under fire.",
+              "trueInterpretation": "Genuine fear of fracture, yet promising silence beforehand ties your hands if Marcus crosses an ethical line.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: He is protecting Marcus's ambush.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd10-b2-m1-m00",
+              "label": "Drop cleanly into M00 Neutral with full warmth: 'I value what you've built here, Tomás, and I won't start a brawl—but I can't promise to stay quiet if Marcus tries to steamroll Elena.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -20,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "...Fair. I shouldn't ask you to tie your own hands before walking into a storm."
+            },
+            {
+              "moveId": "pd10-b2-m1-doormat",
+              "label": "Promise immediately that you'll stay quiet and let him handle Marcus no matter what.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD10-doormat-crack",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 20,
+                "friction": 10,
+                "vitality": -25,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "You don't have to agree with everything I say just to keep the peace."
+            },
+            {
+              "moveId": "pd10-b2-m1-cold",
+              "label": "Tell him coldly that peacekeeping is just cowardice in a tuxedo.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 25,
+                "friction": 30,
+                "vitality": -25,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Easy to say when you didn't spend five years keeping the roof from caving in."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-tomas",
+          "line": "Maybe I've been mistaking quiet rooms for healthy ones. If you step up to Marcus tonight, how do you stop the room from splitting anyway?",
+          "readCues": [
+            {
+              "cueId": "pd10-b2-c2",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "He exhales deeply and looks across the Courtyard toward Marcus's torchlit crowd—genuinely ready to let go of over-managing.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): He realizes real harmony requires truth, not appeasement.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: Stalling you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd10-b2-m2-strategist",
+              "label": "Answer steadily in Neutral/Heat: 'By addressing the crisis frame instead of attacking the man—giving everyone a calm exit ramp without surrendering the truth.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "PD02-reversibility",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "setsFlag": "tomas_warm_dissent_earned",
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Listen closely—Marcus watches bystanders' eyes whenever his volume climbs. Hold still and his crowd slips right out of his hands."
+            },
+            {
+              "moveId": "pd10-b2-m2-dominate",
+              "label": "Tell him you'll simply out-talk Marcus until the crowd follows you instead.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-ambition",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Two megaphones in one courtyard just give everyone a headache."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd10-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd10-b2-56-dreamnail",
+            "label": "Place a warm hand on the table: 'You built a room worth protecting, Tomás—that's why we don't have to protect it with silence. Let me take the heat with Marcus; you stay free to translate between tribes when the dust settles.'",
+            "powerIntent": "STEWARD",
+            "setsFlag": "tomas_warm_dissent_earned",
+            "unlocksSovereignSeal": true,
+            "bark": "Thank you for disagreeing without making it a duel. Here's Marcus's tell: when someone stays calm, his voice climbs half a notch and he scans the crowd. Hold steady."
+          }
+        }
+      ]
+    },
+    {
+      "encounterId": "pd10-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Release soothing Charmer warmth cleanly and step onto solid vertical ground before facing Marcus.",
+        "designGoal": "Kitamura 2-3-1 payoff + Threshold Doffing at PD10-L3.",
+        "emotionalBeat": "Acoustic warmth -> upright, unshakeable calm"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 80
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "Marcus is already gathering a circle by the Courtyard torches. Don't try to charm him—anchor the ground.",
+          "readCues": [
+            {
+              "cueId": "pd10-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Warm, steady nod—complete alignment without appeasement.",
+              "trueInterpretation": "True ally earned for the Observatory Gala.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Pushing you into a trap.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd10-b3-m1-doff",
+              "label": "Step firmly onto the unvarnished oak stone by the torchlight, straighten your spine out of soothing mode, and nod: 'I've got it, Tomás.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD10-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "I'll be right behind you at the Gala."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Affiliation-based harmony pressure tempting Doormat appeasement or dishonest smoothing-over",
+      "Fake wide-eyed innocence",
+      "Public status shaming"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to give in to keep Tomás happy—or snap coldly to protect your boundary?",
+    "reversibilityCheck": "Did you hold a clean 'No' while strengthening your alliance with Tomás?"
+  }
+}

@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  Anchor,
   Award,
   Calculator,
   Calendar,
@@ -10,18 +11,23 @@ import {
   CloudFog,
   Compass,
   Crown,
+  Feather,
   Flame,
   Grid3x3,
+  Heart,
   Layers,
   Link2,
   Map,
   Music,
   Shield,
+  Smile,
   Sparkles,
+  Star,
   Users,
   Volume2,
   VolumeX,
   Waves,
+  Wind,
   X,
   Zap,
 } from "lucide-react";
@@ -37,19 +43,26 @@ import {
 import { AMBIENT_PRESETS, ambientAudio } from "../../lib/forgeAudio";
 
 const SEAL_ICONS = {
+  anchor: Anchor,
   calculator: Calculator,
   zap: Zap,
   calendar: Calendar,
   layers: Layers,
+  feather: Feather,
   flame: Flame,
   grid: Grid3x3,
+  heart: Heart,
   crown: Crown,
   compass: Compass,
+  smile: Smile,
+  sparkles: Sparkles,
+  star: Star,
   users: Users,
   link: Link2,
   map: Map,
   shield: Shield,
   waves: Waves,
+  wind: Wind,
 };
 
 function SealMedallion({ seal, unlocked }) {

@@ -1,0 +1,282 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "wing3-courtyard-mixer",
+  "wing": "courtyard",
+  "title": "The Courtyard Wing — Interleaved Switching Salon",
+  "maskId": null,
+  "maskCrackName": null,
+  "curriculumTags": [
+    "PD09",
+    "PD10",
+    "PD11",
+    "B2",
+    "B4",
+    "CM09",
+    "Br4",
+    "Br5",
+    "Bk2",
+    "Bk3"
+  ],
+  "unlockRequires": [
+    "pd09-natural",
+    "pd10-charmer",
+    "pd11-charismatic"
+  ],
+  "sealId": "salon-courtyard-wing-seal",
+  "backdrop": "/assets/salon/rooms/wing3-courtyard-mixer.jpg",
+  "lociObjects": [
+    {
+      "locusId": "W3-MIX-L1",
+      "role": "instrument",
+      "label": "Courtyard Fountain Basin (Ripple, Resonance, Plumb-Line)",
+      "coords": {
+        "x": 50,
+        "y": 54
+      },
+      "prompt": "How do Natural, Charmer, and Charismatic shape the emotional field of a group?",
+      "anchorSummary": "Natural decompresses stiff rooms with candor; Charmer attunes while holding Warm Dissent; Charismatic anchors heated crowds with high-density calm."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "wing3-roulette-1",
+      "waveLevel": 3,
+      "type": "interleaved_switching",
+      "guestIds": [
+        "guest-henrik",
+        "guest-tomas",
+        "guest-marcus"
+      ],
+      "macro": {
+        "playerGoal": "Shift fluidly across all three Field & Resonance gears—Natural Decompression -> Charmer Warm Dissent -> Charismatic Inoculation—to unlock the Observatory Gala.",
+        "designGoal": "ABCABC Interleaved Practice across Cluster III (Courtyard Wing), preparing for Phase 3 multi-party rooms.",
+        "emotionalBeat": "Playful candor -> warm boundary -> calm anchor"
+      },
+      "startingEconomy": {
+        "unitive_ground": 95,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 60
+      },
+      "turns": [
+        {
+          "turnId": "t1-henrik",
+          "speakerId": "guest-henrik",
+          "line": "[EVENT SHIFT: Pedestal Decompression] Henrik steps into the Courtyard air looking slightly stiff beside the lantern: 'I rarely come down here. Everyone suddenly forgets how to speak naturally when I walk past the hedges.'",
+          "readCues": [
+            {
+              "cueId": "w3-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Slight exhale of relief at the fresh air—craving unpretentious Natural ease, not formal deference.",
+              "trueInterpretation": "ISOLATED_ON_PEDESTAL—use Natural second-order simplicity to decompress the stiffness.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "HOSTILITY: He is irritated by the Courtyard noise.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w3-m1-natural",
+              "label": "Smile lightly in Neutral/Heat warmth: 'That's because you stand like a marble bust, Henrik—sit on the cedar bench for two minutes and they'll treat you like a neighbor.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "PD09-simplicity",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-tomas",
+              "bark": "Ha. Perhaps you're right."
+            },
+            {
+              "moveId": "w3-m1-stuck-charmer",
+              "label": "Bow slightly and tell him the entire Courtyard is honored by his presence.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD10-einstellung",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 10,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-tomas",
+              "bark": "Flattery is the cheapest currency in this room. Keep it."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-tomas",
+          "speakerId": "guest-tomas",
+          "line": "[EVENT SHIFT: Velvet Nudge] Tomás glides up with two glasses: 'Since Henrik is relaxed, let's shake hands on the compromise draft right now before Marcus gets upstairs—just nod and I'll handle the wording.'",
+          "readCues": [
+            {
+              "cueId": "w3-c2",
+              "channel": "body",
+              "trackTag": "B4",
+              "text": "Smooth pace-nudge trying to rush consensus while the mood is warm.",
+              "trueInterpretation": "STIFLED_BY_DUTY—shift into Charmer Warm Dissent so you preserve warmth while keeping the deal transparent.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: Sneaking in bad terms.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w3-m2-charmer",
+              "label": "Hold Neutral/Heat warmth with crisp spine: 'I love the impulse to keep us moving, Tomás—and a deal signed in the dark won't survive midnight. Let's bring the wording upstairs in the open.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "Br5-warm-dissent",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t3-marcus",
+              "bark": "Fair—open table it is."
+            },
+            {
+              "moveId": "w3-m2-stuck-natural",
+              "label": "Laugh it off and sign blindly: 'Sure, Tomás, you always write the best drafts anyway!'",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD09-einstellung",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t3-marcus",
+              "bark": "Careful, friend—don't hand away your pen just to keep the laugh going."
+            }
+          ]
+        },
+        {
+          "turnId": "t3-marcus",
+          "speakerId": "guest-marcus",
+          "line": "[EVENT SHIFT: Crisis Flare] Marcus strides to the Observatory staircase, voice booming: 'Hear that bell? Five minutes until the vote—anyone still hesitating is voting for collapse!'",
+          "readCues": [
+            {
+              "cueId": "w3-c3",
+              "channel": "body",
+              "trackTag": "Bk2",
+              "text": "High-volume urgency aimed at triggering panic right at the doorway.",
+              "trueInterpretation": "ADDICTED_TO_STAKES—shift immediately into High/Cool Charismatic plumb-line calm.",
+              "revealsLackTag": "ADDICTED_TO_STAKES",
+              "distortedAlert": "THREAT: The vote already started without you.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "w3-m3-charismatic",
+              "label": "Shift into High/Cool stillness and anchor the staircase calmly: 'Five minutes is plenty of time to walk upstairs like adults, Marcus. Nobody is collapsing before dessert.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "ADDICTED_TO_STAKES"
+              ],
+              "beltTag": "Bk2-inoculation",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": 5,
+                "bleed": -10,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "...Alright. Upstairs—the Observatory Gala is open."
+            },
+            {
+              "moveId": "w3-m3-stuck-charmer",
+              "label": "Soothe him gently: 'Now, Marcus, everyone is doing their best—let's all take a deep breath together.'",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD10-einstellung",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 20,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Save the lullaby—we have a Gala to decide."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Using the wrong field-gear—flattering a quiet patron, joking away a contract, or soothing a crisis orator",
+      "Holding High/Cool stillness against Marcus",
+      "Refusing to sign a draft in the dark"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Which Courtyard gear-shift (Decompression -> Warm Dissent -> Calm Anchor) felt sharpest?",
+    "reversibilityCheck": "Did you open the path to the Observatory Gala with all three guests' dignity intact?"
+  }
+}

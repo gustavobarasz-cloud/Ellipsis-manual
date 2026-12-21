@@ -4,31 +4,40 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
+  Anchor,
+  ArrowRight,
   CheckCircle2,
   Compass,
   DoorOpen,
   Eye,
   Feather,
+  Flame,
+  Heart,
+  Lock,
   MapPin,
   RotateCcw,
   Shield,
-  ShieldAlert,
+  Smile,
   Sparkles,
+  Star,
+  Unlock,
   Waves,
   Wind,
   X,
 } from "lucide-react";
 import {
-  SALON_LOCI,
-  SALON_ROOM_LIST,
-  SALON_WORLD_BIBLE,
   MASK_IMAGE_MAP,
   MASK_SHATTER_ASSETS,
+  SALON_LOCI,
+  SALON_ROOMS,
+  SALON_ROOM_LIST,
+  SALON_WINGS,
+  SALON_WORLD_BIBLE,
+  getRoomLoci,
   getSalonGuest,
   getSalonRoom,
 } from "../../lib/salonData";
 import {
-  commitEncounterToSalonState,
   createSalonSession,
   deriveDiegeticState,
   getCurrentTurn,
@@ -36,10 +45,17 @@ import {
   salonReducer,
 } from "../../lib/salonEngine";
 import {
+  SEAL_VERB_DEFS,
+  applySealVerb,
+  commitSalonEncounterWithVerbs,
+  isRoomUnlocked,
+} from "../../lib/salonPhase2";
+import {
   FSRS_RATINGS,
   computeRetrievability,
   formatIntervalLabel,
   getDueLociQueue,
+  getRoomRetrievabilitySummary,
   reviewLocusFSRS,
 } from "../../lib/mentalismFSRS";
 import { SALON_SEALS } from "../../lib/mentalismGame";
@@ -60,9 +76,39 @@ const LENS_OPTIONS = [
   { id: "sovereign", label: "Sovereign", hint: "Integrated 5/6" },
 ];
 
-const ROOM_GRADIENTS = {
-  atrium: "from-slate-900 via-indigo-950/90 to-slate-950",
-  "pd03-siren": "from-slate-950 via-teal-950/85 to-violet-950/90",
+const WING_STYLES = {
+  hearth: {
+    ring: "border-rose-200 dark:border-rose-900/60",
+    header: "text-rose-700 dark:text-rose-400",
+    bg: "from-slate-950 via-rose-950/75 to-amber-950/70",
+  },
+  gallery: {
+    ring: "border-violet-200 dark:border-violet-900/60",
+    header: "text-violet-700 dark:text-violet-400",
+    bg: "from-slate-950 via-violet-950/80 to-indigo-950/80",
+  },
+  courtyard: {
+    ring: "border-teal-200 dark:border-teal-900/60",
+    header: "text-teal-700 dark:text-teal-400",
+    bg: "from-slate-950 via-teal-950/80 to-emerald-950/70",
+  },
+  hub: {
+    ring: "border-amber-200 dark:border-amber-900/60",
+    header: "text-amber-700 dark:text-amber-400",
+    bg: "from-slate-900 via-indigo-950/90 to-slate-950",
+  },
+};
+
+const VERB_ICONS = {
+  tempo_slow: Waves,
+  bold_cut: Flame,
+  elevate_frame: Sparkles,
+  lateral_sidestep: Feather,
+  elastic_pause: Wind,
+  still_frame: Star,
+  deflate_room: Smile,
+  warm_dissent: Heart,
+  anchor_room: Anchor,
 };
 
 const FSRS_BTN_TONE = {
@@ -163,19 +209,101 @@ function EconomyGraph({ history = [] }) {
   );
 }
 
+function FloorplanRoomButton({
+  roomObj,
+  active,
+  unlocked,
+  cleared,
+  sovereign,
+  fsrsSummary,
+  isMixer = false,
+  onSelect,
+}) {
+  const maskSrc = roomObj.maskId ? MASK_IMAGE_MAP[roomObj.maskId] : null;
+  const rStatusColor =
+    fsrsSummary.status === "strong"
+      ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+      : fsrsSummary.status === "overdue"
+        ? "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+        : fsrsSummary.status === "fading"
+          ? "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+          : "border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400";
+
+  return (
+    <button
+      type="button"
+      disabled={!unlocked}
+      onClick={() => onSelect(roomObj.roomId)}
+      className={`flex w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition ${
+        active
+          ? "border-amber-500 bg-amber-50 shadow-sm dark:border-amber-500 dark:bg-amber-950/40"
+          : unlocked
+            ? isMixer
+              ? "border-dashed border-amber-300 bg-amber-50/30 hover:border-amber-500 dark:border-amber-800/70 dark:bg-amber-950/15"
+              : "border-slate-200 bg-slate-50/70 hover:border-amber-300 dark:border-slate-800 dark:bg-slate-950/50"
+            : "border-slate-200/70 bg-slate-100/60 opacity-55 cursor-not-allowed dark:border-slate-800/70 dark:bg-slate-950/30"
+      }`}
+    >
+      {maskSrc ? (
+        <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-slate-300 bg-slate-950 dark:border-slate-700">
+          <img src={maskSrc} alt={roomObj.maskId} className="h-full w-full object-cover" />
+        </div>
+      ) : (
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+          <Sparkles className="h-4 w-4" />
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-1.5">
+          <span className="truncate text-xs font-bold text-slate-900 dark:text-white">
+            {roomObj.title}
+          </span>
+          {!unlocked ? (
+            <Lock className="h-3 w-3 shrink-0 text-slate-400" />
+          ) : sovereign ? (
+            <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200">
+              5/6
+            </span>
+          ) : cleared ? (
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+          ) : null}
+        </div>
+        <div className="mt-0.5 flex items-center gap-1.5">
+          <span className="font-mono text-[9px] uppercase text-slate-500">
+            {roomObj.maskId || "MIX"}
+          </span>
+          <span className={`rounded border px-1.5 py-0.2 font-mono text-[9px] tabular-nums ${rStatusColor}`}>
+            {fsrsSummary.reviewedCount > 0
+              ? `${fsrsSummary.avgRetrievabilityPct}% R`
+              : `${fsrsSummary.totalCount} loci`}
+          </span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
 export default function SalonShell() {
   const searchParams = useSearchParams();
   const paramRoom = searchParams.get("room");
 
   const { state, updateMentalism, persistenceMode } = useMentalismState();
   const salon = state?.salon || {};
+  const clearedRooms = salon?.clearedRooms || {};
   const soundEnabled = state?.game?.soundEnabled !== false;
 
-  const [roomId, setRoomId] = useState(
-    paramRoom === "pd03-siren" ? "pd03-siren" : salon.currentRoomId === "pd03-siren" ? "pd03-siren" : "atrium"
-  );
+  const initialRoomId =
+    paramRoom && SALON_ROOMS[paramRoom]
+      ? paramRoom
+      : salon.currentRoomId && SALON_ROOMS[salon.currentRoomId]
+        ? salon.currentRoomId
+        : "atrium";
+
+  const [roomId, setRoomId] = useState(initialRoomId);
   const [encounterId, setEncounterId] = useState(null);
   const [session, setSession] = useState(null);
+  const [freeExplore, setFreeExplore] = useState(false);
   const [backdropErr, setBackdropErr] = useState(false);
   const [activeLocus, setActiveLocus] = useState(null);
   const [locusGradedMsg, setLocusGradedMsg] = useState("");
@@ -189,12 +317,11 @@ export default function SalonShell() {
   const room = useMemo(() => getSalonRoom(roomId), [roomId]);
 
   useEffect(() => {
-    if (paramRoom && ["atrium", "pd03-siren"].includes(paramRoom)) {
+    if (paramRoom && SALON_ROOMS[paramRoom]) {
       setRoomId(paramRoom);
     }
   }, [paramRoom]);
 
-  // Initialize or switch room encounter session
   useEffect(() => {
     const nextEncId =
       encounterId && room.encounters?.some((e) => e.encounterId === encounterId)
@@ -219,7 +346,6 @@ export default function SalonShell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId, encounterId]);
 
-  // Trigger brief crack overlay whenever a new Mask Crack occurs
   useEffect(() => {
     if (session?.lastCrack) {
       setShowCrackOverlay(true);
@@ -247,10 +373,43 @@ export default function SalonShell() {
     [session]
   );
 
-  const sirenSealUnlocked = Boolean(salon?.clearedRooms?.["pd03-siren"]?.standard);
+  const unlockedVerbSeals = useMemo(
+    () =>
+      SALON_SEALS.filter(
+        (s) => s.verbId && s.check(state)
+      ),
+    [state]
+  );
+
+  const clearedMixerCount = ["wing1-hearth-mixer", "wing2-gallery-mixer", "wing3-courtyard-mixer"].filter(
+    (id) => Boolean(clearedRooms[id]?.standard)
+  ).length;
+
+  const clearedCount = Object.values(clearedRooms).filter((c) => c?.standard).length;
+
+  const activeFlags = useMemo(
+    () => Object.entries(salon.flags || {}).filter(([, v]) => Boolean(v)).map(([k]) => k),
+    [salon.flags]
+  );
+
+  const roomSeal = useMemo(
+    () => (room.sealId ? SALON_SEALS.find((s) => s.id === room.sealId) || null : null),
+    [room.sealId]
+  );
+
+  const nextSuggestedRoom = useMemo(() => {
+    const idx = SALON_ROOM_LIST.findIndex((r) => r.roomId === roomId);
+    if (idx < 0 || idx >= SALON_ROOM_LIST.length - 1) return null;
+    return SALON_ROOM_LIST[idx + 1];
+  }, [roomId]);
 
   const dispatch = (action) => {
     setSession((prev) => salonReducer(prev, action));
+  };
+
+  const handleSealVerb = (verbId) => {
+    setSession((prev) => applySealVerb(prev, verbId));
+    if (soundEnabled) playHitChime(5);
   };
 
   const setLens = (lensId) => {
@@ -261,6 +420,7 @@ export default function SalonShell() {
   };
 
   const switchRoom = (nextRoomId, nextEncId = null) => {
+    if (!SALON_ROOMS[nextRoomId]) return;
     setRoomId(nextRoomId);
     setEncounterId(nextEncId);
     updateMentalism((prev) => ({
@@ -318,7 +478,7 @@ export default function SalonShell() {
       questId: "transfer",
       patchState: (prev) => ({
         ...prev,
-        salon: commitEncounterToSalonState(prev.salon, session, {
+        salon: commitSalonEncounterWithVerbs(prev.salon, session, {
           hook: hookText,
           flinch: keystoneFlinch,
           reversible: keystoneReversible,
@@ -345,8 +505,12 @@ export default function SalonShell() {
     );
   };
 
+  const wingStyle = WING_STYLES[room.wing] || WING_STYLES.hub;
   const activeMask = SALON_WORLD_BIBLE.maskRegistry[diegetic.activeMaskId];
   const maskChoices = ["M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09"];
+  const encounterGuests = (session?.encounter?.guestIds || [])
+    .map((gid) => getSalonGuest(gid))
+    .filter(Boolean);
 
   return (
     <MentalismShell
@@ -360,13 +524,13 @@ export default function SalonShell() {
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
             <div className="space-y-1 max-w-3xl">
               <div className="font-mono text-[11px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                Phase 1 Vertical Slice · Diegetic Live Transfer
+                Phase 2 · Three-Wing Unified Nine-Room Salon ({clearedCount}/13 Rooms · 33 FSRS Loci)
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
                 The Nine-Room Salon
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                No cockpit HUD during live encounters — read the room, calibrate Somatic Stance, wield or drop the mask, and audit everything afterward inside the Atrium Witness Mirror.
+                Central Atrium branching into The Hearth, The Gallery, and The Courtyard — 9 archetype crucibles, 3 interleaved wing mixers, 12 endogenous Seals, and zero cockpit HUD during live play.
               </p>
             </div>
             <Link
@@ -389,7 +553,7 @@ export default function SalonShell() {
               <span>
                 <strong>Adaptive Return Visit:</strong> Salon locus{" "}
                 <span className="font-mono font-bold">{overdueAdaptiveLocus.locusId}</span> (
-                {overdueAdaptiveLocus.label}) is fading — tap it in its room to refresh FSRS memory.
+                {overdueAdaptiveLocus.label}) is fading — revisit its room to refresh FSRS memory.
               </span>
             </div>
             <button
@@ -397,78 +561,143 @@ export default function SalonShell() {
               onClick={() => switchRoom(overdueAdaptiveLocus.roomId)}
               className="rounded-lg bg-violet-600 px-3 py-1 font-semibold text-white hover:bg-violet-500"
             >
-              Visit {overdueAdaptiveLocus.roomId === "pd03-siren" ? "Siren's Parlor" : "Atrium"}
+              Visit {getSalonRoom(overdueAdaptiveLocus.roomId).title}
             </button>
           </div>
         )}
 
-        {/* Room Switcher + Focus Lens Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center gap-2">
-            {SALON_ROOM_LIST.map((r) => {
-              const active = r.roomId === roomId;
-              const cleared = salon?.clearedRooms?.[r.roomId]?.standard;
-              const sovereign = salon?.clearedRooms?.[r.roomId]?.sovereign;
-              return (
-                <button
-                  key={r.roomId}
-                  type="button"
-                  onClick={() => switchRoom(r.roomId)}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
-                    active
-                      ? "border-amber-500 bg-amber-600 text-white shadow-sm"
-                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-                  }`}
-                >
-                  <span>{r.title}</span>
-                  {sovereign ? (
-                    <span className="rounded-full bg-emerald-200/90 px-1.5 py-0.5 font-mono text-[9px] uppercase text-emerald-950">
-                      5/6
-                    </span>
-                  ) : cleared ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
-                  ) : null}
-                </button>
-              );
-            })}
+        {/* THREE-WING SALON FLOORPLAN NAVIGATOR */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm space-y-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="w-60">
+                <FloorplanRoomButton
+                  roomObj={SALON_ROOMS.atrium}
+                  active={roomId === "atrium"}
+                  unlocked={true}
+                  cleared={Boolean(clearedRooms.atrium?.standard)}
+                  sovereign={Boolean(clearedRooms.atrium?.sovereign)}
+                  fsrsSummary={getRoomRetrievabilitySummary(getRoomLoci("atrium"), state?.fsrsLoci || {})}
+                  onSelect={(id) => switchRoom(id)}
+                />
+              </div>
 
-            <button
-              type="button"
-              onClick={() => setSanctuaryOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 transition dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-indigo-200"
-              title="Sanctuary S1.4 — strictly ungraded boundary"
-            >
-              <DoorOpen className="h-3.5 w-3.5" />
-              Oak Exit Door (S1.4)
-            </button>
+              <button
+                type="button"
+                onClick={() => setSanctuaryOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 transition dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-indigo-200"
+                title="Sanctuary S1.4 — strictly ungraded boundary"
+              >
+                <DoorOpen className="h-3.5 w-3.5" />
+                Oak Exit Door (S1.4)
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setFreeExplore((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                  freeExplore
+                    ? "border-amber-400 bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
+                    : "border-slate-200 bg-slate-50 text-slate-500 hover:text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400"
+                }`}
+                title="Bypass unlockRequires gates for free inspection or instructor review"
+              >
+                {freeExplore ? <Unlock className="h-3 w-3" /> : <Lock className="h-3 w-3" />}
+                Free Explore
+              </button>
+
+              <div className="flex items-center gap-1">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mr-0.5">
+                  Lens:
+                </span>
+                {LENS_OPTIONS.map((lens) => {
+                  const active = (salon.activeLens || "sovereign") === lens.id;
+                  return (
+                    <button
+                      key={lens.id}
+                      type="button"
+                      onClick={() => setLens(lens.id)}
+                      title={lens.hint}
+                      className={`rounded-lg border px-2 py-1 text-[10px] font-semibold transition ${
+                        active
+                          ? "border-violet-500 bg-violet-100 text-violet-900 dark:bg-violet-950/70 dark:text-violet-200"
+                          : "border-slate-200 bg-white text-slate-500 hover:text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
+                      }`}
+                    >
+                      {lens.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mr-1">
-              Lens:
+          <div className="grid gap-3 md:grid-cols-3">
+            {SALON_WINGS.map((wing) => {
+              const ws = WING_STYLES[wing.wingId] || WING_STYLES.hub;
+              return (
+                <div
+                  key={wing.wingId}
+                  className={`rounded-xl border p-3 space-y-2 bg-slate-50/40 dark:bg-slate-950/40 ${ws.ring}`}
+                >
+                  <div>
+                    <div className={`font-mono text-[10px] font-bold uppercase tracking-wider ${ws.header}`}>
+                      {wing.title}
+                    </div>
+                    <div className="text-[11px] text-slate-500">{wing.theme}</div>
+                  </div>
+                  <div className="space-y-1.5">
+                    {wing.roomObjects.map((r) => (
+                      <FloorplanRoomButton
+                        key={r.roomId}
+                        roomObj={r}
+                        active={roomId === r.roomId}
+                        unlocked={freeExplore || isRoomUnlocked(r, clearedRooms)}
+                        cleared={Boolean(clearedRooms[r.roomId]?.standard)}
+                        sovereign={Boolean(clearedRooms[r.roomId]?.sovereign)}
+                        fsrsSummary={getRoomRetrievabilitySummary(getRoomLoci(r.roomId), state?.fsrsLoci || {})}
+                        onSelect={(id) => switchRoom(id)}
+                      />
+                    ))}
+                    {wing.mixerObject && (
+                      <FloorplanRoomButton
+                        roomObj={wing.mixerObject}
+                        active={roomId === wing.mixerObject.roomId}
+                        unlocked={freeExplore || isRoomUnlocked(wing.mixerObject, clearedRooms)}
+                        cleared={Boolean(clearedRooms[wing.mixerObject.roomId]?.standard)}
+                        sovereign={Boolean(clearedRooms[wing.mixerObject.roomId]?.sovereign)}
+                        fsrsSummary={getRoomRetrievabilitySummary(
+                          getRoomLoci(wing.mixerObject.roomId),
+                          state?.fsrsLoci || {}
+                        )}
+                        isMixer={true}
+                        onSelect={(id) => switchRoom(id)}
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Locked Observatory Gala Archway (Phase 3) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2.5 text-xs dark:border-amber-800/70 dark:bg-amber-950/20">
+            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200">
+              <Lock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+              <span>
+                <strong>The Observatory Gala (PD12 · Phase 3 Endgame):</strong>{" "}
+                Unite all 8 guests, live triangles &amp; cross-room flags once all 3 Wing Mixers are cleared.
+              </span>
+            </div>
+            <span className="font-mono text-[11px] font-bold text-amber-800 dark:text-amber-300 tabular-nums">
+              Wings Cleared: {clearedMixerCount}/3
             </span>
-            {LENS_OPTIONS.map((lens) => {
-              const active = (salon.activeLens || "sovereign") === lens.id;
-              return (
-                <button
-                  key={lens.id}
-                  type="button"
-                  onClick={() => setLens(lens.id)}
-                  title={lens.hint}
-                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                    active
-                      ? "border-violet-500 bg-violet-100 text-violet-900 dark:bg-violet-950/70 dark:text-violet-200"
-                      : "border-slate-200 bg-white text-slate-500 hover:text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
-                  }`}
-                >
-                  {lens.label}
-                </button>
-              );
-            })}
           </div>
-        </div>
+        </section>
 
-        {/* Encounter Sub-Selector for multi-beat rooms (e.g. Siren's Parlor 2-3-1 ladder) */}
+        {/* Encounter Sub-Selector for multi-beat rooms (2-3-1 ladder) */}
         {room.encounters.length > 1 && (
           <div className="flex flex-wrap items-center gap-2">
             {room.encounters.map((enc, idx) => {
@@ -493,12 +722,7 @@ export default function SalonShell() {
 
         {/* DIEGETIC ROOM CANVAS (No raw stat bars shown during play!) */}
         <section className="relative overflow-hidden rounded-3xl border border-slate-300 bg-slate-950 text-white shadow-xl dark:border-slate-800">
-          {/* Backdrop layer with warm rim glow */}
-          <div
-            className={`relative aspect-[16/9] max-h-[360px] w-full overflow-hidden bg-gradient-to-br ${
-              ROOM_GRADIENTS[roomId] || ROOM_GRADIENTS.atrium
-            }`}
-          >
+          <div className={`relative aspect-[16/9] max-h-[360px] w-full overflow-hidden bg-gradient-to-br ${wingStyle.bg}`}>
             {!backdropErr && room.backdrop && (
               <img
                 src={room.backdrop}
@@ -538,15 +762,20 @@ export default function SalonShell() {
               />
             )}
 
-            {/* Mask Crack Shatter Overlay */}
+            {/* Mask Crack Shatter FX Overlay (plate + shards from /assets/salon/fx/) */}
             {showCrackOverlay && diegetic.lastCrack && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/75 p-6 text-center backdrop-blur-sm">
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/80 p-6 text-center backdrop-blur-sm">
                 <img
                   src={MASK_SHATTER_ASSETS.plate}
                   alt=""
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
                 />
-                <div className="relative z-10 max-w-md space-y-2 rounded-2xl border border-rose-500/70 bg-slate-950/85 p-5">
+                <img
+                  src={MASK_SHATTER_ASSETS.shards}
+                  alt=""
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-50 mix-blend-screen"
+                />
+                <div className="relative z-10 max-w-md space-y-2 rounded-2xl border border-rose-500/70 bg-slate-950/90 p-5 shadow-2xl">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-rose-400">
                     Involuntary Mask Crack
                   </div>
@@ -554,20 +783,25 @@ export default function SalonShell() {
                     {diegetic.lastCrack.maskName} → {diegetic.lastCrack.crackName}
                   </h3>
                   <p className="text-xs text-slate-300">
-                    {diegetic.lastCrack.crackDescription} Forced back to M00 Neutral.
+                    {diegetic.lastCrack.crackDescription}
                   </p>
+                  {session?.lastBark?.tone === "crack" && (
+                    <p className="pt-1 text-xs italic text-rose-200">
+                      &ldquo;{session.lastBark.text}&rdquo;
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={() => setShowCrackOverlay(false)}
                     className="mt-2 rounded-lg bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
                   >
-                    Regain Footing
+                    Return to M00 Ground
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Top HUD strip: Room Title & Diegetic Status Words (no raw numbers) */}
+            {/* Top HUD strip: Room Title & Diegetic Status Words */}
             <div className="absolute top-3 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-2">
               <div className="rounded-xl border border-white/15 bg-black/55 px-3 py-1.5 backdrop-blur-md">
                 <div className="font-mono text-[9px] uppercase tracking-widest text-amber-300">
@@ -576,7 +810,7 @@ export default function SalonShell() {
                 <div className="text-sm font-bold text-white">{room.title}</div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {diegetic.primedPulse && (
                   <span className="animate-pulse rounded-full border border-amber-300/80 bg-amber-500/25 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-200 backdrop-blur-md">
                     Privileged Moment
@@ -589,7 +823,7 @@ export default function SalonShell() {
                 )}
                 {diegetic.lureImmune && (
                   <span className="rounded-full border border-teal-300/80 bg-teal-500/25 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-teal-100 backdrop-blur-md">
-                    M00 Lure-Immune
+                    Protected / Lure-Immune
                   </span>
                 )}
               </div>
@@ -628,40 +862,43 @@ export default function SalonShell() {
               );
             })}
 
-            {/* Bottom Guest Presence Bar (diegetic framing) */}
-            {speaker && !session?.finished && (
-              <div className="absolute bottom-3 left-4 right-4 z-10 flex items-end justify-between gap-3">
-                <div
-                  className={`flex items-center gap-3 rounded-2xl border bg-slate-950/80 px-3.5 py-2.5 backdrop-blur-md transition-all duration-500 ${
-                    diegetic.primedPulse
-                      ? "border-amber-300 ring-4 ring-amber-400/25"
-                      : "border-white/15"
-                  } ${
-                    diegetic.portraitFraming === "distant"
-                      ? "opacity-75 scale-95"
-                      : diegetic.portraitFraming === "angled-wide"
-                        ? "opacity-90"
-                        : "opacity-100"
-                  }`}
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500/80 to-violet-600/80 font-mono text-xs font-bold text-white">
-                    {speaker.name
-                      .split(" ")
-                      .map((w) => w[0])
-                      .join("")}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">{speaker.name}</span>
-                      <span className="font-mono text-[9px] uppercase text-slate-300">
-                        {speaker.role}
-                      </span>
+            {/* Bottom Guest Presence Bar (multi-guest support for Mixers) */}
+            {encounterGuests.length > 0 && !session?.finished && (
+              <div className="absolute bottom-3 left-4 right-4 z-10 flex flex-wrap items-end gap-2">
+                {encounterGuests.map((g) => {
+                  const isSpeaking = g.guestId === speaker?.guestId;
+                  return (
+                    <div
+                      key={g.guestId}
+                      className={`flex items-center gap-2.5 rounded-2xl border bg-slate-950/80 px-3 py-2 backdrop-blur-md transition-all duration-500 ${
+                        isSpeaking
+                          ? diegetic.primedPulse
+                            ? "border-amber-300 ring-4 ring-amber-400/25"
+                            : "border-white/30"
+                          : "border-white/10 opacity-60 scale-95"
+                      } ${
+                        isSpeaking && diegetic.portraitFraming === "distant"
+                          ? "opacity-75 scale-95"
+                          : ""
+                      }`}
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500/80 to-violet-600/80 font-mono text-xs font-bold text-white">
+                        {g.name
+                          .split(" ")
+                          .map((w) => w[0])
+                          .join("")}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-white whitespace-nowrap">
+                          {g.name}
+                        </div>
+                        <div className="font-mono text-[9px] uppercase tracking-wider text-amber-300/90">
+                          {isSpeaking ? `Speaking · ${diegetic.portraitFraming}` : g.archetypeMask}
+                        </div>
+                      </div>
                     </div>
-                    <div className="font-mono text-[9px] uppercase tracking-wider text-amber-300/90">
-                      Framing: {diegetic.portraitFraming}
-                    </div>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -712,109 +949,135 @@ export default function SalonShell() {
             </div>
           )}
 
-          {/* Persistent Somatic Stance & Mask Dock */}
+          {/* Persistent Somatic Stance, 10-Mask Dock & Unlocked Seal Verbs */}
           {session && !session.finished && (
-            <div className="border-t border-slate-800 bg-slate-900 px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <div className="h-10 w-10 overflow-hidden rounded-xl border border-amber-400/60 bg-slate-950">
-                    <img
-                      src={MASK_IMAGE_MAP[diegetic.activeMaskId] || MASK_IMAGE_MAP.M00}
-                      alt={activeMask?.name || "M00"}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <div className="font-mono text-[9px] uppercase text-amber-300">
-                      Active Mask · {diegetic.activeMaskId}
-                    </div>
-                    <select
-                      aria-label="Select active mask"
-                      value={diegetic.activeMaskId}
-                      onChange={(e) =>
-                        dispatch({ type: "EQUIP_MASK", maskId: e.target.value })
-                      }
-                      className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-xs font-semibold text-white"
-                    >
-                      {maskChoices.map((id) => (
-                        <option key={id} value={id}>
-                          {id} · {SALON_WORLD_BIBLE.maskRegistry[id]?.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+            <div className="border-t border-slate-800 bg-slate-900 px-4 py-3.5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {maskChoices.map((id) => {
+                    const active = diegetic.activeMaskId === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => dispatch({ type: "EQUIP_MASK", maskId: id })}
+                        title={`${id} · ${SALON_WORLD_BIBLE.maskRegistry[id]?.name}`}
+                        className={`relative h-10 w-10 overflow-hidden rounded-xl border-2 transition ${
+                          active
+                            ? "border-amber-400 ring-2 ring-amber-400/35 scale-105"
+                            : "border-slate-700 opacity-70 hover:opacity-100 hover:border-slate-500"
+                        }`}
+                      >
+                        <img
+                          src={MASK_IMAGE_MAP[id]}
+                          alt={SALON_WORLD_BIBLE.maskRegistry[id]?.name || id}
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="absolute bottom-0 inset-x-0 bg-black/75 font-mono text-[8px] font-bold text-center text-white">
+                          {id}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: "EQUIP_MASK", maskId: "M00" })}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal-500/60 bg-teal-950/60 px-3 py-1.5 text-[11px] font-bold text-teal-200 hover:bg-teal-900/70"
-                  title="Drop mask immediately, reset bleed, gain lure immunity"
-                >
-                  <Shield className="h-3.5 w-3.5" />
-                  M00 Circuit Breaker
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: "EXHALE_ZERO" })}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-amber-400"
-                >
-                  <Wind className="h-3.5 w-3.5 text-teal-400" />
-                  3-2-1 Exhale
-                </button>
-
-                {sirenSealUnlocked && !session.sealTempoUsed && (
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => dispatch({ type: "USE_SEAL_VERB", verbId: "tempo_slow" })}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/80 bg-amber-950/70 px-3 py-1.5 text-[11px] font-bold text-amber-200 hover:bg-amber-900/80"
+                    onClick={() => dispatch({ type: "EQUIP_MASK", maskId: "M00" })}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-teal-500/60 bg-teal-950/60 px-3 py-1.5 text-[11px] font-bold text-teal-200 hover:bg-teal-900/70"
+                    title="Drop mask immediately, reset bleed, gain lure immunity"
                   >
-                    <Waves className="h-3.5 w-3.5" />
-                    Seal Verb: Tempo Slow
+                    <Shield className="h-3.5 w-3.5" />
+                    M00 Breaker
                   </button>
-                )}
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "EXHALE_ZERO" })}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-amber-400"
+                  >
+                    <Wind className="h-3.5 w-3.5 text-teal-400" />
+                    3-2-1 Exhale
+                  </button>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1">
-                  <span className="font-mono text-[9px] uppercase text-slate-400 mr-1">
-                    Status:
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-[10px] text-amber-300">
+                    Wearing: <strong>{diegetic.activeMaskId} · {activeMask?.name}</strong>
                   </span>
-                  {["low", "neutral", "high"].map((st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      onClick={() => dispatch({ type: "SET_STANCE", status: st })}
-                      className={`rounded-lg border px-2 py-1 text-[10px] font-bold uppercase transition ${
-                        session.stance.status === st
-                          ? "border-amber-400 bg-amber-500 text-slate-950"
-                          : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      {st}
-                    </button>
-                  ))}
+                  <div className="flex items-center gap-1">
+                    <span className="font-mono text-[9px] uppercase text-slate-400 mr-0.5">
+                      Status:
+                    </span>
+                    {["low", "neutral", "high"].map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => dispatch({ type: "SET_STANCE", status: st })}
+                        className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase transition ${
+                          session.stance.status === st
+                            ? "border-amber-400 bg-amber-500 text-slate-950"
+                            : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="font-mono text-[9px] uppercase text-slate-400 mr-0.5">
+                      Temp:
+                    </span>
+                    {["cool", "neutral", "heat"].map((tmp) => (
+                      <button
+                        key={tmp}
+                        type="button"
+                        onClick={() => dispatch({ type: "SET_STANCE", temp: tmp })}
+                        className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase transition ${
+                          session.stance.temp === tmp
+                            ? "border-violet-400 bg-violet-500 text-white"
+                            : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {tmp}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex items-center gap-1">
-                  <span className="font-mono text-[9px] uppercase text-slate-400 mr-1">
-                    Temp:
-                  </span>
-                  {["cool", "neutral", "heat"].map((tmp) => (
-                    <button
-                      key={tmp}
-                      type="button"
-                      onClick={() => dispatch({ type: "SET_STANCE", temp: tmp })}
-                      className={`rounded-lg border px-2 py-1 text-[10px] font-bold uppercase transition ${
-                        session.stance.temp === tmp
-                          ? "border-violet-400 bg-violet-500 text-white"
-                          : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      {tmp}
-                    </button>
-                  ))}
-                </div>
+
+                {/* Unlocked Endogenous Seal Verbs */}
+                {unlockedVerbSeals.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono text-[9px] uppercase text-slate-400 mr-0.5">
+                      Seals:
+                    </span>
+                    {unlockedVerbSeals.map((seal) => {
+                      const def = SEAL_VERB_DEFS[seal.verbId];
+                      if (!def) return null;
+                      const spent = (session.usedSealVerbs || []).includes(seal.verbId);
+                      const VIcon = VERB_ICONS[seal.verbId] || Sparkles;
+                      return (
+                        <button
+                          key={seal.id}
+                          type="button"
+                          disabled={spent}
+                          onClick={() => handleSealVerb(seal.verbId)}
+                          title={`${def.label}: ${def.effect}`}
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition ${
+                            spent
+                              ? "border-slate-800 bg-slate-950 text-slate-600 line-through cursor-not-allowed"
+                              : "border-amber-400/70 bg-amber-950/60 text-amber-200 hover:bg-amber-900/70"
+                          }`}
+                        >
+                          <VIcon className="h-3 w-3" />
+                          {def.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -837,7 +1100,6 @@ export default function SalonShell() {
         {/* LIVE ENCOUNTER (READ & ACT) */}
         {session && !session.finished && turn && (
           <div className="grid gap-5 lg:grid-cols-12">
-            {/* Speaker Prompt & Read Cues */}
             <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="space-y-1">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-violet-700 dark:text-violet-400">
@@ -915,7 +1177,6 @@ export default function SalonShell() {
               )}
             </div>
 
-            {/* ACT Phase: Unmarked Moves (Honest Preview Rule) */}
             <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -923,7 +1184,7 @@ export default function SalonShell() {
                     ACT Phase · Choose Your Move
                   </div>
                   <p className="text-xs text-slate-500">
-                    Moves are intentionally unmarked — align your Somatic Stance dock first ({session.stance.status} / {session.stance.temp}).
+                    Moves are unmarked (Honest Preview Rule) — current stance: {session.stance.status} / {session.stance.temp}.
                   </p>
                 </div>
                 <button
@@ -983,7 +1244,7 @@ export default function SalonShell() {
                   Systemic Economy &amp; Power Compass Audit
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Now that the encounter has ended, inspect the hidden Machinations curve, your non-binary alignment, and seal the room&apos;s Keystone Lock.
+                  Inspect the hidden Machinations curve, McClelland intent breakdown, and seal this room&apos;s Keystone Lock.
                 </p>
               </div>
               <button
@@ -1005,10 +1266,10 @@ export default function SalonShell() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   {[
-                    { label: "Receptive", val: session.compassDelta.receptive, tone: "slate" },
-                    { label: "Autonomous", val: session.compassDelta.autonomous, tone: "teal" },
-                    { label: "Competitive", val: session.compassDelta.competitive, tone: "rose" },
-                    { label: "Steward", val: session.compassDelta.steward, tone: "amber" },
+                    { label: "Receptive", val: session.compassDelta.receptive },
+                    { label: "Autonomous", val: session.compassDelta.autonomous },
+                    { label: "Competitive", val: session.compassDelta.competitive },
+                    { label: "Steward", val: session.compassDelta.steward },
                   ].map((item) => (
                     <div
                       key={item.label}
@@ -1024,7 +1285,7 @@ export default function SalonShell() {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-3 text-xs">
+                <div className="flex flex-wrap gap-2 text-xs">
                   <span className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 font-mono font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
                     Ambition: +{session.alignmentDelta.ambition}
                   </span>
@@ -1035,6 +1296,24 @@ export default function SalonShell() {
                     Incongruence: {session.weakGateDelta.incongruence} · Cracks: {session.weakGateDelta.maskCracks}
                   </span>
                 </div>
+
+                {activeFlags.length > 0 && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5 dark:border-slate-800 dark:bg-slate-950">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                      Cross-Room Silent Flags Recorded (for Observatory Gala)
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeFlags.map((flag) => (
+                        <span
+                          key={flag}
+                          className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] text-violet-800 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-300"
+                        >
+                          {flag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* 3-Tag Keystone Lock */}
@@ -1044,7 +1323,7 @@ export default function SalonShell() {
                     3-Tag Keystone Lock
                   </div>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Commit this room&apos;s lesson to unlock XP, flags, and endogenous Seals.
+                    Commit this room&apos;s lesson to unlock XP, flags, next room, and Seals.
                   </p>
                 </div>
 
@@ -1108,19 +1387,28 @@ export default function SalonShell() {
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       Committed to Atlas Ledger!
                     </div>
-                    {roomId === "pd03-siren" && (
+                    {roomSeal && (
                       <div className="text-[11px]">
-                        <strong>{SALON_SEALS[0].title}</strong> unlocked — live verb{" "}
-                        <span className="font-mono font-bold">Tempo Slow</span> is now active across the Salon.
+                        <strong>{roomSeal.title}</strong> unlocked
+                        {roomSeal.verbId && SEAL_VERB_DEFS[roomSeal.verbId] && (
+                          <>
+                            {" "}— live verb{" "}
+                            <span className="font-mono font-bold">
+                              {SEAL_VERB_DEFS[roomSeal.verbId].label}
+                            </span>{" "}
+                            is now active across the Salon.
+                          </>
+                        )}
                       </div>
                     )}
-                    {roomId === "atrium" && (
+                    {nextSuggestedRoom && (
                       <button
                         type="button"
-                        onClick={() => switchRoom("pd03-siren")}
-                        className="w-full rounded-lg bg-emerald-700 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
+                        onClick={() => switchRoom(nextSuggestedRoom.roomId)}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-700 py-2 text-xs font-semibold text-white hover:bg-emerald-600"
                       >
-                        Enter The Siren&apos;s Parlor (PD03) →
+                        Next: {nextSuggestedRoom.title}
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     )}
                   </div>
