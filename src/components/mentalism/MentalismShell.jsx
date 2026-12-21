@@ -2,15 +2,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
   Brain,
   Cloud,
   Compass,
+  Cpu,
   DoorOpen,
   Eraser,
   HardDrive,
   Layers,
   NotebookPen,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -30,6 +31,8 @@ export default function MentalismShell({
   children,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const isPowerWing = activeTab === "power-studio" || activeTab === "salon";
 
   const scratchpad = state?.scratchpad || { l1: "", l2: "", l3: "", l4: "", l5: "" };
   const filledCount = SCRATCHPAD_SLOTS.filter(
@@ -52,82 +55,103 @@ export default function MentalismShell({
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)]">
-      {/* Wing 3 Sub-Navigation */}
-      <div className="no-print border-b border-slate-200 bg-white/80 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/80">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-300">
-              <Brain className="h-4 w-4" />
-            </span>
-            <div className="leading-tight">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
-                  Wing 3 · Cognitive Mentalism
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-800 dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-300">
-                  13 Rooms · Forge · Salon
-                </span>
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                Perceptual Acuity · Cognitive Forge · Power Studio &amp; Nine-Room Salon
-              </div>
+      {/* Layer 2: Context-Aware Wing Sub-Navigation */}
+      <div className="no-print sm:sticky sm:top-14 sm:z-20 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-4 sm:px-6 py-2.5 overflow-x-auto">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
+                  isPowerWing
+                    ? "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-300"
+                    : "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-300"
+                }`}
+              >
+                {isPowerWing ? (
+                  <Compass className="h-3.5 w-3.5" />
+                ) : (
+                  <Brain className="h-3.5 w-3.5" />
+                )}
+              </span>
+              <span className="hidden sm:inline text-sm font-bold tracking-tight whitespace-nowrap text-slate-900 dark:text-white">
+                {isPowerWing ? "Power Studio" : "Mentalism"}
+              </span>
             </div>
+
+            <nav
+              className="flex items-center rounded-xl border border-slate-200 bg-slate-100/80 p-0.5 shrink-0 dark:border-slate-800 dark:bg-slate-900"
+              aria-label={isPowerWing ? "Power Studio sections" : "Mentalism sections"}
+            >
+              {isPowerWing ? (
+                <>
+                  <Link
+                    href="/mentalism/power-studio"
+                    className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                      activeTab === "power-studio"
+                        ? "bg-white text-amber-700 shadow-sm dark:bg-slate-800 dark:text-amber-300"
+                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                    }`}
+                  >
+                    <Compass className="h-3.5 w-3.5 shrink-0" />
+                    Power Studio Curriculum
+                  </Link>
+                  <Link
+                    href="/mentalism/salon"
+                    className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                      activeTab === "salon"
+                        ? "bg-white text-amber-700 shadow-sm dark:bg-slate-800 dark:text-amber-300"
+                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                    }`}
+                  >
+                    <DoorOpen className="h-3.5 w-3.5 shrink-0" />
+                    Nine-Room Salon
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/mentalism"
+                    className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                      activeTab === "curriculum"
+                        ? "bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300"
+                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                    }`}
+                  >
+                    <Layers className="h-3.5 w-3.5 shrink-0" />
+                    Mentalist Curriculum
+                  </Link>
+                  <Link
+                    href="/mentalism/forge"
+                    className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                      activeTab === "forge"
+                        ? "bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300"
+                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                    }`}
+                  >
+                    <Cpu className="h-3.5 w-3.5 shrink-0" />
+                    Mentalist Engine
+                  </Link>
+                </>
+              )}
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <nav className="flex flex-wrap items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-800 dark:bg-slate-900">
-              <Link
-                href="/mentalism"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activeTab === "curriculum"
-                    ? "bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <Layers className="h-3.5 w-3.5" />
-                13-Room Curriculum
-              </Link>
-              <Link
-                href="/mentalism/forge"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activeTab === "forge"
-                    ? "bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Cognitive Forge
-              </Link>
-              <Link
-                href="/mentalism/power-studio"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activeTab === "power-studio"
-                    ? "bg-white text-amber-700 shadow-sm dark:bg-slate-800 dark:text-amber-300"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <Compass className="h-3.5 w-3.5" />
-                Power Studio
-              </Link>
-              <Link
-                href="/mentalism/salon"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  activeTab === "salon"
-                    ? "bg-white text-amber-700 shadow-sm dark:bg-slate-800 dark:text-amber-300"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <DoorOpen className="h-3.5 w-3.5" />
-                Nine-Room Salon
-              </Link>
-            </nav>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={isPowerWing ? "/mentalism/forge" : "/mentalism/salon"}
+              className="hidden md:inline-flex whitespace-nowrap items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
+            >
+              <span>{isPowerWing ? "Mentalist Engine" : "Power Studio"}</span>
+              <ArrowRight className="h-3 w-3 shrink-0" />
+            </Link>
 
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-800 hover:bg-violet-100 transition dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-200 dark:hover:bg-violet-900/60"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-100 transition dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-200 dark:hover:bg-violet-900/60"
+              title="Open 5-Locus Live Scratchpad"
             >
-              <NotebookPen className="h-3.5 w-3.5" />
+              <NotebookPen className="h-3.5 w-3.5 shrink-0" />
               <span>Scratchpad</span>
               <span className="rounded-full bg-violet-200/80 px-1.5 py-0.2 font-mono text-[10px] tabular-nums text-violet-900 dark:bg-violet-900 dark:text-violet-200">
                 {filledCount}/5
@@ -139,22 +163,6 @@ export default function MentalismShell({
 
       {/* Main Page Content */}
       <div>{children}</div>
-
-      {/* Subtle Floating Trigger (positioned above ReadAloudPlayer) */}
-      {!drawerOpen && (
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="no-print fixed bottom-20 right-4 sm:right-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-violet-300 bg-white/95 px-3.5 py-2 text-xs font-semibold text-violet-800 shadow-lg backdrop-blur-sm hover:bg-violet-50 transition dark:border-violet-700 dark:bg-slate-900/95 dark:text-violet-200 dark:hover:bg-violet-950"
-          title="Open 5-Locus Live Scratchpad"
-        >
-          <NotebookPen className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">5-Locus</span>
-          <span className="font-mono text-[10px] tabular-nums opacity-80">
-            {filledCount}/5
-          </span>
-        </button>
-      )}
 
       {/* Slide-Over 5-Locus Live Scratchpad Drawer */}
       {drawerOpen && (

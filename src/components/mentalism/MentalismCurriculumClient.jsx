@@ -194,8 +194,31 @@ export default function MentalismCurriculumClient() {
       updateMentalism={updateMentalism}
       persistenceMode={persistenceMode}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-24">
-        <AtelierHudBar state={state} updateMentalism={updateMentalism} />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-6 space-y-5 pb-24">
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1 max-w-3xl">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-violet-700 dark:text-violet-400">
+                Mentalism · 13 Modules (CM00–CM12)
+              </div>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+                Mentalist Curriculum
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Memory Craft primer, three perceptual &amp; linguistic tracks, interactive 2.5D Mind Palace rooms, and calibration labs.
+              </p>
+            </div>
+            <Link
+              href="/mentalism/forge"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl border border-violet-300 bg-violet-50 px-3.5 py-2 text-xs font-semibold text-violet-800 hover:bg-violet-100 transition dark:border-violet-700 dark:bg-violet-950/50 dark:text-violet-200"
+            >
+              Open Mentalist Engine
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <AtelierHudBar state={state} updateMentalism={updateMentalism} />
+        </header>
 
         {/* Track Selector */}
         <section className="space-y-3">

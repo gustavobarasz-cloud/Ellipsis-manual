@@ -229,7 +229,7 @@ export function getSearchIndex() {
     }
   }
 
-  // 12. Wing 3: Cognitive Mentalism & Linguistics (CM00–CM12 + Cognitive Forge)
+  // 12. Mentalism: Mentalist Curriculum (CM00–CM12) + Mentalist Engine
   const trackLabelById = Object.fromEntries(
     (mentalismData.tiers || []).map((t) => [t.id, `${t.code}: ${t.title}`])
   );
@@ -237,25 +237,63 @@ export function getSearchIndex() {
     const trackLabel = trackLabelById[mod.trackId] || "Mentalism";
     items.push({
       id: `mentalism-${mod.id}`,
-      wing: "Mentalism · Wing 3",
+      wing: "Mentalism · Curriculum",
       code: mod.id,
       title: mod.title,
       subtitle: `${mod.roomName} — ${mod.pocketQuestion}`,
       href: `/mentalism?module=${mod.id}`,
-      keywords: `mentalism wing 3 cognitive linguistics ${mod.id} ${mod.title} ${mod.roomName} ${trackLabel} ${mod.pocketQuestion} ${(mod.pass1?.canonicalTermIds || []).join(" ")}`.toLowerCase(),
+      keywords: `mentalism mentalist curriculum cognitive linguistics ${mod.id} ${mod.title} ${mod.roomName} ${trackLabel} ${mod.pocketQuestion} ${(mod.pass1?.canonicalTermIds || []).join(" ")}`.toLowerCase(),
     });
   }
-  items.push({
-    id: "mentalism-forge",
-    wing: "Mentalism · Cognitive Forge",
-    code: "FORGE",
-    title: "The Cognitive Forge (Math & Memory)",
-    subtitle: "Math Forge Tiers 1–5 (Chalkboard Mode) + 00–99 PAO Builder, Names & Faces, Rule-of-Five Tracker",
-    href: "/mentalism/forge",
-    keywords: "cognitive forge math forge memory forge mental math doomsday pao names faces rule of five chalkboard tier".toLowerCase(),
-  });
+  items.push(
+    {
+      id: "mentalism-forge",
+      wing: "Mentalism · Engine",
+      code: "ENGINE",
+      title: "Mentalist Engine",
+      subtitle: "Interactive training: Mental Math, Memory Palace, PAO × Math Bridge, and Boss Gauntlet",
+      href: "/mentalism/forge",
+      keywords: "mentalist engine cognitive forge mental math memory palace pao bridge boss gauntlet".toLowerCase(),
+    },
+    {
+      id: "mentalism-engine-math",
+      wing: "Mentalism · Engine",
+      code: "MATH",
+      title: "Mental Math",
+      subtitle: "Mastery Sprints (T1–T5), Flash Anzan streaming, and 60s Speed Blitzes (incl. Doomsday & Cube Roots)",
+      href: "/mentalism/forge?tab=math",
+      keywords: "mental math sprints flash anzan blitz complements percentages calendar doomsday cube roots".toLowerCase(),
+    },
+    {
+      id: "mentalism-engine-memory",
+      wing: "Mentalism · Engine",
+      code: "MEMORY",
+      title: "Memory Palace",
+      subtitle: "52-Locus FSRS Tour, 00–99 PAO + Major System, Personal Palaces, Names & Faces, and Rule-of-Five Matrix",
+      href: "/mentalism/forge?tab=memory",
+      keywords: "memory palace method of loci fsrs 52 locus pao major system personal palaces names faces rule of five".toLowerCase(),
+    },
+    {
+      id: "mentalism-engine-bridge",
+      wing: "Mentalism · Engine",
+      code: "BRIDGE",
+      title: "PAO × Math Bridge",
+      subtitle: "Chain mental arithmetic with live PAO image encoding under working-memory load",
+      href: "/mentalism/forge?tab=bridge",
+      keywords: "pao math bridge mentalism working memory encoding".toLowerCase(),
+    },
+    {
+      id: "mentalism-engine-boss",
+      wing: "Mentalism · Engine",
+      code: "BOSS",
+      title: "Boss Gauntlet",
+      subtitle: "3-shield capstone exams: Clockmaker's Trial, Calendar Oracle, and Grand Mentalist's Exam",
+      href: "/mentalism/forge?tab=boss",
+      keywords: "boss gauntlet clockmaker calendar oracle grand mentalist exam shields".toLowerCase(),
+    }
+  );
 
-  // 13. Wing 4: Power & Archetype Studio (PD00–PD12) + Nine-Room Salon
+  // 13. Power Studio: Curriculum (PD00–PD12) + Nine-Room Salon (14 Rooms)
   const clusterLabelById = Object.fromEntries(
     (powerStudioData.clusters || []).map((c) => [c.id, `${c.code}: ${c.title}`])
   );
@@ -263,22 +301,22 @@ export function getSearchIndex() {
     const clusterLabel = clusterLabelById[mod.clusterId] || "Power Studio";
     items.push({
       id: `power-studio-${mod.id}`,
-      wing: "Power Studio · Wing 4",
+      wing: "Power Studio · Curriculum",
       code: mod.id,
       title: mod.title,
       subtitle: `${clusterLabel}${mod.maskId ? ` · Mask ${mod.maskId}` : ""}`,
       href: `/mentalism/power-studio?module=${mod.id}`,
-      keywords: `power studio wing 4 archetype ${mod.id} ${mod.title} ${clusterLabel} ${mod.maskId || ""} ${mod.salonRoomId || ""}`.toLowerCase(),
+      keywords: `power studio curriculum archetype ${mod.id} ${mod.title} ${clusterLabel} ${mod.maskId || ""} ${mod.salonRoomId || ""}`.toLowerCase(),
     });
   }
   items.push({
     id: "power-studio-salon",
     wing: "Power Studio · Nine-Room Salon",
     code: "SALON",
-    title: "The Nine-Room Salon (Live Transfer)",
-    subtitle: "Central Atrium, Siren's Parlor (PD03), Somatic Stance dock, M00 Circuit Breaker, Witness Mirror & S1.4 Oak Door",
+    title: "The Nine-Room Salon (Live Simulation)",
+    subtitle: "Complete 14-Room Salon (36 FSRS loci), 3 Wing Mixers, Observatory Gala (PD12), Adaptive Returns & S1.4 Oak Door",
     href: "/mentalism/salon",
-    keywords: "nine room salon central atrium sirens parlor pd03 witness mirror circuit breaker m00 somatic stance power compass".toLowerCase(),
+    keywords: "nine room salon atrium pd03 pd12 observatory gala adaptive returns witness mirror circuit breaker m00 somatic stance power compass".toLowerCase(),
   });
 
   // 14. Merged Canonical Glossary

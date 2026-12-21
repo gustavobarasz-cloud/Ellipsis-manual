@@ -72,14 +72,14 @@ export default function PowerStudioReaderClient() {
         <header className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
             <div className="space-y-1 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                Wing 4 · Power &amp; Archetype Studio (PD00–PD12)
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
+                Power Studio · Curriculum (PD00–PD12)
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                Ground, Witness &amp; Sovereign Form
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+                Power Studio Curriculum
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Three foundation operating modules, nine archetypal masks across three clusters, and the Sovereign Practitioner integration.
+                Ground, Witness &amp; Sovereign Form — 3 foundation modules, 9 archetypal masks, and Sovereign Practitioner integration.
               </p>
             </div>
             <Link

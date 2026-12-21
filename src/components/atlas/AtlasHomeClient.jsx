@@ -91,8 +91,9 @@ export default function AtlasHomeClient({ telemetry }) {
               An executive encyclopedia built for visual thinking: embodied communication
               craft united with <em>Six-Minute X-Ray</em>, <em>The Ellipsis Manual</em>, and{" "}
               <em>Training Planner 1</em> inside <strong>Communication Mastery</strong>, the closeness
-              track in <strong>The Sanctuary</strong>, and{" "}
-              <strong>Cognitive Mentalism &amp; Linguistics</strong> ({telemetry.mentalismModules || 13} Mind Palace rooms + Cognitive Forge).
+              track in <strong>The Sanctuary</strong>, the{" "}
+              <strong>Mentalist Curriculum &amp; Engine</strong> (Mental Math, Memory Palace &amp; {telemetry.mentalismModules || 13} Mind Palace rooms), and the{" "}
+              <strong>Power Studio &amp; Nine-Room Salon</strong>.
             </p>
           </div>
         </div>
@@ -106,7 +107,7 @@ export default function AtlasHomeClient({ telemetry }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-4 w-4 text-slate-400" />
-              Search 24 belt modules, {telemetry.sanctuaryModules} Sanctuary parts, {telemetry.mentalismModules || 13} Mentalism rooms + Forge, 29 Codex, or {telemetry.glossaryTerms} glossary terms...
+              Search Belts, Sanctuary, Mentalist Curriculum, Mental Math, Memory Palace, Power Studio, or {telemetry.glossaryTerms} terms...
             </span>
             <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800">
               ⌘K

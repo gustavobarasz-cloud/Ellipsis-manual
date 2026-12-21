@@ -4,7 +4,7 @@ import SalonShell from "../../../components/salon/SalonShell";
 export const metadata = {
   title: "The Nine-Room Salon — Behavioral Atlas",
   description:
-    "Phase 1 Unified Nine-Room Salon: diegetic live transfer unifying the Four Belts, Wing 3 Mentalism, and Power Studio.",
+    "Complete 14-Room Salon (36 FSRS loci, 3 Wing Mixers, Observatory Gala PD12, Adaptive Returns) unifying the Four Belts, Mentalism, and Power Studio.",
 };
 
 export default function SalonPage() {

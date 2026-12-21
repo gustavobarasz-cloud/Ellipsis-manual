@@ -1399,10 +1399,14 @@ export default function MathForgePanel({ state, updateMentalism }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label="Mental Math modes"
+        className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-900/80"
+      >
         {[
           { id: "sprints", label: "Mastery Sprints (T1–T5)", icon: Calculator },
-          { id: "anzan", label: "Flash Anzan (Streaming)", icon: Zap },
+          { id: "anzan", label: "Flash Anzan", icon: Zap },
           { id: "blitz", label: "60s Speed Blitzes", icon: Clock },
         ].map((item) => {
           const Icon = item.icon;
@@ -1411,14 +1415,16 @@ export default function MathForgePanel({ state, updateMentalism }) {
             <button
               key={item.id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setSubMode(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+              className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? "border-violet-600 bg-violet-600 text-white shadow-sm"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                  ? "bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon className="h-3.5 w-3.5 shrink-0" />
               {item.label}
             </button>
           );

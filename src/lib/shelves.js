@@ -25,25 +25,25 @@ export const ENCYCLOPEDIA_WINGS = [
   },
   {
     id: "mentalism",
-    name: "Cognitive Mentalism & Linguistics",
-    subtitle: "Perceptual Acuity, Attentional Psychology, Conversational Trance & Cognitive Forge",
+    name: "Mentalism",
+    subtitle: "Mentalist Curriculum (CM00–CM12) & Mentalist Engine",
     description:
-      "Onboarding Memory Craft primer plus 3 psychological tracks (CM00–CM12) paired with a 13-Room 2.5D Mind Palace and a dual Math + Memory Cognitive Forge.",
+      "13-module Mentalist Curriculum with 2.5D Mind Palace rooms plus the Mentalist Engine: Mental Math, Memory Palace, PAO × Math Bridge, and Boss Gauntlet.",
     href: "/mentalism",
     status: "active",
     accent: "violet",
-    badge: "Primer + 3 Tracks · 13 Rooms · Cognitive Forge",
+    badge: "Mentalist Curriculum · Mental Math · Memory Palace",
   },
   {
     id: "power-dynamics",
     name: "Power Studio & Nine-Room Salon",
-    subtitle: "Ground, Witness, Sovereign Form & Live Transfer Simulation",
+    subtitle: "Power Studio Curriculum (PD00–PD12) & Live 14-Room Salon",
     description:
-      "13 modules (PD00–PD12) covering contextual status physics, the Ethic of Aliveness, and the nine archetypal masks—paired with the Three-Wing Unified Nine-Room Salon (13 live rooms, 33 FSRS loci).",
+      "13 modules (PD00–PD12) covering status physics, the Ethic of Aliveness, and the nine archetypal masks — paired with the Complete 14-Room Salon (36 FSRS loci, Observatory Gala & Adaptive Returns).",
     href: "/mentalism/salon",
     status: "active",
     accent: "amber",
-    badge: "13 Modules (PD00–12) · Complete 14-Room Salon (36 Loci)",
+    badge: "13 Modules (PD00–12) · 14-Room Salon (36 Loci)",
   },
 ];
 
