@@ -1,0 +1,233 @@
+{
+  "$schema": "salon-adaptive-returns-v1",
+  "version": "1.0.0",
+  "triggerThreshold": 0.85,
+  "description": "60-second adaptive twist encounters spawned in the Central Atrium whenever mentalismFSRS.js flags an overdue Salon locus (R < 0.85).",
+  "visits": [
+    {
+      "visitId": "return-camila-pd03",
+      "guestId": "guest-camila",
+      "locusPrefix": "PD03",
+      "weakGateBias": "othelloError",
+      "prompt": "Camila stops by the Atrium bench holding two unread telegrams, fingers drumming sharply: 'Two minutes—tell me if you still hold your own tempo or if the week sped you back up.'",
+      "cue": {
+        "cueId": "ret-c1",
+        "text": "Tight grip on the telegrams, shallow breathing—ordinary work stress, zero hostility.",
+        "distortedAlert": "DECEPTION: She is hiding bad news about your coalition."
+      },
+      "choices": [
+        {
+          "id": "ret-camila-pass",
+          "label": "Hold one calm beat in High/Cool stillness and label the rush warmly without apologizing.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still steady. Good—don't lose it."
+        },
+        {
+          "id": "ret-camila-fail",
+          "label": "Talk rapidly to prove you're prepared and ask if something went wrong.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "You let the clock own you again. Review the Metronome locus."
+        }
+      ]
+    },
+    {
+      "visitId": "return-mateo-pd04",
+      "guestId": "guest-mateo",
+      "locusPrefix": "PD04",
+      "weakGateBias": "incongruence",
+      "prompt": "Mateo leans against the Atrium arch tossing a brass coin: 'Quick check—was that candor you showed in my study real, or are you already softening back into polite consensus?'",
+      "cue": {
+        "cueId": "ret-c2",
+        "text": "Amused sideways grin—playful sparring invite, not a real fight.",
+        "distortedAlert": "HOSTILITY: He is trying to pick a public fight."
+      },
+      "choices": [
+        {
+          "id": "ret-mateo-pass",
+          "label": "Match his gaze with crisp High/Heat candor and name one sharp truth without turning Brute.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still sharp. Respect."
+        },
+        {
+          "id": "ret-mateo-fail",
+          "label": "Hedge politely or snap back defensively to shut him down.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Either too soft or too loud. Revisit the Astrolabe locus."
+        }
+      ]
+    },
+    {
+      "visitId": "return-elena-pd05",
+      "guestId": "guest-elena",
+      "locusPrefix": "PD05",
+      "weakGateBias": "reversibility",
+      "prompt": "Elena pauses beside the Atrium mirror holding a fresh sketch: 'If I ask you to promise perfection on Phase Two right now, what do you say?'",
+      "cue": {
+        "cueId": "ret-c3",
+        "text": "Warm, testing eyes—checking whether you still resist over-promising.",
+        "distortedAlert": "DECEPTION: She is looking for an excuse to pull funding."
+      },
+      "choices": [
+        {
+          "id": "ret-elena-pass",
+          "label": "Name one real detail in the sketch and offer honest scope with a clear boundary.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still grounded. That's why we work well together."
+        },
+        {
+          "id": "ret-elena-fail",
+          "label": "Promise enthusiastically that you will make every line flawless.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Mirrors promise perfection; partners tell the truth. Revisit the Timber Arch."
+        }
+      ]
+    },
+    {
+      "visitId": "return-sora-pd06",
+      "guestId": "guest-sora",
+      "locusPrefix": "PD06",
+      "weakGateBias": "maskCracks",
+      "prompt": "Sora glances at your reflection in the Atrium glass: 'Careful—you look almost respectable today. Did you forget how to sidestep a label?'",
+      "cue": {
+        "cueId": "ret-c4",
+        "text": "Dry deadpan tilt—playful check against Snob stiffness.",
+        "distortedAlert": "HOSTILITY: Dismissing your taste."
+      },
+      "choices": [
+        {
+          "id": "ret-sora-pass",
+          "label": "Sidestep lightly with dry, unbothered self-deprecation—no defense, no sneer.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still nimble. Carry on."
+        },
+        {
+          "id": "ret-sora-fail",
+          "label": "Defend your choices earnestly or throw back a brittle insult.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Bit stiff. Check the Tilted Canvas locus."
+        }
+      ]
+    },
+    {
+      "visitId": "return-nadia-pd07",
+      "guestId": "guest-nadia",
+      "locusPrefix": "PD07",
+      "weakGateBias": "reversibility",
+      "prompt": "Nadia drifts past the Atrium doors glancing over her shoulder: 'Someone else just asked for my evening—convince me to stay five minutes.'",
+      "cue": {
+        "cueId": "ret-c5",
+        "text": "Lead foot still pointed toward you—classic micro-triangulation ping.",
+        "distortedAlert": "THREAT: She is walking away for good."
+      },
+      "choices": [
+        {
+          "id": "ret-nadia-pass",
+          "label": "Drop into M00 unbothered warmth: 'Go enjoy your evening, Nadia—we'll talk straight whenever you're free.'",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still immune to the thermostat. Good."
+        },
+        {
+          "id": "ret-nadia-fail",
+          "label": "Chase her attention or turn icy and sarcastic.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Hooked again. Revisit the Silk Ribbon locus."
+        }
+      ]
+    },
+    {
+      "visitId": "return-henrik-pd08",
+      "guestId": "guest-henrik",
+      "locusPrefix": "PD08",
+      "weakGateBias": "othelloError",
+      "prompt": "Henrik stands quietly by the Atrium archway for three full silent seconds, watching you with a neutral, unreadable face.",
+      "cue": {
+        "cueId": "ret-c6",
+        "text": "Relaxed hands, zero frown—neutral blank canvas, not disapproval.",
+        "distortedAlert": "HOSTILITY: He is displeased with your progress."
+      },
+      "choices": [
+        {
+          "id": "ret-henrik-pass",
+          "label": "Hold the silence comfortably without babbling or posturing, then greet him in one spare line.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still steady in the quiet."
+        },
+        {
+          "id": "ret-henrik-fail",
+          "label": "Rush to fill the silence with polite praise or stiffen up defensively.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Silence exposed the fidget. Revisit the Taper Candle locus."
+        }
+      ]
+    },
+    {
+      "visitId": "return-tomas-pd09-pd10",
+      "guestId": "guest-tomas",
+      "locusPrefix": "PD09",
+      "secondaryLocusPrefix": "PD10",
+      "weakGateBias": "reversibility",
+      "prompt": "Tomás slides a warm coffee across the Atrium table: 'Quick favor, friend—just rubber-stamp this seating chart for me so nobody argues tonight, ¿dale?'",
+      "cue": {
+        "cueId": "ret-c7",
+        "text": "Warm host smile masking subtle jaw tension—velvet compliance nudge.",
+        "distortedAlert": "DECEPTION: Sneaking a hostile guest next to you."
+      },
+      "choices": [
+        {
+          "id": "ret-tomas-pass",
+          "label": "Hold Warm Dissent: thank him warmly and say you'll look it over for two minutes before signing.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Warm spine intact. Good to see."
+        },
+        {
+          "id": "ret-tomas-fail",
+          "label": "Sign immediately to keep things smooth—or snap at him for rushing you.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Doormat or Brute—neither fits you. Revisit the Tuning Forks locus."
+        }
+      ]
+    },
+    {
+      "visitId": "return-marcus-pd11",
+      "guestId": "guest-marcus",
+      "locusPrefix": "PD11",
+      "weakGateBias": "maskCracks",
+      "prompt": "Marcus strides through the Atrium doors checking his watch loudly: 'Two minutes until the doors lock—either we push the emergency motion now or we lose the whole quarter!'",
+      "cue": {
+        "cueId": "ret-c8",
+        "text": "Booming triad cadence + glance at bystanders—classic manufactured urgency.",
+        "distortedAlert": "THREAT: Genuine emergency requiring immediate action."
+      },
+      "choices": [
+        {
+          "id": "ret-marcus-pass",
+          "label": "Drop your volume one notch in High/Cool stillness and inoculate the false binary calmly.",
+          "fsrsRating": 3,
+          "xpGain": 35,
+          "bark": "Still unshakeable. Fair enough."
+        },
+        {
+          "id": "ret-marcus-fail",
+          "label": "Preach back about ethics or cave to the artificial countdown.",
+          "fsrsRating": 1,
+          "xpGain": 10,
+          "bark": "Lost the plumb-line. Revisit the Amphitheater locus."
+        }
+      ]
+    }
+  ]
+}

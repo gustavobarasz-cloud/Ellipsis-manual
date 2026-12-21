@@ -15,7 +15,8 @@
     "test:mentalism": "node --test scripts/validate-mentalism.test.mjs",
     "build:power-studio": "node scripts/build-power-studio-data.mjs",
     "test:salon": "node --test scripts/test-salon-engine.mjs",
-    "validate:salon-phase2": "node scripts/validate-salon-phase2.mjs"
+    "validate:salon-phase2": "node scripts/validate-salon-phase2.mjs",
+    "validate:salon-all": "node scripts/validate-salon-all.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

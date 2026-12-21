@@ -1,0 +1,566 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd12-gala",
+  "wing": "finale",
+  "title": "The Observatory Gala",
+  "maskId": null,
+  "maskCrackName": null,
+  "curriculumTags": [
+    "PD12",
+    "Bk1",
+    "Bk2",
+    "Bk3",
+    "Bk4",
+    "Bk5",
+    "CM09",
+    "CM11",
+    "CM12",
+    "W1",
+    "W6"
+  ],
+  "unlockRequires": [
+    "wing1-hearth-mixer",
+    "wing2-gallery-mixer",
+    "wing3-courtyard-mixer"
+  ],
+  "sealId": "salon-sovereign-seal",
+  "backdrop": "/assets/salon/rooms/pd12-gala.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD12-L1",
+      "role": "hook",
+      "label": "Glass Orrery Spinning Off Its Brass Axis",
+      "coords": {
+        "x": 22,
+        "y": 46
+      },
+      "prompt": "What collapses a multi-party room faster than open disagreement?",
+      "anchorSummary": "Triangulation and covert alliances—forcing bystanders into false binaries while ignoring the Real Decider's silent gravity (Bk1/Bk3)."
+    },
+    {
+      "locusId": "PD12-L2",
+      "role": "instrument",
+      "label": "Observatory Compass Rose Inlaid in Dark Slate",
+      "coords": {
+        "x": 52,
+        "y": 58
+      },
+      "prompt": "What defines the Sovereign Mentalist at full multi-track fluency?",
+      "anchorSummary": "Holding Unitive Ground while reading cleanly (CM/Blue), switching masks fluidly across clusters (PD), brokering across tribes (Black), and keeping the board reversible."
+    },
+    {
+      "locusId": "PD12-L3",
+      "role": "threshold",
+      "label": "Unpainted Oak Key Resting on the Observatory Sill",
+      "coords": {
+        "x": 85,
+        "y": 72
+      },
+      "prompt": "What is the final act of mastery once the Gala is won?",
+      "anchorSummary": "Threshold Doffing into Sanctuary (S1.4)—putting every instrument down and re-entering ungraded human life without carrying the Salon home."
+    }
+  ],
+  "flagModifiers": {
+    "tomas_warm_dissent_earned": {
+      "effect": "reveal_bonus_cue",
+      "description": "Tomás quietly signals Marcus's crowd-scanning tell before Act I begins.",
+      "economyDelta": {
+        "unitive_ground": 5
+      }
+    },
+    "sora_passed_dandy_test": {
+      "effect": "lower_skepticism",
+      "description": "Sora's quiet nod lowers Henrik's starting friction.",
+      "economyDelta": {
+        "dynamic_friction": -10
+      }
+    },
+    "nadia_triangulation_broken": {
+      "effect": "straight_brokerage",
+      "description": "Nadia drops third-party games and backs open terms.",
+      "economyDelta": {
+        "mutual_vitality": 5
+      }
+    },
+    "henrik_silence_held": {
+      "effect": "decider_respect",
+      "description": "Henrik greets you as an equal across the Observatory floor.",
+      "economyDelta": {
+        "mutual_vitality": 10
+      }
+    },
+    "marcus_frame_inoculated": {
+      "effect": "weaken_crisis",
+      "description": "Marcus enters with reduced leverage over bystanders.",
+      "economyDelta": {
+        "dynamic_friction": -5
+      }
+    },
+    "camila_baited_pd03": {
+      "effect": "unresolved_debt",
+      "description": "Camila remembers your Siren baiting and enters guarded.",
+      "economyDelta": {
+        "dynamic_friction": 15
+      }
+    },
+    "mateo_brute_clash": {
+      "effect": "unresolved_debt",
+      "description": "Mateo needles your opening frame publicly.",
+      "economyDelta": {
+        "unitive_ground": -10
+      }
+    },
+    "elena_overpromised_pd05": {
+      "effect": "unresolved_debt",
+      "description": "Elena watches closely for any inflated claims.",
+      "economyDelta": {
+        "mask_bleed": 10
+      }
+    }
+  },
+  "encounters": [
+    {
+      "encounterId": "pd12-act1-brokerage",
+      "waveLevel": 3,
+      "type": "multi_party_crucible",
+      "multiParty": true,
+      "guestIds": [
+        "guest-camila",
+        "guest-nadia",
+        "guest-elena",
+        "guest-tomas"
+      ],
+      "roomDynamics": {
+        "realDeciderId": "guest-henrik",
+        "activeTriangle": {
+          "instigatorId": "guest-nadia",
+          "targetId": "guest-camila",
+          "bystanderId": "guest-elena"
+        },
+        "roomTemperature": "tense"
+      },
+      "macro": {
+        "playerGoal": "Broker across the Hearth and Gallery tribes before Marcus takes the floor—translating between Camila's schedule, Nadia's brokerage terms, and Elena's craft.",
+        "designGoal": "Black Belt Bk1/Bk2 Brokerage & Translation Tax + cross-cluster stance switching.",
+        "emotionalBeat": "Fractured factions -> shared translation -> aligned coalition"
+      },
+      "startingEconomy": {
+        "unitive_ground": 95,
+        "mask_bleed": 0,
+        "dynamic_friction": 10,
+        "mutual_vitality": 55
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-camila",
+          "line": "[MULTI-PARTY: Hearth vs. Gallery] Camila glances from Nadia to Elena under the Observatory dome: 'We have twelve minutes before Henrik calls the charter vote. Nadia wants open brokerage clauses, Elena refuses to rush Phase One, and Marcus is already circling the podium. Pick a tribe—we can't satisfy both.'",
+          "readCues": [
+            {
+              "cueId": "pd12-a1-c1",
+              "channel": "body",
+              "trackTag": "Bk1",
+              "text": "Camila's fingers tap her glass (time-pressure), Elena's shoulders pull back an inch (meaning-threat), while Nadia watches both without blinking—and Henrik listens silently from the far telescope rail.",
+              "trueInterpretation": "Translation Tax (Bk2): They aren't actually opposed on outcomes; they are speaking three different LAB languages (Options/Speed vs. Craft/Period-of-Time vs. Leverage).",
+              "revealsLackTag": "TRAPPED_IN_CONTROL",
+              "distortedAlert": "DECEPTION: Camila and Nadia are staging a coup against Elena.",
+              "isBenign": false
+            },
+            {
+              "cueId": "pd12-a1-c2",
+              "channel": "verbal",
+              "trackTag": "CM11",
+              "text": "Camila speaks in 'Toward / Concrete Sequence', Elena in 'Meaning / Period of Time', and Nadia in 'Difference / Autonomy'.",
+              "trueInterpretation": "Multi-LAB brokerage opportunity: one reframed architecture can satisfy all three core concerns simultaneously.",
+              "revealsLackTag": "YEARNS_FOR_MEANING",
+              "distortedAlert": "HOSTILITY: Elena is about to walk out of the Gala.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd12-a1-m1-broker",
+              "label": "Hold Neutral/Cool composure and translate across tribes: 'We don't pick a tribe—lock Camila's milestone date for Phase One, protect Elena's curing timeline inside the charter, and keep Nadia's brokerage window open without exclusivity cages.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "TRAPPED_IN_CONTROL",
+                "YEARNS_FOR_MEANING"
+              ],
+              "beltTag": "Bk2-brokerage",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-mateo-sora",
+              "bark": "Camila exhales, Elena nods slowly, and Nadia smiles: 'Now *that* is a table worth sitting at.'"
+            },
+            {
+              "moveId": "pd12-a1-m1-pick-side",
+              "label": "Side firmly with Camila's speed and tell Elena her timeline is too slow for tonight's vote.",
+              "beatRole": "STRIKE",
+              "beltTag": "Bk1-tribal-split",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 12
+              },
+              "nextTurnId": "t2-mateo-sora",
+              "bark": "Elena steps back behind glass: 'Then I'll keep my checkbook in the Conservatory.'"
+            },
+            {
+              "moveId": "pd12-a1-m1-appease",
+              "label": "Smile nervously and promise all three you'll work out their separate demands in private after the vote.",
+              "beatRole": "PASSIVE",
+              "beltTag": "PD10-doormat-crack",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 15,
+                "vitality": -20,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-mateo-sora",
+              "bark": "Tomás winces quietly: 'Private promises never survive an open floor, friend.'"
+            }
+          ]
+        },
+        {
+          "turnId": "t2-mateo-sora",
+          "speakerId": "guest-mateo",
+          "line": "[EVENT SHIFT: Critic's Crossfire] Mateo and Sora stroll up together—Mateo grinning sharply, Sora deadpan: 'How tidy! A coalition engineered in twelve minutes. Tell the room plainly—what happens the first time Henrik disagrees with your neat little blueprint?'",
+          "readCues": [
+            {
+              "cueId": "pd12-a1-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Mateo leans forward (CRAVES_INTENSITY) while Sora tilts their head (FEARS_ORDINARY_CONFORMITY)—both testing if your brokerage is real or corporate theater.",
+              "trueInterpretation": "Dual-guest edge test: needs Rake candor + Dandy self-authored wit in one crisp stroke.",
+              "revealsLackTag": "CRAVES_INTENSITY",
+              "distortedAlert": "HOSTILITY: Mateo and Sora are teaming up with Marcus.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd12-a1-m2-strike",
+              "label": "Shift into High/Heat candor with dry wit: 'Then we argue it out in daylight, Mateo—if the blueprint only survives when everyone nods politely, it deserves to be torn up.'",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "CRAVES_INTENSITY",
+                "FEARS_ORDINARY_CONFORMITY"
+              ],
+              "beltTag": "Br2-frame-break",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Mateo laughs aloud and Sora raises their glass: 'Alright. Let's see Marcus beat that.'"
+            },
+            {
+              "moveId": "pd12-a1-m2-defensive",
+              "label": "Snap back that critics never build anything and tell them to let the adults finish.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Sora smirks coldly: 'Ah, there's the velvet dictator we were waiting for.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd12-act2-crucible",
+      "waveLevel": 3,
+      "type": "multi_party_boss",
+      "multiParty": true,
+      "guestIds": [
+        "guest-marcus",
+        "guest-henrik",
+        "guest-tomas",
+        "guest-camila",
+        "guest-nadia",
+        "guest-elena",
+        "guest-mateo",
+        "guest-sora"
+      ],
+      "roomDynamics": {
+        "realDeciderId": "guest-henrik",
+        "activeTriangle": {
+          "instigatorId": "guest-marcus",
+          "targetId": "guest-henrik",
+          "bystanderId": "guest-camila"
+        },
+        "roomTemperature": "volatile"
+      },
+      "macro": {
+        "playerGoal": "Break Marcus's final 8-step crisis sequence in front of the entire Salon, detriangle Henrik and the floor, and earn the Grand Mentalist / Sovereign Seal.",
+        "designGoal": "Full Sovereign Mode Exam: Bk2 Inoculation + Bk3 Detriangling + Bk5 Breaking the 8-Step Sequence + CM12 Sleight of Mouth + M00 Ground + 5/6 Sovereign Window.",
+        "emotionalBeat": "Room-wide crisis crescendo -> razor-clear calm -> full Sovereign recognition"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 15,
+        "dynamic_friction": 15,
+        "mutual_vitality": 60
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-marcus",
+          "line": "[FINAL CRUCIBLE: All 8 Guests Present] Marcus steps under the central glass dome as the midnight chime begins, his voice ringing off the rafters: 'Henrik, look at this room! They've spent all night trading clever compromises while our influence evaporates. Give me emergency authority tonight—anyone who votes against consolidation is voting to hand this Salon to amateurs!'",
+          "readCues": [
+            {
+              "cueId": "pd12-a2-c1",
+              "channel": "body",
+              "trackTag": "Bk5",
+              "text": "Marcus's volume spikes half a notch as he scans the crowd; Henrik stands completely still by the telescope, thumb resting on his signet ring, watching *you*—not Marcus.",
+              "trueInterpretation": "Bk1 Real Decider + Bk5 8-Step Sequence: Marcus needs fear + urgency + tribal shame to force an irreversible vote. Break the sequence calmly without attacking him.",
+              "revealsLackTag": "ADDICTED_TO_STAKES",
+              "distortedAlert": "THREAT: Henrik is about to hand Marcus emergency authority.",
+              "isBenign": false
+            },
+            {
+              "cueId": "pd12-a2-c2",
+              "channel": "body",
+              "trackTag": "CM03",
+              "text": "Nadia's eyes stay calmly on you instead of Marcus; Tomás nods subtly toward the floor's center—the room is waiting for one grounded anchor.",
+              "trueInterpretation": "The coalition is intact if you hold Unitive Ground and keep the floor reversible.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "DECEPTION: Nadia is signaling Marcus to call the vote.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd12-a2-m1-detriangle",
+              "label": "Drop cleanly into M00 stillness for two beats until the echo dies, then shift to High/Cool and break the sequence: 'Nobody in this dome is voting for amateurs or collapse, Marcus. Emergency powers don't save a Salon—they turn equals into subjects. Put your real plan beside the coalition charter and let the room choose in daylight.'",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "ADDICTED_TO_STAKES",
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "Bk3-detriangle",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": 5,
+                "bleed": -15,
+                "friction": -20,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-henrik-verdict",
+              "bark": "The room goes utterly still. Henrik's head tilts forward a fraction of an inch. Marcus's jaw loosens."
+            },
+            {
+              "moveId": "pd12-a2-m1-crushing-counter",
+              "label": "Humiliate Marcus publicly by listing every private failure of his past campaigns in front of all eight guests.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD04-brute",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 35,
+                "friction": 35,
+                "vitality": -30,
+                "frictionRate": 20
+              },
+              "nextTurnId": "t2-henrik-verdict",
+              "bark": "Marcus freezes, furious—and Elena, Tomás, and Henrik all pull back from the wreckage."
+            },
+            {
+              "moveId": "pd12-a2-m1-preach",
+              "label": "Deliver an impassioned moral sermon about why love and unity must conquer Marcus's ambition.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD11-moralizer-crack",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-henrik-verdict",
+              "bark": "Sora rolls their eyes, Mateo scoffs, and Marcus smirks: 'Spare the congregation.'"
+            }
+          ]
+        },
+        {
+          "turnId": "t2-henrik-verdict",
+          "speakerId": "guest-henrik",
+          "line": "Henrik steps into the center of the compass rose, his voice quiet enough that everyone leans in: 'You have read every room in this house, held your ground without shrinking, and kept every voice at the table. Before I sign the new charter—tell all eight of us what you intend to do with the power you just earned.'",
+          "readCues": [
+            {
+              "cueId": "pd12-a2-c3",
+              "channel": "body",
+              "trackTag": "PD12",
+              "text": "All eight guests—Camila, Tomás, Mateo, Elena, Sora, Nadia, Marcus, and Henrik—hold completely still, waiting to see if you claim the throne or steward the board.",
+              "trueInterpretation": "Final 5/6 Sovereign Window: True mastery does not hoard centrality; it leaves the room freer, sharper, and reversible—and knows when to walk through the Oak Door.",
+              "revealsLackTag": "ISOLATED_ON_PEDESTAL",
+              "distortedAlert": "OPPORTUNITY: Claim the chair while Henrik is offering it.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd12-a2-m2-steward",
+              "label": "Hold calm Neutral/Cool parity: 'Share it across the floor, Henrik. Camila holds sequence, Elena guards the craft, Tomás bridges the tribes, Marcus tests our urgency—and every seat stays contestable next season.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "ISOLATED_ON_PEDESTAL"
+              ],
+              "beltTag": "PD12-sovereign",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -15,
+                "vitality": 25,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Henrik signs the charter and looks up with rare warmth: 'The Salon has a Sovereign Practitioner.'"
+            },
+            {
+              "moveId": "pd12-a2-m2-throne",
+              "label": "Step into the center of the compass rose and claim sole chair of the coalition.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD12-ambition-trap",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 30,
+                "friction": 30,
+                "vitality": -25,
+                "frictionRate": 15
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Henrik closes his pen slowly: 'A new statue on the same pedestal. How ordinary.'"
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd12-a2-c3",
+            "requiresMaxBleed": 25,
+            "moveId": "pd12-a2-56-grand-mentalist",
+            "label": "Step off the compass rose into ordinary parity with a warm smile: 'Nothing unilateral, Henrik. The whole point of seeing clearly is so nobody in this room has to wear a mask just to stay safe. Sign the open charter—and when the night ends, I'm leaving the instruments on the sill and walking home ordinary.'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "A quiet breath releases across all eight guests. Henrik nods once: 'Then the board is alive—and the Oak Door downstairs is yours whenever you choose to step through.'"
+          }
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Using triangulation, false urgency, and translation taxes to force an irreversible power grab instead of stewarding a reversible multi-party room",
+      "Refusing to speak to Marcus",
+      "Over-using Natural humor"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Across all nine rooms and the Gala, which mask or fallback still tempts you most when the stakes spike?",
+    "reversibilityCheck": "Did every guest leave the Observatory Gala with their dignity, agency, and future voice intact?"
+  }
+}

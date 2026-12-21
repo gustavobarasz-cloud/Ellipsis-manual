@@ -44,6 +44,7 @@ import { AMBIENT_PRESETS, ambientAudio } from "../../lib/forgeAudio";
 
 const SEAL_ICONS = {
   anchor: Anchor,
+  award: Award,
   calculator: Calculator,
   zap: Zap,
   calendar: Calendar,

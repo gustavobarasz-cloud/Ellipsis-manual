@@ -6,12 +6,14 @@ import {
   AlertTriangle,
   Anchor,
   ArrowRight,
+  Award,
   CheckCircle2,
   Compass,
   DoorOpen,
   Eye,
   Feather,
   Flame,
+  GitBranch,
   Heart,
   Lock,
   MapPin,
@@ -28,11 +30,13 @@ import {
 import {
   MASK_IMAGE_MAP,
   MASK_SHATTER_ASSETS,
+  SALON_ADAPTIVE_RETURNS,
   SALON_LOCI,
   SALON_ROOMS,
   SALON_ROOM_LIST,
   SALON_WINGS,
   SALON_WORLD_BIBLE,
+  getAdaptiveReturnForLocus,
   getRoomLoci,
   getSalonGuest,
   getSalonRoom,
@@ -40,6 +44,7 @@ import {
 import {
   createSalonSession,
   deriveDiegeticState,
+  evaluateGalaOutcome,
   getCurrentTurn,
   isSovereignWindowUnlocked,
   salonReducer,
@@ -91,6 +96,11 @@ const WING_STYLES = {
     ring: "border-teal-200 dark:border-teal-900/60",
     header: "text-teal-700 dark:text-teal-400",
     bg: "from-slate-950 via-teal-950/80 to-emerald-950/70",
+  },
+  finale: {
+    ring: "border-amber-300 dark:border-amber-700/70",
+    header: "text-amber-700 dark:text-amber-300",
+    bg: "from-slate-950 via-indigo-950/90 to-amber-950/75",
   },
   hub: {
     ring: "border-amber-200 dark:border-amber-900/60",
@@ -313,6 +323,10 @@ export default function SalonShell() {
   const [keystoneReversible, setKeystoneReversible] = useState("");
   const [witnessCommitted, setWitnessCommitted] = useState(false);
   const [showCrackOverlay, setShowCrackOverlay] = useState(false);
+  const [flagBannerDismissed, setFlagBannerDismissed] = useState(false);
+  const [adaptiveReturnOpen, setAdaptiveReturnOpen] = useState(false);
+  const [adaptiveCueOpen, setAdaptiveCueOpen] = useState(false);
+  const [adaptiveResult, setAdaptiveResult] = useState(null);
 
   const room = useMemo(() => getSalonRoom(roomId), [roomId]);
 
@@ -335,6 +349,7 @@ export default function SalonShell() {
     setKeystoneFlinch("");
     setKeystoneReversible("");
     setShowCrackOverlay(false);
+    setFlagBannerDismissed(false);
     setSession(
       createSalonSession({
         room,
@@ -357,9 +372,31 @@ export default function SalonShell() {
     [state?.fsrsLoci]
   );
 
-  const overdueAdaptiveLocus = useMemo(
-    () => dueSalonLoci.queue.find((l) => l.status === "overdue") || null,
-    [dueSalonLoci.queue]
+  const returnThreshold = SALON_ADAPTIVE_RETURNS?.triggerThreshold ?? 0.85;
+  const overdueAdaptiveLocus = useMemo(() => {
+    const candidates = dueSalonLoci.queue.filter(
+      (l) => l.status === "overdue" || (typeof l.retrievability === "number" && l.retrievability < returnThreshold)
+    );
+    return (
+      candidates.find((l) => /^PD\d\d-L\d$/.test(l.locusId)) ||
+      candidates[0] ||
+      null
+    );
+  }, [dueSalonLoci.queue, returnThreshold]);
+
+  const adaptiveTargetLocus = useMemo(() => {
+    if (overdueAdaptiveLocus) return overdueAdaptiveLocus;
+    return SALON_LOCI.find((l) => /^PD03-L1$/.test(l.locusId)) || SALON_LOCI[0] || null;
+  }, [overdueAdaptiveLocus]);
+
+  const activeReturnVisit = useMemo(() => {
+    if (!adaptiveTargetLocus) return null;
+    return getAdaptiveReturnForLocus(adaptiveTargetLocus.locusId, salon.ecdWeakGates);
+  }, [adaptiveTargetLocus, salon.ecdWeakGates]);
+
+  const activeReturnGuest = useMemo(
+    () => (activeReturnVisit ? getSalonGuest(activeReturnVisit.guestId) : null),
+    [activeReturnVisit]
   );
 
   const diegetic = useMemo(() => deriveDiegeticState(session), [session]);
@@ -386,6 +423,15 @@ export default function SalonShell() {
   ).length;
 
   const clearedCount = Object.values(clearedRooms).filter((c) => c?.standard).length;
+
+  const galaRoom = SALON_ROOMS["pd12-gala"];
+  const galaUnlocked = galaRoom ? freeExplore || isRoomUnlocked(galaRoom, clearedRooms) : false;
+  const galaCleared = Boolean(clearedRooms["pd12-gala"]?.standard);
+  const galaSovereign = Boolean(clearedRooms["pd12-gala"]?.sovereign);
+  const galaOutcome = useMemo(
+    () => (session?.encounter?.type === "multi_party_boss" ? evaluateGalaOutcome(session) : null),
+    [session]
+  );
 
   const activeFlags = useMemo(
     () => Object.entries(salon.flags || {}).filter(([, v]) => Boolean(v)).map(([k]) => k),
@@ -489,12 +535,40 @@ export default function SalonShell() {
     setWitnessCommitted(true);
   };
 
+  const handleAdaptiveReturnChoice = (choice) => {
+    if (!adaptiveTargetLocus || !choice) return;
+    const rating = choice.fsrsRating || 3;
+    const xp = choice.xpGain || 35;
+    const nextMem = reviewLocusFSRS(state?.fsrsLoci?.[adaptiveTargetLocus.locusId], rating);
+    if (soundEnabled) {
+      if (rating === 1) playMissThud();
+      else playHitChime(rating);
+    }
+    awardMentalismProgress(updateMentalism, {
+      xpGain: xp,
+      questId: "palace",
+      patchState: (prev) => ({
+        ...prev,
+        fsrsLoci: { ...prev.fsrsLoci, [adaptiveTargetLocus.locusId]: nextMem },
+        recalledLoci: { ...prev.recalledLoci, [adaptiveTargetLocus.locusId]: rating >= 2 },
+      }),
+    });
+    setAdaptiveResult({
+      bark: choice.bark,
+      xp,
+      locusId: adaptiveTargetLocus.locusId,
+      nextInterval: formatIntervalLabel(nextMem.stabilityDays),
+      rating,
+    });
+  };
+
   const restartEncounter = () => {
     setWitnessCommitted(false);
     setKeystoneHook(0);
     setKeystoneFlinch("");
     setKeystoneReversible("");
     setShowCrackOverlay(false);
+    setFlagBannerDismissed(false);
     setSession(
       createSalonSession({
         room,
@@ -508,7 +582,13 @@ export default function SalonShell() {
   const wingStyle = WING_STYLES[room.wing] || WING_STYLES.hub;
   const activeMask = SALON_WORLD_BIBLE.maskRegistry[diegetic.activeMaskId];
   const maskChoices = ["M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09"];
-  const encounterGuests = (session?.encounter?.guestIds || [])
+  const encounterGuestIds = Array.from(
+    new Set([
+      ...(session?.encounter?.guestIds || []),
+      ...(turn?.speakerId ? [turn.speakerId] : []),
+    ])
+  );
+  const encounterGuests = encounterGuestIds
     .map((gid) => getSalonGuest(gid))
     .filter(Boolean);
 
@@ -524,13 +604,13 @@ export default function SalonShell() {
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
             <div className="space-y-1 max-w-3xl">
               <div className="font-mono text-[11px] uppercase tracking-widest text-amber-700 dark:text-amber-400">
-                Phase 2 · Three-Wing Unified Nine-Room Salon ({clearedCount}/13 Rooms · 33 FSRS Loci)
+                Phase 3 · Complete Unified Salon ({clearedCount}/14 Rooms · 36 FSRS Loci · 13 Seals)
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
                 The Nine-Room Salon
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Central Atrium branching into The Hearth, The Gallery, and The Courtyard — 9 archetype crucibles, 3 interleaved wing mixers, 12 endogenous Seals, and zero cockpit HUD during live play.
+                Central Atrium branching into The Hearth, The Gallery, The Courtyard, and The Observatory Gala (PD12) — 8 recurring guests, live triangles, cross-room flags, and FSRS-driven Adaptive Return Visits.
               </p>
             </div>
             <Link
@@ -545,24 +625,133 @@ export default function SalonShell() {
           <AtelierHudBar state={state} updateMentalism={updateMentalism} />
         </header>
 
-        {/* Adaptive Return Visit Banner (FSRS-driven) */}
-        {roomId === "atrium" && overdueAdaptiveLocus && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-300 bg-violet-50/80 px-4 py-3 text-xs dark:border-violet-800 dark:bg-violet-950/40">
-            <div className="flex items-center gap-2.5 text-violet-900 dark:text-violet-200">
-              <Sparkles className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
-              <span>
-                <strong>Adaptive Return Visit:</strong> Salon locus{" "}
-                <span className="font-mono font-bold">{overdueAdaptiveLocus.locusId}</span> (
-                {overdueAdaptiveLocus.label}) is fading — revisit its room to refresh FSRS memory.
-              </span>
+        {/* Atrium Adaptive Return Bench (FSRS-driven 60-second twist) */}
+        {roomId === "atrium" && activeReturnVisit && (
+          <div className="rounded-2xl border border-violet-300 bg-violet-50/80 px-4 py-3 text-xs space-y-3 dark:border-violet-800 dark:bg-violet-950/40">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-violet-900 dark:text-violet-200">
+                <Sparkles className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
+                <span>
+                  {overdueAdaptiveLocus ? (
+                    <>
+                      <strong>Adaptive Return Visit Due:</strong>{" "}
+                      <span className="font-mono font-bold">{overdueAdaptiveLocus.locusId}</span> (
+                      {overdueAdaptiveLocus.label}) dipped below {Math.round(returnThreshold * 100)}% retrievability.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Adaptive Return Bench:</strong> No overdue loci yet — run a quick 60-second refresh with{" "}
+                      <strong>{activeReturnGuest?.name || activeReturnVisit.guestId}</strong> ({activeReturnVisit.locusPrefix}).
+                    </>
+                  )}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                {overdueAdaptiveLocus && (
+                  <button
+                    type="button"
+                    onClick={() => switchRoom(overdueAdaptiveLocus.roomId)}
+                    className="rounded-lg border border-violet-300 bg-white px-2.5 py-1 font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-700 dark:bg-slate-900 dark:text-violet-200"
+                  >
+                    Open Room
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAdaptiveReturnOpen((v) => !v);
+                    setAdaptiveCueOpen(false);
+                    setAdaptiveResult(null);
+                  }}
+                  className="rounded-lg bg-violet-600 px-3 py-1 font-semibold text-white hover:bg-violet-500"
+                >
+                  {adaptiveReturnOpen ? "Hide 60s Visit" : "Run 60s Return Visit"}
+                </button>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={() => switchRoom(overdueAdaptiveLocus.roomId)}
-              className="rounded-lg bg-violet-600 px-3 py-1 font-semibold text-white hover:bg-violet-500"
-            >
-              Visit {getSalonRoom(overdueAdaptiveLocus.roomId).title}
-            </button>
+
+            {adaptiveReturnOpen && (
+              <div className="rounded-xl border border-violet-200 bg-white p-4 space-y-3 dark:border-violet-800/70 dark:bg-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-amber-500 font-mono text-[11px] font-bold text-white">
+                      {(activeReturnGuest?.name || "G")
+                        .split(" ")
+                        .map((w) => w[0])
+                        .join("")}
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">
+                        {activeReturnGuest?.name || activeReturnVisit.guestId} · {activeReturnVisit.locusPrefix}
+                      </div>
+                      <div className="font-mono text-[9px] uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                        Weak-gate bias: {activeReturnVisit.weakGateBias} · Target: {adaptiveTargetLocus?.locusId}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                  &ldquo;{activeReturnVisit.prompt}&rdquo;
+                </p>
+
+                {activeReturnVisit.cue && (
+                  <button
+                    type="button"
+                    onClick={() => setAdaptiveCueOpen((v) => !v)}
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-[11px] text-slate-700 hover:border-violet-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
+                  >
+                    <div className="flex items-center justify-between font-mono text-[9px] uppercase text-slate-500">
+                      <span className="inline-flex items-center gap-1">
+                        <Eye className="h-3 w-3" /> Observable Cue
+                      </span>
+                      <span>{adaptiveCueOpen ? "Inspected" : "Tap to read"}</span>
+                    </div>
+                    <div className="mt-1">{activeReturnVisit.cue.text}</div>
+                    {adaptiveCueOpen && (
+                      <div className="mt-1.5 pt-1.5 border-t border-slate-200/70 text-[10px] font-medium text-amber-800 dark:border-slate-700 dark:text-amber-300">
+                        Othello Trap Check: {activeReturnVisit.cue.distortedAlert}
+                      </div>
+                    )}
+                  </button>
+                )}
+
+                {!adaptiveResult ? (
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {(activeReturnVisit.choices || []).map((choice) => (
+                      <button
+                        key={choice.id}
+                        type="button"
+                        onClick={() => handleAdaptiveReturnChoice(choice)}
+                        className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-left text-xs text-slate-800 hover:border-violet-500 hover:bg-violet-50/50 transition dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                      >
+                        {choice.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-xs space-y-1.5 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+                    <div className="italic">&ldquo;{adaptiveResult.bark}&rdquo;</div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[10px]">
+                      <span>
+                        {adaptiveResult.locusId} FSRS Rating {adaptiveResult.rating}/4 → next in {adaptiveResult.nextInterval} (+{adaptiveResult.xp} XP)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAdaptiveReturnOpen(false);
+                          setAdaptiveResult(null);
+                          setAdaptiveCueOpen(false);
+                        }}
+                        className="rounded bg-emerald-700 px-2.5 py-0.5 font-sans font-semibold text-white hover:bg-emerald-600"
+                      >
+                        Dismiss
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -585,11 +774,15 @@ export default function SalonShell() {
               <button
                 type="button"
                 onClick={() => setSanctuaryOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 transition dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-indigo-200"
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  galaCleared
+                    ? "border-indigo-400 bg-indigo-50 text-indigo-900 ring-2 ring-amber-300/60 shadow-[0_0_20px_rgba(129,140,248,0.35)] hover:bg-indigo-100 dark:border-indigo-400 dark:bg-indigo-950/60 dark:text-indigo-100"
+                    : "border-indigo-200 bg-indigo-50/70 text-indigo-800 hover:bg-indigo-100 dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-indigo-200"
+                }`}
                 title="Sanctuary S1.4 — strictly ungraded boundary"
               >
                 <DoorOpen className="h-3.5 w-3.5" />
-                Oak Exit Door (S1.4)
+                {galaCleared ? "Oak Exit Door (Threshold Open)" : "Oak Exit Door (S1.4)"}
               </button>
             </div>
 
@@ -682,19 +875,53 @@ export default function SalonShell() {
             })}
           </div>
 
-          {/* Locked Observatory Gala Archway (Phase 3) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2.5 text-xs dark:border-amber-800/70 dark:bg-amber-950/20">
-            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200">
-              <Lock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-              <span>
-                <strong>The Observatory Gala (PD12 · Phase 3 Endgame):</strong>{" "}
-                Unite all 8 guests, live triangles &amp; cross-room flags once all 3 Wing Mixers are cleared.
-              </span>
-            </div>
-            <span className="font-mono text-[11px] font-bold text-amber-800 dark:text-amber-300 tabular-nums">
-              Wings Cleared: {clearedMixerCount}/3
-            </span>
-          </div>
+          {/* Observatory Gala Finale Archway (PD12 · Multi-Party Endgame) */}
+          {galaRoom && (() => {
+            const galaFsrs = getRoomRetrievabilitySummary(getRoomLoci("pd12-gala"), state?.fsrsLoci || {});
+            return (
+              <button
+                type="button"
+                disabled={!galaUnlocked}
+                onClick={() => switchRoom("pd12-gala")}
+                className={`flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-xs transition ${
+                  roomId === "pd12-gala"
+                    ? "border-amber-500 bg-amber-100/80 shadow-sm dark:border-amber-400 dark:bg-amber-950/50"
+                    : galaUnlocked
+                      ? "border-amber-400 bg-gradient-to-r from-amber-50 via-indigo-50/50 to-amber-50 hover:border-amber-500 dark:border-amber-700 dark:from-amber-950/30 dark:via-indigo-950/30 dark:to-amber-950/30"
+                      : "border-dashed border-amber-300 bg-amber-50/40 opacity-70 cursor-not-allowed dark:border-amber-800/70 dark:bg-amber-950/20"
+                }`}
+              >
+                <div className="flex items-center gap-2.5 text-amber-950 dark:text-amber-100">
+                  {galaSovereign ? (
+                    <Award className="h-4 w-4 shrink-0 text-amber-500" />
+                  ) : galaCleared ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                  ) : galaUnlocked ? (
+                    <Sparkles className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                  ) : (
+                    <Lock className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                  )}
+                  <span>
+                    <strong>The Observatory Gala (PD12 · Multi-Party Endgame):</strong>{" "}
+                    Unite all 8 guests, live triangles &amp; cross-room flags for the Seal of the Sovereign Mentalist.
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                  <span className="rounded border border-amber-300 bg-white/80 px-2 py-0.5 text-amber-900 dark:border-amber-700 dark:bg-slate-900 dark:text-amber-200">
+                    {galaFsrs.reviewedCount > 0 ? `${galaFsrs.avgRetrievabilityPct}% R` : `${galaFsrs.totalCount} loci`}
+                  </span>
+                  {galaSovereign && (
+                    <span className="rounded bg-emerald-600 px-2 py-0.5 font-bold text-white">
+                      Sovereign Cleared
+                    </span>
+                  )}
+                  <span className="font-bold text-amber-800 dark:text-amber-300 tabular-nums">
+                    Wings: {clearedMixerCount}/3
+                  </span>
+                </div>
+              </button>
+            );
+          })()}
         </section>
 
         {/* Encounter Sub-Selector for multi-beat rooms (2-3-1 ladder) */}
@@ -717,6 +944,53 @@ export default function SalonShell() {
                 </button>
               );
             })}
+          </div>
+        )}
+
+        {/* Cross-Room Silent Flags Arrival Banner (Observatory Gala) */}
+        {session?.appliedFlagModifiers?.length > 0 && !session?.finished && !flagBannerDismissed && (
+          <div className="rounded-2xl border border-amber-300 bg-amber-50/80 px-4 py-3 text-xs space-y-2 dark:border-amber-700/70 dark:bg-amber-950/35">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                Cross-Room Consequences Active ({session.appliedFlagModifiers.length})
+              </div>
+              <button
+                type="button"
+                onClick={() => setFlagBannerDismissed(true)}
+                className="rounded p-0.5 text-amber-700 hover:bg-amber-200/60 dark:text-amber-300 dark:hover:bg-amber-900/50"
+                aria-label="Dismiss cross-room flags banner"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {session.appliedFlagModifiers.map((mod) => {
+                const delta = mod.economyDelta || {};
+                const isDebt =
+                  (delta.dynamic_friction ?? 0) > 0 ||
+                  (delta.mask_bleed ?? 0) > 0 ||
+                  (delta.unitive_ground ?? 0) < 0 ||
+                  (delta.mutual_vitality ?? 0) < 0;
+                const deltaStr = Object.entries(delta)
+                  .map(([k, v]) => `${k.replace(/_/g, " ")} ${v > 0 ? `+${v}` : v}`)
+                  .join(" · ");
+                return (
+                  <div
+                    key={mod.flag}
+                    className={`rounded-xl border px-2.5 py-1.5 text-[11px] ${
+                      isDebt
+                        ? "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
+                        : "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
+                    }`}
+                  >
+                    <div className="font-semibold">{mod.description}</div>
+                    {deltaStr && (
+                      <div className="font-mono text-[9px] uppercase opacity-80">{deltaStr}</div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -811,6 +1085,34 @@ export default function SalonShell() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {session?.roomDynamics && (
+                  <span
+                    className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${
+                      session.roomDynamics.roomTemperature === "aligned"
+                        ? "border-emerald-400/80 bg-emerald-500/25 text-emerald-100"
+                        : session.roomDynamics.roomTemperature === "volatile"
+                          ? "border-rose-400/80 bg-rose-500/30 text-rose-100"
+                          : "border-amber-300/80 bg-amber-500/25 text-amber-100"
+                    }`}
+                  >
+                    Room: {session.roomDynamics.roomTemperature}
+                  </span>
+                )}
+                {session?.roomDynamics?.activeTriangle ? (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/80 bg-rose-950/70 px-2.5 py-1 font-mono text-[10px] font-bold text-rose-100 backdrop-blur-md">
+                    <GitBranch className="h-3 w-3 text-rose-300" />
+                    Triangle:{" "}
+                    {getSalonGuest(session.roomDynamics.activeTriangle.instigatorId)?.name?.split(" ")[0] ||
+                      session.roomDynamics.activeTriangle.instigatorId}{" "}
+                    →{" "}
+                    {getSalonGuest(session.roomDynamics.activeTriangle.targetId)?.name?.split(" ")[0] ||
+                      session.roomDynamics.activeTriangle.targetId}
+                  </span>
+                ) : session?.roomDynamics ? (
+                  <span className="rounded-full border border-emerald-400/80 bg-emerald-950/70 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-200 backdrop-blur-md">
+                    Triangle Dissolved
+                  </span>
+                ) : null}
                 {diegetic.primedPulse && (
                   <span className="animate-pulse rounded-full border border-amber-300/80 bg-amber-500/25 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-200 backdrop-blur-md">
                     Privileged Moment
@@ -862,35 +1164,60 @@ export default function SalonShell() {
               );
             })}
 
-            {/* Bottom Guest Presence Bar (multi-guest support for Mixers) */}
+            {/* Bottom Guest Presence Bar (multi-guest support for Mixers & Observatory Gala) */}
             {encounterGuests.length > 0 && !session?.finished && (
               <div className="absolute bottom-3 left-4 right-4 z-10 flex flex-wrap items-end gap-2">
                 {encounterGuests.map((g) => {
                   const isSpeaking = g.guestId === speaker?.guestId;
+                  const isRealDecider = session?.roomDynamics?.realDeciderId === g.guestId;
+                  const tri = session?.roomDynamics?.activeTriangle;
+                  const triRole = tri
+                    ? tri.instigatorId === g.guestId
+                      ? "Instigator"
+                      : tri.targetId === g.guestId
+                        ? "Target"
+                        : tri.bystanderId === g.guestId
+                          ? "Bystander"
+                          : null
+                    : null;
                   return (
                     <div
                       key={g.guestId}
-                      className={`flex items-center gap-2.5 rounded-2xl border bg-slate-950/80 px-3 py-2 backdrop-blur-md transition-all duration-500 ${
+                      className={`flex items-center gap-2 rounded-2xl border bg-slate-950/80 px-2.5 py-1.5 backdrop-blur-md transition-all duration-500 ${
                         isSpeaking
                           ? diegetic.primedPulse
                             ? "border-amber-300 ring-4 ring-amber-400/25"
-                            : "border-white/30"
-                          : "border-white/10 opacity-60 scale-95"
+                            : "border-white/40"
+                          : triRole
+                            ? "border-rose-400/60 opacity-90"
+                            : isRealDecider
+                              ? "border-amber-400/60 opacity-90"
+                              : "border-white/10 opacity-65 scale-95"
                       } ${
                         isSpeaking && diegetic.portraitFraming === "distant"
                           ? "opacity-75 scale-95"
                           : ""
                       }`}
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500/80 to-violet-600/80 font-mono text-xs font-bold text-white">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500/80 to-violet-600/80 font-mono text-[11px] font-bold text-white">
                         {g.name
                           .split(" ")
                           .map((w) => w[0])
                           .join("")}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-white whitespace-nowrap">
-                          {g.name}
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-white whitespace-nowrap">
+                          <span>{g.name}</span>
+                          {isRealDecider && (
+                            <span className="rounded bg-amber-500/30 border border-amber-400/60 px-1 font-mono text-[8px] uppercase text-amber-200">
+                              Decider
+                            </span>
+                          )}
+                          {triRole && (
+                            <span className="rounded bg-rose-500/30 border border-rose-400/60 px-1 font-mono text-[8px] uppercase text-rose-200">
+                              {triRole}
+                            </span>
+                          )}
                         </div>
                         <div className="font-mono text-[9px] uppercase tracking-wider text-amber-300/90">
                           {isSpeaking ? `Speaking · ${diegetic.portraitFraming}` : g.archetypeMask}
@@ -1374,20 +1701,66 @@ export default function SalonShell() {
                 </label>
 
                 {!witnessCommitted ? (
-                  <button
-                    type="button"
-                    onClick={handleCommitWitness}
-                    className="w-full rounded-xl bg-amber-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-amber-500 transition"
-                  >
-                    Commit to Witness Mirror (+{session.sovereignSealEarned ? 260 : 180} XP)
-                  </button>
+                  <div className="space-y-2.5">
+                    {galaOutcome && (
+                      <div className="rounded-xl border border-amber-200 bg-white p-3 text-[11px] space-y-1.5 dark:border-amber-800/60 dark:bg-slate-900">
+                        <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                          Sovereign Seal Criteria (PD12 Act II)
+                        </div>
+                        {[
+                          {
+                            label: `Mutual Vitality ≥ 75 (${Math.round(session.economy?.mutual_vitality ?? 0)})`,
+                            ok: (session.economy?.mutual_vitality ?? 0) >= 75,
+                          },
+                          {
+                            label: `Dynamic Friction ≤ 25 (${Math.round(session.economy?.dynamic_friction ?? 0)})`,
+                            ok: (session.economy?.dynamic_friction ?? 100) <= 25,
+                          },
+                          {
+                            label: `Mask Cracks === 0 (${session.weakGateDelta?.maskCracks || 0})`,
+                            ok: (session.weakGateDelta?.maskCracks || 0) === 0,
+                          },
+                        ].map((crit) => (
+                          <div key={crit.label} className="flex items-center gap-1.5">
+                            <CheckCircle2
+                              className={`h-3.5 w-3.5 shrink-0 ${
+                                crit.ok ? "text-emerald-500" : "text-slate-300 dark:text-slate-600"
+                              }`}
+                            />
+                            <span className={crit.ok ? "text-emerald-900 dark:text-emerald-200 font-medium" : "text-slate-500"}>
+                              {crit.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleCommitWitness}
+                      className="w-full rounded-xl bg-amber-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-amber-500 transition"
+                    >
+                      Commit to Witness Mirror (+{session.sovereignSealEarned ? 260 : 180} XP)
+                    </button>
+                  </div>
                 ) : (
                   <div className="space-y-3 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
                     <div className="flex items-center gap-2 font-bold">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       Committed to Atlas Ledger!
                     </div>
-                    {roomSeal && (
+                    {roomId === "pd12-gala" && session?.encounter?.type === "multi_party_crucible" ? (
+                      <div className="space-y-2 text-[11px]">
+                        <p>Act I Brokerage logged. Step under the central glass dome for the 8-guest Finale.</p>
+                        <button
+                          type="button"
+                          onClick={() => setEncounterId("pd12-act2-crucible")}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-600 py-2 text-xs font-semibold text-white hover:bg-amber-500"
+                        >
+                          Enter Act II: 8-Guest Crucible
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ) : roomSeal && (roomId !== "pd12-gala" || galaOutcome?.sovereignClear || galaSovereign) ? (
                       <div className="text-[11px]">
                         <strong>{roomSeal.title}</strong> unlocked
                         {roomSeal.verbId && SEAL_VERB_DEFS[roomSeal.verbId] && (
@@ -1400,6 +1773,21 @@ export default function SalonShell() {
                           </>
                         )}
                       </div>
+                    ) : roomId === "pd12-gala" && session?.encounter?.type === "multi_party_boss" ? (
+                      <div className="text-[11px]">
+                        Observatory Gala cleared! Replay Act II to hit Vitality ≥ 75, Friction ≤ 25, and 0 Mask Cracks for{" "}
+                        <strong>Seal of the Sovereign Mentalist</strong>.
+                      </div>
+                    ) : null}
+                    {roomId === "pd12-gala" && session?.encounter?.type === "multi_party_boss" && (
+                      <button
+                        type="button"
+                        onClick={() => setSanctuaryOpen(true)}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-indigo-400 bg-indigo-600 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                      >
+                        <DoorOpen className="h-3.5 w-3.5" />
+                        Visit Unpainted Oak Exit Door (S1.4)
+                      </button>
                     )}
                     {nextSuggestedRoom && (
                       <button
@@ -1433,13 +1821,15 @@ export default function SalonShell() {
               </div>
               <div className="space-y-2">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-                  Sanctuary Boundary · S1.4
+                  Sanctuary Boundary · S1.4 · Ungraded
                 </div>
                 <h3 className="text-xl font-bold text-slate-950 dark:text-white">
                   The Unpainted Oak Door
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Set every mask, lens, and scorecard down at the threshold. This door is strictly ungraded — no XP, no timers, no assessment.
+                  {galaCleared
+                    ? "All three wings and the Observatory Gala are behind you. Lay down every mask, lens, and stance on the sill before crossing — no XP, no score, no timer."
+                    : "Set every mask, lens, and scorecard down at the threshold. This door is strictly ungraded — no XP, no timers, no assessment."}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-2.5 justify-center">

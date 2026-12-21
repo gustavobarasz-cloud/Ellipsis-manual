@@ -207,6 +207,38 @@ export function isSovereignWindowUnlocked(session) {
   return hasCue && bleedOk;
 }
 
+export function applyCrossRoomFlags(
+  startingEconomy,
+  flagModifiers = {},
+  persistedFlags = {}
+) {
+  const economy = { ...(startingEconomy || INITIAL_SESSION_ECONOMY) };
+  const appliedModifiers = [];
+
+  for (const [flagKey, mod] of Object.entries(flagModifiers || {})) {
+    if (!persistedFlags?.[flagKey] || !mod || typeof mod !== "object") continue;
+    const delta = mod.economyDelta || {};
+    for (const metric of [
+      "unitive_ground",
+      "mask_bleed",
+      "dynamic_friction",
+      "mutual_vitality",
+    ]) {
+      if (typeof delta[metric] === "number" && Number.isFinite(delta[metric])) {
+        economy[metric] = clamp((economy[metric] ?? 0) + delta[metric]);
+      }
+    }
+    appliedModifiers.push({
+      flag: flagKey,
+      effect: mod.effect || null,
+      description: mod.description || flagKey,
+      economyDelta: delta,
+    });
+  }
+
+  return { economy, appliedModifiers };
+}
+
 export function createSalonSession({
   room,
   encounterId = null,
@@ -225,13 +257,32 @@ export function createSalonSession({
   };
 
   // Cross-room Silent State Flag consequence
-  if (
+  let appliedFlagModifiers = [];
+  if (room?.flagModifiers) {
+    const flagResult = applyCrossRoomFlags(
+      startEcon,
+      room.flagModifiers,
+      persistentSalon?.flags || {}
+    );
+    Object.assign(startEcon, flagResult.economy);
+    appliedFlagModifiers = flagResult.appliedModifiers;
+  } else if (
     persistentSalon?.flags?.camila_baited_pd03 &&
     room?.roomId !== "pd03-siren" &&
     encounter?.guestIds?.includes("guest-camila")
   ) {
     startEcon.dynamic_friction = clamp(startEcon.dynamic_friction + 15);
   }
+
+  const roomDynamics = encounter?.roomDynamics
+    ? {
+        realDeciderId: encounter.roomDynamics.realDeciderId || null,
+        activeTriangle: encounter.roomDynamics.activeTriangle
+          ? { ...encounter.roomDynamics.activeTriangle }
+          : null,
+        roomTemperature: encounter.roomDynamics.roomTemperature || "neutral",
+      }
+    : null;
 
   const firstTurn = encounter?.turns?.[0] || null;
   return {
@@ -243,6 +294,8 @@ export function createSalonSession({
     turnIndex: 0,
     currentTurnId: firstTurn?.turnId || null,
     economy: startEcon,
+    roomDynamics,
+    appliedFlagModifiers,
     stance: { status: "neutral", temp: "neutral" },
     inspectedCueIds: [],
     discoveredLackTags: {}, // { [guestId]: string[] }
@@ -498,7 +551,16 @@ export function salonReducer(session, action) {
       let incongruent = false;
       let resonant = false;
       let mirrorRepulsion = false;
+      let detriangled = false;
       let crackInfo = null;
+      const nextRoomDynamics = session.roomDynamics
+        ? {
+            ...session.roomDynamics,
+            activeTriangle: session.roomDynamics.activeTriangle
+              ? { ...session.roomDynamics.activeTriangle }
+              : null,
+          }
+        : null;
 
       // Check 2-Beat Absence Rule for WITHDRAW
       if (move.beatRole === "WITHDRAW" && !wasPrimed && !isSovereignMove) {
@@ -594,6 +656,18 @@ export function salonReducer(session, action) {
           nextEcon.mutual_vitality + eff.vitality
         );
 
+        // Multi-party room dynamics & Bk3-detriangle bonus (Phase 3, additive)
+        if (nextRoomDynamics) {
+          if (move.beltTag === "Bk3-detriangle") {
+            nextRoomDynamics.activeTriangle = null;
+            nextRoomDynamics.roomTemperature = "aligned";
+            nextEcon.dynamic_friction = clamp(nextEcon.dynamic_friction - 15);
+            detriangled = true;
+          } else if (tags.includes("SHADOW")) {
+            nextRoomDynamics.roomTemperature = "volatile";
+          }
+        }
+
         // Voluntary M00 / Doffing move resets bleed & upkeep
         if (
           String(move.moveId).includes("m00") ||
@@ -672,6 +746,7 @@ export function salonReducer(session, action) {
           incongruent,
           resonant,
           mirrorRepulsion,
+          detriangled,
           crackName: crackInfo?.crackName || null,
           bark: barkText,
         },
@@ -700,6 +775,7 @@ export function salonReducer(session, action) {
       return {
         ...session,
         economy: nextEcon,
+        roomDynamics: nextRoomDynamics,
         beat: finished ? "WITNESS" : "READ",
         turnIndex: finished ? session.turnIndex : nextTurnIdx,
         currentTurnId: finished ? null : nextTurnId,
@@ -729,6 +805,22 @@ export function salonReducer(session, action) {
   }
 }
 
+export function evaluateGalaOutcome(session) {
+  if (!session || !session.finished) {
+    return { standardClear: false, sovereignClear: false };
+  }
+  const econ = session.economy || {};
+  const maskCracks = session.weakGateDelta?.maskCracks || 0;
+  const sovereignClear =
+    (econ.mutual_vitality ?? 0) >= 75 &&
+    (econ.dynamic_friction ?? 100) <= 25 &&
+    maskCracks === 0;
+  return {
+    standardClear: true,
+    sovereignClear,
+  };
+}
+
 export function commitEncounterToSalonState(
   prevSalon,
   session,
@@ -744,12 +836,24 @@ export function commitEncounterToSalonState(
 
   const nextCleared = { ...base.clearedRooms };
   const roomId = session.roomId;
+  const isMultiPartyBoss = session.encounter?.type === "multi_party_boss";
   const isCrucibleOrRunwayClear =
     session.encounter?.type === "crucible_boss" ||
     session.encounter?.type === "implicit_runway" ||
     session.encounter?.type === "mastery_sweep";
 
-  if (roomId && isCrucibleOrRunwayClear) {
+  if (roomId && isMultiPartyBoss) {
+    const prevRoom = nextCleared[roomId] || {};
+    const vitality = Math.round(session.economy?.mutual_vitality ?? 50);
+    const outcome = evaluateGalaOutcome(session);
+    nextCleared[roomId] = {
+      ...prevRoom,
+      standard: Boolean(prevRoom.standard || outcome.standardClear),
+      sovereign: Boolean(prevRoom.sovereign || outcome.sovereignClear),
+      bestVitality: Math.max(prevRoom.bestVitality || 0, vitality),
+      lastClearedAt: new Date().toISOString(),
+    };
+  } else if (roomId && isCrucibleOrRunwayClear) {
     const prevRoom = nextCleared[roomId] || {};
     const vitality = Math.round(session.economy?.mutual_vitality ?? 50);
     nextCleared[roomId] = {

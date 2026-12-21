@@ -358,6 +358,17 @@ export const SALON_SEALS = [
     verbId: null,
     check: (st) => Boolean(st?.salon?.clearedRooms?.["wing3-courtyard-mixer"]?.standard),
   },
+  // Finale: The Observatory Gala (PD12)
+  {
+    id: "salon-sovereign-seal",
+    title: "Seal of the Sovereign Mentalist",
+    subtitle: "Clear The Observatory Gala (PD12) with Mutual Vitality ≥ 75, Friction ≤ 25, and zero Mask Cracks",
+    category: "Power Salon · Endgame",
+    iconKey: "award",
+    imagePath: "/assets/salon/seals/seal-sovereign.png",
+    verbId: null,
+    check: (st) => Boolean(st?.salon?.clearedRooms?.["pd12-gala"]?.sovereign),
+  },
 ];
 
 export const ACHIEVEMENT_SEALS = [...MENTALISM_SEALS, ...SALON_SEALS];

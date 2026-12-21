@@ -274,10 +274,10 @@ describe("Wing 3 Game-Engine progression & seals", () => {
     assert.equal(afterGap.nextGame.streakShields, 1);
   });
 
-  it("evaluates all 24 Mastery Seal predicates cleanly (12 Mentalism + 12 Salon)", () => {
+  it("evaluates all 25 Mastery Seal predicates cleanly (12 Mentalism + 13 Salon)", () => {
     assert.equal(MENTALISM_SEALS.length, 12);
-    assert.equal(SALON_SEALS.length, 12);
-    assert.equal(ACHIEVEMENT_SEALS.length, 24);
+    assert.equal(SALON_SEALS.length, 13);
+    assert.equal(ACHIEVEMENT_SEALS.length, 25);
     const empty = evaluateUnlockedSeals({});
     assert.deepEqual(empty, []);
 
@@ -297,6 +297,7 @@ describe("Wing 3 Game-Engine progression & seals", () => {
         "wing3-courtyard-mixer",
       ].map((id) => [id, { standard: true }])
     );
+    salonClearedRooms["pd12-gala"] = { standard: true, sovereign: true };
 
     const full = evaluateUnlockedSeals({
       mathForge: { bestByTier: { 1: { gatePassed: true }, 2: { gatePassed: true }, 4: { gatePassed: true }, 5: { gatePassed: true } } },
@@ -309,9 +310,10 @@ describe("Wing 3 Game-Engine progression & seals", () => {
       bossClears: { clockmaker: { bestHearts: 2 } },
       salon: { clearedRooms: salonClearedRooms },
     });
-    assert.equal(full.length, 24);
+    assert.equal(full.length, 25);
     assert.ok(full.includes("salon-siren-seal"));
     assert.ok(full.includes("salon-courtyard-wing-seal"));
+    assert.ok(full.includes("salon-sovereign-seal"));
   });
 });
 

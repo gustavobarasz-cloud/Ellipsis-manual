@@ -4,10 +4,12 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  applyCrossRoomFlags,
   commitEncounterToSalonState,
   createDefaultSalonState,
   createSalonSession,
   deriveDiegeticState,
+  evaluateGalaOutcome,
   extractSalonLoci,
   isSovereignWindowUnlocked,
   mergeSalonState,
@@ -28,6 +30,7 @@ function readJson(relPath) {
 const worldBible = readJson("src/data/salon/world-bible.json");
 const atriumRoom = readJson("src/data/salon/rooms/atrium.json");
 const pd03Room = readJson("src/data/salon/rooms/pd03-siren.json");
+const pd12GalaRoom = readJson("src/data/salon/rooms/pd12-gala.json");
 
 describe("Unified Nine-Room Salon — Schema & Data Integrity", () => {
   it("validates world-bible.json, atrium.json, and pd03-siren.json references and S1.4 boundary", () => {
@@ -245,5 +248,102 @@ describe("Unified Nine-Room Salon — Pure Headless Engine", () => {
     const due = getDueLociQueue(salonLoci, fsrsMap, t0);
     assert.equal(due.reviewedCount, 1);
     assert.equal(due.unreviewedCount, 5);
+  });
+});
+
+describe("Unified Nine-Room Salon — Phase 3 Multi-Party Extensions", () => {
+  it("applies cross-room flags via flagModifiers without double-counting camila_baited_pd03", () => {
+    const flags = {
+      tomas_warm_dissent_earned: true,
+      sora_passed_dandy_test: true,
+      henrik_silence_held: true,
+      camila_baited_pd03: true,
+      elena_overpromised_pd05: true,
+    };
+    const direct = applyCrossRoomFlags(
+      { unitive_ground: 85, mask_bleed: 15, dynamic_friction: 15, mutual_vitality: 60 },
+      pd12GalaRoom.flagModifiers,
+      flags
+    );
+    // friction: 15 - 10 (sora) + 15 (camila) = 20
+    assert.equal(direct.economy.dynamic_friction, 20);
+    assert.equal(direct.economy.unitive_ground, 90); // 85 + 5
+    assert.equal(direct.economy.mutual_vitality, 70); // 60 + 10
+    assert.equal(direct.economy.mask_bleed, 25); // 15 + 10
+    assert.equal(direct.appliedModifiers.length, 5);
+
+    const sess = createSalonSession({
+      room: pd12GalaRoom,
+      encounterId: "pd12-act2-crucible",
+      worldBible,
+      persistentSalon: { flags },
+    });
+    // Must match direct result exactly (camila_baited_pd03 NOT double-counted)
+    assert.equal(sess.economy.dynamic_friction, 20);
+    assert.equal(sess.appliedFlagModifiers.length, 5);
+  });
+
+  it("initializes roomDynamics and clears activeTriangle with extra -15 friction on Bk3-detriangle", () => {
+    let sess = createSalonSession({
+      room: pd12GalaRoom,
+      encounterId: "pd12-act2-crucible",
+      worldBible,
+    });
+    assert.equal(sess.roomDynamics?.realDeciderId, "guest-henrik");
+    assert.equal(sess.roomDynamics?.activeTriangle?.instigatorId, "guest-marcus");
+    assert.equal(sess.roomDynamics?.roomTemperature, "volatile");
+
+    // Start friction at 50 so move (-20) + detriangle bonus (-15) cleanly yields 15
+    sess = { ...sess, economy: { ...sess.economy, dynamic_friction: 50 } };
+    sess = salonReducer(sess, { type: "SET_STANCE", status: "high", temp: "cool" });
+    sess = salonReducer(sess, { type: "CHOOSE_MOVE", moveId: "pd12-a2-m1-detriangle" });
+
+    assert.equal(sess.roomDynamics?.activeTriangle, null);
+    assert.equal(sess.roomDynamics?.roomTemperature, "aligned");
+    assert.equal(sess.turnLog[0].detriangled, true);
+    assert.equal(sess.economy.dynamic_friction, 15);
+  });
+
+  it("evaluates Gala outcome criteria strictly for salon-sovereign-seal", () => {
+    assert.deepEqual(
+      evaluateGalaOutcome({
+        finished: true,
+        economy: { mutual_vitality: 80, dynamic_friction: 20 },
+        weakGateDelta: { maskCracks: 0 },
+      }),
+      { standardClear: true, sovereignClear: true }
+    );
+    assert.deepEqual(
+      evaluateGalaOutcome({
+        finished: true,
+        economy: { mutual_vitality: 74, dynamic_friction: 20 },
+        weakGateDelta: { maskCracks: 0 },
+      }),
+      { standardClear: true, sovereignClear: false }
+    );
+    assert.deepEqual(
+      evaluateGalaOutcome({
+        finished: true,
+        economy: { mutual_vitality: 85, dynamic_friction: 26 },
+        weakGateDelta: { maskCracks: 0 },
+      }),
+      { standardClear: true, sovereignClear: false }
+    );
+    assert.deepEqual(
+      evaluateGalaOutcome({
+        finished: true,
+        economy: { mutual_vitality: 85, dynamic_friction: 10 },
+        weakGateDelta: { maskCracks: 1 },
+      }),
+      { standardClear: true, sovereignClear: false }
+    );
+    assert.deepEqual(
+      evaluateGalaOutcome({
+        finished: false,
+        economy: { mutual_vitality: 90, dynamic_friction: 0 },
+        weakGateDelta: { maskCracks: 0 },
+      }),
+      { standardClear: false, sovereignClear: false }
+    );
   });
 });

@@ -43,7 +43,7 @@ export const ENCYCLOPEDIA_WINGS = [
     href: "/mentalism/salon",
     status: "active",
     accent: "amber",
-    badge: "13 Modules (PD00–12) · 3-Wing Salon (13 Rooms)",
+    badge: "13 Modules (PD00–12) · Complete 14-Room Salon (36 Loci)",
   },
 ];
 
