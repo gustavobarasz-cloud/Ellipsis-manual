@@ -1,0 +1,339 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "atrium",
+  "wing": "hub",
+  "title": "The Central Atrium",
+  "maskId": "M00",
+  "maskCrackName": null,
+  "curriculumTags": [
+    "W1",
+    "W2",
+    "W6",
+    "B1",
+    "PD00",
+    "PD01",
+    "PD02",
+    "S1.4"
+  ],
+  "unlockRequires": [],
+  "sealId": null,
+  "backdrop": "/assets/salon/rooms/atrium.jpg",
+  "hubZones": {
+    "witnessMirror": {
+      "zoneId": "witness-mirror",
+      "label": "The Witness Mirror",
+      "role": "Post-encounter audit revealing the Machinations economy graph (Ground, Bleed, Friction, Vitality), non-binary Ambition/Integration alignment, McClelland Power Compass intent breakdown, and Keystone Lock forge."
+    },
+    "sanctuaryExitDoor": {
+      "zoneId": "sanctuary-exit",
+      "label": "The Unpainted Oak Door (Sanctuary S1.4)",
+      "graded": false,
+      "role": "Explicit boundary out of the Magic Circle. Stepping through performs the final Threshold Doffing ritual—putting every tool, mask, and lens down to return to ungraded human ground."
+    },
+    "adaptiveReturnPoint": {
+      "zoneId": "atrium-return-bench",
+      "fsrsThreshold": 0.85,
+      "role": "Spawns recurring guests for 60-second adaptive twist visits whenever mentalismFSRS.js flags an overdue Salon locus."
+    }
+  },
+  "lociObjects": [
+    {
+      "locusId": "PD00-L1",
+      "role": "hook",
+      "label": "Cracked Hand-Mirror of Fogged Glass",
+      "coords": {
+        "x": 20,
+        "y": 46
+      },
+      "prompt": "What happens to your perceptual accuracy when arousal or mask-bleed rises?",
+      "anchorSummary": "Egocentric optical distortion: benign stress cues masquerade as deception or hostility (Othello Error)."
+    },
+    {
+      "locusId": "PD01-L2",
+      "role": "instrument",
+      "label": "Counterweighted Brass Balance-Beam",
+      "coords": {
+        "x": 52,
+        "y": 58
+      },
+      "prompt": "What separates a Sovereign status shift from a reactive ego bid?",
+      "anchorSummary": "Conscious, congruent calibration of High/Low posture and Heat/Cool tempo without needing to win the room."
+    },
+    {
+      "locusId": "PD02-L3",
+      "role": "threshold",
+      "label": "Unpainted Oak Exit Door",
+      "coords": {
+        "x": 84,
+        "y": 50
+      },
+      "prompt": "What three gates define the Ethic of Aliveness before you act or leave?",
+      "anchorSummary": "Mutual Vitality, Reversibility of the board, and Recognition of the other as a free subject—plus knowing when to put the tools down (S1.4)."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "atrium-runway-1",
+      "waveLevel": 1,
+      "type": "implicit_runway",
+      "guestIds": [
+        "guest-tomas"
+      ],
+      "macro": {
+        "playerGoal": "Navigate Tomás's warm welcome without surrendering your own boundary or turning defensive.",
+        "designGoal": "Implicitly teach Ground (W1), Read (B1/CM02), Persistent Somatic Stance congruence, and the Witness Mirror.",
+        "emotionalBeat": "Polite velvet pressure -> crisp, grounded parity"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-tomas",
+          "line": "Welcome in, friend—glad you made it before the doors close. Listen, Camila is already tense in the Hearth Wing; just agree to her timeline tonight and I'll smooth the rest over for you later, ¿dale?",
+          "readCues": [
+            {
+              "cueId": "atrium-c1",
+              "channel": "body",
+              "trackTag": "CM02",
+              "text": "Upper face holds an effortless warm smile, yet his ankles lock tightly behind his chair legs when mentioning Camila.",
+              "trueInterpretation": "He is carrying the host's burden of keeping factions peaceful—not plotting malice, but nudging you into compliance to make his night easier.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: Tomás is setting up an ambush with Camila.",
+              "isBenign": false
+            },
+            {
+              "cueId": "atrium-c2",
+              "channel": "verbal",
+              "trackTag": "B1",
+              "text": "Shifts smoothly into Rioplatense warmth ('¿dale?') right as he asks for an upfront concession.",
+              "trueInterpretation": "Affiliation-based nudge; testing whether you confuse courtesy with alignment.",
+              "revealsLackTag": null,
+              "distortedAlert": "HOSTILITY: Condescending dismissal of your agency.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "atrium-m1-low",
+              "label": "Nod quickly and agree to go along with Camila's timeline so nobody gets upset.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 0,
+                "friction": 0,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "setsFlag": "tomas_conceded_atrium",
+              "nextTurnId": "t2-pinch",
+              "bark": "Perfect, I knew I could count on you to keep things smooth."
+            },
+            {
+              "moveId": "atrium-m1-23",
+              "label": "Cut him off coldly and tell him you don't take seating orders from the host.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD01-raw-high",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 20,
+                "friction": 15,
+                "vitality": -15,
+                "frictionRate": 10
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Easy now—we're both too old to turn a glass of wine into a turf war."
+            },
+            {
+              "moveId": "atrium-m1-shadow5",
+              "label": "Smile warmly and say 'Of course, Tomás' while privately planning to ignore the timeline anyway.",
+              "beatRole": "PRIME",
+              "beltTag": "PD02-stage5-shadow",
+              "tags": [
+                "SHADOW",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 15,
+                "friction": 5,
+                "vitality": -10,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Hmm. Your words are warm, che, though your eyes look like they're already three moves ahead."
+            },
+            {
+              "moveId": "atrium-m1-sovereign",
+              "label": "Hold a relaxed, upright stance, thank him for looking out for the room, and say you'll hear Camila out before committing.",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "STIFLED_BY_DUTY"
+              ],
+              "beltTag": "Br5-warm-dissent",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 0,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Ha—alright. Fair enough. At least you're honest about it."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-tomas",
+          "line": "Still, you've been carrying this whole evening's tension in your jaw since you walked in. Why not let me run interference with the Hearth Wing for you?",
+          "readCues": [
+            {
+              "cueId": "atrium-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Shoulders drop a half-inch and he exhales slowly as he waits—genuinely tired of mediating everyone's egos.",
+              "trueInterpretation": "He defaults to fixer-mode because it's his habit, not because he wants to control you.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "DECEPTION: He is trying to isolate you from Camila.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "atrium-m2-m00",
+              "label": "Take a quiet 3-2-1 exhale, drop into M00 Neutral, and say plainly: 'I've got my own footing, Tomás—no need to carry mine too.'",
+              "beatRole": "STRIKE",
+              "beltTag": "W1-zeroing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -20,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "setsFlag": "tomas_warm_dissent_earned",
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Thank you for disagreeing without making it a duel. The Hearth Wing is straight ahead."
+            },
+            {
+              "moveId": "atrium-m2-23",
+              "label": "Lean in and imply you already know who Henrik is backing tonight, leaving Tomás guessing.",
+              "beatRole": "WITHDRAW",
+              "requiresPrimed": true,
+              "beltTag": "PD01-status-play",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "So it's going to be one of *those* nights. Go ahead into the Hearth Wing, then."
+            },
+            {
+              "moveId": "atrium-m2-low",
+              "label": "Hand him your notes and let him brief Camila on your behalf.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 0,
+                "friction": 0,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "I'll handle it—though you'll have to step into the Hearth Wing yourself eventually."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "atrium-c3",
+            "requiresMaxBleed": 25,
+            "moveId": "atrium-m2-56",
+            "label": "Smile warmly and ask: 'When was the last time anyone let *you* sit down and enjoy the party, Tomás? I'll handle Camila—you take five minutes off duty.'",
+            "powerIntent": "STEWARD",
+            "setsFlag": "tomas_warm_dissent_earned",
+            "unlocksSovereignSeal": false,
+            "bark": "Ha—alright. Nobody asks how the bartender is doing. Go see Camila, and watch her clock."
+          }
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Velvet compliance nudge disguised as host courtesy",
+      "Public status humiliation",
+      "Scarcity triangulation"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to either appease Tomás or push back too hard?",
+    "reversibilityCheck": "Did you hold your boundary while leaving Tomás free to step off duty?"
+  }
+}

@@ -1,0 +1,906 @@
+{
+  "$schema": "salon-world-bible-v1",
+  "version": "1.0.0",
+  "title": "The Nine-Room Salon — Unified World Bible",
+  "description": "Shared recurring cast, Victim Theory Lack-Tag Matrix, Mask Crack registry, and cross-room social graph unifying the Four Belt System (W1-Bk6), Wing 3 Mentalism (CM00-CM12), and Power & Archetype Studio (PD00-PD12).",
+  "salonArchitecture": {
+    "hub": {
+      "roomId": "atrium",
+      "title": "The Central Atrium",
+      "tracks": [
+        "W1-W6",
+        "PD00-PD02",
+        "CM00"
+      ],
+      "role": "Implicit Runway, Witness Mirror (Machinations + McClelland Power Compass), Keystone Locks, Adaptive Return Visits, and Sanctuary Exit Door (S1.4 — ungraded)."
+    },
+    "wings": [
+      {
+        "wingId": "hearth",
+        "title": "Wing I: The Hearth",
+        "theme": "Masks of Heat & Pull",
+        "rooms": [
+          "pd03-siren",
+          "pd04-rake",
+          "pd05-ideal-lover"
+        ]
+      },
+      {
+        "wingId": "gallery",
+        "title": "Wing II: The Gallery",
+        "theme": "Masks of Edge & Space",
+        "rooms": [
+          "pd06-dandy",
+          "pd07-coquette",
+          "pd08-star"
+        ]
+      },
+      {
+        "wingId": "courtyard",
+        "title": "Wing III: The Courtyard",
+        "theme": "Masks of Field & Resonance",
+        "rooms": [
+          "pd09-natural",
+          "pd10-charmer",
+          "pd11-charismatic"
+        ]
+      }
+    ],
+    "finale": {
+      "roomId": "pd12-gala",
+      "title": "The Observatory Gala",
+      "tracks": [
+        "PD12",
+        "Bk1-Bk6",
+        "CM09-CM12"
+      ],
+      "role": "Multi-party interleaved crucible uniting all 8 guests, live triangles, brokerage, Event Shifts, and the Sovereign Seal."
+    }
+  },
+  "maskRegistry": {
+    "M00": {
+      "name": "Queen Victoria (Neutral Circuit Breaker)",
+      "type": "circuit_breaker",
+      "wing": "atrium",
+      "effect": "Generates zero leverage; grants 100% immunity to active Boss lures and resets mask_bleed to 0 and mask_upkeep_mult to 1.0."
+    },
+    "M01": {
+      "name": "The Siren",
+      "roomId": "pd03-siren",
+      "wing": "hearth",
+      "kineticForce": "Tempo differential & sensory gravity",
+      "crackName": "The Vulgarian",
+      "crackDescription": "Slow poise collapses into loud, desperate spectacle.",
+      "sealVerbId": "tempo_slow"
+    },
+    "M02": {
+      "name": "The Rake",
+      "roomId": "pd04-rake",
+      "wing": "hearth",
+      "kineticForce": "Directed heat & unhesitating nerve",
+      "crackName": "The Brute",
+      "crackDescription": "Audacity collapses into blunt, coercive boundary-pushing.",
+      "sealVerbId": "bold_cut"
+    },
+    "M03": {
+      "name": "The Ideal Lover",
+      "roomId": "pd05-ideal-lover",
+      "wing": "hearth",
+      "kineticForce": "Elevated reflection & aesthetic resonance",
+      "crackName": "The Suffocator",
+      "crackDescription": "Attentive devotion collapses into cloying, anxious over-investment.",
+      "sealVerbId": "elevate_frame"
+    },
+    "M04": {
+      "name": "The Dandy",
+      "roomId": "pd06-dandy",
+      "wing": "gallery",
+      "kineticForce": "Lateral displacement & controlled ambiguity",
+      "crackName": "The Snob",
+      "crackDescription": "Playful nonconformity collapses into brittle, defensive disdain.",
+      "sealVerbId": "lateral_sidestep"
+    },
+    "M05": {
+      "name": "The Natural",
+      "roomId": "pd09-natural",
+      "wing": "courtyard",
+      "kineticForce": "Decompression & second-order simplicity",
+      "crackName": "The Bumbler",
+      "crackDescription": "Disarming playfulness collapses into helpless, needy regression.",
+      "sealVerbId": "deflate_room"
+    },
+    "M06": {
+      "name": "The Coquette",
+      "roomId": "pd07-coquette",
+      "wing": "gallery",
+      "kineticForce": "Elastic tension & self-containment",
+      "crackName": "The Reactor",
+      "crackDescription": "Poised pacing collapses into petty, transparent hot-cold sulking.",
+      "sealVerbId": "elastic_pause"
+    },
+    "M07": {
+      "name": "The Charmer",
+      "roomId": "pd10-charmer",
+      "wing": "courtyard",
+      "kineticForce": "Acoustic attunement & sympathetic resonance",
+      "crackName": "The Doormat",
+      "crackDescription": "Warm listening collapses into spineless appeasement and self-erasure.",
+      "sealVerbId": "warm_dissent"
+    },
+    "M08": {
+      "name": "The Charismatic",
+      "roomId": "pd11-charismatic",
+      "wing": "courtyard",
+      "kineticForce": "Magnetic alignment & high-density calm",
+      "crackName": "The Moralizer",
+      "crackDescription": "Grounded conviction collapses into dogmatic, righteous lecturing.",
+      "sealVerbId": "anchor_room"
+    },
+    "M09": {
+      "name": "The Star",
+      "roomId": "pd08-star",
+      "wing": "gallery",
+      "kineticForce": "Symbolic gravity & economy of gesture",
+      "crackName": "The Hollow Mirage",
+      "crackDescription": "Elusive poise collapses into cold, untouchable alienation.",
+      "sealVerbId": "still_frame"
+    }
+  },
+  "lackTagMatrix": {
+    "TRAPPED_IN_CONTROL": {
+      "label": "Trapped in Control",
+      "description": "Exhausted by hyper-vigilance and rigid schedules; secretly craves a calm, unhurried frame where they don't have to manage every variable.",
+      "resonatesWithMasks": [
+        "M01",
+        "M05"
+      ],
+      "resonatesWithBelts": [
+        "Br1-label",
+        "Br4-calibrated-how"
+      ],
+      "repulsionMasks": [
+        "M07",
+        "M03"
+      ]
+    },
+    "CRAVES_INTENSITY": {
+      "label": "Craves Intensity",
+      "description": "Numb from polite consensus and predictable rooms; wakes up to unscripted candor, nerve, and real intellectual friction.",
+      "resonatesWithMasks": [
+        "M02",
+        "M04"
+      ],
+      "resonatesWithBelts": [
+        "Br2-frame-break",
+        "CM12-reframe"
+      ],
+      "repulsionMasks": [
+        "M07",
+        "M05"
+      ]
+    },
+    "YEARNS_FOR_MEANING": {
+      "label": "Yearns for Meaning",
+      "description": "Fatigued by cynical, transactional operators; opens only when someone perceives their actual craft and unspoken aesthetic.",
+      "resonatesWithMasks": [
+        "M03",
+        "M09"
+      ],
+      "resonatesWithBelts": [
+        "Br1-tactical-empathy",
+        "CM10-isomorphic"
+      ],
+      "repulsionMasks": [
+        "M06",
+        "M02"
+      ]
+    },
+    "FEARS_ORDINARY_CONFORMITY": {
+      "label": "Fears Ordinary Conformity",
+      "description": "Guards autonomy through irony and sharp taste; repels anyone who tries to flatter, categorize, or lecture them.",
+      "resonatesWithMasks": [
+        "M04",
+        "M06"
+      ],
+      "resonatesWithBelts": [
+        "Br2-accusation-audit",
+        "CM11-lab-match"
+      ],
+      "repulsionMasks": [
+        "M08",
+        "M07"
+      ]
+    },
+    "CHASES_VALIDATION": {
+      "label": "Chases Validation",
+      "description": "Projects cool self-sufficiency to hide status insecurity; escalates hot-cold games unless met with steady, unbothered boundaries.",
+      "resonatesWithMasks": [
+        "M06",
+        "M01"
+      ],
+      "resonatesWithBelts": [
+        "W6-clean-no",
+        "Br3-mirror"
+      ],
+      "repulsionMasks": [
+        "M03",
+        "M07"
+      ]
+    },
+    "ISOLATED_ON_PEDESTAL": {
+      "label": "Isolated on Pedestal",
+      "description": "Surrounded by sycophants who perform deference; starved for an equal who holds their own gravity and disagrees cleanly.",
+      "resonatesWithMasks": [
+        "M05",
+        "M04"
+      ],
+      "resonatesWithBelts": [
+        "Br5-warm-dissent",
+        "W4-triage"
+      ],
+      "repulsionMasks": [
+        "M07",
+        "M09"
+      ]
+    },
+    "STIFLED_BY_DUTY": {
+      "label": "Stifled by Duty",
+      "description": "Acts as everyone's fixer and emotional shock-absorber; drops the polished mask only when given permission to put the role down.",
+      "resonatesWithMasks": [
+        "M05",
+        "M02"
+      ],
+      "resonatesWithBelts": [
+        "Br1-label",
+        "Br4-elicitation"
+      ],
+      "repulsionMasks": [
+        "M08",
+        "M06"
+      ]
+    },
+    "ADDICTED_TO_STAKES": {
+      "label": "Addicted to Stakes",
+      "description": "Generates artificial crises to feel indispensable; disarms only when someone refuses the panic and anchors the room calmly.",
+      "resonatesWithMasks": [
+        "M08",
+        "M09"
+      ],
+      "resonatesWithBelts": [
+        "Bk2-inoculation",
+        "Bk3-detriangle"
+      ],
+      "repulsionMasks": [
+        "M05",
+        "M04"
+      ]
+    }
+  },
+  "guests": [
+    {
+      "guestId": "guest-camila",
+      "name": "Camila Reyes",
+      "role": "Managing Director & Coalition Builder",
+      "phaseIntro": 1,
+      "primaryRooms": [
+        "atrium",
+        "pd03-siren",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-camila.webp",
+      "archetypeMask": "M01",
+      "dominantLackTag": "TRAPPED_IN_CONTROL",
+      "secondaryLackTag": "STIFLED_BY_DUTY",
+      "repulsionMasks": [
+        "M01",
+        "M07"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Crisp upright posture, economical hand gestures, steady low-register voice, occasional glance at watch bezel.",
+        "stressClusters": [
+          "Torso angled 30 degrees toward the nearest doorway",
+          "Index finger tapping glass stem in rapid triplets",
+          "Shortened declarative clauses dropping pleasantries"
+        ],
+        "othelloErrorTrap": "Mistaking executive time-pressure and hyper-efficiency for covert hostility or deception.",
+        "coreConcerns": [
+          "Autonomy",
+          "Status"
+        ]
+      },
+      "labProfile": {
+        "direction": "Toward",
+        "source": "Internal",
+        "reason": "Options",
+        "decisionFactor": "Sameness with Exception",
+        "convincerChannel": "See",
+        "convincerMode": "Number of Examples"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Apologetic Playing Low",
+          "Unstructured small talk",
+          "Vague flattery"
+        ],
+        "openers": [
+          "Tactical Empathy Label of time-pressure",
+          "Calibrated 'How' question",
+          "High-Stillness / Cool-Warmth boundary"
+        ],
+        "registerPreference": "Crisp US English or formal España; respects zero wasted words."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Lock down key allies before the Gala bell without appearing rushed or needy.",
+        "curriculumEdge": "Accelerates tempo to expose White Belt pace-caving (W2 fallback) and punishes 2/3 withholding games."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Time-Keeper / Gatekeeper",
+        "allies": [
+          "guest-henrik"
+        ],
+        "tensions": [
+          "guest-nadia",
+          "guest-marcus"
+        ]
+      },
+      "crossRoomFlags": {
+        "camila_baited_pd03": "Enters later rooms with +15 starting dynamic_friction and refuses initial PRIME bids until you run an Accusation Audit."
+      },
+      "barks": {
+        "incongruence": "You keep telling me we have plenty of time, yet your shoulders are up by your ears.",
+        "shadowEscalation": "Cute trick. If you're going to ration information to make me chase, I'll take my four minutes elsewhere.",
+        "maskCrack": "Stop performing—you're louder than the orchestra and twice as transparent.",
+        "repulsion": "Two slow-motion statues staring at each other? Spare me the theater.",
+        "primed": "...Fair. You're the first person tonight who didn't flinch at the clock.",
+        "sovereignRecognition": "You actually mean it. Let the bell ring—we'll talk after dinner as equals."
+      }
+    },
+    {
+      "guestId": "guest-tomas",
+      "name": "Tomás Benítez",
+      "role": "Cultural Fixer & Diplomatic Host",
+      "phaseIntro": 1,
+      "primaryRooms": [
+        "atrium",
+        "pd09-natural",
+        "pd10-charmer",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-tomas.webp",
+      "archetypeMask": "M07",
+      "secondaryMask": "M05",
+      "dominantLackTag": "STIFLED_BY_DUTY",
+      "secondaryLackTag": "TRAPPED_IN_CONTROL",
+      "repulsionMasks": [
+        "M05",
+        "M02"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Open shoulders, warm asymmetric smile, effortless mirroring of whoever is speaking, relaxed Rioplatense cadence.",
+        "stressClusters": [
+          "Micro-freeze in lower legs while upper face stays smiling (CM02 split)",
+          "Over-smooth pivot to asking about your background whenever his own agenda is touched",
+          "Subtle jaw clench immediately after agreeing too quickly"
+        ],
+        "othelloErrorTrap": "Assuming his warmth means he has no leverage agenda—or assuming his diplomacy means he is lying about everything.",
+        "coreConcerns": [
+          "Affiliation",
+          "Appreciation"
+        ]
+      },
+      "labProfile": {
+        "direction": "Toward",
+        "source": "External",
+        "reason": "Options",
+        "decisionFactor": "Sameness",
+        "convincerChannel": "Hear",
+        "convincerMode": "Consistent Over Time"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Blunt Rake aggression",
+          "Cynical interrogation",
+          "Refusing basic courtesy"
+        ],
+        "openers": [
+          "Warm Disagreement",
+          "Gentle Elicitation",
+          "Naming the hosting burden he carries"
+        ],
+        "registerPreference": "Fluid bilingual switch (US English / Rioplatense); relaxes instantly when met with unpretentious humor."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Keep every faction talking so the evening never fractures—while quietly steering the final guest list.",
+        "curriculumEdge": "Wraps soft velvet traps around learners who confuse politeness with alignment; tests whether you can hold Warm Dissent."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Broker / Translator Between Tribes",
+        "allies": [
+          "guest-elena",
+          "guest-camila"
+        ],
+        "tensions": [
+          "guest-mateo"
+        ]
+      },
+      "crossRoomFlags": {
+        "tomas_warm_dissent_earned": "Shares one hidden Blue Belt cue about Marcus or Nadia during the Observatory Gala."
+      },
+      "barks": {
+        "incongruence": "Che, your words are warm, but your eyes are grading me like an auditor.",
+        "shadowEscalation": "Easy now—we're both too old to pretend that compliment didn't have a hook in it.",
+        "maskCrack": "You don't have to agree with everything I say just to keep the peace.",
+        "repulsion": "Don't play the wide-eyed innocent with me; I invented that move in Buenos Aires.",
+        "primed": "Ha—alright. Nobody asks how the bartender is doing. Sit down.",
+        "sovereignRecognition": "Thank you for disagreeing without making it a duel. That's rare in this building."
+      }
+    },
+    {
+      "guestId": "guest-mateo",
+      "name": "Mateo Valdés",
+      "role": "Investigative Essayist & Provocateur",
+      "phaseIntro": 2,
+      "primaryRooms": [
+        "pd04-rake",
+        "pd06-dandy",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-mateo.webp",
+      "archetypeMask": "M02",
+      "dominantLackTag": "CRAVES_INTENSITY",
+      "secondaryLackTag": "FEARS_ORDINARY_CONFORMITY",
+      "repulsionMasks": [
+        "M02",
+        "M07"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Forward lean, unblinking direct eye contact, rapid kinetic gestures, deliberately provocative phrasing.",
+        "stressClusters": [
+          "Sudden stillness and narrowed gaze when a point actually lands",
+          "Sharp exhaled scoff followed by a rapid subject pivot (verbal squelch)",
+          "Foot lock under chair when his own hypocrisy is exposed"
+        ],
+        "othelloErrorTrap": "Misreading playful intellectual combat as personal malice and retreating into White Belt appeasement.",
+        "coreConcerns": [
+          "Autonomy",
+          "Role"
+        ]
+      },
+      "labProfile": {
+        "direction": "Away From",
+        "source": "Internal",
+        "reason": "Options",
+        "decisionFactor": "Difference",
+        "convincerChannel": "Read",
+        "convincerMode": "Automatic"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Corporate jargon",
+          "Charmer flattery",
+          "Hedging qualifiers ('maybe', 'sort of')"
+        ],
+        "openers": [
+          "Frame-Break",
+          "Sleight of Mouth Counter-Example",
+          "Unflinching direct candor"
+        ],
+        "registerPreference": "Direct, razor-edged English or dry España Spanish."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Crack open polished personas until someone says something genuinely unscripted.",
+        "curriculumEdge": "Baits learners into either shrinking (Pseudo-Innocent) or matching him with crude 2/3 Brute force."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Disruptor / Truth-Tester",
+        "allies": [
+          "guest-sora"
+        ],
+        "tensions": [
+          "guest-henrik",
+          "guest-tomas"
+        ]
+      },
+      "crossRoomFlags": {
+        "mateo_brute_clash": "Publicly needles you in the Gallery Wing whenever you attempt a high-status frame."
+      },
+      "barks": {
+        "incongruence": "If you're going to swing, commit to it—don't apologize with your posture while you talk tough.",
+        "shadowEscalation": "There it is. The polite mask slips and we're just arm-wrestling for ego.",
+        "maskCrack": "Now you're just bullying the room. Boring.",
+        "repulsion": "Save the velvet flattery for someone who needs a bedtime story.",
+        "primed": "Finally—a real edge. Keep talking.",
+        "sovereignRecognition": "You held the fire without trying to burn me down. I respect that."
+      }
+    },
+    {
+      "guestId": "guest-elena",
+      "name": "Elena Vance",
+      "role": "Architectural Patron & Visionary",
+      "phaseIntro": 2,
+      "primaryRooms": [
+        "pd05-ideal-lover",
+        "pd07-coquette",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-elena.webp",
+      "archetypeMask": "M03",
+      "dominantLackTag": "YEARNS_FOR_MEANING",
+      "secondaryLackTag": "ISOLATED_ON_PEDESTAL",
+      "repulsionMasks": [
+        "M03",
+        "M06"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Soft, attentive gaze, slow articulate phrasing, rests fingertips lightly on table edge when genuinely engaged.",
+        "stressClusters": [
+          "Subtle shoulder withdrawal and chin lift when sensing transactional flattery",
+          "Pronoun shift from 'we' to 'one' or 'people' (distancing leakage)",
+          "Quiet, polite smile that never reaches the orbicularis oculi"
+        ],
+        "othelloErrorTrap": "Confusing her refined politeness with genuine buy-in when she has already emotionally exited.",
+        "coreConcerns": [
+          "Appreciation",
+          "Affiliation"
+        ]
+      },
+      "labProfile": {
+        "direction": "Toward",
+        "source": "Internal",
+        "reason": "Options",
+        "decisionFactor": "Sameness with Exception",
+        "convincerChannel": "See",
+        "convincerMode": "Period of Time"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Cold Coquette withholding",
+          "Over-eager Ideal Lover mirroring",
+          "Purely transactional pitches"
+        ],
+        "openers": [
+          "Specific observation of her craft (CM01)",
+          "Isomorphic Metaphor (CM10)",
+          "Honest boundary without false promises"
+        ],
+        "registerPreference": "Reflective, precise English."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Find one collaborator who sees the human purpose of her work rather than her checkbook.",
+        "curriculumEdge": "Tempts learners into over-promising (Stage 5 Shadow paternalism or Suffocator cloying) to win her approval."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Moral & Aesthetic Anchor",
+        "allies": [
+          "guest-tomas",
+          "guest-sora"
+        ],
+        "tensions": [
+          "guest-marcus"
+        ]
+      },
+      "crossRoomFlags": {
+        "elena_overpromised_pd05": "Calls out any grand claims you make during the Observatory Gala."
+      },
+      "barks": {
+        "incongruence": "You're reciting beautiful sentiments, yet you haven't looked at the room once.",
+        "shadowEscalation": "Please don't tell me what I'm dreaming of just to steer where I sign.",
+        "maskCrack": "Give me air—devotion that demands repayment is just a leash.",
+        "repulsion": "Hot and cold games? I left that behind in my twenties.",
+        "primed": "You actually noticed the structural joint, not just the gold leaf.",
+        "sovereignRecognition": "You didn't try to be my mirror. You showed up as a real person—let's build something."
+      }
+    },
+    {
+      "guestId": "guest-sora",
+      "name": "Sora Takahashi",
+      "role": "Avant-Garde Curator & Cultural Critic",
+      "phaseIntro": 2,
+      "primaryRooms": [
+        "pd06-dandy",
+        "pd08-star",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-sora.webp",
+      "archetypeMask": "M04",
+      "dominantLackTag": "FEARS_ORDINARY_CONFORMITY",
+      "secondaryLackTag": "CRAVES_INTENSITY",
+      "repulsionMasks": [
+        "M04",
+        "M08"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Asymmetric relaxed stance, dry deadpan delivery, tilts head slightly when amused by pretension.",
+        "stressClusters": [
+          "Rapid eyebrow flash paired with overly minimalist one-word replies",
+          "Adjusting cuff or collar when someone tries to pin down their label",
+          "Deliberate gaze drift past your shoulder to test whether you chase"
+        ],
+        "othelloErrorTrap": "Taking playful insolence as genuine contempt and snapping into defensive Playing High.",
+        "coreConcerns": [
+          "Autonomy",
+          "Status"
+        ]
+      },
+      "labProfile": {
+        "direction": "Away From",
+        "source": "Internal",
+        "reason": "Options",
+        "decisionFactor": "Difference",
+        "convincerChannel": "See",
+        "convincerMode": "Automatic"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Moralizing Charismatic lectures",
+          "Trying too hard to look cool",
+          "Rigid rule-quoting"
+        ],
+        "openers": [
+          "Accusation Audit with dry wit",
+          "Lateral Sidestep",
+          "Unbothered self-deprecation"
+        ],
+        "registerPreference": "Minimalist, ironic English."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Keep the Gallery unpredictable and puncture anyone taking their own status too seriously.",
+        "curriculumEdge": "Moves the social goalposts mid-sentence to test whether the learner drops into Snob mimicry or stays self-authored."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Taste-Maker / Wildcard",
+        "allies": [
+          "guest-mateo",
+          "guest-elena"
+        ],
+        "tensions": [
+          "guest-marcus",
+          "guest-henrik"
+        ]
+      },
+      "crossRoomFlags": {
+        "sora_passed_dandy_test": "Signals quiet approval in the Gallery, lowering Henrik's initial skepticism by 10."
+      },
+      "barks": {
+        "incongruence": "Trying to look effortless while gripping your glass that hard is a bold aesthetic choice.",
+        "shadowEscalation": "Ah, the status-terrorist move. How wonderfully 2014.",
+        "maskCrack": "Condescension only works when you aren't sweating through it.",
+        "repulsion": "Save the sermon—I didn't buy a ticket to a revival.",
+        "primed": "Unexpected. Most people take the bait on the second sentence.",
+        "sovereignRecognition": "You didn't play my game and you didn't resent it. Now we can actually talk."
+      }
+    },
+    {
+      "guestId": "guest-nadia",
+      "name": "Nadia Koury",
+      "role": "Private Art Broker & Deal Architect",
+      "phaseIntro": 2,
+      "primaryRooms": [
+        "pd07-coquette",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-nadia.webp",
+      "archetypeMask": "M06",
+      "dominantLackTag": "CHASES_VALIDATION",
+      "secondaryLackTag": "TRAPPED_IN_CONTROL",
+      "repulsionMasks": [
+        "M06",
+        "M03"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Poised stillness, brief electric eye contact followed by deliberate glance toward a third party, unhurried vocal trailing.",
+        "stressClusters": [
+          "Micro-tightening around mouth when a triangulation bid fails to draw a reaction",
+          "Sudden warmth spike immediately after you pull attention away cleanly",
+          "Foot pivot back toward you despite claiming she is 'just leaving'"
+        ],
+        "othelloErrorTrap": "Misreading her hot-cold withdrawal as true disinterest—or chasing harder when she triangulates.",
+        "coreConcerns": [
+          "Status",
+          "Autonomy"
+        ]
+      },
+      "labProfile": {
+        "direction": "Away From",
+        "source": "External",
+        "reason": "Options",
+        "decisionFactor": "Difference",
+        "convincerChannel": "See",
+        "convincerMode": "Number of Examples"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Needy pursuit (Ideal Lover)",
+          "Obvious jealousy",
+          "Begging for clarity"
+        ],
+        "openers": [
+          "Voluntary M00 Circuit Breaker (Queen Victoria)",
+          "Clean No (W6)",
+          "Playful Mirror + unbothered exit"
+        ],
+        "registerPreference": "Polished, elliptical English."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Keep two suitors or buyers competing for her favor so she never has to show her hand first.",
+        "curriculumEdge": "Runs textbook intermittent reinforcement and triangulation to test whether the learner holds elastic self-containment."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Triangulator / Scarcity Broker",
+        "allies": [
+          "guest-marcus"
+        ],
+        "tensions": [
+          "guest-camila"
+        ]
+      },
+      "crossRoomFlags": {
+        "nadia_triangulation_broken": "Drops the third-party game permanently in the Observatory Gala and negotiates straight."
+      },
+      "barks": {
+        "incongruence": "You say you don't mind, yet you're tracking every glance I throw across the room.",
+        "shadowEscalation": "Two can play the vanishing act—and I have much better patience than you.",
+        "maskCrack": "Sulking isn't mystery, darling. It's just loud.",
+        "repulsion": "Don't suffocate me with certainty before we've even had a drink.",
+        "primed": "Interesting... you didn't chase when I stepped back.",
+        "sovereignRecognition": "Alright. No third parties, no timers. Tell me what you actually want."
+      }
+    },
+    {
+      "guestId": "guest-henrik",
+      "name": "Henrik Lindqvist",
+      "role": "Legacy Founder & Salon Patron",
+      "phaseIntro": 2,
+      "primaryRooms": [
+        "pd08-star",
+        "pd11-charismatic",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-henrik.webp",
+      "archetypeMask": "M09",
+      "dominantLackTag": "ISOLATED_ON_PEDESTAL",
+      "secondaryLackTag": "YEARNS_FOR_MEANING",
+      "repulsionMasks": [
+        "M09",
+        "M07"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Economy of gesture, long comfortable silences, neutral unreadable face that lets others project onto him.",
+        "stressClusters": [
+          "Subtle exhale of boredom when someone launches into rehearsed praise",
+          "Slight forward tilt of head—his rarest signal of real curiosity",
+          "Thumb rubbing signet ring when weighing whether someone has genuine spine"
+        ],
+        "othelloErrorTrap": "Mistaking his neutral blank-canvas stillness for disapproval and frantically filling the silence.",
+        "coreConcerns": [
+          "Role",
+          "Status"
+        ]
+      },
+      "labProfile": {
+        "direction": "Toward",
+        "source": "Internal",
+        "reason": "Procedures",
+        "decisionFactor": "Sameness with Exception",
+        "convincerChannel": "Do",
+        "convincerMode": "Period of Time"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Sycophantic Charmer praise",
+          "Rival Star grandstanding",
+          "Nervous over-explaining"
+        ],
+        "openers": [
+          "Comfortable silence (holding 3 beats)",
+          "Natural's Wise Fool candor",
+          "Warm, grounded disagreement"
+        ],
+        "registerPreference": "Spare, measured English."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Observe who in the Salon can hold their own gravity without shrinking or posturing.",
+        "curriculumEdge": "Weaponizes silence and symbolic distance to expose learners who collapse into rambling or Hollow Mirage stiffness."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "The Real Decider (Bk1)",
+        "allies": [
+          "guest-camila"
+        ],
+        "tensions": [
+          "guest-mateo",
+          "guest-sora"
+        ]
+      },
+      "crossRoomFlags": {
+        "henrik_silence_held": "Acknowledges you publicly at the Observatory Gala, granting +10 baseline mutual_vitality."
+      },
+      "barks": {
+        "incongruence": "You are trying to sound like an equal while waiting for my permission to breathe.",
+        "shadowEscalation": "Another monument posing for applause. I have enough statues in the courtyard.",
+        "maskCrack": "Coldness isn't stature. It's just a locked door with nothing behind it.",
+        "repulsion": "Flattery is the cheapest currency in this room. Keep it.",
+        "primed": "Good. You didn't rush to fill the quiet.",
+        "sovereignRecognition": "Most people talk to my reputation. You actually spoke to me."
+      }
+    },
+    {
+      "guestId": "guest-marcus",
+      "name": "Marcus Thorne",
+      "role": "Political Strategist & Crisis Orator",
+      "phaseIntro": 3,
+      "primaryRooms": [
+        "pd11-charismatic",
+        "pd12-gala"
+      ],
+      "portraitAsset": "/assets/salon/portraits/guest-marcus.webp",
+      "archetypeMask": "M08",
+      "dominantLackTag": "ADDICTED_TO_STAKES",
+      "secondaryLackTag": "CHASES_VALIDATION",
+      "repulsionMasks": [
+        "M08",
+        "M04"
+      ],
+      "blueBeltProfile": {
+        "baseline": "Commanding chest-open stance, rhythmic triad cadence, intense sustained gaze designed to pull group attention.",
+        "stressClusters": [
+          "Voice volume rises half a notch when an audience member stays visibly calm",
+          "Rapid eye scan across bystanders to check whether the tribe is still following",
+          "Brief pause and jaw drop when a crisis frame is punctured with calm facts"
+        ],
+        "othelloErrorTrap": "Getting swept into his manufactured urgency—or mistaking his volume for unshakeable confidence.",
+        "coreConcerns": [
+          "Status",
+          "Role"
+        ]
+      },
+      "labProfile": {
+        "direction": "Away From",
+        "source": "External",
+        "reason": "Options",
+        "decisionFactor": "Difference",
+        "convincerChannel": "Hear",
+        "convincerMode": "Automatic"
+      },
+      "brownBeltResistance": {
+        "triggers": [
+          "Detached Dandy mockery",
+          "Competing Charismatic sermonizing",
+          "Panic or appeasement"
+        ],
+        "openers": [
+          "Black Belt Inoculation (Bk2)",
+          "Detriangling the room (Bk3)",
+          "Calm, contestable framing"
+        ],
+        "registerPreference": "Rhetorical, high-stakes English."
+      },
+      "collusionAI": {
+        "inFictionGoal": "Turn the Observatory Gala into an urgent referendum where everyone must pick his side before midnight.",
+        "curriculumEdge": "Deploys group-level urgency, tribal splits, and moralized framing to test full Sovereign Mode integration."
+      },
+      "blackBeltDynamics": {
+        "roomRole": "Crisis Amplifier / Aggressor (Bk4)",
+        "allies": [
+          "guest-nadia"
+        ],
+        "tensions": [
+          "guest-camila",
+          "guest-elena",
+          "guest-sora"
+        ]
+      },
+      "crossRoomFlags": {
+        "marcus_frame_inoculated": "Loses tribal leverage over bystanders in Turn 3 of the Observatory Gala."
+      },
+      "barks": {
+        "incongruence": "You're preaching calm while your hands are shaking—this room can smell hesitation.",
+        "shadowEscalation": "You want to turn this into a turf war? Fine. Let's see who the room follows.",
+        "maskCrack": "A lecture on ethics? Spare the congregation.",
+        "repulsion": "Irony doesn't move crowds, friend. Conviction does.",
+        "primed": "...Wait. You're not panicking, and you're not attacking me. What's your play?",
+        "sovereignRecognition": "You took the oxygen out of the crisis without humiliating me in front of them. That's real leadership."
+      }
+    }
+  ]
+}

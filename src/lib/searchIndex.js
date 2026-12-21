@@ -8,6 +8,7 @@ import blackBeltData from "../data/dojo/blackBelt.json";
 import { BLACK_REBUILD } from "../data/dojo/blackBeltRebuild";
 import { SANCTUARY_STAGES, SANCTUARY_PART_IDS } from "../data/sanctuaryRebuild";
 import mentalismData from "../data/mentalism.json";
+import powerStudioData from "../data/power-studio.json";
 import {
   BELT_STAGE_FOR_BLACK_CODEX_ID,
   BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE,
@@ -254,7 +255,33 @@ export function getSearchIndex() {
     keywords: "cognitive forge math forge memory forge mental math doomsday pao names faces rule of five chalkboard tier".toLowerCase(),
   });
 
-  // 13. Merged Canonical Glossary
+  // 13. Wing 4: Power & Archetype Studio (PD00–PD12) + Nine-Room Salon
+  const clusterLabelById = Object.fromEntries(
+    (powerStudioData.clusters || []).map((c) => [c.id, `${c.code}: ${c.title}`])
+  );
+  for (const mod of Object.values(powerStudioData.modules || {})) {
+    const clusterLabel = clusterLabelById[mod.clusterId] || "Power Studio";
+    items.push({
+      id: `power-studio-${mod.id}`,
+      wing: "Power Studio · Wing 4",
+      code: mod.id,
+      title: mod.title,
+      subtitle: `${clusterLabel}${mod.maskId ? ` · Mask ${mod.maskId}` : ""}`,
+      href: `/mentalism/power-studio?module=${mod.id}`,
+      keywords: `power studio wing 4 archetype ${mod.id} ${mod.title} ${clusterLabel} ${mod.maskId || ""} ${mod.salonRoomId || ""}`.toLowerCase(),
+    });
+  }
+  items.push({
+    id: "power-studio-salon",
+    wing: "Power Studio · Nine-Room Salon",
+    code: "SALON",
+    title: "The Nine-Room Salon (Live Transfer)",
+    subtitle: "Central Atrium, Siren's Parlor (PD03), Somatic Stance dock, M00 Circuit Breaker, Witness Mirror & S1.4 Oak Door",
+    href: "/mentalism/salon",
+    keywords: "nine room salon central atrium sirens parlor pd03 witness mirror circuit breaker m00 somatic stance power compass".toLowerCase(),
+  });
+
+  // 14. Merged Canonical Glossary
   const mergedGlossary = {
     ...(db.masterGlossary || {}),
     ...(NEW_GLOSSARY_TERMS || {}),

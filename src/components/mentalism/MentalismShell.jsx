@@ -4,6 +4,8 @@ import Link from "next/link";
 import {
   Brain,
   Cloud,
+  Compass,
+  DoorOpen,
   Eraser,
   HardDrive,
   Layers,
@@ -63,17 +65,17 @@ export default function MentalismShell({
                   Wing 3 · Cognitive Mentalism
                 </span>
                 <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-800 dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-300">
-                  13 Rooms · Forge
+                  13 Rooms · Forge · Salon
                 </span>
               </div>
               <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                Perceptual Acuity · Attentional Psychology · Conversational Linguistics
+                Perceptual Acuity · Cognitive Forge · Power Studio &amp; Nine-Room Salon
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <nav className="flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-800 dark:bg-slate-900">
+            <nav className="flex flex-wrap items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-800 dark:bg-slate-900">
               <Link
                 href="/mentalism"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
@@ -94,7 +96,29 @@ export default function MentalismShell({
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                The Cognitive Forge
+                Cognitive Forge
+              </Link>
+              <Link
+                href="/mentalism/power-studio"
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  activeTab === "power-studio"
+                    ? "bg-white text-amber-700 shadow-sm dark:bg-slate-800 dark:text-amber-300"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                }`}
+              >
+                <Compass className="h-3.5 w-3.5" />
+                Power Studio
+              </Link>
+              <Link
+                href="/mentalism/salon"
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  activeTab === "salon"
+                    ? "bg-white text-amber-700 shadow-sm dark:bg-slate-800 dark:text-amber-300"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                }`}
+              >
+                <DoorOpen className="h-3.5 w-3.5" />
+                Nine-Room Salon
               </Link>
             </nav>
 

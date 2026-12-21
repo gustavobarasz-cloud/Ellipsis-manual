@@ -36,14 +36,14 @@ export const ENCYCLOPEDIA_WINGS = [
   },
   {
     id: "power-dynamics",
-    name: "Power Dynamics",
-    subtitle: "Institutional Leverage & Coalition Architecture",
+    name: "Power Studio & Nine-Room Salon",
+    subtitle: "Ground, Witness, Sovereign Form & Live Transfer Simulation",
     description:
-      "Extensible Wing 4 shelf reserved for structural power, executive coalitions, and boardroom governance case studies—ready to plug into the atlas.",
-    href: null,
-    status: "planned",
+      "13 modules (PD00–PD12) covering contextual status physics, the Ethic of Aliveness, and the nine archetypal masks—paired with Phase 1 of the Unified Nine-Room Salon.",
+    href: "/mentalism/salon",
+    status: "active",
     accent: "amber",
-    badge: "Extensible Shelf · Ready for Expansion",
+    badge: "13 Modules (PD00–12) · Nine-Room Salon",
   },
 ];
 

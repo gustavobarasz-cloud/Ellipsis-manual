@@ -1,0 +1,603 @@
+{
+  "$schema": "salon-room-v1",
+  "roomId": "pd03-siren",
+  "wing": "hearth",
+  "title": "The Siren's Parlor",
+  "maskId": "M01",
+  "maskCrackName": "The Vulgarian",
+  "curriculumTags": [
+    "PD03",
+    "B1",
+    "B2",
+    "CM01",
+    "Br1",
+    "W2",
+    "W6"
+  ],
+  "unlockRequires": [
+    "atrium"
+  ],
+  "sealId": "salon-siren-seal",
+  "backdrop": "/assets/salon/rooms/pd03-siren.jpg",
+  "lociObjects": [
+    {
+      "locusId": "PD03-L1",
+      "role": "hook",
+      "label": "Gilded Birdcage of Rising Sea-Fog",
+      "coords": {
+        "x": 22,
+        "y": 48
+      },
+      "prompt": "What Sad Passion hook pulls a rigid target into the Siren's mirage?",
+      "anchorSummary": "Sensory spectacle + selective scarcity bypasses rational evaluation and invites self-abandonment."
+    },
+    {
+      "locusId": "PD03-L2",
+      "role": "instrument",
+      "label": "Half-Speed Brass Metronome",
+      "coords": {
+        "x": 54,
+        "y": 62
+      },
+      "prompt": "How does the Strategist Siren claim status without triggering threat?",
+      "anchorSummary": "Tempo differential: High-stillness composure paired with Low-threat, unhurried warmth."
+    },
+    {
+      "locusId": "PD03-L3",
+      "role": "threshold",
+      "label": "Plain Ceramic Mug of Cold Water",
+      "coords": {
+        "x": 85,
+        "y": 74
+      },
+      "prompt": "What somatic residue must you doff before leaving this room?",
+      "anchorSummary": "Languid detachment; break the slow theatrical geometry and return to ordinary human pace."
+    }
+  ],
+  "encounters": [
+    {
+      "encounterId": "pd03-beat-1",
+      "waveLevel": 2,
+      "type": "runway",
+      "guestIds": [
+        "guest-camila"
+      ],
+      "macro": {
+        "playerGoal": "Hold unhurried presence while Camila rushes the agenda before the Gala bell.",
+        "designGoal": "Practice High-Stillness / Cool-Warmth split, Othello-Error restraint (B2), and PRIME before STRIKE.",
+        "emotionalBeat": "Brisk pressure -> grounded gravity"
+      },
+      "startingEconomy": {
+        "unitive_ground": 100,
+        "mask_bleed": 0,
+        "dynamic_friction": 0,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-camila",
+          "line": "We have four minutes before the host rings the bell—give me the short version of why your coalition proposal deserves a seat.",
+          "readCues": [
+            {
+              "cueId": "pd03-b1-c1",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Torso angled 30 degrees toward the doorway; index finger tapping her glass stem in rapid triplets.",
+              "trueInterpretation": "Executive time-pressure and hyper-vigilance—not personal hostility or deception.",
+              "revealsLackTag": "TRAPPED_IN_CONTROL",
+              "distortedAlert": "DECEPTION: She is hiding an exit plan to undercut you.",
+              "isBenign": true
+            },
+            {
+              "cueId": "pd03-b1-c2",
+              "channel": "visual",
+              "trackTag": "CM01",
+              "text": "She has checked her watch bezel twice, yet her glass is still untouched and full.",
+              "trueInterpretation": "She has been managing everyone else's schedule all night without pausing for herself.",
+              "revealsLackTag": "STIFLED_BY_DUTY",
+              "distortedAlert": "THREAT: She is waiting for an ally's signal.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd03-b1-m1-low",
+              "label": "Talk twice as fast and apologize for taking up her four minutes.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-fallback",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 0,
+                "friction": 5,
+                "vitality": -15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Faster doesn't make it clearer. Keep moving."
+            },
+            {
+              "moveId": "pd03-b1-m1-23",
+              "label": "Drop your voice to a theatrical whisper and withhold the key detail so she has to lean in and chase.",
+              "beatRole": "WITHDRAW",
+              "requiresPrimed": true,
+              "beltTag": "PD03-raw",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 12
+              },
+              "setsFlag": "camila_baited_pd03",
+              "nextTurnId": "t2-pinch",
+              "bark": "Cute trick. If you're going to ration information to make me chase, I'll take my four minutes elsewhere."
+            },
+            {
+              "moveId": "pd03-b1-m1-shadow5",
+              "label": "Praise her brilliance at managing the room while subtly slipping your preferred terms into the summary.",
+              "beatRole": "PRIME",
+              "beltTag": "PD02-stage5-shadow",
+              "tags": [
+                "SHADOW",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 15,
+                "friction": 10,
+                "vitality": -10,
+                "frictionRate": 8
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "Skip the compliments. What's the actual ask?"
+            },
+            {
+              "moveId": "pd03-b1-m1-sovereign",
+              "label": "Hold a full calm beat, label the clock-pressure warmly ('Sounds like everyone's been pulling at your schedule tonight'), and offer one crisp choice.",
+              "beatRole": "PRIME",
+              "resonatesWith": [
+                "TRAPPED_IN_CONTROL"
+              ],
+              "beltTag": "Br1-label",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -10,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-pinch",
+              "bark": "...Fair. You're the first person tonight who didn't flinch at the clock."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-pinch",
+          "speakerId": "guest-camila",
+          "line": "Alright, you have my attention. What makes your approach any different from the three other pitches I've heard tonight?",
+          "readCues": [
+            {
+              "cueId": "pd03-b1-c3",
+              "channel": "body",
+              "trackTag": "B2",
+              "text": "Her feet pivot 30 degrees back toward you; the finger-tapping stops.",
+              "trueInterpretation": "Genuine baseline shift into engagement—Privileged Moment confirmed.",
+              "revealsLackTag": null,
+              "distortedAlert": "THREAT: She is squaring up to corner you.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd03-b1-m2-strike",
+              "label": "Deliver one concrete, visual picture of the outcome in two sentences, then stop talking and let the silence breathe.",
+              "beatRole": "STRIKE",
+              "requiresPrimed": true,
+              "resonatesWith": [
+                "TRAPPED_IN_CONTROL"
+              ],
+              "beltTag": "Br4-calibrated-how",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -5,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Clean. No filler. Stay right here—there's something else we should test."
+            },
+            {
+              "moveId": "pd03-b1-m2-vulgarian",
+              "label": "Over-explain every slide of your proposal to prove you know more than the other guests.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-intelligence-hook",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 15,
+                "friction": 10,
+                "vitality": -15,
+                "frictionRate": 5
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "You had me until you started reading your own résumé."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd03-beat-2",
+      "waveLevel": 3,
+      "type": "crucible_boss",
+      "guestIds": [
+        "guest-camila"
+      ],
+      "macro": {
+        "playerGoal": "Survive Camila's sudden Siren ambush without taking the scarcity bait or triggering Mirror Repulsion.",
+        "designGoal": "Layered Crucible Boss: surprise role-flip, voluntary M00 Circuit Breaker defense, and hidden 5/6 Sovereign Window.",
+        "emotionalBeat": "Seductive scarcity lure -> taut clarity -> mutual recognition"
+      },
+      "startingEconomy": {
+        "unitive_ground": 85,
+        "mask_bleed": 15,
+        "dynamic_friction": 10,
+        "mutual_vitality": 50
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-camila",
+          "line": "Actually, forget the bell. Look—she lowers her voice, stepping half a pace closer—Henrik is giving me one final seat at the inner table. I shouldn't even be saying this, but if you drop Tomás's terms right now, I might be able to hold it for you. Only until the music stops.",
+          "readCues": [
+            {
+              "cueId": "pd03-b2-c1",
+              "channel": "verbal",
+              "trackTag": "PD03",
+              "text": "Sudden drop in vocal tempo, manufactured exclusivity ('I shouldn't even be saying this'), and an artificial countdown ('until the music stops').",
+              "trueInterpretation": "Textbook 2/3 Raw Siren ambush: sensory intimacy + artificial scarcity designed to make you abandon your own center.",
+              "revealsLackTag": "TRAPPED_IN_CONTROL",
+              "distortedAlert": "OPPORTUNITY: Grab the seat before someone else does.",
+              "isBenign": false
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd03-b2-m1-m00",
+              "label": "Drop cleanly into M00 (Queen Victoria Circuit Breaker), exhale, and say: 'That's a tempting seat, Camila—and I don't make side-deals on a countdown.'",
+              "beatRole": "PRIME",
+              "beltTag": "W6-clean-no",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "AUTONOMOUS",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 15,
+                "bleed": -25,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Hm. Most people reach for the velvet rope before I finish the sentence."
+            },
+            {
+              "moveId": "pd03-b2-m1-repulsion",
+              "label": "Try to out-Siren her—slow your own blink rate to a crawl and whisper an even vaguer counter-offer.",
+              "beatRole": "WITHDRAW",
+              "beltTag": "PD03-mirror-repulsion",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 30,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "nextTurnId": "t2-squeeze",
+              "bark": "Two slow-motion statues staring at each other? Spare me the theater."
+            },
+            {
+              "moveId": "pd03-b2-m1-bite",
+              "label": "Agree immediately to drop Tomás's terms so you don't lose the seat.",
+              "beatRole": "PASSIVE",
+              "beltTag": "W2-scarcity-hook",
+              "tags": [
+                "PASSIVE"
+              ],
+              "powerIntent": "RECEPTIVE",
+              "expectedStance": {
+                "status": "low",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -20,
+                "bleed": 10,
+                "friction": 10,
+                "vitality": -25,
+                "frictionRate": 10
+              },
+              "setsFlag": "camila_owned_pd03",
+              "nextTurnId": "t2-squeeze",
+              "bark": "Good. Now I know exactly how cheap your loyalty is."
+            }
+          ]
+        },
+        {
+          "turnId": "t2-squeeze",
+          "speakerId": "guest-camila",
+          "line": "You're making this harder than it needs to be. Everyone in this Salon trades in leverage—why pretend you're above it?",
+          "readCues": [
+            {
+              "cueId": "pd03-b2-c2",
+              "channel": "body",
+              "trackTag": "CM03",
+              "text": "The theatrical slowness cracks for half a second—her shoulders drop and a brief flash of exhaustion crosses her eyes.",
+              "trueInterpretation": "Boss Telegraph (5/6 Window): She is tired of running scarcity games just to stay safe in Henrik's orbit.",
+              "revealsLackTag": "TRAPPED_IN_CONTROL",
+              "distortedAlert": "DECEPTION: Fake vulnerability trap.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd03-b2-m2-strategist",
+              "label": "Hold High-Stillness / Cool-Warmth and reply: 'I'm not above leverage, Camila. I just prefer a deal that still holds when the lights come on.'",
+              "beatRole": "STRIKE",
+              "resonatesWith": [
+                "TRAPPED_IN_CONTROL"
+              ],
+              "beltTag": "Br2-frame-break",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "high",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": -5,
+                "bleed": 5,
+                "friction": -15,
+                "vitality": 20,
+                "frictionRate": 0
+              },
+              "nextTurnId": "t3-climax",
+              "bark": "Fair point. A deal built on panic usually breaks by Tuesday."
+            },
+            {
+              "moveId": "pd03-b2-m2-23",
+              "label": "Tell her you already have Henrik's ear and she's the one running out of time.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD03-counter-threat",
+              "tags": [
+                "SHADOW",
+                "AMBITION",
+                "PLAYER_MANIPULATION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -15,
+                "bleed": 25,
+                "friction": 25,
+                "vitality": -20,
+                "frictionRate": 15
+              },
+              "setsFlag": "camila_baited_pd03",
+              "nextTurnId": "t3-climax",
+              "bark": "Bluffing about Henrik in his own house? Bold—and fatal."
+            }
+          ],
+          "sovereignWindow": {
+            "requiresCueId": "pd03-b2-c2",
+            "requiresMaxBleed": 30,
+            "moveId": "pd03-b2-56-dreamnail",
+            "label": "Drop the formal mask with warm humor: 'Honestly, Camila, both of us look exhausted from guarding the clock. What if we drop the countdown and actually figure out what's worth building after dinner?'",
+            "powerIntent": "STEWARD",
+            "unlocksSovereignSeal": true,
+            "bark": "You actually mean it. Let the bell ring—we'll talk after dinner as equals."
+          }
+        },
+        {
+          "turnId": "t3-climax",
+          "speakerId": "guest-camila",
+          "line": "The orchestra is shifting to the final movement. Give me one clean sentence to leave this parlor with.",
+          "readCues": [],
+          "moves": [
+            {
+              "moveId": "pd03-b2-m3-clean",
+              "label": "Keep the board reversible: 'Take your time with Henrik—if the real proposal still makes sense after dinner, find me in the Atrium.'",
+              "beatRole": "STRIKE",
+              "beltTag": "PD02-reversibility",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "cool"
+              },
+              "effects": {
+                "ground": 5,
+                "bleed": -10,
+                "friction": -10,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "I'll find you there. Don't lose that steadiness in the Gallery Wing."
+            },
+            {
+              "moveId": "pd03-b2-m3-push",
+              "label": "Demand a verbal yes before she steps through the curtains.",
+              "beatRole": "STRIKE",
+              "beltTag": "PD02-irreversible",
+              "tags": [
+                "SHADOW",
+                "AMBITION"
+              ],
+              "powerIntent": "COMPETITIVE",
+              "expectedStance": {
+                "status": "high",
+                "temp": "heat"
+              },
+              "effects": {
+                "ground": -10,
+                "bleed": 20,
+                "friction": 20,
+                "vitality": -20,
+                "frictionRate": 10
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "Push me at a doorway and the answer is automatically no."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "encounterId": "pd03-beat-3",
+      "waveLevel": 1,
+      "type": "mastery_sweep",
+      "guestIds": [
+        "guest-camila"
+      ],
+      "macro": {
+        "playerGoal": "Break the Siren's slow geometry cleanly and exit at ordinary human pace.",
+        "designGoal": "Kitamura 2-3-1 payoff: effortless deployment of newly wired poise + Threshold Doffing setup.",
+        "emotionalBeat": "Spacious clarity -> unmarked ordinariness"
+      },
+      "startingEconomy": {
+        "unitive_ground": 90,
+        "mask_bleed": 10,
+        "dynamic_friction": 0,
+        "mutual_vitality": 70
+      },
+      "turns": [
+        {
+          "turnId": "t1",
+          "speakerId": "guest-camila",
+          "line": "By the way—before you step out—Tomás warned me you might try to charm the whole room. Glad you didn't.",
+          "readCues": [
+            {
+              "cueId": "pd03-b3-c1",
+              "channel": "body",
+              "trackTag": "B1",
+              "text": "Relaxed eye contact, genuine Duchenne crease at the outer corners of her eyes, finally takes a sip from her glass.",
+              "trueInterpretation": "Mutual Vitality achieved—the defensive theater is completely gone.",
+              "revealsLackTag": null,
+              "distortedAlert": "DECEPTION: Sarcastic dismissal.",
+              "isBenign": true
+            }
+          ],
+          "moves": [
+            {
+              "moveId": "pd03-b3-m1-doff",
+              "label": "Laugh lightly, step to the ceramic mug by the exit, and answer in plain everyday rhythm: 'Too much work—I just wanted one real conversation.'",
+              "beatRole": "PRIME",
+              "beltTag": "PD03-doffing",
+              "tags": [
+                "BRIGHT",
+                "INTEGRATION"
+              ],
+              "powerIntent": "STEWARD",
+              "expectedStance": {
+                "status": "neutral",
+                "temp": "neutral"
+              },
+              "effects": {
+                "ground": 10,
+                "bleed": -15,
+                "friction": -5,
+                "vitality": 15,
+                "frictionRate": 0
+              },
+              "nextTurnId": "END_ENCOUNTER",
+              "bark": "See you at the Gala, then. Enjoy the cold water."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keystoneLock": {
+    "hookOptions": [
+      "Artificial scarcity & time-pressure masquerading as exclusivity",
+      "Public status humiliation",
+      "Warm over-flattery"
+    ],
+    "correctHookIndex": 0,
+    "flinchPrompt": "Where did your nervous system want to speed up, withhold, or perform mystery?",
+    "reversibilityCheck": "Did Camila leave with more agency and calm than when she walked in?"
+  }
+}

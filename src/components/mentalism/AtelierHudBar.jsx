@@ -21,6 +21,7 @@ import {
   Users,
   Volume2,
   VolumeX,
+  Waves,
   X,
   Zap,
 } from "lucide-react";
@@ -48,6 +49,7 @@ const SEAL_ICONS = {
   link: Link2,
   map: Map,
   shield: Shield,
+  waves: Waves,
 };
 
 function SealMedallion({ seal, unlocked }) {

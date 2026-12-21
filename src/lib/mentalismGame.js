@@ -100,7 +100,7 @@ export function countFilledPao(paoTable = {}) {
   ).length;
 }
 
-export const ACHIEVEMENT_SEALS = [
+export const MENTALISM_SEALS = [
   {
     id: "left-to-right",
     title: "Left-to-Right Initiate",
@@ -233,6 +233,21 @@ export const ACHIEVEMENT_SEALS = [
     check: (st) => Object.keys(st?.bossClears || {}).length >= 1,
   },
 ];
+
+export const SALON_SEALS = [
+  {
+    id: "salon-siren-seal",
+    title: "Seal of Still Water",
+    subtitle: "Clear the Siren's Parlor Crucible (PD03) with a reversible board",
+    category: "Power Salon",
+    iconKey: "waves",
+    imagePath: "/assets/salon/seals/seal-siren.png",
+    verbId: "tempo_slow",
+    check: (st) => Boolean(st?.salon?.clearedRooms?.["pd03-siren"]?.standard),
+  },
+];
+
+export const ACHIEVEMENT_SEALS = [...MENTALISM_SEALS, ...SALON_SEALS];
 
 export function evaluateUnlockedSeals(mentalismState = {}) {
   return ACHIEVEMENT_SEALS.filter((seal) => {

@@ -6,6 +6,10 @@ import {
   createDefaultGameState,
   evaluateUnlockedSeals,
 } from "../../lib/mentalismGame";
+import {
+  createDefaultSalonState,
+  mergeSalonState,
+} from "../../lib/salonEngine";
 
 const GUEST_STORAGE_KEY = "bi_mentalism_guest_v1";
 
@@ -31,6 +35,8 @@ export function createDefaultMentalismState() {
     speedDrills: {},
     paoBridgeBest: { maxDigits: 0, perfectRuns: 0 },
     game: createDefaultGameState(),
+    // Phase 1 Unified Nine-Room Salon slice
+    salon: createDefaultSalonState(),
   };
 }
 
@@ -89,6 +95,7 @@ export function mergeMentalismState(incoming) {
         ? incoming.game.unlockedSeals
         : base.game.unlockedSeals,
     },
+    salon: mergeSalonState(incoming.salon),
   };
 }
 

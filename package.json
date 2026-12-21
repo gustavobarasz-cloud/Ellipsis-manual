@@ -12,7 +12,9 @@
     "drive:pull-research": "node scripts/sync-drive.mjs pull-research",
     "test:drive-sync": "node --test scripts/sync-drive.test.mjs",
     "build:mentalism": "node scripts/build-mentalism-data.mjs",
-    "test:mentalism": "node --test scripts/validate-mentalism.test.mjs"
+    "test:mentalism": "node --test scripts/validate-mentalism.test.mjs",
+    "build:power-studio": "node scripts/build-power-studio-data.mjs",
+    "test:salon": "node --test scripts/test-salon-engine.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

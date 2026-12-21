@@ -29,7 +29,7 @@ const WING_STYLE = {
   teal: "border-teal-200 hover:border-teal-300 dark:border-teal-900/60",
   indigo: "border-indigo-200 hover:border-indigo-300 dark:border-indigo-900/60",
   violet: "border-violet-200 hover:border-violet-300 dark:border-violet-900/60",
-  amber: "border-dashed border-slate-300 dark:border-slate-700",
+  amber: "border-amber-200 hover:border-amber-300 dark:border-amber-900/60",
 };
 
 const WING_BADGE = {

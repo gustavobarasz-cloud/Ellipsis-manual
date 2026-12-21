@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { createDefaultSalonState, mergeSalonState } from "../lib/salonEngine";
 
 const LOCAL_STATE_KEY = "bi_personal_state_v2";
 const THEME_KEY = "bi_workstation_theme";
@@ -185,6 +186,7 @@ export function createDefaultPersonalState() {
         soundEnabled: true,
         ambientTrack: "off",
       },
+      salon: createDefaultSalonState(),
     },
   };
 }
@@ -336,6 +338,7 @@ function mergePersonalState(incoming) {
           ? ment.game.unlockedSeals
           : base.mentalism.game.unlockedSeals,
       },
+      salon: mergeSalonState(ment.salon),
     },
   };
 }

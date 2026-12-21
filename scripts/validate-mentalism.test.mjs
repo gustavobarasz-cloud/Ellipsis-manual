@@ -29,6 +29,8 @@ import {
 import {
   ACHIEVEMENT_SEALS,
   BOSS_ENCOUNTERS,
+  MENTALISM_SEALS,
+  SALON_SEALS,
   applyGameAction,
   evaluateUnlockedSeals,
   getComboMultiplier,
@@ -199,8 +201,8 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
       assert.deepEqual([...head.subarray(0, 3)], [0xff, 0xd8, 0xff], `Not JPEG: ${boss.backdropPath}`);
     }
 
-    assert.equal(ACHIEVEMENT_SEALS.length, 12);
-    for (const seal of ACHIEVEMENT_SEALS) {
+    assert.equal(MENTALISM_SEALS.length, 12);
+    for (const seal of MENTALISM_SEALS) {
       const head = readHead(seal.imagePath);
       assert.deepEqual([...head.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47], `Not PNG: ${seal.imagePath}`);
     }
@@ -272,8 +274,10 @@ describe("Wing 3 Game-Engine progression & seals", () => {
     assert.equal(afterGap.nextGame.streakShields, 1);
   });
 
-  it("evaluates all 12 Mastery Seal predicates cleanly", () => {
-    assert.equal(ACHIEVEMENT_SEALS.length, 12);
+  it("evaluates all 13 Mastery Seal predicates cleanly (12 Mentalism + 1 Salon)", () => {
+    assert.equal(MENTALISM_SEALS.length, 12);
+    assert.equal(SALON_SEALS.length, 1);
+    assert.equal(ACHIEVEMENT_SEALS.length, 13);
     const empty = evaluateUnlockedSeals({});
     assert.deepEqual(empty, []);
 
@@ -286,8 +290,10 @@ describe("Wing 3 Game-Engine progression & seals", () => {
       paoBridgeBest: { maxDigits: 6, perfectRuns: 1 },
       personalPalaces: [{ id: "p1", loci: [{}, {}, {}, {}, {}] }],
       bossClears: { clockmaker: { bestHearts: 2 } },
+      salon: { clearedRooms: { "pd03-siren": { standard: true } } },
     });
-    assert.equal(full.length, 12);
+    assert.equal(full.length, 13);
+    assert.ok(full.includes("salon-siren-seal"));
   });
 });
 
