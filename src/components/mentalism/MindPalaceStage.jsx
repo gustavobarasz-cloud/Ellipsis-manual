@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   CloudFog,
   Compass,
   Eye,
@@ -83,12 +85,15 @@ const FSRS_BTN_TONE = {
   emerald: "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200",
 };
 
+const PALACE_OPEN_STORAGE_KEY = "bi_mind_palace_open_v1";
+
 export default function MindPalaceStage({
   module,
   state,
   updateMentalism,
   initialFogMode = false,
 }) {
+  const [isOpen, setIsOpen] = useState(false);
   const [fogMode, setFogMode] = useState(initialFogMode);
   const [showRoute, setShowRoute] = useState(true);
   const [selectedId, setSelectedId] = useState(module.hotspots?.[0]?.id || null);
@@ -97,6 +102,31 @@ export default function MindPalaceStage({
   const [recallFeedback, setRecallFeedback] = useState(null);
   const [lastGradedMsg, setLastGradedMsg] = useState("");
   const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    if (initialFogMode) {
+      setIsOpen(true);
+      return;
+    }
+    try {
+      if (window.localStorage.getItem(PALACE_OPEN_STORAGE_KEY) === "1") {
+        setIsOpen(true);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [initialFogMode]);
+
+  const setPalaceOpen = (next) => {
+    setIsOpen(next);
+    try {
+      window.localStorage.setItem(PALACE_OPEN_STORAGE_KEY, next ? "1" : "0");
+    } catch {
+      // Ignore storage access errors
+    }
+  };
+
+  const togglePalace = () => setPalaceOpen(!isOpen);
 
   useEffect(() => {
     setSelectedId(module.hotspots?.[0]?.id || null);
@@ -200,73 +230,109 @@ export default function MindPalaceStage({
       className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
     >
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 sm:px-5 py-3 dark:border-slate-800">
-        <div className="flex items-center gap-2.5">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 ${
+          isOpen ? "border-b border-slate-200 dark:border-slate-800" : ""
+        }`}
+      >
+        <button
+          type="button"
+          onClick={togglePalace}
+          aria-expanded={isOpen}
+          aria-controls={`mind-palace-body-${module.id}`}
+          className="group flex items-center gap-2.5 text-left"
+        >
           <Compass className="h-4 w-4 text-violet-600 dark:text-violet-400" />
           <div>
             <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               2.5D Mind Palace · {module.id}
             </div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-bold text-slate-900 group-hover:text-violet-700 transition dark:text-white dark:group-hover:text-violet-300">
               {module.roomName}
             </h2>
           </div>
-        </div>
+        </button>
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
             {recalledCount} / {hotspots.length} Solid
           </span>
 
-          <button
-            type="button"
-            onClick={() => setShowRoute((v) => !v)}
-            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
-              showRoute
-                ? "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300"
-                : "border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
-            }`}
-            title="Toggle L1 → L4 spatial walk route"
-          >
-            <Route className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Route</span>
-          </button>
+          {isOpen && (
+            <>
+              <button
+                type="button"
+                onClick={() => setShowRoute((v) => !v)}
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+                  showRoute
+                    ? "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300"
+                    : "border-slate-200 bg-white text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                }`}
+                title="Toggle L1 → L4 spatial walk route"
+              >
+                <Route className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Route</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setFogMode((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                  fogMode
+                    ? "border-violet-400 bg-violet-600 text-white hover:bg-violet-500"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-violet-600"
+                }`}
+              >
+                {fogMode ? (
+                  <>
+                    <Eye className="h-3.5 w-3.5" />
+                    Exit Fog Recall
+                  </>
+                ) : (
+                  <>
+                    <CloudFog className="h-3.5 w-3.5" />
+                    Fog Recall Mode
+                  </>
+                )}
+              </button>
+
+              {fogMode && recalledCount > 0 && (
+                <button
+                  type="button"
+                  onClick={resetRoomRecall}
+                  className="rounded-xl border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                  title="Reset recall lights for this room"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </>
+          )}
 
           <button
             type="button"
-            onClick={() => setFogMode((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-              fogMode
-                ? "border-violet-400 bg-violet-600 text-white hover:bg-violet-500"
-                : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-violet-600"
+            onClick={togglePalace}
+            aria-expanded={isOpen}
+            aria-controls={`mind-palace-body-${module.id}`}
+            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${
+              isOpen
+                ? "border-slate-200 bg-white text-slate-500 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-violet-300"
+                : "border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300 dark:hover:bg-violet-900/60"
             }`}
+            title={isOpen ? "Hide Mind Palace" : "Open Mind Palace"}
           >
-            {fogMode ? (
-              <>
-                <Eye className="h-3.5 w-3.5" />
-                Exit Fog Recall
-              </>
+            <span>{isOpen ? "Hide" : "Open Palace"}</span>
+            {isOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" />
             ) : (
-              <>
-                <CloudFog className="h-3.5 w-3.5" />
-                Fog Recall Mode
-              </>
+              <ChevronDown className="h-3.5 w-3.5" />
             )}
           </button>
-
-          {fogMode && recalledCount > 0 && (
-            <button
-              type="button"
-              onClick={resetRoomRecall}
-              className="rounded-xl border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
-              title="Reset recall lights for this room"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          )}
         </div>
       </div>
 
+      {isOpen && (
+      <div id={`mind-palace-body-${module.id}`}>
       {/* Stage Viewport */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
         {!imgFailed ? (
@@ -541,6 +607,8 @@ export default function MindPalaceStage({
             </div>
           </div>
         </div>
+      )}
+      </div>
       )}
     </section>
   );
