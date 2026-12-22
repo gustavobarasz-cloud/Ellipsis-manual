@@ -33,6 +33,8 @@ import {
   METHOD_CHEAT_CARDS,
   VISUAL_MODEL_IDS,
 } from "../src/data/mathCurriculum.js";
+import { cleanTextForSpeech } from "../src/lib/speech/textSanitizer.js";
+import { formatMathForSpeech } from "../src/lib/forgeAudio.js";
 import {
   computeRetrievability,
   getDueLociQueue,
@@ -682,6 +684,57 @@ describe("Wing 3 Mental Math Curriculum (MM00–MM08) & Practice Labs", () => {
     }
     for (const vid of VISUAL_MODEL_IDS) {
       assert.ok(visualFile.includes(`"${vid}"`), `Missing diagram key "${vid}" in MathVisualModels.jsx`);
+    }
+  });
+
+  it("pronounces Unicode math cleanly for TTS and wires ReadAloudSection in MathCurriculumPanel", () => {
+    const sample = "⌊yy/12⌋ + ∛314,432 ≈ √70 × 2² ÷ 3³ − 5 ± 1 ≤ 2 ≥ 0 ≠ 9 ≡ 4 · 20°C → 68°F";
+    const cleaned = cleanTextForSpeech(sample);
+    const formatted = formatMathForSpeech(`${sample} · 50% = half`);
+
+    for (const out of [cleaned, formatted]) {
+      assert.match(out, /floor of yy\/12/i);
+      assert.match(out, /cube root of 314,432/i);
+      assert.match(out, /approximately/i);
+      assert.match(out, /square root of 70/i);
+      assert.match(out, /times/i);
+      assert.match(out, /squared/i);
+      assert.match(out, /divided by/i);
+      assert.match(out, /cubed/i);
+      assert.match(out, /minus/i);
+      assert.match(out, /plus or minus/i);
+      assert.match(out, /less than or equal to/i);
+      assert.match(out, /greater than or equal to/i);
+      assert.match(out, /not equal to/i);
+      assert.match(out, /equivalent to/i);
+      assert.match(out, /degrees Celsius/i);
+      assert.match(out, /degrees Fahrenheit/i);
+      for (const glyph of ["×", "÷", "−", "²", "³", "√", "∛", "≈", "≤", "≥", "≠", "≡", "°C", "°F", "⌊", "⌋", "→"]) {
+        assert.equal(out.includes(glyph), false, `Raw glyph "${glyph}" remained in: ${out}`);
+      }
+    }
+    assert.match(formatted, /50 percent equals half/i);
+    assert.equal(cleanTextForSpeech("left-to-right rule"), "left-to-right rule");
+
+    const panelSrc = fs.readFileSync(
+      path.join(REPO_ROOT, "src/components/mentalism/MathCurriculumPanel.jsx"),
+      "utf8"
+    );
+    assert.match(panelSrc, /import\s*\{\s*ReadAloudSection\s*\}/);
+    assert.match(panelSrc, /<ReadAloudSection\b/);
+    assert.match(panelSrc, /data-read-aloud-ignore="true"/);
+
+    const forbidden = /beneath-the-mask|\bMaren_|\bV\d\d_|\bM0\d_|\bSanctuary_bg|\bW0\d_bg|\bW10_bg/i;
+    for (const rel of [
+      "src/lib/speech/textSanitizer.js",
+      "src/lib/forgeAudio.js",
+      "src/components/mentalism/MathCurriculumPanel.jsx",
+      "src/components/mentalism/MathForgePanel.jsx",
+      "src/components/mentalism/MathPracticeLabsPanel.jsx",
+      "src/components/mentalism/MathMethodDrawer.jsx",
+    ]) {
+      const text = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
+      assert.equal(forbidden.test(text), false, `Forbidden ref in ${rel}`);
     }
   });
 });

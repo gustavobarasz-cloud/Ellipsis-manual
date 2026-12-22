@@ -1,13 +1,19 @@
 "use client";
-import React, { useEffect } from "react";
-import { AlertTriangle, ArrowRight, BookOpen, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { AlertTriangle, ArrowRight, BookOpen, Square, Volume2, X } from "lucide-react";
 import { METHOD_CHEAT_CARDS } from "../../data/mathCurriculum";
+import { speakMathText, stopMathSpeech } from "../../lib/forgeAudio";
 
 export default function MathMethodDrawer({ cardKey, open, onClose, onOpenLesson }) {
   const card = cardKey ? METHOD_CHEAT_CARDS[cardKey] : null;
+  const [speaking, setSpeaking] = useState(false);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open) {
+      stopMathSpeech();
+      setSpeaking(false);
+      return undefined;
+    }
     const onKey = (e) => {
       if (e.key === "Escape") onClose?.();
     };
@@ -15,7 +21,25 @@ export default function MathMethodDrawer({ cardKey, open, onClose, onOpenLesson 
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
+  useEffect(() => {
+    stopMathSpeech();
+    setSpeaking(false);
+  }, [cardKey]);
+
+  useEffect(() => () => stopMathSpeech(), []);
+
   if (!open || !card) return null;
+
+  const handleToggleSpeak = () => {
+    if (speaking) {
+      stopMathSpeech();
+      setSpeaking(false);
+      return;
+    }
+    const script = `${card.title}. Core rule: ${card.rule}. Steps: ${card.steps.join(". ")}. Worked example: ${card.example}. Common trap: ${card.trap}`;
+    setSpeaking(true);
+    speakMathText(script, null, { onEnd: () => setSpeaking(false) });
+  };
 
   return (
     <div
@@ -39,14 +63,38 @@ export default function MathMethodDrawer({ cardKey, open, onClose, onOpenLesson 
               {card.title}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-            aria-label="Close method card"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleSpeak}
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-semibold transition ${
+                speaking
+                  ? "border-emerald-400 bg-emerald-100 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200"
+                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-violet-300 hover:text-violet-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-violet-600"
+              }`}
+              aria-label={speaking ? "Stop reading method card" : "Listen to method card"}
+            >
+              {speaking ? (
+                <>
+                  <Square className="h-3 w-3 fill-current" />
+                  Stop
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-3.5 w-3.5" />
+                  Listen
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              aria-label="Close method card"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">

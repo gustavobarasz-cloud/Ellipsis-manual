@@ -21,6 +21,7 @@ import {
 import { playCelebrationChord, playHitChime, playMissThud } from "../../lib/forgeAudio";
 import { awardMentalismProgress } from "./useMentalismState";
 import MathVisualDiagram from "./MathVisualModels";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 
 function countSentences(text) {
   const clean = String(text || "").trim();
@@ -301,327 +302,369 @@ export default function MathCurriculumPanel({
         </div>
 
         <div className="p-5 sm:p-8 space-y-7">
-          {/* 80/20 MVE Banner */}
-          <div className="rounded-2xl border border-amber-300/70 bg-amber-50/80 p-4 sm:p-5 dark:border-amber-700/60 dark:bg-amber-950/30">
-            <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              80/20 Minimum Viable Rule
-            </div>
-            <p className="mt-1.5 text-sm font-medium leading-relaxed text-amber-950 dark:text-amber-100">
-              {mod.mveRule}
-            </p>
-          </div>
+          <ReadAloudSection
+            id={`math-curriculum-${mod.id}`}
+            title={`${mod.id}: ${mod.title}`}
+            subtitle={`Mental Math · ${mod.pillar}`}
+            contentKey={mod.id}
+          >
+            <div className="space-y-7">
+              {/* 80/20 MVE Banner */}
+              <div className="rounded-2xl border border-amber-300/70 bg-amber-50/80 p-4 sm:p-5 dark:border-amber-700/60 dark:bg-amber-950/30">
+                <div
+                  data-speak-block="heading"
+                  className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  80/20 Minimum Viable Rule
+                </div>
+                <p className="mt-1.5 text-sm font-medium leading-relaxed text-amber-950 dark:text-amber-100">
+                  {mod.mveRule}
+                </p>
+              </div>
 
-          {/* Mental Model Prose */}
-          <section className="space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400">
-              <BookOpen className="h-3.5 w-3.5" />
-              The Mental Model (Why It Works)
-            </div>
-            <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              {mod.mentalModel.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-          </section>
-
-          {/* Technique Sections + Worked Examples */}
-          <div className="space-y-6">
-            {mod.sections.map((sec, sIdx) => (
-              <section
-                key={sIdx}
-                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-3.5 dark:border-slate-800 dark:bg-slate-950/50"
-              >
-                <h3 className="text-base font-bold text-slate-950 dark:text-white">
-                  {sec.heading}
-                </h3>
+              {/* Mental Model Prose */}
+              <section className="space-y-3">
+                <div
+                  data-speak-block="heading"
+                  className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  The Mental Model (Why It Works)
+                </div>
                 <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  {(Array.isArray(sec.paragraphs) && sec.paragraphs.length > 0
-                    ? sec.paragraphs
-                    : [sec.prose]
-                  ).map((para, pIdx) => (
-                    <p key={pIdx}>{para}</p>
+                  {mod.mentalModel.map((para, i) => (
+                    <p key={i}>{para}</p>
                   ))}
                 </div>
-                {sec.visualId && (
-                  <div className="pt-1 overflow-x-auto">
-                    <MathVisualDiagram visualId={sec.visualId} />
-                  </div>
-                )}
-                {sec.visualizeCue && (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-indigo-200/80 bg-indigo-50/75 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed text-indigo-950 dark:border-indigo-700/60 dark:bg-indigo-950/40 dark:text-indigo-100">
-                    <Eye className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                    <span>
-                      <strong className="font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mr-1.5">
-                        Pause &amp; Picture This
-                      </strong>
-                      {sec.visualizeCue}
-                    </span>
-                  </div>
-                )}
-                {sec.formula && (
-                  <div className="inline-block rounded-xl border border-violet-200 bg-white px-3.5 py-2 font-mono text-xs sm:text-sm font-bold text-violet-900 shadow-sm dark:border-violet-800 dark:bg-slate-900 dark:text-violet-200">
-                    {sec.formula}
-                  </div>
-                )}
+              </section>
 
-                {sec.workedExamples?.map((ex, eIdx) => (
-                  <div
-                    key={eIdx}
-                    className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900"
+              {/* Technique Sections + Worked Examples */}
+              <div className="space-y-6">
+                {mod.sections.map((sec, sIdx) => (
+                  <section
+                    key={sIdx}
+                    className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-3.5 dark:border-slate-800 dark:bg-slate-950/50"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-slate-950 dark:text-white">
-                        Worked Example: {ex.problem}
-                      </span>
-                      <span className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase ${pillarStyle.badge}`}>
-                        Mental Screen
-                      </span>
-                    </div>
-                    <ol className="space-y-1.5">
-                      {ex.steps.map((step, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
-                        >
-                          <span className="mt-0.5 flex h-4.5 w-4.5 min-w-[18px] shrink-0 items-center justify-center rounded-full bg-violet-100 font-mono text-[10px] font-bold text-violet-800 dark:bg-violet-900/70 dark:text-violet-200">
-                            {idx + 1}
-                          </span>
-                          <span>{step}</span>
-                        </li>
+                    <h3 className="text-base font-bold text-slate-950 dark:text-white">
+                      {sec.heading}
+                    </h3>
+                    <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                      {(Array.isArray(sec.paragraphs) && sec.paragraphs.length > 0
+                        ? sec.paragraphs
+                        : [sec.prose]
+                      ).map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
                       ))}
-                    </ol>
-                    {ex.mentalScreenNote && (
-                      <div className="flex items-start gap-2 rounded-lg border border-indigo-200/70 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-900 dark:border-indigo-800/60 dark:bg-indigo-950/35 dark:text-indigo-200">
-                        <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                        <span>{ex.mentalScreenNote}</span>
+                    </div>
+                    {sec.visualId && (
+                      <div data-read-aloud-ignore="true" className="pt-1 overflow-x-auto">
+                        <MathVisualDiagram visualId={sec.visualId} />
                       </div>
                     )}
-                  </div>
+                    {sec.visualizeCue && (
+                      <div
+                        data-speak-block="paragraph"
+                        className="flex items-start gap-2.5 rounded-xl border border-indigo-200/80 bg-indigo-50/75 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed text-indigo-950 dark:border-indigo-700/60 dark:bg-indigo-950/40 dark:text-indigo-100"
+                      >
+                        <Eye className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                        <span>
+                          <strong className="font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mr-1.5">
+                            Pause &amp; Picture This
+                          </strong>
+                          {sec.visualizeCue}
+                        </span>
+                      </div>
+                    )}
+                    {sec.formula && (
+                      <div
+                        data-speak-block="paragraph"
+                        className="inline-block rounded-xl border border-violet-200 bg-white px-3.5 py-2 font-mono text-xs sm:text-sm font-bold text-violet-900 shadow-sm dark:border-violet-800 dark:bg-slate-900 dark:text-violet-200"
+                      >
+                        {sec.formula}
+                      </div>
+                    )}
+
+                    {sec.workedExamples?.map((ex, eIdx) => (
+                      <div
+                        key={eIdx}
+                        className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            data-speak-block="heading"
+                            className="font-mono text-xs font-bold text-slate-950 dark:text-white"
+                          >
+                            Worked Example: {ex.problem}
+                          </span>
+                          <span
+                            data-read-aloud-ignore="true"
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase ${pillarStyle.badge}`}
+                          >
+                            Mental Screen
+                          </span>
+                        </div>
+                        <ol className="space-y-1.5">
+                          {ex.steps.map((step, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-0.5 flex h-4.5 w-4.5 min-w-[18px] shrink-0 items-center justify-center rounded-full bg-violet-100 font-mono text-[10px] font-bold text-violet-800 dark:bg-violet-900/70 dark:text-violet-200"
+                              >
+                                {idx + 1}
+                              </span>
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                        {ex.mentalScreenNote && (
+                          <div
+                            data-speak-block="paragraph"
+                            className="flex items-start gap-2 rounded-lg border border-indigo-200/70 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-900 dark:border-indigo-800/60 dark:bg-indigo-950/35 dark:text-indigo-200"
+                          >
+                            <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                            <span>{ex.mentalScreenNote}</span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+
+                    {sec.watchOut && (
+                      <div
+                        data-speak-block="paragraph"
+                        className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200"
+                      >
+                        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                        <span>
+                          <strong>Watch out:</strong> {sec.watchOut}
+                        </span>
+                      </div>
+                    )}
+                  </section>
                 ))}
-
-                {sec.watchOut && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
-                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
-                    <span>
-                      <strong>Watch out:</strong> {sec.watchOut}
-                    </span>
-                  </div>
-                )}
-              </section>
-            ))}
-          </div>
-
-          {/* Quick Reference Table */}
-          {mod.referenceTable && (
-            <section className="space-y-2.5">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Quick Reference · {mod.referenceTable.caption}
               </div>
-              <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 font-mono text-[10px] uppercase text-slate-500 dark:bg-slate-950 dark:text-slate-400">
-                    <tr>
-                      {mod.referenceTable.headers.map((h) => (
-                        <th key={h} className="px-3.5 py-2.5 whitespace-nowrap">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {mod.referenceTable.rows.map((row, rIdx) => (
-                      <tr key={rIdx} className="bg-white dark:bg-slate-900">
-                        {row.map((cell, cIdx) => (
-                          <td
-                            key={cIdx}
-                            className={`px-3.5 py-2.5 leading-relaxed ${
-                              cIdx === 0
-                                ? "font-semibold text-slate-900 dark:text-white"
-                                : "font-mono text-[11px] text-slate-700 dark:text-slate-300"
+
+              {/* Quick Reference Table */}
+              {mod.referenceTable && (
+                <section data-read-aloud-ignore="true" className="space-y-2.5">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Quick Reference · {mod.referenceTable.caption}
+                  </div>
+                  <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 font-mono text-[10px] uppercase text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+                        <tr>
+                          {mod.referenceTable.headers.map((h) => (
+                            <th key={h} className="px-3.5 py-2.5 whitespace-nowrap">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {mod.referenceTable.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="bg-white dark:bg-slate-900">
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-3.5 py-2.5 leading-relaxed ${
+                                  cIdx === 0
+                                    ? "font-semibold text-slate-900 dark:text-white"
+                                    : "font-mono text-[11px] text-slate-700 dark:text-slate-300"
+                                }`}
+                              >
+                                {cell.replace(/\*\*/g, "")}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {/* Inline Active-Recall Micro-Checks */}
+              <section data-read-aloud-ignore="true" className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400">
+                    <Target className="h-3.5 w-3.5" />
+                    Active-Recall Micro-Checks (+15 XP each)
+                  </div>
+                  <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                    {correctChecksCount} / {mod.microChecks.length} cleared
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {mod.microChecks.map((check, qIdx) => {
+                    const cleared = Boolean(mc.microChecks?.[check.id]);
+                    const picked = checkSelections[check.id] || (cleared ? check.answer : null);
+                    const answered = Boolean(picked);
+                    const isCorrect = picked === check.answer;
+                    return (
+                      <div
+                        key={check.id}
+                        className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3 dark:border-slate-800 dark:bg-slate-950/60"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
+                            {qIdx + 1}. {check.prompt}
+                          </p>
+                          {cleared && (
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                          )}
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {check.options.map((opt) => {
+                            const selectedThis = picked === opt;
+                            const optIsRight = opt === check.answer;
+                            let cls =
+                              "border-slate-200 bg-white text-slate-800 hover:border-violet-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200";
+                            if (answered && selectedThis && isCorrect) {
+                              cls =
+                                "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200";
+                            } else if (answered && selectedThis && !isCorrect) {
+                              cls =
+                                "border-rose-500 bg-rose-50 text-rose-900 dark:border-rose-600 dark:bg-rose-950/60 dark:text-rose-200";
+                            } else if (answered && !isCorrect && optIsRight) {
+                              cls =
+                                "border-emerald-400 bg-emerald-50/60 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300";
+                            }
+                            return (
+                              <button
+                                key={opt}
+                                type="button"
+                                onClick={() => handleSelectCheck(check, opt)}
+                                className={`rounded-xl border px-3 py-2 text-left text-xs font-medium transition ${cls}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {answered && (
+                          <p
+                            className={`text-xs leading-relaxed ${
+                              isCorrect
+                                ? "text-emerald-800 dark:text-emerald-300"
+                                : "text-rose-700 dark:text-rose-300"
                             }`}
                           >
-                            {cell.replace(/\*\*/g, "")}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+                            <strong>{isCorrect ? "Spot on." : "Try again / Key idea:"}</strong>{" "}
+                            {check.explanation}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
 
-          {/* Inline Active-Recall Micro-Checks */}
-          <section className="space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400">
-                <Target className="h-3.5 w-3.5" />
-                Active-Recall Micro-Checks (+15 XP each)
-              </div>
-              <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                {correctChecksCount} / {mod.microChecks.length} cleared
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              {mod.microChecks.map((check, qIdx) => {
-                const cleared = Boolean(mc.microChecks?.[check.id]);
-                const picked = checkSelections[check.id] || (cleared ? check.answer : null);
-                const answered = Boolean(picked);
-                const isCorrect = picked === check.answer;
-                return (
-                  <div
-                    key={check.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3 dark:border-slate-800 dark:bg-slate-950/60"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
-                        {qIdx + 1}. {check.prompt}
-                      </p>
-                      {cleared && (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-                      )}
-                    </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {check.options.map((opt) => {
-                        const selectedThis = picked === opt;
-                        const optIsRight = opt === check.answer;
-                        let cls =
-                          "border-slate-200 bg-white text-slate-800 hover:border-violet-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200";
-                        if (answered && selectedThis && isCorrect) {
-                          cls =
-                            "border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200";
-                        } else if (answered && selectedThis && !isCorrect) {
-                          cls =
-                            "border-rose-500 bg-rose-50 text-rose-900 dark:border-rose-600 dark:bg-rose-950/60 dark:text-rose-200";
-                        } else if (answered && !isCorrect && optIsRight) {
-                          cls =
-                            "border-emerald-400 bg-emerald-50/60 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300";
-                        }
-                        return (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => handleSelectCheck(check, opt)}
-                            className={`rounded-xl border px-3 py-2 text-left text-xs font-medium transition ${cls}`}
-                          >
-                            {opt}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {answered && (
-                      <p
-                        className={`text-xs leading-relaxed ${
-                          isCorrect
-                            ? "text-emerald-800 dark:text-emerald-300"
-                            : "text-rose-700 dark:text-rose-300"
-                        }`}
-                      >
-                        <strong>{isCorrect ? "Spot on." : "Try again / Key idea:"}</strong>{" "}
-                        {check.explanation}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 2-Sentence Feynman Teach-Back Gate */}
-          <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 sm:p-5 space-y-3 dark:border-indigo-800/70 dark:bg-indigo-950/25">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
-                Feynman Teach-Back Gate (2 Plain Sentences)
-              </div>
-              <span className="font-mono text-[11px] tabular-nums text-indigo-700 dark:text-indigo-300">
-                {feynmanSentences} / 2 sentences
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
-              {mod.feynmanPrompt}
-            </p>
-            <textarea
-              rows={3}
-              value={feynmanVal}
-              onChange={(e) => handleFeynmanChange(e.target.value)}
-              placeholder="Explain the core rule in your own plain words..."
-              className="w-full rounded-xl border border-indigo-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-violet-500 focus:outline-none dark:border-indigo-800 dark:bg-slate-950 dark:text-slate-100"
-            />
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Saved automatically. Marking mastered awards +75 XP.
-              </span>
-              <button
-                type="button"
-                onClick={handleMarkComplete}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                  isCompleted
-                    ? "bg-emerald-600 text-white"
-                    : "bg-violet-600 text-white hover:bg-violet-500"
-                }`}
+              {/* 2-Sentence Feynman Teach-Back Gate */}
+              <section
+                data-read-aloud-ignore="true"
+                className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 sm:p-5 space-y-3 dark:border-indigo-800/70 dark:bg-indigo-950/25"
               >
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                {isCompleted ? "Module Mastered" : "Mark Module Mastered (+75 XP)"}
-              </button>
-            </div>
-          </section>
-
-          {/* Direct Practice Links ("Train This Now") */}
-          <section className="space-y-3">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Train This Now — Jump Straight Into Drills
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {mod.practiceLinks.map((link) => (
-                <button
-                  key={link.label}
-                  type="button"
-                  onClick={() => onLaunchPractice?.(link.target)}
-                  className="group flex items-start justify-between gap-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/80 to-white p-4 text-left hover:border-violet-500 hover:shadow-sm transition dark:border-violet-900/70 dark:from-violet-950/40 dark:to-slate-900 dark:hover:border-violet-500"
-                >
-                  <div className="space-y-1">
-                    <div className="text-xs sm:text-sm font-bold text-slate-950 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300">
-                      {link.label}
-                    </div>
-                    <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
-                      {link.desc}
-                    </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
+                    Feynman Teach-Back Gate (2 Plain Sentences)
                   </div>
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-600 text-white group-hover:bg-violet-500">
-                    <Play className="h-3.5 w-3.5" />
+                  <span className="font-mono text-[11px] tabular-nums text-indigo-700 dark:text-indigo-300">
+                    {feynmanSentences} / 2 sentences
                   </span>
-                </button>
-              ))}
-            </div>
-          </section>
+                </div>
+                <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
+                  {mod.feynmanPrompt}
+                </p>
+                <textarea
+                  rows={3}
+                  value={feynmanVal}
+                  onChange={(e) => handleFeynmanChange(e.target.value)}
+                  placeholder="Explain the core rule in your own plain words..."
+                  className="w-full rounded-xl border border-indigo-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-violet-500 focus:outline-none dark:border-indigo-800 dark:bg-slate-950 dark:text-slate-100"
+                />
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Saved automatically. Marking mastered awards +75 XP.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleMarkComplete}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                      isCompleted
+                        ? "bg-emerald-600 text-white"
+                        : "bg-violet-600 text-white hover:bg-violet-500"
+                    }`}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {isCompleted ? "Module Mastered" : "Mark Module Mastered (+75 XP)"}
+                  </button>
+                </div>
+              </section>
 
-          {/* Prev / Next Module Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-            {prevMod ? (
-              <button
-                type="button"
-                onClick={() => onSelectModule?.(prevMod.id)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:border-violet-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              {/* Direct Practice Links ("Train This Now") */}
+              <section data-read-aloud-ignore="true" className="space-y-3">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Train This Now — Jump Straight Into Drills
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {mod.practiceLinks.map((link) => (
+                    <button
+                      key={link.label}
+                      type="button"
+                      onClick={() => onLaunchPractice?.(link.target)}
+                      className="group flex items-start justify-between gap-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50/80 to-white p-4 text-left hover:border-violet-500 hover:shadow-sm transition dark:border-violet-900/70 dark:from-violet-950/40 dark:to-slate-900 dark:hover:border-violet-500"
+                    >
+                      <div className="space-y-1">
+                        <div className="text-xs sm:text-sm font-bold text-slate-950 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300">
+                          {link.label}
+                        </div>
+                        <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                          {link.desc}
+                        </p>
+                      </div>
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-600 text-white group-hover:bg-violet-500">
+                        <Play className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              {/* Prev / Next Module Footer */}
+              <div
+                data-read-aloud-ignore="true"
+                className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 dark:border-slate-800"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                {prevMod.id}: {prevMod.title}
-              </button>
-            ) : (
-              <span />
-            )}
-            {nextMod && (
-              <button
-                type="button"
-                onClick={() => onSelectModule?.(nextMod.id)}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-600 transition dark:bg-violet-600 dark:hover:bg-violet-500"
-              >
-                {nextMod.id}: {nextMod.title}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
+                {prevMod ? (
+                  <button
+                    type="button"
+                    onClick={() => onSelectModule?.(prevMod.id)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:border-violet-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    {prevMod.id}: {prevMod.title}
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {nextMod && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectModule?.(nextMod.id)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-violet-600 transition dark:bg-violet-600 dark:hover:bg-violet-500"
+                  >
+                    {nextMod.id}: {nextMod.title}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </ReadAloudSection>
         </div>
       </article>
     </div>

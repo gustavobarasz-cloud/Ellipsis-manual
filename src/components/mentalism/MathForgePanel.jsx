@@ -1224,6 +1224,7 @@ function BlitzSubMode({
   const [attempts, setAttempts] = useState(0);
   const [streak, setStreak] = useState(0);
   const [lastFlash, setLastFlash] = useState(null);
+  const [audioMode, setAudioMode] = useState(false);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -1232,6 +1233,16 @@ function BlitzSubMode({
       setPhase("setup");
     }
   }, [initialMode]);
+
+  useEffect(() => {
+    if (phase === "active" && audioMode && problem?.prompt) {
+      speakMathText(problem.prompt, 1.1);
+    } else if (phase !== "active") {
+      stopMathSpeech();
+    }
+  }, [phase, audioMode, problem]);
+
+  useEffect(() => () => stopMathSpeech(), []);
 
   const startBlitz = (nextMode = mode) => {
     setMode(nextMode);
@@ -1403,6 +1414,18 @@ function BlitzSubMode({
               </button>
               <button
                 type="button"
+                onClick={() => setAudioMode((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-3 text-xs font-semibold transition ${
+                  audioMode
+                    ? "border-emerald-400 bg-emerald-100 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                }`}
+              >
+                <Volume2 className="h-4 w-4" />
+                Spoken Audio
+              </button>
+              <button
+                type="button"
                 onClick={() => onOpenMethod?.(mode)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-xs font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
               >
@@ -1430,6 +1453,19 @@ function BlitzSubMode({
                 )}
                 <button
                   type="button"
+                  onClick={() => setAudioMode((v) => !v)}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition ${
+                    audioMode
+                      ? "border-emerald-400 bg-emerald-100 text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200"
+                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-emerald-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  }`}
+                  aria-label="Toggle auto spoken audio"
+                >
+                  <Volume2 className="h-3 w-3" />
+                  {audioMode ? "Audio On" : "Audio"}
+                </button>
+                <button
+                  type="button"
                   onClick={() => onOpenMethod?.(mode)}
                   className="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-800 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
                 >
@@ -1439,7 +1475,15 @@ function BlitzSubMode({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 py-10 text-center space-y-2 dark:border-slate-800 dark:bg-slate-950">
+            <div className="relative rounded-2xl border border-slate-200 bg-slate-50 py-10 text-center space-y-2 dark:border-slate-800 dark:bg-slate-950">
+              <button
+                type="button"
+                onClick={() => speakMathText(problem.prompt, 1.05)}
+                className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-slate-600 hover:border-violet-400 hover:text-violet-700 transition dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-violet-500"
+                aria-label="Read problem aloud"
+              >
+                <Volume2 className="h-3.5 w-3.5" />
+              </button>
               {problem.patternTag && (
                 <div className="inline-block rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-violet-700 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300">
                   {problem.patternTag}

@@ -1,6 +1,7 @@
 // Procedural Web Audio SFX, optional drop-in custom soundscapes, and spoken-math TTS
 // for Wing 3 Cognitive Forge. Fully SSR-safe (no window access at import time).
 
+import { PREFS_STORAGE_KEY } from "./speech/types.js";
 import { pickDefaultVoice, rankVoices } from "./speech/webSpeechEngine.js";
 
 export const AMBIENT_PRESETS = [
@@ -276,26 +277,81 @@ class AmbientAudioController {
 
 export const ambientAudio = new AmbientAudioController();
 
-export function speakMathText(rawText, rate = 1.05) {
+/**
+ * Normalizes math prompts, formulas, and explanations into natural spoken English.
+ * Pure and SSR-safe so it can be unit-tested in Node.
+ */
+export function formatMathForSpeech(rawText) {
+  if (!rawText) return "";
+  return String(rawText)
+    .replace(/\u00a0/g, " ")
+    .replace(/⌊([^⌋]+)⌋/g, " floor of $1 ")
+    .replace(/∛/g, " cube root of ")
+    .replace(/√/g, " square root of ")
+    .replace(/×/g, " times ")
+    .replace(/÷/g, " divided by ")
+    .replace(/−/g, " minus ")
+    .replace(/±/g, " plus or minus ")
+    .replace(/²/g, " squared")
+    .replace(/³/g, " cubed")
+    .replace(/≈/g, " approximately ")
+    .replace(/≤/g, " less than or equal to ")
+    .replace(/≥/g, " greater than or equal to ")
+    .replace(/≠/g, " not equal to ")
+    .replace(/≡/g, " equivalent to ")
+    .replace(/°C/g, " degrees Celsius")
+    .replace(/°F/g, " degrees Fahrenheit")
+    .replace(/(\d+)%/g, "$1 percent")
+    .replace(/\s*↔\s*/g, " and ")
+    .replace(/\s*→\s*/g, ", ")
+    .replace(/\s*·\s*/g, ", ")
+    .replace(/\s*\|\s*/g, ", ")
+    .replace(/\s*=\s*/g, " equals ")
+    .replace(/\s+/g, " ")
+    .replace(/,\s*,+/g, ",")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .trim();
+}
+
+export function speakMathText(rawText, rate = null, { onEnd } = {}) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
-    const clean = String(rawText || "")
-      .replace(/−/g, " minus ")
-      .replace(/×/g, " times ")
-      .replace(/÷/g, " divided by ")
-      .replace(/²/g, " squared ")
-      .replace(/∛/g, " cube root of ")
-      .replace(/(\d+)%/g, "$1 percent ")
-      .replace(/\s+/g, " ")
-      .trim();
+    const clean = formatMathForSpeech(rawText);
     if (!clean) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(clean);
+
+    let storedPrefs = null;
+    try {
+      const rawPrefs = window.localStorage.getItem(PREFS_STORAGE_KEY);
+      if (rawPrefs) storedPrefs = JSON.parse(rawPrefs);
+    } catch {
+      // Ignore storage access errors
+    }
+
     const ranked = rankVoices(window.speechSynthesis.getVoices() || []);
-    const picked = pickDefaultVoice(ranked);
+    const preferredVoice =
+      storedPrefs?.voiceId && typeof storedPrefs.voiceId === "string"
+        ? ranked.find((v) => v.id === storedPrefs.voiceId)
+        : null;
+    const picked = preferredVoice || pickDefaultVoice(ranked);
     if (picked?._raw) utter.voice = picked._raw;
-    utter.rate = Math.max(0.75, Math.min(1.5, rate));
+
+    const storedRate = Number(storedPrefs?.rate);
+    const resolvedRate =
+      typeof rate === "number" && Number.isFinite(rate)
+        ? Math.max(0.75, Math.min(1.5, rate))
+        : Number.isFinite(storedRate)
+          ? Math.max(0.75, Math.min(1.8, storedRate))
+          : 1.05;
+    utter.rate = resolvedRate;
     utter.pitch = 1;
+
+    if (typeof onEnd === "function") {
+      utter.onend = onEnd;
+      utter.onerror = onEnd;
+    }
+
     window.speechSynthesis.speak(utter);
   } catch {}
 }

@@ -13,6 +13,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  Volume2,
 } from "lucide-react";
 import {
   DAYS_OF_WEEK,
@@ -25,7 +26,13 @@ import {
   getMajorHint,
   verifyMagicSquare,
 } from "../../lib/mentalismForge";
-import { playCelebrationChord, playHitChime, playMissThud } from "../../lib/forgeAudio";
+import {
+  playCelebrationChord,
+  playHitChime,
+  playMissThud,
+  speakMathText,
+  stopMathSpeech,
+} from "../../lib/forgeAudio";
 import { awardMentalismProgress } from "./useMentalismState";
 
 const LAB_DEFS = [
@@ -49,7 +56,21 @@ function MethodBtn({ labId, onOpenMethod }) {
   );
 }
 
-function LabHeaderBanner({ lab, onOpenMethod }) {
+function PromptSpeakBtn({ text, label = "Read problem aloud" }) {
+  return (
+    <button
+      type="button"
+      onClick={() => speakMathText(text)}
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-violet-400 hover:text-violet-700 transition dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-violet-500"
+      aria-label={label}
+      title={label}
+    >
+      <Volume2 className="h-3.5 w-3.5" />
+    </button>
+  );
+}
+
+function LabHeaderBanner({ lab, onOpenMethod, audioMode, onToggleAudio }) {
   const [imgErr, setImgErr] = useState(false);
   useEffect(() => setImgErr(false), [lab.banner]);
   const Icon = lab.icon;
@@ -76,13 +97,28 @@ function LabHeaderBanner({ lab, onOpenMethod }) {
             <h3 className="text-base font-bold">{lab.title}</h3>
           </div>
         </div>
-        <MethodBtn labId={lab.id} onOpenMethod={onOpenMethod} />
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
+              audioMode
+                ? "border-emerald-400/80 bg-emerald-500/25 text-emerald-100"
+                : "border-white/20 bg-slate-900/60 text-slate-200 hover:border-emerald-400/60"
+            }`}
+            aria-label={audioMode ? "Turn off Spoken Audio" : "Turn on Spoken Audio"}
+          >
+            <Volume2 className="h-3.5 w-3.5" />
+            Spoken Audio
+          </button>
+          <MethodBtn labId={lab.id} onOpenMethod={onOpenMethod} />
+        </div>
       </div>
     </div>
   );
 }
 
-function StrategySelectorLab({ state, updateMentalism, onOpenMethod }) {
+function StrategySelectorLab({ state, updateMentalism, onOpenMethod, audioMode, onToggleAudio }) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const [prob, setProb] = useState(() => generateStrategySelectorProblem());
   const [phase, setPhase] = useState("pick"); // pick | solve | done
@@ -91,6 +127,12 @@ function StrategySelectorLab({ state, updateMentalism, onOpenMethod }) {
   const [inputVal, setInputVal] = useState("");
   const [solveCorrect, setSolveCorrect] = useState(false);
   const [streak, setStreak] = useState(0);
+
+  useEffect(() => {
+    if (audioMode && prob?.prompt) {
+      speakMathText(prob.prompt);
+    }
+  }, [audioMode, prob]);
 
   const loadNext = () => {
     setProb(generateStrategySelectorProblem());
@@ -149,7 +191,12 @@ function StrategySelectorLab({ state, updateMentalism, onOpenMethod }) {
   const labDef = LAB_DEFS.find((l) => l.id === "strategy");
   return (
     <div className="space-y-4">
-      <LabHeaderBanner lab={labDef} onOpenMethod={onOpenMethod} />
+      <LabHeaderBanner
+        lab={labDef}
+        onOpenMethod={onOpenMethod}
+        audioMode={audioMode}
+        onToggleAudio={onToggleAudio}
+      />
       <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between font-mono text-xs text-slate-500">
           <span>
@@ -164,7 +211,10 @@ function StrategySelectorLab({ state, updateMentalism, onOpenMethod }) {
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 py-8 text-center font-mono text-4xl font-bold tabular-nums text-slate-950 dark:border-slate-800 dark:bg-slate-950 dark:text-white">
+        <div className="relative rounded-2xl border border-slate-200 bg-slate-50 py-8 px-12 text-center font-mono text-4xl font-bold tabular-nums text-slate-950 dark:border-slate-800 dark:bg-slate-950 dark:text-white">
+          <div className="absolute right-3 top-3">
+            <PromptSpeakBtn text={prob.prompt} />
+          </div>
           {prob.prompt}
         </div>
 
@@ -247,12 +297,18 @@ function StrategySelectorLab({ state, updateMentalism, onOpenMethod }) {
   );
 }
 
-function DefensiveAuditLab({ state, updateMentalism, onOpenMethod }) {
+function DefensiveAuditLab({ state, updateMentalism, onOpenMethod, audioMode, onToggleAudio }) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const [prob, setProb] = useState(() => generateDefensiveAuditProblem());
   const [picked, setPicked] = useState(null);
   const [score, setScore] = useState(0);
   const [attempts, setAttempts] = useState(0);
+
+  useEffect(() => {
+    if (audioMode && prob?.prompt) {
+      speakMathText(prob.prompt);
+    }
+  }, [audioMode, prob]);
 
   const submit = (opt) => {
     if (picked) return;
@@ -292,7 +348,12 @@ function DefensiveAuditLab({ state, updateMentalism, onOpenMethod }) {
   const labDef = LAB_DEFS.find((l) => l.id === "defensive");
   return (
     <div className="space-y-4">
-      <LabHeaderBanner lab={labDef} onOpenMethod={onOpenMethod} />
+      <LabHeaderBanner
+        lab={labDef}
+        onOpenMethod={onOpenMethod}
+        audioMode={audioMode}
+        onToggleAudio={onToggleAudio}
+      />
       <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between font-mono text-xs text-slate-500">
           <span>Audit this claim using the 3 Defensive Gates</span>
@@ -301,7 +362,10 @@ function DefensiveAuditLab({ state, updateMentalism, onOpenMethod }) {
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 py-8 text-center font-mono text-3xl sm:text-4xl font-bold tabular-nums text-slate-950 dark:border-slate-800 dark:bg-slate-950 dark:text-white">
+        <div className="relative rounded-2xl border border-slate-200 bg-slate-50 py-8 px-12 text-center font-mono text-3xl sm:text-4xl font-bold tabular-nums text-slate-950 dark:border-slate-800 dark:bg-slate-950 dark:text-white">
+          <div className="absolute right-3 top-3">
+            <PromptSpeakBtn text={prob.prompt} />
+          </div>
           {prob.prompt}
         </div>
 
@@ -356,13 +420,19 @@ function DefensiveAuditLab({ state, updateMentalism, onOpenMethod }) {
   );
 }
 
-function CalendarAnchorsLab({ state, updateMentalism, onOpenMethod }) {
+function CalendarAnchorsLab({ state, updateMentalism, onOpenMethod, audioMode, onToggleAudio }) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const [focus, setFocus] = useState("mixed"); // month | year | mixed
   const [prob, setProb] = useState(() => generateCalendarAnchorProblem("mixed"));
   const [picked, setPicked] = useState(null);
   const [hits, setHits] = useState(0);
   const [total, setTotal] = useState(0);
+
+  useEffect(() => {
+    if (audioMode && prob?.prompt) {
+      speakMathText(prob.prompt);
+    }
+  }, [audioMode, prob]);
 
   const loadNew = (nextFocus = focus) => {
     setFocus(nextFocus);
@@ -415,7 +485,12 @@ function CalendarAnchorsLab({ state, updateMentalism, onOpenMethod }) {
   const labDef = LAB_DEFS.find((l) => l.id === "calendar-anchors");
   return (
     <div className="space-y-4">
-      <LabHeaderBanner lab={labDef} onOpenMethod={onOpenMethod} />
+      <LabHeaderBanner
+        lab={labDef}
+        onOpenMethod={onOpenMethod}
+        audioMode={audioMode}
+        onToggleAudio={onToggleAudio}
+      />
       <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-950">
@@ -441,7 +516,10 @@ function CalendarAnchorsLab({ state, updateMentalism, onOpenMethod }) {
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 py-8 text-center space-y-1 dark:border-slate-800 dark:bg-slate-950">
+        <div className="relative rounded-2xl border border-slate-200 bg-slate-50 py-8 px-12 text-center space-y-1 dark:border-slate-800 dark:bg-slate-950">
+          <div className="absolute right-3 top-3">
+            <PromptSpeakBtn text={prob.prompt} />
+          </div>
           <div className="font-mono text-[10px] uppercase tracking-widest text-violet-600 dark:text-violet-400">
             {prob.mode === "month" ? "Month Anchor Drill" : "Year Doomsday Drill (Keys 0–6)"}
           </div>
@@ -499,7 +577,7 @@ function CalendarAnchorsLab({ state, updateMentalism, onOpenMethod }) {
   );
 }
 
-function MagicSquareBuilderLab({ state, updateMentalism, onOpenMethod }) {
+function MagicSquareBuilderLab({ state, updateMentalism, onOpenMethod, audioMode, onToggleAudio }) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const [challenge, setChallenge] = useState(() => generateMagicSquareChallenge(67));
   const [customTarget, setCustomTarget] = useState("67");
@@ -511,6 +589,13 @@ function MagicSquareBuilderLab({ state, updateMentalism, onOpenMethod }) {
   const [solved, setSolved] = useState(false);
 
   const check = verifyMagicSquare(grid, challenge.targetSum);
+  const spokenTarget = `Build a 4 by 4 magic square summing to ${challenge.targetSum}`;
+
+  useEffect(() => {
+    if (audioMode) {
+      speakMathText(spokenTarget);
+    }
+  }, [audioMode, spokenTarget]);
 
   const loadChallenge = (target = null) => {
     const next = generateMagicSquareChallenge(target);
@@ -572,7 +657,12 @@ function MagicSquareBuilderLab({ state, updateMentalism, onOpenMethod }) {
   const labDef = LAB_DEFS.find((l) => l.id === "magic-square");
   return (
     <div className="space-y-4">
-      <LabHeaderBanner lab={labDef} onOpenMethod={onOpenMethod} />
+      <LabHeaderBanner
+        lab={labDef}
+        onOpenMethod={onOpenMethod}
+        audioMode={audioMode}
+        onToggleAudio={onToggleAudio}
+      />
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -600,6 +690,7 @@ function MagicSquareBuilderLab({ state, updateMentalism, onOpenMethod }) {
               <RotateCcw className="h-3 w-3" />
               Random
             </button>
+            <PromptSpeakBtn text={spokenTarget} label="Read target sum aloud" />
           </div>
           <button
             type="button"
@@ -756,7 +847,7 @@ function MagicSquareBuilderLab({ state, updateMentalism, onOpenMethod }) {
   );
 }
 
-function Pao3DigitSquareLab({ state, updateMentalism, onOpenMethod }) {
+function Pao3DigitSquareLab({ state, updateMentalism, onOpenMethod, audioMode, onToggleAudio }) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const paoTable = state?.paoTable || {};
   const [prob, setProb] = useState(() => generatePao3DigitSquareProblem());
@@ -764,6 +855,12 @@ function Pao3DigitSquareLab({ state, updateMentalism, onOpenMethod }) {
   const [inputVal, setInputVal] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [solvedCount, setSolvedCount] = useState(0);
+
+  useEffect(() => {
+    if (audioMode && prob?.a != null) {
+      speakMathText(`Square ${prob.a}`);
+    }
+  }, [audioMode, prob]);
 
   const pairChunks = prob.parkDigits.match(/.{1,2}/g) || [prob.parkDigits];
 
@@ -833,14 +930,22 @@ function Pao3DigitSquareLab({ state, updateMentalism, onOpenMethod }) {
   const labDef = LAB_DEFS.find((l) => l.id === "pao-3d-square");
   return (
     <div className="space-y-4">
-      <LabHeaderBanner lab={labDef} onOpenMethod={onOpenMethod} />
+      <LabHeaderBanner
+        lab={labDef}
+        onOpenMethod={onOpenMethod}
+        audioMode={audioMode}
+        onToggleAudio={onToggleAudio}
+      />
       <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center justify-between font-mono text-xs text-slate-500">
           <span>Step {Math.min(step, 3)} / 3 · PAO-Parked 3-Digit Square</span>
           <span className="font-bold text-violet-700 dark:text-violet-300">Cleared: {solvedCount}</span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 py-8 text-center space-y-1 dark:border-slate-800 dark:bg-slate-950">
+        <div className="relative rounded-2xl border border-slate-200 bg-slate-50 py-8 text-center space-y-1 dark:border-slate-800 dark:bg-slate-950">
+          <div className="absolute right-3 top-3">
+            <PromptSpeakBtn text={`Square ${prob.a}`} />
+          </div>
           <div className="font-mono text-5xl font-bold tabular-nums text-slate-950 dark:text-white">
             {prob.a}²
           </div>
@@ -940,10 +1045,24 @@ export default function MathPracticeLabsPanel({
   const [activeLab, setActiveLab] = useState(
     validIds.includes(initialLab) ? initialLab : "strategy"
   );
+  const [audioMode, setAudioMode] = useState(false);
 
   useEffect(() => {
     if (validIds.includes(initialLab)) setActiveLab(initialLab);
   }, [initialLab]);
+
+  useEffect(() => {
+    stopMathSpeech();
+  }, [activeLab]);
+
+  useEffect(() => () => stopMathSpeech(), []);
+
+  const toggleAudio = () => {
+    setAudioMode((v) => {
+      if (v) stopMathSpeech();
+      return !v;
+    });
+  };
 
   return (
     <div className="space-y-5">
@@ -976,19 +1095,49 @@ export default function MathPracticeLabsPanel({
       </div>
 
       {activeLab === "strategy" && (
-        <StrategySelectorLab state={state} updateMentalism={updateMentalism} onOpenMethod={onOpenMethod} />
+        <StrategySelectorLab
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenMethod={onOpenMethod}
+          audioMode={audioMode}
+          onToggleAudio={toggleAudio}
+        />
       )}
       {activeLab === "defensive" && (
-        <DefensiveAuditLab state={state} updateMentalism={updateMentalism} onOpenMethod={onOpenMethod} />
+        <DefensiveAuditLab
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenMethod={onOpenMethod}
+          audioMode={audioMode}
+          onToggleAudio={toggleAudio}
+        />
       )}
       {activeLab === "calendar-anchors" && (
-        <CalendarAnchorsLab state={state} updateMentalism={updateMentalism} onOpenMethod={onOpenMethod} />
+        <CalendarAnchorsLab
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenMethod={onOpenMethod}
+          audioMode={audioMode}
+          onToggleAudio={toggleAudio}
+        />
       )}
       {activeLab === "magic-square" && (
-        <MagicSquareBuilderLab state={state} updateMentalism={updateMentalism} onOpenMethod={onOpenMethod} />
+        <MagicSquareBuilderLab
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenMethod={onOpenMethod}
+          audioMode={audioMode}
+          onToggleAudio={toggleAudio}
+        />
       )}
       {activeLab === "pao-3d-square" && (
-        <Pao3DigitSquareLab state={state} updateMentalism={updateMentalism} onOpenMethod={onOpenMethod} />
+        <Pao3DigitSquareLab
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenMethod={onOpenMethod}
+          audioMode={audioMode}
+          onToggleAudio={toggleAudio}
+        />
       )}
     </div>
   );
