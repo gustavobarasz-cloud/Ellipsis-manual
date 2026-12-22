@@ -601,5 +601,32 @@ describe("Wing 3 Mental Math Curriculum (MM00–MM08) & Practice Labs", () => {
       assert.equal(Number(p.parkDigits) * 100, p.baseProduct);
     }
   });
+
+  it("has all 9 module banners and 5 lab banners on disk with valid JPEG headers", () => {
+    const mathDir = path.join(REPO_ROOT, "public/assets/mentalism/math");
+    const expectedFiles = [
+      ...Array.from({ length: 9 }, (_, i) => `mm0${i}-banner.jpg`),
+      "lab-strategy.jpg",
+      "lab-defensive.jpg",
+      "lab-calendar-anchors.jpg",
+      "lab-magic-square.jpg",
+      "lab-pao-3d-square.jpg",
+    ];
+    for (const file of expectedFiles) {
+      const fullPath = path.join(mathDir, file);
+      assert.ok(fs.existsSync(fullPath), `Missing Math Forge visual: ${fullPath}`);
+      const stat = fs.statSync(fullPath);
+      assert.ok(stat.size > 0, `Empty Math Forge visual: ${fullPath}`);
+      const fd = fs.openSync(fullPath, "r");
+      try {
+        const buf = Buffer.alloc(3);
+        fs.readSync(fd, buf, 0, 3, 0);
+        assert.deepEqual([...buf], [0xff, 0xd8, 0xff], `Not JPEG: ${fullPath}`);
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
+  });
 });
+
 

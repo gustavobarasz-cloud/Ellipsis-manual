@@ -1106,8 +1106,10 @@ export function generateBlitzProblem(mode = "complements", rng = Math.random) {
       const r = rates[randInt(0, rates.length - 1, rng)];
       const yrs = 72 / r;
       const ans = `${yrs} yrs`;
-      const wrongs = [yrs - 2, yrs + 3, yrs * 2].filter((x) => x > 0 && x !== yrs);
-      while (wrongs.length < 3) wrongs.push(yrs + wrongs.length + 4);
+      const wrongs = [];
+      for (const cand of [yrs - 2, yrs + 3, yrs * 2, yrs + 5, yrs + 7]) {
+        if (cand > 0 && cand !== yrs && !wrongs.includes(cand)) wrongs.push(cand);
+      }
       return {
         mode: "estimation",
         kind: "choice",
@@ -1122,15 +1124,18 @@ export function generateBlitzProblem(mode = "complements", rng = Math.random) {
       const hourly = randInt(18, 95, rng);
       const annualK = hourly * 2;
       const ans = `$${annualK},000/yr`;
-      const opts = shuffleArray(
-        [
-          ans,
-          `$${Math.round(annualK * 0.75)},000/yr`,
-          `$${Math.round(annualK * 1.25)},000/yr`,
-          `$${annualK + 18},000/yr`,
-        ],
-        rng
-      );
+      const wrongs = [];
+      for (const cand of [
+        Math.round(annualK * 0.75),
+        Math.round(annualK * 1.25),
+        annualK + 18,
+        annualK - 18,
+        annualK + 30,
+      ]) {
+        const label = `$${cand},000/yr`;
+        if (cand > 0 && label !== ans && !wrongs.includes(label)) wrongs.push(label);
+      }
+      const opts = shuffleArray([ans, ...wrongs.slice(0, 3)], rng);
       return {
         mode: "estimation",
         kind: "choice",
