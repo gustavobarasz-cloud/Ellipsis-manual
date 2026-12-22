@@ -7,6 +7,7 @@ import {
   Calculator,
   Calendar,
   CheckCircle2,
+  ChevronUp,
   Circle,
   CloudFog,
   Compass,
@@ -124,6 +125,8 @@ export default function AtelierHudBar({
   state,
   updateMentalism,
   onOpenQueue = null,
+  open = true,
+  onClose = null,
 }) {
   const [questsOpen, setQuestsOpen] = useState(false);
   const [sealsOpen, setSealsOpen] = useState(false);
@@ -187,7 +190,11 @@ export default function AtelierHudBar({
 
   return (
     <>
-      <div className="rounded-2xl border border-violet-200/80 bg-gradient-to-r from-violet-50/70 via-white to-amber-50/40 px-3.5 py-2.5 shadow-sm dark:border-violet-900/60 dark:from-violet-950/35 dark:via-slate-900 dark:to-amber-950/20">
+      {open && (
+        <div
+          id="atelier-hud-panel"
+          className="rounded-2xl border border-violet-200/80 bg-gradient-to-r from-violet-50/70 via-white to-amber-50/40 px-3.5 py-2.5 shadow-sm dark:border-violet-900/60 dark:from-violet-950/35 dark:via-slate-900 dark:to-amber-950/20"
+        >
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Rank & XP Bar */}
           <div className="flex items-center gap-2.5 min-w-[210px] flex-1">
@@ -313,6 +320,18 @@ export default function AtelierHudBar({
                 <VolumeX className="h-3.5 w-3.5" />
               )}
             </button>
+
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg border border-slate-200 bg-white p-1 text-slate-500 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-violet-300 transition"
+                title="Hide progress bar"
+                aria-label="Hide progress bar"
+              >
+                <ChevronUp className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -363,6 +382,7 @@ export default function AtelierHudBar({
           </div>
         )}
       </div>
+      )}
 
       {/* Mastery Seals Modal */}
       {sealsOpen && (

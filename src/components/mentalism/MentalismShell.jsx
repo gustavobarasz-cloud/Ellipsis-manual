@@ -1,9 +1,11 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Brain,
+  ChevronDown,
+  ChevronUp,
   Cloud,
   Compass,
   Cpu,
@@ -14,6 +16,8 @@ import {
   NotebookPen,
   X,
 } from "lucide-react";
+import { getRankProgress } from "../../lib/mentalismGame";
+import AtelierHudBar from "./AtelierHudBar";
 
 const SCRATCHPAD_SLOTS = [
   { key: "l1", code: "L1", label: "Name Hook", placeholder: "Kinetic visual pun / sound-alike anchor..." },
@@ -23,14 +27,44 @@ const SCRATCHPAD_SLOTS = [
   { key: "l5", code: "L5", label: "Next Callback", placeholder: "Low-cost probe, story bridge, or next callback..." },
 ];
 
+const HUD_STORAGE_KEY = "bi_atelier_hud_open_v1";
+
 export default function MentalismShell({
   activeTab = "curriculum",
   state,
   updateMentalism,
   persistenceMode = "local",
+  onOpenQueue = null,
   children,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [hudOpen, setHudOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(HUD_STORAGE_KEY) === "1") {
+        setHudOpen(true);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const setHudVisible = (next) => {
+    setHudOpen(next);
+    try {
+      window.localStorage.setItem(HUD_STORAGE_KEY, next ? "1" : "0");
+    } catch {
+      // Ignore storage access errors
+    }
+  };
+
+  const toggleHud = () => setHudVisible(!hudOpen);
+
+  const rankInfo = useMemo(
+    () => getRankProgress(state?.game?.xp || 0),
+    [state?.game?.xp]
+  );
 
   const isPowerWing = activeTab === "power-studio" || activeTab === "salon";
 
@@ -147,6 +181,35 @@ export default function MentalismShell({
 
             <button
               type="button"
+              onClick={toggleHud}
+              aria-expanded={hudOpen}
+              aria-controls="atelier-hud-panel"
+              title={
+                hudOpen
+                  ? "Hide progress & audio bar"
+                  : `${rankInfo.rank.title} — Show progress, quests, seals & audio`
+              }
+              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
+                hudOpen
+                  ? "border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-700 dark:bg-violet-950/60 dark:text-violet-200"
+                  : "border-slate-200 bg-slate-50/90 text-slate-700 hover:border-violet-300 hover:text-violet-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-violet-700 dark:hover:text-violet-300"
+              }`}
+            >
+              <span className="rounded bg-violet-600 px-1.5 py-0.2 font-mono text-[10px] font-bold text-white">
+                L{rankInfo.rank.level}
+              </span>
+              <span className="hidden sm:inline font-mono text-[11px] tabular-nums">
+                {rankInfo.currentXp.toLocaleString()} XP
+              </span>
+              {hudOpen ? (
+                <ChevronUp className="h-3.5 w-3.5 shrink-0 opacity-75" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-75" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setDrawerOpen(true)}
               className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-100 transition dark:border-violet-800/70 dark:bg-violet-950/60 dark:text-violet-200 dark:hover:bg-violet-900/60"
               title="Open 5-Locus Live Scratchpad"
@@ -159,6 +222,17 @@ export default function MentalismShell({
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Collapsible Atelier HUD Bar (kept mounted so ambient audio persists) */}
+      <div className={hudOpen ? "mx-auto max-w-6xl px-4 sm:px-6 pt-3" : ""}>
+        <AtelierHudBar
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenQueue={onOpenQueue}
+          open={hudOpen}
+          onClose={() => setHudVisible(false)}
+        />
       </div>
 
       {/* Main Page Content */}

@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Brain, Calculator, Link2, Swords } from "lucide-react";
 import MentalismShell from "./MentalismShell";
-import AtelierHudBar from "./AtelierHudBar";
 import MathForgePanel from "./MathForgePanel";
 import MemoryForgePanel from "./MemoryForgePanel";
 import PaoMathBridgePanel from "./PaoMathBridgePanel";
@@ -84,6 +83,7 @@ export default function CognitiveForgeClient() {
       state={state}
       updateMentalism={updateMentalism}
       persistenceMode={persistenceMode}
+      onOpenQueue={jumpToQueue}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:py-6 space-y-5 pb-24">
         <header className="space-y-4">
@@ -98,12 +98,6 @@ export default function CognitiveForgeClient() {
               {activeMeta.description}
             </p>
           </div>
-
-          <AtelierHudBar
-            state={state}
-            updateMentalism={updateMentalism}
-            onOpenQueue={jumpToQueue}
-          />
 
           {/* Layer 3: Primary Tool Tabs (Underlined) */}
           <nav

@@ -15,7 +15,6 @@ import {
 import powerStudioData from "../../data/power-studio.json";
 import { MASK_IMAGE_MAP, SALON_ROOMS } from "../../lib/salonData";
 import MentalismShell from "../mentalism/MentalismShell";
-import AtelierHudBar from "../mentalism/AtelierHudBar";
 import MentalismProse from "../mentalism/MentalismProse";
 import { ReadAloudSection } from "../shared/ReadAloudSection";
 import { useMentalismState } from "../mentalism/useMentalismState";
@@ -91,8 +90,6 @@ export default function PowerStudioReaderClient() {
               {isLiveRoom ? `Enter ${liveRoom.title}` : "Enter Nine-Room Salon"}
             </Link>
           </div>
-
-          <AtelierHudBar state={state} updateMentalism={updateMentalism} />
         </header>
 
         {/* Cluster & Module Selector */}

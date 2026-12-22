@@ -23,7 +23,6 @@ import MindPalaceStage from "./MindPalaceStage";
 import CalibrationLabCard from "./CalibrationLabCard";
 import MentalismProse from "./MentalismProse";
 import { HeuristicBanner, PurpleTagBadge } from "./HeuristicBanner";
-import AtelierHudBar from "./AtelierHudBar";
 import { awardMentalismProgress, useMentalismState } from "./useMentalismState";
 import { playHitChime, playMissThud } from "../../lib/forgeAudio";
 
@@ -216,8 +215,6 @@ export default function MentalismCurriculumClient() {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-
-          <AtelierHudBar state={state} updateMentalism={updateMentalism} />
         </header>
 
         {/* Track Selector */}

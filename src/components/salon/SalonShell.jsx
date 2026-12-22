@@ -75,7 +75,6 @@ import {
   playMissThud,
 } from "../../lib/forgeAudio";
 import MentalismShell from "../mentalism/MentalismShell";
-import AtelierHudBar from "../mentalism/AtelierHudBar";
 import { awardMentalismProgress, useMentalismState } from "../mentalism/useMentalismState";
 
 const LENS_OPTIONS = [
@@ -690,8 +689,6 @@ export default function SalonShell() {
               Power Studio Curriculum
             </Link>
           </div>
-
-          <AtelierHudBar state={state} updateMentalism={updateMentalism} />
         </header>
 
         {/* Atrium Adaptive Return Bench (FSRS-driven 60-second twist) */}
