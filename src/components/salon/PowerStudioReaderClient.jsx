@@ -17,6 +17,7 @@ import { MASK_IMAGE_MAP, SALON_ROOMS } from "../../lib/salonData";
 import MentalismShell from "../mentalism/MentalismShell";
 import AtelierHudBar from "../mentalism/AtelierHudBar";
 import MentalismProse from "../mentalism/MentalismProse";
+import { ReadAloudSection } from "../shared/ReadAloudSection";
 import { useMentalismState } from "../mentalism/useMentalismState";
 
 const CLUSTER_ORDER = powerStudioData.clusters || [];
@@ -197,38 +198,53 @@ export default function PowerStudioReaderClient() {
           </div>
 
           <div className="p-6 sm:p-8 space-y-8">
-            {activeModule.introMarkdown && (
-              <div className="prose-container max-w-none">
-                <MentalismProse markdown={activeModule.introMarkdown} />
-              </div>
-            )}
-
-            <div className="space-y-6">
-              {activeModule.sections.map((sec) => (
-                <section
-                  key={sec.id}
-                  id={sec.id}
-                  className={`rounded-2xl border p-5 sm:p-6 space-y-3 ${
-                    sec.isPractice
-                      ? "border-emerald-200 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20"
-                      : "border-slate-200 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-950/40"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-bold text-slate-950 dark:text-white">
-                      {sec.heading}
-                    </h3>
-                    {sec.isPractice && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-900 dark:border-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-200">
-                        <ShieldCheck className="h-3 w-3" />
-                        Practice
-                      </span>
-                    )}
+            <ReadAloudSection
+              id={`power-studio-${activeModule.id}`}
+              title={`${activeModule.id}: ${activeModule.title}`}
+              subtitle={`${activeCluster.code}: ${activeCluster.title}`}
+              contentKey={activeModule.id}
+            >
+              <div className="space-y-8">
+                {activeModule.introMarkdown && (
+                  <div className="prose-container max-w-none">
+                    <MentalismProse markdown={activeModule.introMarkdown} />
                   </div>
-                  <MentalismProse markdown={sec.markdown} />
-                </section>
-              ))}
-            </div>
+                )}
+
+                <div className="space-y-6">
+                  {activeModule.sections.map((sec) => (
+                    <section
+                      key={sec.id}
+                      id={sec.id}
+                      className={`rounded-2xl border p-5 sm:p-6 space-y-3 ${
+                        sec.isPractice
+                          ? "border-emerald-200 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20"
+                          : "border-slate-200 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-950/40"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3
+                          data-speak-block="heading"
+                          className="text-lg font-bold text-slate-950 dark:text-white"
+                        >
+                          {sec.heading}
+                        </h3>
+                        {sec.isPractice && (
+                          <span
+                            data-read-aloud-ignore="true"
+                            className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-900 dark:border-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-200"
+                          >
+                            <ShieldCheck className="h-3 w-3" />
+                            Practice
+                          </span>
+                        )}
+                      </div>
+                      <MentalismProse markdown={sec.markdown} />
+                    </section>
+                  ))}
+                </div>
+              </div>
+            </ReadAloudSection>
 
             {/* Prev / Next Navigation */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
