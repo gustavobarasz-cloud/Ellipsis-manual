@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { RichInline } from "../shared/RichMarkdown";
+import { RichInline, formatLatexMath } from "../shared/RichMarkdown";
 import { PurpleTagBadge } from "./HeuristicBanner";
 
 function parsePurpleAndHooks(str) {
@@ -97,6 +97,12 @@ export default function MentalismProse({
       blocks.push({ type: "hr" });
       continue;
     }
+    const mathMatch = trimmed.match(/^\$\$(.+)\$\$$/);
+    if (mathMatch) {
+      flushAll();
+      blocks.push({ type: "math", text: mathMatch[1].trim() });
+      continue;
+    }
     if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
       flushPara();
       flushQuote();
@@ -154,6 +160,17 @@ export default function MentalismProse({
               key={idx}
               className="my-6 border-slate-200 dark:border-slate-800"
             />
+          );
+        }
+        if (blk.type === "math") {
+          return (
+            <div
+              key={idx}
+              data-speak-block="paragraph"
+              className="my-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-center font-mono text-[13.5px] font-semibold text-slate-900 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-100"
+            >
+              {formatLatexMath(blk.text)}
+            </div>
           );
         }
         if (blk.type === "h") {

@@ -20,6 +20,7 @@ import {
 } from "../../lib/mentalismFSRS";
 import { playHitChime, playMissThud } from "../../lib/forgeAudio";
 import { awardMentalismProgress } from "./useMentalismState";
+import { RichInline } from "../shared/RichMarkdown";
 
 function IsometricStageFallback({ roomName }) {
   return (
@@ -455,7 +456,7 @@ export default function MindPalaceStage({
                     )}
                   </h3>
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {selected.mnemonicCue}
+                    <RichInline text={selected.mnemonicCue} />
                   </p>
                 </div>
               )}

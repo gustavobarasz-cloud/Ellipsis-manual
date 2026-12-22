@@ -79,6 +79,101 @@ function renderWithTerms(text, termMatcher, termByLower) {
   });
 }
 
+const LATEX_SUPERSCRIPTS = {
+  0: "⁰",
+  1: "¹",
+  2: "²",
+  3: "³",
+  4: "⁴",
+  5: "⁵",
+  6: "⁶",
+  7: "⁷",
+  8: "⁸",
+  9: "⁹",
+};
+
+export function formatLatexMath(expr) {
+  return String(expr || "")
+    .replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/\\times/g, "×")
+    .replace(/\\approx/g, "≈")
+    .replace(/\\rightarrow/g, "→")
+    .replace(/\\quad/g, "   ")
+    .replace(/\\%/g, "%")
+    .replace(/\^([0-9])/g, (_, d) => LATEX_SUPERSCRIPTS[d] || `^${d}`)
+    .trim();
+}
+
+const INLINE_TOKEN_RX =
+  /(\*\*[^*]+\*\*|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|`[^`]+`|\$[^$\n]*\\(?:text|quad|times|rightarrow|approx|%)[^$\n]*\$|\*[^*\n]+\*)/g;
+
+function renderInlineParts(str, matcher, byLower, depth = 0) {
+  if (!str) return null;
+  if (depth > 2) {
+    return renderWithTerms(str, matcher, byLower);
+  }
+  const parts = str.split(INLINE_TOKEN_RX);
+
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-100">
+          {renderInlineParts(part.slice(2, -2), null, null, depth + 1)}
+        </strong>
+      );
+    }
+    if (part.startsWith("<b>") && part.endsWith("</b>")) {
+      return (
+        <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-100">
+          {renderInlineParts(part.slice(3, -4), null, null, depth + 1)}
+        </strong>
+      );
+    }
+    if (part.startsWith("<i>") && part.endsWith("</i>")) {
+      return (
+        <em key={idx} className="italic text-slate-700 dark:text-slate-300">
+          {renderInlineParts(part.slice(3, -4), null, null, depth + 1)}
+        </em>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-slate-100 border border-slate-200 px-1.5 py-0.5 font-mono text-[11px] text-blue-700 dark:bg-slate-800 dark:border-slate-700 dark:text-blue-300"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (
+      part.startsWith("$") &&
+      part.endsWith("$") &&
+      part.length > 2 &&
+      /\\(?:text|quad|times|rightarrow|approx|%)/.test(part)
+    ) {
+      return (
+        <span key={idx} className="font-medium text-slate-900 dark:text-slate-100">
+          {formatLatexMath(part.slice(1, -1))}
+        </span>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={idx} className="italic text-slate-700 dark:text-slate-300">
+          {renderInlineParts(part.slice(1, -1), null, null, depth + 1)}
+        </em>
+      );
+    }
+    return (
+      <React.Fragment key={idx}>
+        {renderWithTerms(part, matcher, byLower)}
+      </React.Fragment>
+    );
+  });
+}
+
 export function RichInline({ text, glossaryTerms = null }) {
   const { matcher, byLower } = useMemo(() => {
     if (!glossaryTerms || glossaryTerms.length === 0) {
@@ -114,55 +209,7 @@ export function RichInline({ text, glossaryTerms = null }) {
       : String(text);
   if (!normalized) return null;
 
-  const parts = normalized.split(
-    /(\*\*[^*]+\*\*|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>|`[^`]+`|\*[^*\n]+\*)/g
-  );
-
-  return parts.map((part, idx) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-100">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    if (part.startsWith("<b>") && part.endsWith("</b>")) {
-      return (
-        <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-100">
-          {part.slice(3, -4)}
-        </strong>
-      );
-    }
-    if (part.startsWith("<i>") && part.endsWith("</i>")) {
-      return (
-        <em key={idx} className="italic text-slate-700 dark:text-slate-300">
-          {part.slice(3, -4)}
-        </em>
-      );
-    }
-    if (part.startsWith("`") && part.endsWith("`")) {
-      return (
-        <code
-          key={idx}
-          className="rounded bg-slate-100 border border-slate-200 px-1.5 py-0.5 font-mono text-[11px] text-blue-700 dark:bg-slate-800 dark:border-slate-700 dark:text-blue-300"
-        >
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
-      return (
-        <em key={idx} className="italic text-slate-700 dark:text-slate-300">
-          {part.slice(1, -1)}
-        </em>
-      );
-    }
-    return (
-      <React.Fragment key={idx}>
-        {renderWithTerms(part, matcher, byLower)}
-      </React.Fragment>
-    );
-  });
+  return renderInlineParts(normalized, matcher, byLower, 0);
 }
 
 function extractHooks(str) {

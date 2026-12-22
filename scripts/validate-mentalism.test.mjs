@@ -213,6 +213,32 @@ describe("Wing 3 Cognitive Mentalism & Linguistics", () => {
       assert.deepEqual([...head.subarray(0, 3)], [0xff, 0xd8, 0xff], `Not JPEG: ${card.portraitPath}`);
     }
   });
+
+  it("contains zero raw LaTeX delimiters or commands in mentalism.json", () => {
+    const serialized = JSON.stringify(mentalism);
+    const rawLatexTokens = [
+      "$$",
+      "\\text{",
+      "\\quad",
+      "\\rightarrow",
+      "\\times",
+      "\\approx",
+      "\\%",
+    ];
+    for (const tok of rawLatexTokens) {
+      assert.equal(
+        serialized.includes(tok),
+        false,
+        `Found raw LaTeX token "${tok}" in src/data/mentalism.json`
+      );
+    }
+    const mathDollarRx = /\$[^$\n"]*(?:\\\\|\^)[^$\n"]*\$/;
+    assert.equal(
+      mathDollarRx.test(serialized),
+      false,
+      "Found raw LaTeX math $...$ expression in src/data/mentalism.json"
+    );
+  });
 });
 
 describe("Wing 3 FSRS spaced-retrieval engine", () => {

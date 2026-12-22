@@ -381,6 +381,88 @@ function parseModule(fileName, rawMd, patches, order) {
   };
 }
 
+const SUPERSCRIPTS = {
+  0: "⁰",
+  1: "¹",
+  2: "²",
+  3: "³",
+  4: "⁴",
+  5: "⁵",
+  6: "⁶",
+  7: "⁷",
+  8: "⁸",
+  9: "⁹",
+};
+
+function formatLatexCore(expr) {
+  return String(expr || "")
+    .replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/\\times/g, "×")
+    .replace(/\\approx/g, "≈")
+    .replace(/\\rightarrow/g, "→")
+    .replace(/\\quad/g, " ")
+    .replace(/\\%/g, "%")
+    .replace(/\^([0-9])/g, (_, d) => SUPERSCRIPTS[d] || `^${d}`)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeLatex(str) {
+  if (typeof str !== "string" || !str.includes("$")) return str;
+
+  // 1. Display math blocks $$...$$
+  let out = str.replace(/\$\$([\s\S]*?)\$\$/g, (_, rawInner) => {
+    const inner = rawInner.trim();
+    if (inner.includes("\\quad") && inner.includes("=")) {
+      const items = inner
+        .split(/\\quad/)
+        .map((part) => formatLatexCore(part).replace(/,\s*$/, "").trim())
+        .filter(Boolean);
+      if (items.length >= 2) {
+        return items.map((it) => `\`${it}\``).join(" · ");
+      }
+    }
+    return `**${formatLatexCore(inner)}**`;
+  });
+
+  // 2. Inline math $...$ (strictly skipping currency like $400,000 or $40–$50)
+  out = out.replace(/(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)/g, (full, inner) => {
+    const trimmed = inner.trim();
+    // Single uppercase/lowercase math variable (e.g. $X$)
+    if (/^[A-Za-z]$/.test(trimmed)) {
+      return `*${trimmed}*`;
+    }
+    // Plain number with no currency tail inside $...$ (e.g. $40$)
+    if (/^\d+(?:\.\d+)?$/.test(trimmed)) {
+      return trimmed;
+    }
+    // Unambiguous LaTeX math commands inside $...$
+    if (/\\(?:text|quad|times|rightarrow|approx|%)|\^[0-9]/.test(trimmed)) {
+      return formatLatexCore(trimmed);
+    }
+    // Simple symbolic equations (e.g. $X = Y$)
+    if (/^[A-Za-z]\s*=\s*[A-Za-z0-9]+$/.test(trimmed)) {
+      return trimmed;
+    }
+    return full;
+  });
+
+  return out;
+}
+
+function sanitizeLatexInTree(value) {
+  if (typeof value === "string") return normalizeLatex(value);
+  if (Array.isArray(value)) return value.map(sanitizeLatexInTree);
+  if (value && typeof value === "object") {
+    const next = {};
+    for (const [k, v] of Object.entries(value)) {
+      next[k] = sanitizeLatexInTree(v);
+    }
+    return next;
+  }
+  return value;
+}
+
 function validateFourInvariants(bundle, extraExistingGlossaryIds = new Set()) {
   const errors = [];
   const glossaryIds = new Set([
@@ -500,14 +582,14 @@ function main() {
     modules[mod.id] = mod;
   });
 
-  const bundle = {
+  const bundle = sanitizeLatexInTree({
     schemaVersion: "1.0.0",
     wingId: "mentalism",
     title: "Wing 3: Cognitive Mentalism & Linguistics",
     tiers: TRACKS,
     masterGlossary,
     modules,
-  };
+  });
 
   // 4. Validate all 4 invariants
   const validation = validateFourInvariants(bundle);

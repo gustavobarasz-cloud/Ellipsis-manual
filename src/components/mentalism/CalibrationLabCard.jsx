@@ -10,6 +10,7 @@ import {
   Scale,
   Sparkles,
 } from "lucide-react";
+import { RichInline } from "../shared/RichMarkdown";
 
 const ARCHETYPE_ICONS = {
   observation: Eye,
@@ -106,12 +107,12 @@ export default function CalibrationLabCard({
 
       {/* Scenario */}
       <div className="mt-4 rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
-        {lab.scenario}
+        <RichInline text={lab.scenario} />
       </div>
 
       {/* Prompt */}
       <div className="mt-3.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
-        {lab.prompt}
+        <RichInline text={lab.prompt} />
       </div>
 
       {/* Options */}
@@ -145,7 +146,7 @@ export default function CalibrationLabCard({
                 </span>
                 <div className="flex-1 space-y-1">
                   <div className="text-[13px] leading-relaxed text-slate-800 dark:text-slate-200">
-                    {opt.text}
+                    <RichInline text={opt.text} />
                   </div>
                   {isPicked && (
                     <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 space-y-0.5">
@@ -159,7 +160,7 @@ export default function CalibrationLabCard({
                         {opt.tag}
                       </div>
                       <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                        {opt.feedback}
+                        <RichInline text={opt.feedback} />
                       </p>
                     </div>
                   )}
