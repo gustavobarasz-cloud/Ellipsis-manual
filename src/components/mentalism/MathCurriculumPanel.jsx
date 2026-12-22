@@ -20,6 +20,7 @@ import {
 } from "../../data/mathCurriculum";
 import { playCelebrationChord, playHitChime, playMissThud } from "../../lib/forgeAudio";
 import { awardMentalismProgress } from "./useMentalismState";
+import MathVisualDiagram from "./MathVisualModels";
 
 function countSentences(text) {
   const clean = String(text || "").trim();
@@ -334,9 +335,30 @@ export default function MathCurriculumPanel({
                 <h3 className="text-base font-bold text-slate-950 dark:text-white">
                   {sec.heading}
                 </h3>
-                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  {sec.prose}
-                </p>
+                <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {(Array.isArray(sec.paragraphs) && sec.paragraphs.length > 0
+                    ? sec.paragraphs
+                    : [sec.prose]
+                  ).map((para, pIdx) => (
+                    <p key={pIdx}>{para}</p>
+                  ))}
+                </div>
+                {sec.visualId && (
+                  <div className="pt-1 overflow-x-auto">
+                    <MathVisualDiagram visualId={sec.visualId} />
+                  </div>
+                )}
+                {sec.visualizeCue && (
+                  <div className="flex items-start gap-2.5 rounded-xl border border-indigo-200/80 bg-indigo-50/75 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed text-indigo-950 dark:border-indigo-700/60 dark:bg-indigo-950/40 dark:text-indigo-100">
+                    <Eye className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                    <span>
+                      <strong className="font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mr-1.5">
+                        Pause &amp; Picture This
+                      </strong>
+                      {sec.visualizeCue}
+                    </span>
+                  </div>
+                )}
                 {sec.formula && (
                   <div className="inline-block rounded-xl border border-violet-200 bg-white px-3.5 py-2 font-mono text-xs sm:text-sm font-bold text-violet-900 shadow-sm dark:border-violet-800 dark:bg-slate-900 dark:text-violet-200">
                     {sec.formula}

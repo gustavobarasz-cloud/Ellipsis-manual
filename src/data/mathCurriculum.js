@@ -29,6 +29,19 @@ export const MATH_PILLAR_STYLES = {
   },
 };
 
+export const VISUAL_MODEL_IDS = [
+  "rule-of-thumb-hand",
+  "give-take-visual",
+  "flash-anzan-soroban",
+  "shortcuts-visual",
+  "reference-circles-visual",
+  "square-and-sevenths-visual",
+  "defensive-gates-visual",
+  "doomsday-wheel-visual",
+  "mathemagic-visual",
+  "pao-channel-visual",
+];
+
 export const MATH_CURRICULUM_MODULES = [
   {
     id: "MM00",
@@ -53,7 +66,13 @@ export const MATH_CURRICULUM_MODULES = [
     sections: [
       {
         heading: "1. The 5 Core Primitives (80/20 Minimum Viable Expertise)",
-        prose: "Memorizing dozens of brittle tricks collapses the instant a real-world number doesn't fit a template. Every calculation in this curriculum reduces to five reusable levers:",
+        prose: "Memorizing dozens of brittle tricks collapses the instant a real-world number doesn't fit a template. Every calculation in this curriculum reduces to five reusable levers that work together like gears inside a watch.",
+        paragraphs: [
+          "Memorizing dozens of brittle tricks collapses the instant a real-world number doesn't fit a template. Every calculation in this curriculum reduces to five reusable levers that work together like gears inside a watch. Rather than asking 'Which secret trick fits 68 × 43?', your brain simply pulls the lowest-friction lever.",
+          "Think of working memory like a small desk with only four slots. School-taught arithmetic burns three slots storing the original problem, the partial product, and the carry flag — leaving almost no room to actually compute. Each of the five primitives clears slots off that desk: Left-to-Right retires digits the instant you absorb them, Decomposition trades ugly digits for clean round neighbors, Reference-Base centers both numbers on a shared anchor, Mod-Checks verify your answer without redoing the math, and Spatial Offloading moves finished digits out of your inner voice onto your hands or a mental image.",
+          "Once those five motions feel automatic, speed shows up as a side effect of lower friction. You stop trying to calculate faster and start removing the extra steps that made calculation slow in the first place.",
+        ],
+        visualizeCue: "Picture a small mahogany desk with four trays. Every time you finish using a digit, sweep it straight into the floor bin so the desk holds only ONE live glowing number.",
         workedExamples: [
           {
             problem: "How the 5 levers route any problem",
@@ -70,31 +89,54 @@ export const MATH_CURRICULUM_MODULES = [
       },
       {
         heading: "2. Arthur Benjamin's Rule of Thumb (Finger-Holding 0–9)",
-        prose: "When a multi-digit division or running sum produces digits you want to announce all at once for dramatic effect, use one hand as a silent 0–9 register modeled on sign language. Your thumb frees you from running out of fingers at five.",
+        prose: "When a multi-digit sum, product, or division produces digits you want to announce all at once for dramatic effect, use one hand as a silent 0–9 register modeled on sign language. Your thumb frees you from running out of fingers at five.",
+        paragraphs: [
+          "When a multi-digit sum, product, or division produces digits you want to announce all at once for dramatic effect, use one hand as a silent 0–9 register modeled on sign language. Your thumb frees you from running out of fingers at five. Without this, you end up muttering 'remember seven… remember seven…' inside your head — and that inner voice immediately collides with the next calculation.",
+          "From 0 through 5, simply raise the matching number of fingers as usual (fist = 0, full open palm = 5). From 6 through 9, keep the hand relaxed palm-toward-you and walk your thumb tip inward from the outside edge of the hand: pinky = 6, ring = 7, middle = 8, index = 9. Notice why that order is so easy to learn without looking down — 6 is the smallest, outermost finger, and each higher digit walks one step closer to the thumb.",
+          "Here is the live stage choreography that makes Arthur Benjamin look superhuman on 3-digit × 1-digit and 4-digit problems: park the hundreds digit on your LEFT hand, park the tens digit on your RIGHT hand, and let your mouth solve only the tiny ones digit plus any final carry. When you are ready to reveal a number like 764, your eyes aren't hunting through memory — you literally just read left hand, right hand, mouth.",
+        ],
+        visualId: "rule-of-thumb-hand",
+        visualizeCue: "Hold both hands low in your lap where no one stares. Tap 6 (pinky), 7 (ring), 8 (middle), 9 (index) ten times with your eyes closed until your fingertips know each digit by touch alone.",
         workedExamples: [
           {
-            problem: "Encoding 6, 7, 8, and 9 on one hand",
+            problem: "Encoding 6, 7, 8, and 9 on one hand — plus a live 2-hand hold",
             steps: [
-              "0–5: Hold up the matching count of fingers normally.",
-              "6: Touch thumb tip to pinky tip (three other fingers extended).",
+              "0–5: Hold up the matching count of fingers normally (closed fist = 0, open hand = 5).",
+              "6: Touch thumb tip to pinky tip (other three fingers comfortably extended).",
               "7: Touch thumb tip to ring-finger tip.",
               "8: Touch thumb tip to middle-finger tip.",
               "9: Touch thumb tip to index-finger tip.",
+              "Two-Hand Demo (76): Left hand holds 7 (thumb-to-ring = 70), Right hand holds 6 (thumb-to-pinky = 6). Say 'seventy-six' effortlessly while your brain moves on.",
             ],
-            mentalScreenNote: "With two hands you silently store any 2-digit quotient or carry (e.g., 73) without hijacking your phonological loop.",
+            mentalScreenNote: "In stage performance, keep your hands relaxed near your belt or notebook. A quick physical posture takes zero phonological bandwidth — unlike silently repeating 'seven… six…'.",
+          },
+          {
+            problem: "Live Division Choreography: 478 ÷ 6",
+            steps: [
+              "Leading chunk: 6 goes into 47 seven times (42). Park '7' on your LEFT hand (thumb-to-ring).",
+              "Subtract 47 − 42 = 5, bring down 8 → remainder is 58.",
+              "6 goes into 58 nine times (54). Park '9' on your RIGHT hand (thumb-to-index), remainder 4 (⅔ = .666…).",
+              "Read hands + mouth smoothly in one breath: 'Seventy-nine… point six-six-six.'",
+            ],
           },
         ],
-        watchOut: "Never treat finger-holding as a crutch for basic sums; reserve it for parking completed output digits while you compute the remaining digits.",
+        watchOut: "Don't confuse palm-facing with spectator-facing: keep your hand angled softly toward yourself so you feel the thumb pad firmly, and NEVER use finger-holding to count basic sums like 7 + 5 — reserve it purely for parking completed digits while you compute the next chunk.",
       },
       {
         heading: "3. The Accelerated-Learning Loop for Speed Math",
         prose: "From Build Rapid Expertise and Build a Better Brain: skill speed comes from myelination driven by frequent, low-stress retrieval — not hour-long marathons.",
+        paragraphs: [
+          "From Build Rapid Expertise and Build a Better Brain: skill speed comes from myelination driven by frequent, low-stress retrieval — not hour-long marathons. Every time you calmly retrieve the exact intermediate checkpoint of a mental calculation, your nervous system wraps a microscopic layer of myelin around that circuit, making the signal fire faster and cleaner next time.",
+          "Under harsh timer pressure too early, the opposite happens. The brain's threat detector (the amygdala) flares up, floods working memory with stress chemistry, and physically shrinks the prefrontal bandwidth you need to hold a carry. That is the entire secret behind 'math freeze': it is rarely a lack of intelligence, and almost always an overloaded buffer meeting a clock too soon.",
+          "Five crisp minutes per day of untimed clarity followed by short, winnable sprints beats one exhausting weekend cram session by a wide margin. Always earn accuracy first, then let speed emerge naturally as you drop the scaffolding.",
+        ],
+        visualizeCue: "Before starting any timed sprint, exhale for 4 seconds and picture one calm, wide chalkboard in your head. If you freeze, drop the clock — never fight panic with more panic.",
         workedExamples: [
           {
-            problem: "Your 6-step progression per module",
+            problem: "Your 6-step progression per module (5-minute daily myelination)",
             steps: [
               "Step 1 — Understand 'Why': Read the algebraic or visual geometry so the rule can be re-derived if forgotten.",
-              "Step 2 — Mental-Screen Walk: Trace each worked example with labels visible until the motion feels effortless.",
+              "Step 2 — Mental-Screen Walk: Use the interactive diagram and trace every worked example until the motion feels obvious.",
               "Step 3 — Untimed Strategy Check: Answer the 3 micro-checks and write a 2-sentence Feynman teach-back.",
               "Step 4 — Guided Steps Drill: Turn on Guided Steps inside Sprints to groove the exact intermediate checkpoints.",
               "Step 5 — Timed Fluency Gate: Run 75% frontier / 25% anti-decay sprints until speed becomes automatic.",
@@ -183,8 +225,13 @@ export const MATH_CURRICULUM_MODULES = [
     ],
     sections: [
       {
-        heading: "1. Left-to-Right 2-Digit & 3-Digit Addition",
+        heading: "1. Left-to-Right 2-Digit & 3-Digit Addition (With Look-Ahead Carry)",
         prose: "Hold the first number intact and feed the second number into it from largest chunk to smallest chunk. Watch how each step produces a cleaner, smaller remainder.",
+        paragraphs: [
+          "Hold the first number intact and feed the second number into it from largest chunk to smallest chunk. In 538 + 376, you only ever hold ONE live number glowing on your screen: 538 morphs into 838 (+300), then into 908 (+70), then into 914 (+6). The moment a chunk is absorbed, forget it completely.",
+          "One extra reflex — Look-Ahead Carry — makes you sound effortless when reading answers aloud from left to right. Before you pronounce the hundreds digit of 368 + 379, peek one column right: do the tens (6 + 7 = 13) spill over 10? Yes! So immediately jump from 600 straight to 700, say 'seven hundred…', and read off the remaining 47 cleanly ('…forty-seven'). Zero awkward mid-sentence corrections!",
+        ],
+        visualizeCue: "Picture each running total as a mechanical odometer drum rolling forward: 538 → click +300 → 838 → click +70 → 908 → click +6 → 914. Old numbers vanish behind the shutter.",
         formula: "a + (100h + 10t + u) = ((a + 100h) + 10t) + u",
         workedExamples: [
           {
@@ -196,19 +243,26 @@ export const MATH_CURRICULUM_MODULES = [
             mentalScreenNote: "Watch '47' morph directly into '77', then '85'. Never keep '47' or '38' alive once absorbed.",
           },
           {
-            problem: "538 + 376",
+            problem: "368 + 379 (Look-Ahead Carry)",
             steps: [
-              "Add hundreds: 538 + 300 = 838.",
-              "Add tens: 838 + 70 = 908 (notice 30 + 70 carries smoothly into 900).",
-              "Add ones: 908 + 6 = 914.",
+              "Hundreds: 368 + 300 = 668. Peek at tens (6+7 ≥ 10 → carry +100 coming!).",
+              "Add tens: 668 + 70 = 738. Peek at ones (8+9 ≥ 10 → carry +10 coming!).",
+              "Add ones: 738 + 9 = 747. Say smoothly: 'Seven hundred forty-seven.'",
             ],
           },
         ],
         watchOut: "Don't add hundreds-to-hundreds and tens-to-tens in separate piles if you tend to drop carries. Updating ONE running total prevents losing track.",
       },
       {
-        heading: "2. Give-and-Take Subtraction (Round Up & Add Back)",
+        heading: "2. Give-and-Take Subtraction & Subtracting Across Zeros",
         prose: "Whenever the second number ends near a clean ten or hundred (like 68, 79, or 487), jump past it to the clean boundary and refund the overshoot — turning ugly borrowing into effortless addition.",
+        paragraphs: [
+          "Whenever the second number ends near a clean ten or hundred (like 68, 79, or 487), jump past it to the clean boundary and refund the overshoot — turning ugly borrowing into effortless addition. On a number line, subtracting 487 from 632 means leaping backward a clean 500 (landing at 132), then bouncing gently forward +13 (landing at 145) because you overshot by 13!",
+          "Watch how cleanly this kills the #1 school-math nightmare: subtracting across zeros like 704 − 268. Instead of borrowing across the zero from 7 → 6 → 9 → 14, jump backward 300 from 704 (landing at 404), then refund the 100-complement of 68 (+32) → 436! Every digit falls out in calm forward motion.",
+          "Notice the hidden superpower connecting Sections 2 and 3: the exact overshoot you refund (R − b) is ALWAYS the Nikhilam complement of the bottom digits!",
+        ],
+        visualId: "give-take-visual",
+        visualizeCue: "Use the interactive Number Line above: trace the big leftward leap past 487 to −500, then the bright emerald rebound arrow +13. Then flip the toggle to Nikhilam to watch 1,000 − 556 and 1,000 − 340 fall out left-to-right.",
         formula: "a − b = (a − R) + (R − b)",
         workedExamples: [
           {
@@ -220,10 +274,11 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
           {
-            problem: "82 − 39",
+            problem: "704 − 268 (Across-the-Zero Killer!)",
             steps: [
-              "Round 39 up by 1 to 40.",
-              "82 − 40 = 42, then give back +1 → 43.",
+              "Round 268 UP to 300. Overshoot = complement of 68 → +32.",
+              "Subtract the clean hundred: 704 − 300 = 404.",
+              "Give back the overshoot: 404 + 32 = 436! (Zero borrowing!)",
             ],
           },
         ],
@@ -231,7 +286,11 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "3. Complements to 100 & 1,000 (Nikhilam Sutra)",
         prose: "Subtraction from 100, 1,000, or 10,000 never requires borrowing. Subtract every digit from 9 from left to right, and subtract the final non-zero digit from 10.",
-        formula: "All digits from 9 · Last digit from 10",
+        paragraphs: [
+          "Subtraction from 100, 1,000, or 10,000 never requires borrowing. Vedic math's Nikhilam sutra — 'all from 9, last from 10' — outputs every single digit left-to-right with zero hesitation. Why does it work? Because 1,000 equals 999 + 1! Subtracting from 999 takes zero carries (every digit is ≤ 9), and adding that extra +1 at the end simply changes the last digit's subtraction from 9 to 10.",
+          "Whenever a number ends in zero (like 1,000 − 340), remember the zero is already settled: copy it verbatim and run 'all from 9, last from 10' ending at the last non-zero digit (9 − 3 = 6, 10 − 4 = 6, copy 0 → 660).",
+        ],
+        formula: "All digits from 9 · Last non-zero digit from 10",
         workedExamples: [
           {
             problem: "1,000 − 556",
@@ -243,29 +302,47 @@ export const MATH_CURRICULUM_MODULES = [
             mentalScreenNote: "You can read 4… 4… 4 aloud instantaneously before your eyes even finish scanning right.",
           },
           {
-            problem: "100 − 37",
+            problem: "1,000 − 340 (Trailing-Zero Edge Case)",
             steps: [
-              "Tens: 9 − 3 = 6.",
-              "Ones: 10 − 7 = 3 → 63 (double-check: 63 + 37 = 100).",
+              "Trailing zero stays 0.",
+              "Last non-zero digit (4) from 10: 10 − 4 = 6.",
+              "Leading digit (3) from 9: 9 − 3 = 6 → 660.",
             ],
           },
         ],
-        watchOut: "If a number ends in zero (e.g., 1,000 − 340), copy the trailing zero and apply '9s then 10' only to the digits ending at the last non-zero digit (9 − 3 = 6, 10 − 4 = 6, keep 0 → 660).",
+        watchOut: "Never apply 'from 10' to a trailing zero (that makes 10, which breaks the single-digit slot). Always stop the 'from 10' rule on the LAST NON-ZERO digit.",
       },
       {
-        heading: "4. Flash Anzan Mental-Screen Technique",
-        prose: "Flash Anzan trains visuospatial working memory by stripping away speech. As each number flashes, update the displayed total directly in place rather than saying 'plus forty-seven equals one hundred twelve' in your head.",
+        heading: "4. Flash Anzan & The Mental Soroban (Visual Abacus Method)",
+        prose: "Flash Anzan trains pure visuospatial working memory by replacing inner speech with bead shapes. Instead of chanting 'twenty-four plus thirty-eight equals sixty-two', your brain flashes a silent picture of a 3-column Japanese Soroban and moves the beads directly.",
+        paragraphs: [
+          "Flash Anzan trains pure visuospatial working memory by replacing inner speech with bead shapes. World-champion mental calculators don't talk fast inside their heads — their inner voice stays completely quiet while they stare at an imaginary Japanese Soroban (abacus) right behind their eyelids. Each column represents one place value (Hundreds · Tens · Ones) divided by a horizontal beam. Above the beam sits 1 gold Heaven Bead worth 5; below the beam sit 4 violet Earth Beads worth 1 each. Only beads PUSHED TO THE BEAM count!",
+          "Why does a Soroban crush verbal arithmetic for speed? Because of subitizing: your visual cortex recognizes 0–9 instantaneously as a single geometric stamp (no counting!). 0 is empty; 1–4 are Earth beads lifted up; 5 is the single gold Heaven bead dropped down; 6–9 are simply the gold 5-bead PINCHED against 1–4 Earth beads. Every number flashes as one quiet photo instead of a three-word English sentence.",
+          "How do you handle a carry when a column fills up — like adding +8 when you already have 4? Instead of mentally solving '4 + 8 = 12', execute one automatic bead gesture called a Complement Trade: '+8' is identical to '+10 (lift 1 bead in the column to your LEFT), then −2 (drop 2 beads in the current column)!' Adding +9 is '+10, −1'; subtracting −5 across a boundary is '−10, +5'. And if you ever drop a frame during a fast stream, DON'T freeze chasing the missed number — keep your last clean bead snapshot, finish the rest calmly, and tune the Flash Anzan speed down by 200ms until every bead snap lands automatically.",
+        ],
+        visualId: "flash-anzan-soroban",
+        visualizeCue: "Play with the interactive 3-Column Soroban above right now! Step through 24 → +38 → +19 → −15, then flip to 'Mental Screen' mode so only the glowing silhouette remains. Close your eyes after each step and see the gold 5-bead and violet 1-beads hugging the beam.",
         workedExamples: [
           {
-            problem: "Streaming 24 → +38 → +19 → −15",
+            problem: "Streaming 24 → +38 → +19 → −15 on the Mental Soroban",
             steps: [
-              "See 24. Hold '24' still and quiet.",
-              "Flash +38: bump tens to 54, add 8 → stamp '62' (discard 24 and 38).",
-              "Flash +19: think '+20, −1' → stamp '81'.",
-              "Flash −15: drop 10 to 71, drop 5 → stamp '66'.",
+              "Stamp 24: Tens = 2 violet beads up. Ones = 4 violet beads up. (Total = 24. Silence your voice!)",
+              "Flash +38: Tens +3 → 5 (drop 2 violet down, drop gold 5-bead down → 5 tens). Ones +8 → Complement Trade (+10 left → 6 tens; −2 ones → 2 violet up). Stamp reads '62'.",
+              "Flash +19: Think '+20, −1' → Tens 6→8 (gold 5 + 3 violet). Ones 2→1 (drop 1 violet). Stamp reads '81'.",
+              "Flash −15: Tens −1 (8→7: gold 5 + 2 violet → 71). Ones −5 (trade −10 left, +5 right → 6 tens, gold 5 + 1 violet). Final stamp: 66!",
+            ],
+            mentalScreenNote: "In the beginning, tap the sandbox buttons (+1, +5, +10, −1, +25) on the Soroban above for 2 minutes a day before running Flash Anzan drills. Once the bead shape pops up silently in <0.5s, turn off sub-vocalization completely.",
+          },
+          {
+            problem: "What to do when you miss a flash (Dropped-Frame Protocol)",
+            steps: [
+              "Never gasp or rewind mentally — rewinding erases the beads you ALREADY hold.",
+              "If a flash looks blurry, lock onto the tens digit first, absorb the flash after it, and finish the run calmly.",
+              "After the run, slow Flash Anzan duration up by +150–250ms until you hit 3 consecutive perfect streams, then speed back down.",
             ],
           },
         ],
+        watchOut: "The biggest beginner mistake in Flash Anzan is silently reading the numbers in English ('plus thirty-eight…'). The instant your lips or throat twitch, drop the digit count to 1-digit flashes and force yourself to SEE bead shapes instead of hearing words.",
       },
     ],
     microChecks: [
@@ -341,36 +418,49 @@ export const MATH_CURRICULUM_MODULES = [
     ],
     sections: [
       {
-        heading: "1. ×11 Neighbor-Add & ×9 / ×99 (Ekanyunena)",
-        prose: "Multiplying by 11 adds each digit to its neighbor. Multiplying a 2-digit number by 99 subtracts 1 for the left pair and takes its 100-complement for the right pair (wait: 99-complement of n−1!).",
+        heading: "1. ×11 Neighbor-Add (2-Digit & 3-Digit) & ×9 / ×99 (Ekanyunena)",
+        prose: "Multiplying by 11 adds each digit to its neighbor. Multiplying a 2-digit number by 99 subtracts 1 for the left pair and takes its 99-complement for the right pair.",
+        paragraphs: [
+          "Multiplying by 11 works visually because 11 × N = 10N + N — meaning you literally slide a copy of the number one slot left and add each adjacent pair! For 2-digit numbers (67 × 11), separate the outer digits and drop their sum inside (6 | 13 | 7 → carry 1 left → 737). For 3-digit or longer numbers (478 × 11), chain neighbors right-to-left while keeping track of any carry on your finger or left-to-right with a quick look-ahead.",
+          "Why does Vedic math's Ekanyunena ('by one less than the previous one') solve any 2-digit × 99 instantly? Because 99 × n = 100n − n = 100(n − 1) + (100 − n)! Notice that (100 − n) is simply the 9s complement of (n − 1): for 42 × 99, drop 1 → 41, then read each digit from 9 → 58 → 4,158! You get every digit effortlessly with zero multiplication.",
+        ],
+        visualizeCue: "Picture 478 stacked directly above 4780 — every middle column is just two neighboring digits hugging together (7+8=15, 4+7=11).",
         formula: "AB × 11 = A | (A+B) | B   ·   n × 99 = (n−1) | (99 − (n−1))",
         workedExamples: [
           {
-            problem: "67 × 11",
+            problem: "67 × 11  and  478 × 11 (3-Digit Carry Chain!)",
             steps: [
-              "Split 6 and 7, sum them in the middle: 6 + 7 = 13.",
-              "Write 3 in the middle and carry 1 left to 6 → 737.",
+              "67 × 11: Split 6 and 7, sum in the middle: 6 + 7 = 13. Carry 1 left to 6 → 737.",
+              "478 × 11: Copy right edge '8'. Neighbor 7+8 = 15 (write 5, carry 1). Neighbor 4+7+1 = 12 (write 2, carry 1). Left edge 4+1 = 5 → 5,258!",
+              "Left-to-Right shortcut check: 478 × 11 ≈ 4780 + 478 = 5,258 (exact match!).",
             ],
           },
           {
-            problem: "42 × 99",
+            problem: "42 × 99 (Ekanyunena)",
             steps: [
               "Left side: 42 − 1 = 41.",
               "Right side (9s complement of 41): 99 − 41 = 58.",
-              "Join → 4,158 (why? 42×100 − 42 = 4100 + (100−42) = 4158!).",
+              "Join → 4,158 (why? 42×100 − 42 = 4100 + (100−42) = 4,158!).",
             ],
           },
         ],
+        watchOut: "On 3-digit ×11 problems, check if ANY adjacent pair sums to ≥ 10 before speaking the leftmost digit — in 478 × 11, 4+7 = 11 bumps the leading 4 straight up to 5!",
       },
       {
-        heading: "2. ×5 and ÷5 (Decimal Shift Twins)",
-        prose: "Because 5 = 10 ÷ 2, multiplying by 5 is halving with a zero tacked on, and dividing by 5 is doubling with a decimal shifted left.",
+        heading: "2. ×5, ÷5, ×25 & ÷25 (Decimal Shift Family)",
+        prose: "Because 5 = 10 ÷ 2 and 25 = 100 ÷ 4, multiplying or dividing by 5 and 25 replaces times tables with fast halving or doubling plus a decimal slide.",
+        paragraphs: [
+          "Because 5 is simply half of 10, multiplying by 5 is halving with a zero tacked on — and dividing by 5 is doubling with the decimal shifted left! For odd numbers times 5 (like 37 × 5), drop 1 to 36, halve to 18, and tack on a 5 → 185.",
+          "Extend the exact same insight one step further to 25 = 100 ÷ 4: to multiply by 25, divide by 4 (halve twice!) and tack on '00' (if remainder 1 → 25, remainder 2 → 50, remainder 3 → 75). To divide by 25 (like 625 ÷ 25), double twice (×4) and slide the decimal left two places!",
+        ],
         workedExamples: [
           {
-            problem: "48 × 5  and  235 ÷ 5",
+            problem: "48 × 5,  235 ÷ 5,  and  38 × 25 / 625 ÷ 25",
             steps: [
-              "48 × 5: halve 48 → 24, ×10 → 240. (For odd: 37×5 → half of 36 is 18, end in 5 → 185.)",
-              "235 ÷ 5: double 235 → 470, drop the zero (÷10) → 47.",
+              "48 × 5: halve 48 → 24, ×10 → 240. (Odd: 37 × 5 → half of 36 is 18, end in 5 → 185.)",
+              "235 ÷ 5: double 235 → 470, drop zero (÷10) → 47.",
+              "38 × 25: 38 ÷ 4 = 9 remainder 2 → 950! (Because 2 × 25 = 50.)",
+              "625 ÷ 25: double 625 → 1,250, double again → 2,500, ÷100 → 25.",
             ],
           },
         ],
@@ -378,6 +468,10 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "3. Squaring Ending in 5 & Same-Tens / Ones-Sum-10 (Ekadhikena)",
         prose: "Any two numbers with the same tens digit whose ones digits sum to 10 (including every square ending in 5!) obey one Vedic sutra: 'By one more than the previous one.'",
+        paragraphs: [
+          "Any two numbers with the same tens digit whose ones digits sum to 10 (including every square ending in 5!) obey one Vedic sutra called Ekadhikena: 'By one more than the previous one.' Why does it work every single time? Because (10t + a)(10t + b) expands to 100t² + 10t(a + b) + ab. When a + b = 10, that middle term becomes 100t — so the hundreds chunk factors cleanly into t(t + 1) × 100, leaving ab sitting untouched in the last two digits!",
+          "Visually, imagine the two ones digits folding together to form a clean extra row of 10, bumping t copies of 10 up into t(t + 1) hundreds — and leaving only the tiny corner product a × b.",
+        ],
         formula: "(10t + a)(10t + b) where a + b = 10  →  t(t + 1) | (a × b)",
         workedExamples: [
           {
@@ -389,22 +483,28 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
         ],
-        watchOut: "When the ones digits are 1 and 9, write 09 — always reserve two digits on the right.",
+        watchOut: "When the ones digits are 1 and 9, always write 09 — reserve TWO full slots on the right.",
       },
       {
         heading: "4. Doubling & Halving + Difference of Squares",
         prose: "Products stay identical if you halve one factor and double the other — collapsing pairs with 5, 15, 25, or 35 into effortless tens/hundreds. And whenever two numbers sit equidistant from a clean midpoint m, multiply using Difference of Squares.",
+        paragraphs: [
+          "Doubling & Halving is pure conservation of area: picture a rectangle 16 wide by 25 tall. Slice it vertically in half and stack the right half underneath → now it's 8 wide by 50 tall. Do it once more → 4 wide by 100 tall = 400! Whenever you see an even number paired with 5, 15, 25, 35, or 45, halve the even side and double the 5-side until a clean zero pops out.",
+          "Difference of Squares — (m − d)(m + d) = m² − d² — works whenever two numbers sit the exact same distance d above and below a friendly midpoint m (like 47 and 53 around 50, or 18 and 22 around 20). Picture a 50×50 square: shave off 3 from the width (47) and paste it onto the height (53) — you come up short by exactly one tiny 3×3 corner (9), leaving 2,500 − 9 = 2,491!",
+        ],
+        visualId: "shortcuts-visual",
+        visualizeCue: "Click through the three interactive visual tabs above: Difference of Squares (47×53 area swing), ×11 Slide (67×11 & 478×11), and Double & Halve (16×25 → 4×100).",
         formula: "a × b = (a ÷ 2) × (2b)   ·   (m − d)(m + d) = m² − d²",
         workedExamples: [
           {
-            problem: "16 × 25  and  14 × 35",
+            problem: "16 × 25  and  14 × 35 (Double & Halve)",
             steps: [
               "16 × 25 → 8 × 50 → 4 × 100 = 400.",
               "14 × 35 → 7 × 70 = 490.",
             ],
           },
           {
-            problem: "47 × 53",
+            problem: "47 × 53 (Difference of Squares)",
             steps: [
               "Midpoint m = 50, distance d = 3.",
               "50² − 3² = 2,500 − 9 = 2,491.",
@@ -492,6 +592,11 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "1. Left-to-Right 2×1 & 3×1 (Plus Rounding Up)",
         prose: "Always multiply the biggest digit first. When the last digit is 8 or 9, rounding UP is almost always faster than carrying.",
+        paragraphs: [
+          "Always multiply the biggest digit first so the magnitude locks into place immediately. When you compute 47 × 6 left-to-right, your ear hears 'two hundred forty… plus forty-two… two eighty-two.' You never have to park the '2', carry the '4', multiply 4×6, add 4, and then reverse the digits back into English!",
+          "Watch for the Rounding-Up trigger whenever a number ends in 8 or 9 (like 79 × 6 or 398 × 4). Instead of grinding through an ugly carry-heavy multiplication (70×6 + 9×6), hop cleanly up to 80, multiply once (480), and shave back the tiny overshoot (6) → 474. That single habit eliminates the #1 source of 2×1 carry errors.",
+        ],
+        visualizeCue: "Picture 79 × 6 as an 80 × 6 brick wall with ONE tiny column of height 6 shaved cleanly off its right edge.",
         workedExamples: [
           {
             problem: "47 × 6",
@@ -521,6 +626,13 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "2. Handley's Reference-Number Method (Near 10, 20, 50, 100)",
         prose: "Pick a base B near both numbers. Write signed offsets da = a − B and db = b − B. Cross-add diagonally (a + db always equals b + da), multiply by B, then add (da × db).",
+        paragraphs: [
+          "Pick a base B near both numbers (10, 20, 50, or 100). Write each number's signed gap from the base inside a tiny mental circle directly above or below it: da = a − B and db = b − B. Now follow the diagonal cross-arrow — add (or subtract) one number with the OTHER number's gap! Remarkably, both diagonals ALWAYS give the exact same sum (a + db = b + da), giving you an instant sanity check built straight into the geometry.",
+          "Multiply that diagonal result by your reference base B (for 100 just tack on two zeros; for 50 halve and tack on two zeros; for 20 double and tack on one zero). Finally, multiply the two circle gaps together (da × db) and combine them with the sign rule: same signs (both below OR both above) ALWAYS add; mixed signs (one above, one below) ALWAYS subtract!",
+          "Why does this work visually for every pair in existence? Because expanding (B + da)(B + db) equals B(B + da + db) + (da)(db) — and B + da + db is literally just a + db!",
+        ],
+        visualId: "reference-circles-visual",
+        visualizeCue: "Look at the interactive Reference Circles above and toggle 96×94, 104×107, and 104×97. Trace the diagonal cross-arrow first, then snap the two tiny circle offsets together at the end.",
         formula: "a × b = (a + db) × B + (da × db)",
         workedExamples: [
           {
@@ -551,8 +663,13 @@ export const MATH_CURRICULUM_MODULES = [
         ],
       },
       {
-        heading: "3. Benjamin's 4 Weapons for General 2×2 (1-Second Hierarchy)",
+        heading: "3. Benjamin's 4 Weapons for General 2×2 (Including Ugly Primes)",
         prose: "When no instant MM02 shortcut applies, walk down this priority ladder — Factoring is the secret superstar because it avoids adding two big numbers altogether!",
+        paragraphs: [
+          "When no instant MM02 shortcut applies, walk down a 1-second decision tree: (1) Can either number factor cleanly (like 24 = 6×4, 18 = 6×3, 36 = 9×4)? If yes, chain two easy 2×1 steps — zero big addition required! (2) Does either number end in 8 or 9 (or 7 when the other is tidy)? Use Round-Up Subtraction (a × 30 − a). (3) Otherwise, split the cleaner factor into tens + ones (Addition Split).",
+          "What about the dreaded 'ugly prime × prime' case like 79 × 67 or 83 × 47 where neither factor breaks cleanly? Don't panic — pick the factor closer to a multiple of 10! For 79 × 67, round 79 UP to 80 and compute 80 × 67 − 67. For 83 × 47, compare 80 × 47 + 3 × 47 (addition) vs 50 × 83 − 3 × 83 (subtraction) — notice how rounding 47 up to 50 makes the big multiplication just half of 83 × 100 = 4,150!",
+        ],
+        visualizeCue: "Before touching a single digit of an ugly 2×2, ask: 'Which number is closest to a clean zero or a 50?' Snap that number to the boundary first, then pay back the tiny gap.",
         workedExamples: [
           {
             problem: "Factoring: 43 × 24",
@@ -563,11 +680,19 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
           {
-            problem: "Subtraction / Round-Up: 43 × 29",
+            problem: "Ugly Prime × Prime (Round-Up): 79 × 67",
             steps: [
-              "29 is 30 − 1.",
-              "43 × 30 = 1,290.",
-              "Subtract 43 × 1: 1,290 − 43 = 1,247.",
+              "Neither number factors! Spot 79 = 80 − 1.",
+              "Compute 80 × 67: 8 × 60 (480) + 8 × 7 (56) = 536 → ×10 = 5,360.",
+              "Subtract ONE copy of 67: 5,360 − 67 → 5,300 − 7 = 5,293!",
+            ],
+          },
+          {
+            problem: "Ugly Prime × Prime (Half-Base 50): 83 × 47",
+            steps: [
+              "47 is only 3 below 50! Turn it into 50 − 3.",
+              "83 × 50 = half of 8,300 = 4,150.",
+              "Subtract 83 × 3 = 249: 4,150 − 250 + 1 = 3,901!",
             ],
           },
           {
@@ -579,7 +704,7 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
         ],
-        watchOut: "In the Addition Split, if both numbers end in 7, 8, or 9, switch to Rounding-Up Subtraction — carrying across two messy partial products is where 80% of mental slips happen.",
+        watchOut: "In the Addition Split, if both numbers end in 7, 8, or 9, switch immediately to Rounding-Up Subtraction — carrying across two messy partial products is where 80% of mental slips happen.",
       },
     ],
     microChecks: [
@@ -658,6 +783,11 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "1. Universal 2-Digit Squaring",
         prose: "Always choose the shortest distance d (0 to 5) to the nearest multiple of 10. That guarantees d² ≤ 25.",
+        paragraphs: [
+          "Always choose the shortest distance d (0 to 5) to the nearest multiple of 10. That single choice guarantees d² is tiny — always one of 0, 1, 4, 9, 16, or 25! Rather than memorizing 100 separate squares, you reshape any square a × a into a clean rectangle (a − d) × (a + d) plus a tiny corner square d².",
+          "Picture a 46 × 46 tile square visually: shave a 4-unit strip off one edge (down to 42) and paste it onto the adjacent edge (up to 50). The main block is instantly 50 × 42 = 2,100, and the missing corner you still owe back is a neat little 4 × 4 square (16) → 2,116! Once you see that strip move in your mind's eye, you will never confuse whether to add or subtract d²: you ALWAYS add d².",
+        ],
+        visualizeCue: "Picture a square of tiles labeled 46×46. Slice a thin strip of width 4 off the side, rotate it, and snap it onto the top so one side becomes a clean 50 — then toss the tiny 4×4 corner tile (16) onto the pile.",
         formula: "a² = (a − d)(a + d) + d²",
         workedExamples: [
           {
@@ -681,6 +811,10 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "2. Left-to-Right Division & Factor Simplification",
         prose: "Estimate the largest clean tens-multiple that fits inside the dividend, subtract, and divide the remainder. If the divisor is composite, factor it first.",
+        paragraphs: [
+          "Mental division reverses the exact same left-to-right muscle you trained in MM01. Grab the largest friendly chunk that fits cleanly inside the dividend, subtract it silently, park the quotient digit on your Rule of Thumb hand (MM00) if you want a dramatic reveal, and repeat on the smaller remainder.",
+          "Whenever the divisor is composite (like 12, 15, 18, 24, or 36), don't divide by it head-on — split it into two tiny single-digit steps! Dividing by 18 becomes ÷2 then ÷9; dividing by 25 becomes ×4 then ÷100. And for ugly remainders over 7, drop straight into the cyclic 142857 wheel in Section 3 to speak six decimal digits without hesitating.",
+        ],
         workedExamples: [
           {
             problem: "468 ÷ 6",
@@ -697,11 +831,28 @@ export const MATH_CURRICULUM_MODULES = [
               "Now divide by 9: 189 ÷ 9 = 21.",
             ],
           },
+          {
+            problem: "473 ÷ 7 (Remainder → 6-Digit Decimal Tail!)",
+            steps: [
+              "Leading chunk: 60 × 7 = 420 (remainder 53).",
+              "Ones chunk: 7 × 7 = 49 (remainder 4 → 67 R4).",
+              "Convert 4/7 using the 142857 wheel (4 × 14 = 56 → starts at 5): .571428…",
+              "Read aloud effortlessly: 'Sixty-seven point five-seven-one-four-two-eight repeating!'",
+            ],
+            mentalScreenNote: "This single skill lets you rattle off 6+ decimal digits of ANY ÷7 division faster than a spectator can type it on a phone.",
+          },
         ],
       },
       {
-        heading: "3. Divisibility Rules (2–11) & Instant Decimals",
+        heading: "3. Divisibility Rules (2–11) & Instant Cyclic Sevenths",
         prose: "Divisibility tests act as x-ray vision for factors. Pair them with the cyclic sevenths wheel (142857): every fraction n/7 uses the exact same six digits in order, just starting at a different position!",
+        paragraphs: [
+          "Divisibility tests aren't arbitrary rules — each one works because of how powers of 10 behave. Why does the ÷7 test subtract 2×(last digit)? Because subtracting 21×(last digit) eliminates the ones place cleanly without changing divisibility by 7 (since 21 = 3 × 7!), and then dropping the trailing zero (÷10) leaves Rest − 2×(last digit)!",
+          "Why does the ÷11 alternating sum test work? Because 10 ≡ −1 (mod 11), so 100 ≡ +1, 1,000 ≡ −1, and so on. Adding the even-positioned digits and subtracting the odd-positioned digits reveals the exact remainder mod 11.",
+          "Once you spot a ÷7 remainder, the cyclic 142857 wheel turns it into pure showmanship: the digits 1-4-2-8-5-7 repeat in a locked circle. Multiply the numerator n × 14 to land right next to your starting digit (1×14→14, 2×14→28, 3×14→42, 4×14→56→57, 5×14→70→71, 6×14→84→85), then simply read clockwise around the circle!",
+        ],
+        visualId: "square-and-sevenths-visual",
+        visualizeCue: "Trace the 142857 wheel clockwise above and click different numerators (1/7 to 6/7). Notice you never memorize six decimals — you memorize ONE necklace rotated to six starting clasps.",
         workedExamples: [
           {
             problem: "Divisibility by 7 (test 2,415)",
@@ -808,8 +959,15 @@ export const MATH_CURRICULUM_MODULES = [
     ],
     sections: [
       {
-        heading: "1. The 3-Gate Defensive Audit (Catching Bad Numbers)",
-        prose: "Audit any suspicious sum or product from cheapest to sharpest:",
+        heading: "1. The 4-Gate Defensive Audit (Catching Bad & Swapped Numbers)",
+        prose: "Audit any suspicious sum or product from cheapest to sharpest — Magnitude, Last Digit, Mod-9, and Mod-11 — turning your brain into a 2-second arithmetic firewall.",
+        paragraphs: [
+          "Audit any suspicious sum or product from cheapest to sharpest — Magnitude, Last Digit, Mod-9 (Casting Out Nines), and Mod-11 (Casting Out Elevens). Imagine four security gates lined up in sequence: most sloppy errors crash into Gate 1 or Gate 2 before you even touch a sum.",
+          "Gate 3 (Mod-9) catches roughly 89% of remaining slips because every base-10 place value (1, 10, 100, 1,000…) leaves remainder 1 when divided by 9. That means replacing a number with the sum of its digits preserves its exact remainder mod 9! Drop any 9s (or pairs adding to 9 like 2+7) as you scan. One blind spot remains: Mod-9 cannot detect a swapped pair of adjacent digits (like writing 1,962 instead of 1,692) because swapping doesn't change the sum of digits!",
+          "Gate 4 (Mod-11) slams that exact loophole shut. Because alternating powers of 10 flip between +1 and −1 modulo 11 (1 ≡ +1, 10 ≡ −1, 100 ≡ +1, 1,000 ≡ −1), subtracting alternating digits catches ANY adjacent digit swap immediately — catching nearly 99% of arithmetic errors combined.",
+        ],
+        visualId: "defensive-gates-visual",
+        visualizeCue: "Picture four glowing metal detectors inside your mind: Magnitude (rough size), Last Digit (ones snap), Mod-9 (drop every 9), and Mod-11 (alternating zig-zag + − + − to catch swapped twins).",
         workedExamples: [
           {
             problem: "Check: Is 91 × 18 = 1,538?",
@@ -820,18 +978,27 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
           {
-            problem: "Casting Out Elevens (catches swapped digits!)",
+            problem: "Mod-11 Transposition Trap: Is 47 × 36 = 1,962?",
             steps: [
-              "Subtract alternating digits right-to-left: for 1,638 → (8+6) − (3+1) = 10 (≡ −1 mod 11).",
-              "Compare with factors: 91 mod 11 = 3; 18 mod 11 = 7; 3 × 7 = 21 → 21 mod 11 = 10. Matches!",
+              "Gates 1–3 ALL PASS! Magnitude ≈ 1,800, Last Digit 7×6 ends in 2, Mod-9: 36 is a multiple of 9 and 1+9+6+2 = 18 (also a multiple of 9!).",
+              "Gate 4 (Mod-11): right-to-left alternating sum of 1,962 → (2+9) − (6+1) = 11 − 7 = 4.",
+              "Check factors mod 11: 47 → 7−4 = 3; 36 → 6−3 = 3; 3 × 3 = 9 ≠ 4! BUSTED!",
+              "Exact answer 1,692: (2+6) − (9+1) = 8 − 10 = −2 ≡ +9 (mod 11). Exact match!",
             ],
+            mentalScreenNote: "In real life, swapped digits are the #1 human typo on spreadsheets and checks. Mod-11 spots them effortlessly without redoing the multiplication.",
           },
         ],
       },
       {
         heading: "2. Switching Percentages & Everyday Executive Math",
         prose: "Percentages are commutative! Whenever x% of y looks messy, flip it to y% of x.",
-        formula: "x% of y = y% of x",
+        paragraphs: [
+          "Percentages are commutative because 'percent' simply means 'divided by 100'. Therefore x × (y/100) and y × (x/100) multiply the exact same three numbers in a different order! Whenever you face an ugly percentage of a friendly number (like 68% of 25, or 16% of 50), flip it instantly in your head to 25% of 68 or 50% of 16.",
+          "For messy real-world percentages like 18% of 240, stack the universal 10% / 5% / 1% building blocks: slide the decimal left once for 10% (24), double it for 20% (48), and shave off two 1% slices (2 × 2.4 = 4.8) → 43.2. Notice how rounding UP to 20% and subtracting 2% feels far cleaner than adding 10% + 5% + 1% + 1% + 1%.",
+          "Pair that with the Rule of 72 (72 ÷ annual growth % ≈ years to double — works cleanly between 4% and 15%) and the 2,000-hour Salary Rule (drop three zeros and halve, or double and add three zeros) to make instant boardroom estimates.",
+        ],
+        visualizeCue: "Picture a reversible tile with '68% of 25' painted on the front. Physically flip the tile over so it reveals '25% of 68' — one clean cut into four quarters: 17.",
+        formula: "x% of y = y% of x   ·   Double Time ≈ 72 ÷ rate%",
         workedExamples: [
           {
             problem: "68% of 25  and  16% of 50",
@@ -854,14 +1021,18 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "3. Divide-and-Average Square Roots & Unit Conversions",
         prose: "One pass of Heron's Divide-and-Average method estimates any non-square root to within ~1% mentally.",
-        formula: "√N ≈ (g + N/g) ÷ 2   (pick closest integer g with g² near N)",
+        paragraphs: [
+          "One pass of Heron's Divide-and-Average method estimates any non-square root to within ~1% mentally. Pick the closest clean square you know (g² near N), divide N ÷ g, and average the two numbers together.",
+          "Why does averaging g and N/g ALWAYS land slightly HIGH (never low)? Picture a rectangle whose area is N with sides g and N/g. The true square root √N is the side of a PERFECT square with that exact same area. Whenever you average two unequal numbers (the arithmetic mean), it always sits slightly above their geometric mean √(g × N/g) = √N! So if you know your estimate landed a whisper high, you can shave off a tiny sliver for uncanny accuracy — e.g., 8.375 → ~8.37 (actual √70 = 8.3666).",
+        ],
+        formula: "√N ≈ (g + N/g) ÷ 2   (always lands a whisper HIGH)",
         workedExamples: [
           {
             problem: "Estimate √70",
             steps: [
               "Closest square below 70 is 64 (g = 8).",
               "Divide: 70 ÷ 8 = 8.75.",
-              "Average 8 and 8.75 → 8.375 (true √70 ≈ 8.367 — accurate to 0.1%!).",
+              "Average 8 and 8.75 → 8.375 (remember: slightly high! True √70 ≈ 8.367 — accurate to 0.1%!).",
             ],
           },
           {
@@ -872,6 +1043,7 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
         ],
+        watchOut: "Don't blindly round Heron's result up — it already overshoots true √N slightly, especially when your starting guess g is far from √N.",
       },
     ],
     microChecks: [
@@ -943,28 +1115,41 @@ export const MATH_CURRICULUM_MODULES = [
     sections: [
       {
         heading: "1. The Three Building Blocks (Weekday Keys, Century & Month Anchors)",
-        prose: "Memorize 0–6 weekday keys, the two Century Anchors (1900s & 2000s), and the classic mnemonics for all 12 months:",
+        prose: "Memorize 0–6 weekday keys, the Century Anchors (1800s=Fri, 1900s=Wed, 2000s=Tue, 2100s=Sun), and the classic mnemonics for all 12 months:",
+        paragraphs: [
+          "Memorize 0–6 weekday keys (0=Sunday through 6=Saturday), the repeating 400-year Century Anchor cycle, and the classic mnemonics for all 12 months. Why does the Gregorian calendar repeat completely every 400 years? Because every 400 years holds exactly 146,097 days — an exact multiple of 7! That means centuries cycle endlessly through four anchors: 1800s = Friday (5), 1900s = Wednesday (3), 2000s = Tuesday (2), and 2100s = Sunday (0).",
+          "Once you know a year's single Doomsday weekday, picture a 12-spoke clock wheel where every month has one pinned anchor date that lands on that exact weekday. You NEVER have to count how many days are in April, June, or September again — just step forward or backward a few days from that month's spoke.",
+          "Notice the symmetry of why the Gregorian leap-year rule skips 1900 but keeps 2000: Earth orbits in ~365.2422 days, NOT 365.25. Adding a leap day every 4 years slightly overshoots, so the calendar drops three leap days every 400 years (skipping century years 1700, 1800, 1900, 2100 — while keeping 1600, 2000, 2400). That tiny tweak is the exact reason 1900 → Jan 3 (common) while 2000 → Jan 4 (leap)!",
+        ],
+        visualId: "doomsday-wheel-visual",
+        visualizeCue: "Spin the 12-Month Anchor Wheel above and flip between Common and Leap Year. Watch ONLY January (3 → 4) and February (28 → 29) budge — all ten other months sit welded in place forever.",
         workedExamples: [
           {
-            problem: "Easy Month-Anchor Mnemonics",
+            problem: "Easy Month-Anchor Mnemonics (All 12 Months)",
             steps: [
               "Even months (4–12): 4/4 · 6/6 · 8/8 · 10/10 · 12/12 (identical month & day!).",
               "Working 9-to-5 at 7-Eleven: 9/5 · 5/9 · 7/11 · 11/7.",
-              "March: Pi Day → 3/14 (3.14).",
+              "March: Pi Day → 3/14 (3.14 — easy to remember even in a noisy room).",
               "Jan & Feb: Common year 1/3 & 2/28 · Leap year 1/4 & 2/29 ('3 years out of 4 it's Jan 3; in the 4th year it's Jan 4!').",
             ],
           },
         ],
       },
       {
-        heading: "2. Computing the Year's Doomsday (Two Equivalent Ways)",
-        prose: "For the last two digits yy of any year (1900–2099), both methods produce the exact same weekday index modulo 7:",
+        heading: "2. Computing the Year's Doomsday (12-Year Dozen Ladder & Two Methods)",
+        prose: "For the last two digits yy of any year (1900–2099), both the Dozens Rule and Odd+11 Shortcut produce the exact same weekday index modulo 7:",
+        paragraphs: [
+          "Why does every jump of 12 years add EXACTLY +1 day to Doomsday? Count it visually: 12 regular years add 12 days, plus 3 leap years add 3 more days = 15 days total. Subtract two full weeks (14) and you are left with +1! That single fact compresses an entire century into a tiny 12-year ladder you can recite in 3 seconds: 00 = +0, 12 = +1, 24 = +2, 36 = +3, 48 = +4, 60 = +5, 72 = +6, 84 = +0 (7 mod 7), 96 = +1!",
+          "With that ladder memorized, computing any year takes almost zero division. Suppose you hear 1988: grab the nearest rung below (84 = +0), count the gap (4 years), add leap years inside that gap (1), and add the century anchor (1900s = 3). Total = 3 + 0 + 4 + 1 = 8 → mod 7 = 1 (Monday)!",
+          "For practice speed, also keep Method B (Odd+11) in your pocket — many stage mentalists love it because you never divide by 12 at all, only by 2.",
+        ],
+        visualizeCue: "Picture a staircase with landings every 12 years: 00 (step 0), 12 (step 1), 24 (step 2), 36 (step 3), 48 (step 4), 60 (step 5), 72 (step 6), 84 (back to ground 0!), 96 (step 1).",
         formula: "Year Doomsday = (Century + ⌊yy/12⌋ + (yy mod 12) + ⌊(yy mod 12)/4⌋) mod 7",
         workedExamples: [
           {
             problem: "Method A — Dozens Rule for 1969 (Century = 3 Wed)",
             steps: [
-              "yy = 69. How many 12s? 5 (60). Remainder? 9. How many 4s in 9? 2.",
+              "yy = 69. Nearest ladder rung: 60 (5 dozens!). Remainder? 9. How many 4s in 9? 2.",
               "Add Century + 5 + 9 + 2 = 3 + 5 + 9 + 2 = 19.",
               "Mod 7 (subtract 14): 19 − 14 = 5 → Friday! (1969's Doomsday is Friday.)",
             ],
@@ -981,28 +1166,31 @@ export const MATH_CURRICULUM_MODULES = [
         ],
       },
       {
-        heading: "3. Full Worked Date: Apollo 11 Moon Landing (July 20, 1969)",
-        prose: "Chain Year Doomsday → Month Anchor → Day offset in under five seconds.",
+        heading: "3. Full Worked Date: Apollo 11 & Century Leap-Year Edge Cases",
+        prose: "Chain Year Doomsday → Month Anchor → Day offset in under five seconds, keeping your inner voice completely calm.",
+        paragraphs: [
+          "On stage, convert a birthday or historic date in three clean beats: lock the Year Doomsday onto a single finger (use MM00's Rule of Thumb!), grab the Month Anchor spoke, and slide the difference modulo 7. If the day is far from the anchor (say July 28 vs 7/11 = +17), subtract 14 immediately so you only move +3 days.",
+          "Before announcing ANY January or February date, run a half-second leap-year check: is yy divisible by 4? If it's a century year ending in '00' (like 1900 or 2000), only treat it as a leap year if divisible by 400 (so 2000 YES, 1900 NO, 2100 NO).",
+        ],
         workedExamples: [
           {
-            problem: "July 20, 1969",
+            problem: "July 20, 1969 (Apollo 11 Moon Landing)",
             steps: [
-              "1969 Doomsday = Friday (5) (from above).",
+              "1969 Doomsday = Friday (5) (park '5' on your finger!).",
               "July anchor = 7/11 (7-Eleven).",
-              "Offset: 20 − 11 = +9 days → mod 7 = +2 days.",
+              "Offset: 20 − 11 = +9 days → subtract 7 → +2 days.",
               "Friday (5) + 2 = 7 → 0 = Sunday!",
             ],
           },
           {
-            problem: "Leap-Year Trap: January 1, 2000",
+            problem: "Leap-Year Trap: January 1, 2000 vs. January 1, 1900",
             steps: [
-              "2000 is divisible by 400 → IS a leap year! Century Anchor = Tuesday (2), yy = 0 → Doomsday = Tuesday (2).",
-              "Leap January anchor = Jan 4 (NOT Jan 3!).",
-              "Offset: 1 − 4 = −3 days → Tuesday (2) − 3 = −1 ≡ 6 → Saturday!",
+              "2000 IS divisible by 400 → LEAP! Century Anchor = Tue (2), yy = 0 → Doomsday = Tue (2). Anchor = Jan 4. Offset: 1 − 4 = −3 → Tue (2) − 3 ≡ 6 = Saturday!",
+              "1900 is NOT divisible by 400 → COMMON! Century Anchor = Wed (3), yy = 0 → Doomsday = Wed (3). Anchor = Jan 3. Offset: 1 − 3 = −2 → Wed (3) − 2 = 1 = Monday!",
             ],
           },
         ],
-        watchOut: "Century years like 1900 are NOT leap years unless divisible by 400 (so 1900 → Jan 3, 2000 → Jan 4).",
+        watchOut: "Century years like 1900 and 2100 are NOT leap years (only multiples of 400 like 2000 are). Double-check Jan/Feb dates — that single oversight causes 70% of Calendar misses.",
       },
     ],
     referenceTable: {
@@ -1088,9 +1276,16 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "1. Instant 2-Digit Cube Roots (∛) & Exact Square Roots (√)",
         prose: "For exact cubes (11³–99³), split off the last 3 digits. The left chunk brackets the tens digit between consecutive cubes (1³–9³); the last digit gives the ones digit instantly via a 1-to-1 map (only 2↔8 and 3↔7 swap!). For exact 2-digit squares, compare against the midpoint x5².",
+        paragraphs: [
+          "For exact cubes (11³–99³), split off the last 3 digits and glance ONLY at the two bookends. The left chunk brackets the tens digit between consecutive cubes (1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 6³=216, 7³=343, 8³=512, 9³=729). The very last digit gives the ones digit instantly because cubing scrambles every last digit into a unique 1-to-1 code: 0, 1, 4, 5, 6, and 9 stay identical, while ONLY two pairs trade places (2↔8 and 3↔7). You never touch the middle digits at all!",
+          "Exact 2-digit square roots work the same way, except squaring creates two possible ones digits (because 3²=9 and 7²=49 both end in 9; 2² and 8² both end in 4; 1² and 9² both end in 1; 4² and 6² both end in 6). To break the tie in half a second, compare the full 4-digit square against the midpoint ending in 5 (e.g., 85² = 8×9|25 = 7,225). Larger than the midpoint picks the bigger candidate; smaller picks the smaller candidate.",
+          "Both feats look devastatingly complex to audiences because they hear a 6-digit number like 314,432 and watch you produce 68 in two seconds. Keep your face completely still while spotting the cube bracket, pause one deliberate beat after finishing, and invite them to multiply 68 × 68 × 68 themselves.",
+        ],
+        visualId: "mathemagic-visual",
+        visualizeCue: "Picture two glowing neon trade arcs connecting the last digits: 2 ↔ 8 and 3 ↔ 7. Every other digit sits motionless on its own pedestal. For exact √, picture a seesaw balanced at x5².",
         workedExamples: [
           {
-            problem: "∛314,432",
+            problem: "∛314,432 (cube root)",
             steps: [
               "Drop last 3 digits → 314. Lies between 6³ (216) and 7³ (343) → tens digit is 6.",
               "Last digit is 2. Swap rule (2↔8): ones digit is 8.",
@@ -1098,7 +1293,7 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
           {
-            problem: "√7,569 (exact square)",
+            problem: "√7,569 (exact square root)",
             steps: [
               "Drop last 2 digits → 75. Lies between 8² (64) and 9² (81) → tens digit is 8.",
               "Ends in 9 → ones digit is 3 or 7 (since 3²=9 and 7²=49).",
@@ -1106,11 +1301,17 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
         ],
-        watchOut: "Both exact-digit shortcuts assume the audience actually squared or cubed a whole 2-digit integer on their calculator.",
+        watchOut: "Both exact-digit shortcuts assume the audience actually squared or cubed a whole 2-digit integer on their calculator. Never attempt the exact-ending trick on a random non-square number — switch to Heron's Divide-and-Average (MM05) instead.",
       },
       {
         heading: "2. Benjamin's Any-Sum 4×4 Magic Square (N ≥ 34)",
         prose: "Memorize one pan-magic base square summing to 34. Every row, column, diagonal, 2×2 quadrant, center 2×2, AND four outer corners sums to 34 — and cells 13, 14, 15, 16 appear ONCE inside every single one of those groups!",
+        paragraphs: [
+          "Memorize one pan-magic base square summing to 34. Unlike an ordinary magic square where only rows, columns, and two diagonals match, Benjamin's square guarantees that ALL 16 magical groups sum to 34: 4 rows, 4 columns, 2 diagonals, 4 corner 2×2 quadrants, the center 2×2 box, and the 4 outer corners! Better yet, the four boosted cells (13, 14, 15, 16) are positioned like chess queens — exactly one of them lives inside every single group.",
+          "To memorize the Base-34 layout in 90 seconds, look for the visual anchors instead of reading 16 loose numbers: first lock the four +q2 boost cells {14 at Row 1 Col 3, 13 at Row 2 Col 1, 16 at Row 3 Col 2, 15 at Row 4 Col 4} — notice they form a balanced diamond/knight-jump pattern with one per row and one per column. Next lock the four corners {8, 1, 10, 15} (check: 8+1+10+15 = 34!), then notice the descending pair chains: 12-11-10-9 and 1-2-3-4 weave cleanly diagonally.",
+          "Stage Patter (CM08 Wonder Discipline): when a volunteer calls out a target like 67, never blurt 'Okay, subtract 34, divide by 4!' Instead, smile, tell them to draw an empty 4×4 grid, and calmly let THEM pick any random empty square to fill first. Your hands fill it effortlessly while talking, turning pure arithmetic into apparent intuition. Build to the climax by circling the rows, columns, quadrants, and corners yourself as the room totals them aloud.",
+        ],
+        visualizeCue: "Trace the four highlighted boost cells (14, 13, 16, 15) in the interactive Base-34 grid above. Close your eyes and tap Row 1 Col 3 → Row 2 Col 1 → Row 3 Col 2 → Row 4 Col 4.",
         formula: "diff = N − 34   ·   q = ⌊diff ÷ 4⌋   ·   q2 = q + (diff mod 4)   ·   Add q2 to {13,14,15,16}, q to {1–12}",
         workedExamples: [
           {
@@ -1121,13 +1322,25 @@ export const MATH_CURRICULUM_MODULES = [
               "For any cell whose base value is 1–12, add 8. For cells 13, 14, 15, or 16, add 9.",
               "Check top row [8,11,14,1] → [16,19,23,9] = 67! Every group of four sums to 67.",
             ],
-            mentalScreenNote: "In the live Magic Square Builder lab, practice filling the 16 cells out of order just like on stage.",
+            mentalScreenNote: "In the live Magic Square Builder lab, practice filling the 16 cells out of order just like on stage — and test N = 50, 67, and 85 until q/q2 pop out in 2 seconds.",
+          },
+          {
+            problem: "Quick check for clean stage math: avoid repeats/negatives",
+            steps: [
+              "If a spectator names N < 34 (say 25), smile and say 'Give me something bigger — between 34 and 100 so the numbers get interesting!'",
+              "Whenever diff mod 4 = 0 (like N = 50 → diff = 16 → q = 4, r = 0), every single cell just adds +4 — the fastest possible square!",
+            ],
           },
         ],
       },
       {
-        heading: "3. Fibonacci 10-Number Sum & The 1089 Reveal",
-        prose: "Ask a volunteer to write any two single digits, then build a 10-number Fibonacci chain (each new number is the sum of the prior two). You can announce the grand total of all 10 numbers BEFORE they finish adding — it always equals the 7th number × 11 (use MM02!). And for 1089: reverse any 3-digit number with unequal outer digits, subtract smaller from larger, reverse that difference, and add → ALWAYS 1,089!",
+        heading: "3. Fibonacci 10-Number Sum, 1089 & Missing-Digit Mind Read",
+        prose: "Ask a volunteer to write any two single digits, then build a 10-number Fibonacci chain (each new number is the sum of the prior two). You can announce the grand total of all 10 numbers BEFORE they finish adding — it always equals the 7th number × 11 (use MM02!).",
+        paragraphs: [
+          "Ask a volunteer to write any two single digits, then build a 10-number Fibonacci chain (each new number is the sum of the prior two). You can announce the grand total of all 10 numbers BEFORE they finish adding — it always equals the 7th number × 11 (use MM02!). Why? Because the algebra collapses cleanly to 55a + 88b = 11(5a + 8b), and the 7th term is always 5a + 8b. Even while their calculator is still tapping plus, you write the answer face down.",
+          "Two more bulletproof pocket feats use the exact same Mod-9 invariant from MM05. First, 1089: have someone pick any 3-digit number with unequal outer digits, reverse it, subtract smaller from larger (if 99, treat as 099), reverse that difference, and add → the result is ALWAYS 1,089 regardless of the starting number.",
+          "Second, the Missing-Digit Mind Read: tell a spectator to write down any 4- or 5-digit number, scramble its digits into a second number, subtract smaller from larger, circle ONE non-zero digit of the difference, and read you the remaining digits in any order. Because subtracting two anagrams ALWAYS yields a multiple of 9, add the digits they read aloud, find how far you are from the next multiple of 9 — and name their exact hidden digit as if reading their mind! (Just instruct them never to circle a 0, since 0 and 9 look identical mod 9.)",
+        ],
         workedExamples: [
           {
             problem: "Fibonacci 10-number chain starting 3, 5",
@@ -1137,7 +1350,17 @@ export const MATH_CURRICULUM_MODULES = [
               "Actual sum of all 10 numbers = 605! (Algebra: sum = 55a + 88b = 11(5a + 8b) = 11 × 7th term.)",
             ],
           },
+          {
+            problem: "Missing-Digit Mind Read (Mod-9 Anagram Trick)",
+            steps: [
+              "Spectator picks 7,429, scrambles to 2,974, subtracts: 7,429 − 2,974 = 4,455.",
+              "They secretly circle one non-zero digit (say 5) and read aloud '4, 4, 5'.",
+              "You cast out 9s: 4 + 4 + 5 = 13 → digital root 4.",
+              "Distance to next multiple of 9: 9 − 4 = 5! Pause a beat, look into their eyes, and reveal '5'.",
+            ],
+          },
         ],
+        watchOut: "Always specify 'circle any digit EXCEPT zero' for the Missing-Digit trick. If they read digits summing to an exact multiple of 9 (e.g., 18), the hidden digit is 9.",
       },
     ],
     referenceTable: {
@@ -1216,20 +1439,37 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "1. Squaring 3-Digit Numbers with PAO / Major Parking",
         prose: "Round a 3-digit number a to the nearest hundred (distance d), multiply (a − d)(a + d), park the leading chunk as a vivid image (NOT a verbal chant!), square d, and recombine.",
+        paragraphs: [
+          "Round a 3-digit number a to the nearest hundred (distance d), multiply (a − d)(a + d), park the leading chunk as a vivid image (NOT a verbal chant!), square d, and recombine. Because the rounded factor ends in two zeros, the product always ends in '00' — turning a terrifying 3×3 multiplication into one simple 3×1 product plus a familiar 2-digit square.",
+          "The reason most people crash on 314² is NOT multiplication difficulty. It is a verbal traffic jam inside the phonological loop: the moment your inner voice starts solving '14 squared is 196', it literally overwrites the sound of 'ninety-eight thousand four hundred'. By converting the leading digits into a silent Major/PAO image on your Mental Screen (visual memory lane), your inner voice is completely free to solve d² (arithmetic lane) without collision.",
+          "Watch out for the cross-boundary carry edge case when d ≥ 32! Because 32² = 1,024 (over 1,000), it spills an extra +1 into the thousands place. Handle it calmly: park the thousands cleanly, announce or hold the thousands, solve d², and ONLY add the extra +1 thousand at the instant you fuse the two pieces together.",
+        ],
+        visualId: "pao-channel-visual",
+        visualizeCue: "Picture two parallel highway lanes inside your head: the LEFT lane holds a frozen movie poster of your PAO character holding the parked digits. The RIGHT lane is a quiet audio booth solving d² alone.",
         formula: "a² = (roundBase × other) [PARK IN PAO] + d²",
         workedExamples: [
           {
-            problem: "314²",
+            problem: "314² (standard clean merge)",
             steps: [
               "Distance d = 14 to 300. Pair: 300 × 328 = 98,400.",
-              "PARK '984' (or park 98 in your PAO character holding '4') onto your Mental Screen.",
-              "Now free your math channel to square 14: 14² = 196.",
-              "Retrieve parked 98,400 + 196 = 98,596!",
+              "PARK '984' (or PAO Person 98 holding '4') as a silent picture on your Mental Screen.",
+              "Now free your math channel to square 14: 14² = 196 (from MM04: 10×18 + 16).",
+              "Retrieve parked 98,400 + 196 → 98,596! (No carry into thousands.)",
             ],
             mentalScreenNote: "Using your own 00–99 PAO table from Memory Forge makes this zero-effort: see the Person performing the Action while your voice calmly solves 14².",
           },
           {
-            problem: "706²",
+            problem: "467² (Hard Cross-Boundary Carry: d² ≥ 1,000!)",
+            steps: [
+              "Nearest hundred is 500 (d = 33). Pair: 500 × 434 = 217,000 (half of 434 = 217, add 000).",
+              "PARK '217' thousand silently as a vivid PAO/Major anchor.",
+              "Free your math channel for 33²: (30 × 36) + 9 = 1,089.",
+              "Cross-boundary merge! Add the extra +1,000 into 217: 217,000 + 1,089 = 218,089!",
+            ],
+            mentalScreenNote: "Whenever d ≥ 32, expect the thousands digit to bump up by +1 (or +2 if d ≥ 45, e.g., 45² = 2,025). Pre-alerting yourself prevents announcing '217…' too early!",
+          },
+          {
+            problem: "706² (zero-padding watch-out)",
             steps: [
               "d = 6 to 700. Pair: 700 × 712 = 498,400 (7×712 = 4,984).",
               "Park '49-84' visually, compute 6² = 36.",
@@ -1237,17 +1477,25 @@ export const MATH_CURRICULUM_MODULES = [
             ],
           },
         ],
+        watchOut: "Never speak the parked thousands aloud when d ≥ 32 until you have checked whether d² ≥ 1,000 — otherwise you will say 'two hundred seventeen thousand… oops, eighteen thousand!'",
       },
       {
-        heading: "2. Dual-Task Split Attention Protocol (Tier 5)",
+        heading: "2. Dual-Task Split Attention Protocol (Tier 5 & Stage Pacing)",
         prose: "In Tier 5 and live conversations, never attempt both tasks simultaneously inside the same second. Alternate crisp 2-second micro-snapshots:",
+        paragraphs: [
+          "In Tier 5 and live conversations, never attempt both tasks simultaneously inside the same second. The human brain does not run two conscious verbal streams in parallel — trying to hear a speaker's exact wording while multiplying 47 × 38 causes both channels to blur.",
+          "Instead, use auditory-first time-slicing with crisp 2-second micro-snapshots. Freeze the incoming social cue into a visual snapshot first (never repeat their words mentally). Once that snapshot sits safely on your Mental Screen, dive cleanly into uninterrupted left-to-right arithmetic. When you surface with the answer, glance back at the frozen picture and read off both.",
+          "If a number ever slips under stage pressure, use calm recovery patter: repeat the spectator's original problem slowly ('Hold on — you gave me 467… let me double-check every digit on my screen'), lock eye contact warmly, and recompute cleanly. Audiences mistake a composed pause for genuine concentration — never panic or rush out a guess.",
+        ],
+        visualizeCue: "Before reading a Dual-Task prompt, imagine pressing a camera shutter on the LAB cue first, dropping the photo onto a corkboard, then turning completely toward your math chalkboard.",
         workedExamples: [
           {
             problem: "Live math + LAB cue sequence",
             steps: [
-              "Beat 1 (Encode cue spatially): Drop the speaker's phrase into a vivid mental picture (e.g., an alarm siren for 'Away From').",
-              "Beat 2 (Solve math cleanly): Execute left-to-right arithmetic uninterrupted while the image waits.",
-              "Beat 3 (Read off both): Pronounce the sum, glance back at the image, decode the LAB filter.",
+              "Beat 1 (Encode cue spatially): Drop the speaker's phrase into a vivid mental picture (e.g., a red alarm siren for 'Away From').",
+              "Beat 2 (Solve math cleanly): Execute left-to-right arithmetic uninterrupted while the picture sits quietly on the corkboard.",
+              "Beat 3 (Read off both): Pronounce the sum, glance back at the picture, decode the LAB filter.",
+              "Beat 4 (Recovery patter if needed): Smile, calmly confirm the input aloud to buy 2 clean seconds, and run your Mod-9 gate before finalizing.",
             ],
           },
         ],
@@ -1255,6 +1503,10 @@ export const MATH_CURRICULUM_MODULES = [
       {
         heading: "3. Boss Gauntlet Readiness Checklist",
         prose: "The three 9-stage Boss Encounters test everything in the forge with only 3 shields:",
+        paragraphs: [
+          "The three 9-stage Boss Encounters are designed to simulate real performance stakes: mixed skills, zero warm-up hints, and only 3 shields before reset. Passing them proves you have moved beyond knowing rules in isolation to pulling the right tool reflexively under clock pressure.",
+          "Treat each failed shield as a diagnostic signal rather than a verdict. If you lose a heart on a leap-year Doomsday or a 2×2 carry, go straight back to that single module's interactive visual diagram and run five calm, untimed Guided Steps before re-entering the Boss room.",
+        ],
         workedExamples: [
           {
             problem: "Target mastery across all 3 bosses",

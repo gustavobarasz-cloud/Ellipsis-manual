@@ -31,6 +31,7 @@ import {
 import {
   MATH_CURRICULUM_MODULES,
   METHOD_CHEAT_CARDS,
+  VISUAL_MODEL_IDS,
 } from "../src/data/mathCurriculum.js";
 import {
   computeRetrievability,
@@ -625,6 +626,62 @@ describe("Wing 3 Mental Math Curriculum (MM00–MM08) & Practice Labs", () => {
       } finally {
         fs.closeSync(fd);
       }
+    }
+  });
+
+  it("covers all 10 interactive visual models, deep explanation word counts, and clean MathVisualModels.jsx", () => {
+    assert.equal(VISUAL_MODEL_IDS.length, 10);
+    const validVisualIds = new Set(VISUAL_MODEL_IDS);
+    const usedVisualIds = new Set();
+
+    const countWords = (text) =>
+      String(text || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+
+    for (const mod of MATH_CURRICULUM_MODULES) {
+      let modVisuals = 0;
+      let wordTotal = 0;
+
+      for (const p of mod.mentalModel || []) wordTotal += countWords(p);
+
+      for (const sec of mod.sections || []) {
+        if (sec.visualId) {
+          assert.ok(validVisualIds.has(sec.visualId), `${mod.id} uses unknown visualId "${sec.visualId}"`);
+          usedVisualIds.add(sec.visualId);
+          modVisuals += 1;
+        }
+        const paras = Array.isArray(sec.paragraphs) && sec.paragraphs.length > 0 ? sec.paragraphs : [sec.prose];
+        for (const p of paras) wordTotal += countWords(p);
+        if (sec.visualizeCue) wordTotal += countWords(sec.visualizeCue);
+        for (const ex of sec.workedExamples || []) {
+          for (const st of ex.steps || []) wordTotal += countWords(st);
+          if (ex.mentalScreenNote) wordTotal += countWords(ex.mentalScreenNote);
+        }
+      }
+
+      assert.ok(modVisuals >= 1, `${mod.id} must link at least one interactive visualId`);
+      assert.ok(wordTotal >= 650, `${mod.id} explanation depth too thin (${wordTotal} words < 650)`);
+    }
+
+    assert.equal(usedVisualIds.size, VISUAL_MODEL_IDS.length, "Not all VISUAL_MODEL_IDS are used in curriculum");
+    for (const vid of VISUAL_MODEL_IDS) {
+      assert.ok(usedVisualIds.has(vid), `Unused visualId: ${vid}`);
+    }
+
+    const visualFile = fs.readFileSync(
+      path.join(REPO_ROOT, "src/components/mentalism/MathVisualModels.jsx"),
+      "utf8"
+    );
+    const forbidden = /beneath-the-mask|\bMaren_|\bV\d\d_|\bM0\d_|\bSanctuary_bg|\bW0\d_bg|\bW10_bg/i;
+    const rawLatexTokens = ["$$", "\\text{", "\\quad", "\\rightarrow", "\\times", "\\approx", "\\%"];
+    assert.equal(forbidden.test(visualFile), false, "Forbidden legacy ref in MathVisualModels.jsx");
+    for (const tok of rawLatexTokens) {
+      assert.equal(visualFile.includes(tok), false, `Found raw LaTeX token "${tok}" in MathVisualModels.jsx`);
+    }
+    for (const vid of VISUAL_MODEL_IDS) {
+      assert.ok(visualFile.includes(`"${vid}"`), `Missing diagram key "${vid}" in MathVisualModels.jsx`);
     }
   });
 });
