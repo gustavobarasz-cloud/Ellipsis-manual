@@ -1,0 +1,1407 @@
+{
+  "$schema": "kihon-drill-pack-v2",
+  "version": "2.1.0",
+  "belt": "white",
+  "moduleId": "W1",
+  "moduleTitle": "The Body Under Fire",
+  "shuffleItems": true,
+  "shuffleOptions": true,
+  "salonDeepLink": {
+    "roomId": "atrium",
+    "focusLens": "white"
+  },
+  "parts": [
+    {
+      "partId": "W1-P1",
+      "title": "The Countdown Cue (If-Then Motor Interrupt)",
+      "fsrsLocusId": "KIHON-W1-P1",
+      "salonBuff": {
+        "buffId": "kihon_w1_p1_exhale",
+        "description": "GROUND phase 3-2-1 Exhale restores +5 extra Unitive Ground (1× per beat)."
+      },
+      "salonDeepLink": {
+        "roomId": "pd03-siren",
+        "focusLens": "white"
+      },
+      "waves": [
+        {
+          "waveNumber": 1,
+          "title": "Wave 1 — Calibration (Untimed)",
+          "template": "RapidClassifier",
+          "timeLimitMs": null,
+          "categories": [
+            {
+              "id": "if_then",
+              "label": "Valid <1s If-Then Cue",
+              "hotkey": "1"
+            },
+            {
+              "id": "goal_or_prohibition",
+              "label": "Goal Wish / Prohibition",
+              "hotkey": "2"
+            },
+            {
+              "id": "hollow_or_judgment",
+              "label": "Hollow Ritual / Judgment Trigger",
+              "hotkey": "3"
+            }
+          ],
+          "items": [
+            {
+              "id": "w1p1-w1-1",
+              "prompt": "\"When someone cuts me off mid-sentence, I silently exhale through my nose and unclench my back teeth before speaking.\"",
+              "correctCategory": "if_then",
+              "failureTag": "incongruence",
+              "diagnostic": "Concrete <1s detectable trigger + positive physical motor action = true If-Then cue that bypasses willpower."
+            },
+            {
+              "id": "w1p1-w1-2",
+              "prompt": "\"When I get criticized in this meeting, I will NOT get angry or defensive.\"",
+              "correctCategory": "goal_or_prohibition",
+              "failureTag": "incongruence",
+              "diagnostic": "Prohibition rule ('don't get angry') fails under load—your brain needs a positive physical action to execute, not a ban."
+            },
+            {
+              "id": "w1p1-w1-3",
+              "prompt": "\"If someone tries to manipulate me, I will run my 3-2-1 countdown.\"",
+              "correctCategory": "hollow_or_judgment",
+              "failureTag": "othelloError",
+              "diagnostic": "Judgment trigger: 'manipulate me' requires a slow courtroom verdict. A real cue must fire on a <1s sensory signal (tone spike, tight chest, rushed deadline)."
+            },
+            {
+              "id": "w1p1-w1-4",
+              "prompt": "Closing your eyes for five seconds and letting out an audible dramatic sigh so the room sees you 'centering yourself.'",
+              "correctCategory": "hollow_or_judgment",
+              "failureTag": "maskCracks",
+              "diagnostic": "Hollow theatrical ritual: broadcasts irritation or performative superiority. Real grounding is silent and invisible."
+            },
+            {
+              "id": "w1p1-w1-5",
+              "prompt": "\"I'm going to stay calm, grounded, and mature throughout this whole dinner.\"",
+              "correctCategory": "goal_or_prohibition",
+              "failureTag": "incongruence",
+              "diagnostic": "Vague goal intention—has no specific trigger and no motor action, so it evaporates the second adrenaline hits."
+            },
+            {
+              "id": "w1p1-w1-6",
+              "prompt": "\"When I feel heat rise in my chest at a sharp tone, I drop my shoulders half an inch and run 3-2-1 in fixed order.\"",
+              "correctCategory": "if_then",
+              "failureTag": "incongruence",
+              "diagnostic": "Detectable somatic trigger + immediate physical release + fixed sequence = reliable <1s interrupt."
+            }
+          ]
+        },
+        {
+          "waveNumber": 2,
+          "title": "Wave 2 — Discrimination (Close Neighbors)",
+          "template": "ContrastDuel",
+          "timeLimitMs": null,
+          "items": [
+            {
+              "id": "w1p1-w2-1",
+              "scenario": "A colleague snaps, 'We don't have time to revisit this.' Your heart rate jumps and you want to argue immediately.",
+              "question": "Which internal cue actually intercepts the reflex in under 1 second?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Drop tongue from palate + silent 2-count exhale.",
+                  "isCorrect": true,
+                  "diagnostic": "Physical motor interrupts fire faster than cognitive pep-talks under adrenaline."
+                },
+                {
+                  "id": "b",
+                  "label": "Remind yourself they are probably just stressed.",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Too slow for the 1-second gap: cognitive reframing only works *after* the nervous system drops a notch."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w2-2",
+              "scenario": "You run 3-2-1 during a tense family argument and go blank, smiling passively while agreeing to something you resent.",
+              "question": "What just happened?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Neurotic settling — numbing out instead of staying present.",
+                  "isCorrect": true,
+                  "diagnostic": "Real 3-2-1 lowers excess arousal *so you can stay in the room with your spine intact*, never to check out or appease."
+                },
+                {
+                  "id": "b",
+                  "label": "Deep regulation — feeling nothing proves full control.",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Numbness and passive compliance are dissociation/fawning in disguise—not grounded presence."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w2-3",
+              "scenario": "You're designing your personal If-Then cue before a tough negotiation tomorrow.",
+              "question": "Which design holds up best when adrenaline hits?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Run the 3-2-1 sequence in one fixed order every time.",
+                  "isCorrect": true,
+                  "diagnostic": "Fixed order chunks the sequence into muscle memory so working memory stays free under pressure."
+                },
+                {
+                  "id": "b",
+                  "label": "Improvise a fresh grounding exercise each time.",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Improvising under acute arousal guarantees your reflex answers before your new exercise loads."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w2-4",
+              "scenario": "You catch yourself rehearsing a sharp comeback while the other person is still talking.",
+              "question": "Which move is an invisible Reset Cue?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Press heels into the floor and drop your jaw quietly.",
+                  "isCorrect": true,
+                  "diagnostic": "Invisible somatic grounding returns attention to the speaker instead of your internal courtroom."
+                },
+                {
+                  "id": "b",
+                  "label": "Raise one finger to pause them and close your eyes.",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "That's a status gesture disguised as grounding—it spikes friction immediately."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w2-5",
+              "scenario": "Pick the trigger line that actually fires in under one second before a board review.",
+              "question": "Which meets the sensory detectability rule?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "\"If my voice speeds up or my jaw clamps…\"",
+                  "isCorrect": true,
+                  "diagnostic": "Immediate sensory/somatic fact—detectable in under a second with zero mind-reading."
+                },
+                {
+                  "id": "b",
+                  "label": "\"If the VP tries to undermine my credibility…\"",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Motive-inference trigger: by the time you decide they're 'undermining' you, you've already reacted."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "waveNumber": 3,
+          "title": "Wave 3 — Under Fire (Timed Reflex)",
+          "template": "LiveReflexRep",
+          "readGraceMs": 1200,
+          "timeLimitMs": 5500,
+          "items": [
+            {
+              "id": "w1p1-w3-1",
+              "prompt": "\"Just give me a yes or no right now — we're burning daylight!\"",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Silent nasal exhale + unclench teeth",
+                  "isCorrect": true,
+                  "diagnostic": "Clean <1s motor interrupt breaks the artificial urgency reflex."
+                },
+                {
+                  "id": "b",
+                  "label": "Answer fast so you look decisive",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Pace-caving: you let their clock hijack your nervous system."
+                },
+                {
+                  "id": "c",
+                  "label": "Think: \"Don't feel rushed, stay calm\"",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Prohibition rule—leaves your jaw and shoulders braced."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w3-2",
+              "prompt": "\"Honestly, I expected more preparation from you on this.\"",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Drop shoulders + feel both feet flat",
+                  "isCorrect": true,
+                  "diagnostic": "Grounds the body before the defense speech can fire."
+                },
+                {
+                  "id": "b",
+                  "label": "Explain the hours you spent prepping",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Competence-hook reflex fired without a 1-second gap."
+                },
+                {
+                  "id": "c",
+                  "label": "Sharp audible sigh + look upward",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "Hollow ritual—broadcasts contempt and spikes friction."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w3-3",
+              "prompt": "Someone talks straight across your sentence a second time.",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Fixed 3-2-1 exhale, stay engaged",
+                  "isCorrect": true,
+                  "diagnostic": "Stays in the room grounded without either numbing out or barking back."
+                },
+                {
+                  "id": "b",
+                  "label": "Smile blankly and yield the agenda",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Neurotic settling—using 'calm' to abandon your own voice."
+                },
+                {
+                  "id": "c",
+                  "label": "Raise volume to talk right over them",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "Reactive mirror escalation—zero gap."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w3-4",
+              "prompt": "\"Everyone else already signed off — are you holding this up?\"",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Notice tight chest, exhale, hold gaze",
+                  "isCorrect": true,
+                  "diagnostic": "Fires on somatic signal rather than debating whether they're 'manipulating' you."
+                },
+                {
+                  "id": "b",
+                  "label": "Analyze if this is social-proof pressure",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Judgment trigger stalls your body in braced tension while the clock runs."
+                },
+                {
+                  "id": "c",
+                  "label": "Sign now to avoid looking difficult",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Affiliation reflex won before the 1-second gap opened."
+                }
+              ]
+            },
+            {
+              "id": "w1p1-w3-5",
+              "prompt": "A sarcastic laugh lands right after you finish your point.",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Unclench jaw, pause one silent beat",
+                  "isCorrect": true,
+                  "diagnostic": "Clean positive motor action preserves full agency."
+                },
+                {
+                  "id": "b",
+                  "label": "Chant: \"Don't look bothered\"",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Negative prohibition keeps your nervous system locked on the sting."
+                },
+                {
+                  "id": "c",
+                  "label": "Snap back with a sharper jab",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "Zero-gap reflex retaliation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "partId": "W1-P2",
+      "title": "Naming the Feeling, Not the Story (Story Heat Arena)",
+      "fsrsLocusId": "KIHON-W1-P2",
+      "salonBuff": {
+        "buffId": "kihon_w1_p2_granularity",
+        "description": "Unlocks Name Feeling in GROUND (-10 extra Mask Bleed before Optical Distortion, 1× per beat)."
+      },
+      "salonDeepLink": {
+        "roomId": "atrium",
+        "focusLens": "white"
+      },
+      "waves": [
+        {
+          "waveNumber": 1,
+          "title": "Wave 1 — Calibration (Untimed)",
+          "template": "RapidClassifier",
+          "timeLimitMs": null,
+          "categories": [
+            {
+              "id": "true_feeling",
+              "label": "True Feeling / Felt Handle",
+              "hotkey": "1"
+            },
+            {
+              "id": "positional_shorthand",
+              "label": "Positional Shorthand",
+              "hotkey": "2"
+            },
+            {
+              "id": "pseudo_or_diagnosis",
+              "label": "Pseudo-Feeling / Diagnosis",
+              "hotkey": "3"
+            }
+          ],
+          "items": [
+            {
+              "id": "w1p2-w1-1",
+              "prompt": "\"Stung.\"",
+              "correctCategory": "true_feeling",
+              "failureTag": "othelloError",
+              "diagnostic": "Clean feeling word: describes your internal state with zero hidden verdict about the other person's motive."
+            },
+            {
+              "id": "w1p2-w1-2",
+              "prompt": "\"Cornered.\"",
+              "correctCategory": "positional_shorthand",
+              "failureTag": "reversibility",
+              "diagnostic": "Legitimate positional shorthand—it maps your room position without assigning motive. Peel one layer down (anxious, indignant) for sharper clarity."
+            },
+            {
+              "id": "w1p2-w1-3",
+              "prompt": "\"I feel disrespected and manipulated.\"",
+              "correctCategory": "pseudo_or_diagnosis",
+              "failureTag": "othelloError",
+              "diagnostic": "Fails the 'you' test: both words carry an author ('you disrespected/manipulated me') and an instruction to fight back."
+            },
+            {
+              "id": "w1p2-w1-4",
+              "prompt": "\"That's classic projection — they're threatened by competence.\"",
+              "correctCategory": "pseudo_or_diagnosis",
+              "failureTag": "othelloError",
+              "diagnostic": "Diagnosing them is the most sophisticated failure mode—it feels insightful while hiding what *you* are actually feeling."
+            },
+            {
+              "id": "w1p2-w1-5",
+              "prompt": "\"Heavy and sticky — like a tight box behind my ribs.\"",
+              "correctCategory": "true_feeling",
+              "failureTag": "incongruence",
+              "diagnostic": "Valid Gendlin felt-sense handle: when an exact emotion word hasn't surfaced yet, a concrete physical handle lands cleanly without inventing a story."
+            },
+            {
+              "id": "w1p2-w1-6",
+              "prompt": "\"Outnumbered.\"",
+              "correctCategory": "positional_shorthand",
+              "failureTag": "reversibility",
+              "diagnostic": "Positional appraisal shorthand—useful for spotting room geometry, then peel one layer down to the raw feeling (uneasy, guarded, tense)."
+            },
+            {
+              "id": "w1p2-w1-7",
+              "prompt": "\"Rushed.\"",
+              "correctCategory": "positional_shorthand",
+              "failureTag": "reversibility",
+              "diagnostic": "Describes the pace of the moment rather than motive. Peel down one layer: is it anxious or indignant?"
+            }
+          ]
+        },
+        {
+          "waveNumber": 2,
+          "title": "Wave 2 — Close Neighbors (No Hints)",
+          "template": "ContrastDuel",
+          "timeLimitMs": null,
+          "items": [
+            {
+              "id": "w1p2-w2-1",
+              "scenario": "A friend cancels plans for the third time with a casual text. Your chest feels hot — not minor annoyance, and not an old unspoken grudge, but a sharp flash that a clear fairness line was crossed right now.",
+              "question": "Which exact word separates this moment?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Indignant",
+                  "isCorrect": true,
+                  "diagnostic": "Irritated = minor friction; Indignant = fairness/boundary line crossed now; Resentful = an unvoiced score kept over time."
+                },
+                {
+                  "id": "b",
+                  "label": "Resentful",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Resentment is stored, unvoiced debt—spotting 'indignant' right now lets you speak cleanly before resentment builds."
+                }
+              ]
+            },
+            {
+              "id": "w1p2-w2-2",
+              "scenario": "Before a difficult Friday review, your stomach feels heavy and slow — not vague ambient static or spinning 'what-ifs,' but a clear pull to avoid one specific known conversation.",
+              "question": "Pick the exact word:",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Dreading",
+                  "isCorrect": true,
+                  "diagnostic": "Uneasy = diffuse static; Anxious = future-scanning what-ifs; Dreading = specific known event ahead."
+                },
+                {
+                  "id": "b",
+                  "label": "Anxious",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "You already know the exact event—naming 'dreading' points straight to prepping the first thirty seconds."
+                }
+              ]
+            },
+            {
+              "id": "w1p2-w2-3",
+              "scenario": "You misread a room and a joke lands flat. Your face flushes warm for five seconds, yet your worth stays intact.",
+              "question": "Which label matches the body signal?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Embarrassed",
+                  "isCorrect": true,
+                  "diagnostic": "Embarrassed = visible momentary slip (self intact); Ashamed = global verdict ('I am flawed')."
+                },
+                {
+                  "id": "b",
+                  "label": "Ashamed",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "Mislabeling ordinary embarrassment as shame inflates a minor slip into an identity crisis."
+                }
+              ]
+            },
+            {
+              "id": "w1p2-w2-4",
+              "scenario": "You catch yourself thinking 'I feel rushed' during a rapid pitch meeting.",
+              "question": "What is the cleanest next internal step?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Peel down one layer: anxious or indignant?",
+                  "isCorrect": true,
+                  "diagnostic": "Positional shorthand is valid data—peeling one layer down reveals the actual internal need and action."
+                },
+                {
+                  "id": "b",
+                  "label": "Discard it — positional words are pseudo-feelings.",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Positional shorthand is legitimate geometry, not an accusation—it just stops one layer above the raw feeling."
+                }
+              ]
+            },
+            {
+              "id": "w1p2-w2-5",
+              "scenario": "In a tense exchange, someone says 'I feel hurt.'",
+              "question": "When is 'hurt' a clean feeling word?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "When it names an ache inside with no 'by you' attached.",
+                  "isCorrect": true,
+                  "diagnostic": "Border words like 'hurt' or 'let down' live on the razor's edge—check whether an invisible accusation rides behind them."
+                },
+                {
+                  "id": "b",
+                  "label": "Always — 'hurt' is never a disguised charge.",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Used as a courtroom gavel ('you hurt me'), it functions identically to a pseudo-feeling story."
+                }
+              ]
+            },
+            {
+              "id": "w1p2-w2-6",
+              "scenario": "You repeat 'I am frustrated' three times rapidly in your head while your jaw stays locked and the replay keeps looping.",
+              "question": "Why isn't the label lowering arousal?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "It is looping from the neck up without checking the body.",
+                  "isCorrect": true,
+                  "diagnostic": "A true label produces a subtle physical release ('yes, *that's* it'); mantra-looping adds noise."
+                },
+                {
+                  "id": "b",
+                  "label": "Frustration is negative and must be replaced with positivity.",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Feelings are pleasant or unpleasant—not morally good or bad. Judging adds a second layer of static."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "waveNumber": 3,
+          "title": "Wave 3 — Story Heat Arena (Live Stripping)",
+          "template": "StoryHeatArena",
+          "readGraceMs": 1200,
+          "heatDurationMs": 7000,
+          "instructions": "Heat rises as the room holds its breath. Strip the provocation down to a clean feeling word (type your own or tap a token) before Story Heat hits 100% — and don't bite the courtroom lures.",
+          "items": [
+            {
+              "id": "w1p2-w3-1",
+              "context": "Home",
+              "prompt": "\"Wow, you're being overly sensitive about a completely harmless joke.\"",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel gaslit and disrespected.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "They fire back: \"Gaslit? Seriously? Now you're making me the villain over a joke!\" — both of you are now locked in a courtroom trial.",
+                  "diagnostic": "'Gaslit' and 'disrespected' fail the 'you' test—they accuse motive and ignite instant defense."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"You're deflecting because you got caught.\"",
+                  "failureTag": "maskCracks",
+                  "escalationLine": "Their voice hardens: \"Stop psychoanalyzing me.\" — friction jumps and your real sting went unnamed.",
+                  "diagnostic": "Diagnosing them escalates heat while bypassing your own nervous system."
+                }
+              ],
+              "quickTokens": [
+                { "word": "stung", "tone": "clean" },
+                { "word": "guarded", "tone": "clean" },
+                { "word": "disrespected", "tone": "trap" },
+                { "word": "dismissed", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["stung", "guarded", "indignant", "embarrassed", "tense", "irritated"],
+              "groundedOpening": "\"That joke landed sharp for me. I'd rather we skip those.\"",
+              "escalationLine": "Silence stretches too long — the story 'they always mock me' takes over and your reply comes out tight and biting.",
+              "diagnostic": "Naming 'stung' or 'guarded' drops the debate over whether the joke was 'harmless' and hands you a clean, low-heat line."
+            },
+            {
+              "id": "w1p2-w3-2",
+              "context": "Family",
+              "prompt": "\"After everything I've done for you, you can't even cover this one thing?\"",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel guilt-tripped and used.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "\"Used?! I gave up my whole weekend for you!\" — the conversation flips into keeping score.",
+                  "diagnostic": "'Guilt-tripped' and 'used' fail the 'you' test and trigger an argument over past favors."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"I feel unappreciated.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "They stare coldly: \"Unappreciated? After all I do?\" — both sides escalate on moral debt.",
+                  "diagnostic": "'Unappreciated' is a hidden verdict on their conduct, not a raw somatic feeling."
+                }
+              ],
+              "quickTokens": [
+                { "word": "indignant", "tone": "clean" },
+                { "word": "tense", "tone": "clean" },
+                { "word": "used", "tone": "trap" },
+                { "word": "excluded", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["indignant", "tense", "tight", "anxious", "weary", "frustrated"],
+              "groundedOpening": "\"I appreciate what you've done — and I still can't take this one on.\"",
+              "escalationLine": "Heat spikes — you cave out of guilt and immediately resent saying yes.",
+              "diagnostic": "Spot 'tense' or 'indignant' inside yourself so you can deliver a warm, un-guilty Clean No."
+            },
+            {
+              "id": "w1p2-w3-3",
+              "context": "Work",
+              "prompt": "\"Are you sure you're qualified to lead this piece? It's pretty technical.\"",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel undermined and attacked.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "\"Whoa, I just asked a question — no need to get defensive.\" — you look rattled in front of the room.",
+                  "diagnostic": "'Undermined' and 'attacked' pull you into brittle defensiveness."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"That's classic status-threat insecurity.\"",
+                  "failureTag": "maskCracks",
+                  "escalationLine": "They smile thinly: \"Okay, let's see the numbers then.\" — you made a covert enemy to avoid feeling a brief jab.",
+                  "diagnostic": "Intellectual armor hides the sting instead of metabolizing it."
+                }
+              ],
+              "quickTokens": [
+                { "word": "stung", "tone": "clean" },
+                { "word": "anxious", "tone": "clean" },
+                { "word": "undermined", "tone": "trap" },
+                { "word": "attacked", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["stung", "anxious", "tense", "indignant", "hot", "embarrassed"],
+              "groundedOpening": "\"Yes — here are the two technical risks I've mapped out and how we're testing them.\"",
+              "escalationLine": "Your pulse climbs and you launch into reciting your résumé line by line.",
+              "diagnostic": "Naming the brief sting or tension stops the competence hook from hijacking your answer."
+            },
+            {
+              "id": "w1p2-w3-4",
+              "context": "Meeting",
+              "prompt": "Your teammate presents your analysis as theirs in front of leadership.",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel betrayed and backstabbed.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "Heat floods your voice — leadership hears drama instead of clear ownership.",
+                  "diagnostic": "High-heat courtroom words hijack your voice before you can reclaim credit calmly."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"I shouldn't feel angry — that's petty.\"",
+                  "failureTag": "incongruence",
+                  "escalationLine": "You swallow it silently and spend the rest of the meeting fuming.",
+                  "diagnostic": "Moralizing an unpleasant feeling suppresses a legitimate fairness signal."
+                }
+              ],
+              "quickTokens": [
+                { "word": "indignant", "tone": "clean" },
+                { "word": "hot", "tone": "clean" },
+                { "word": "betrayed", "tone": "trap" },
+                { "word": "used", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["indignant", "hot", "tight", "stung", "resentful", "irritated"],
+              "groundedOpening": "\"Glad the Q3 breakdown landed — I built the model Tuesday, so let's pull up slide 4 for the assumptions.\"",
+              "escalationLine": "Rumination spikes — you either interrupt hotly or stay completely silent and store resentment.",
+              "diagnostic": "A concrete felt handle ('hot') or 'indignant' flags the fairness crossing so you can claim credit cleanly."
+            },
+            {
+              "id": "w1p2-w3-5",
+              "context": "Personal",
+              "prompt": "Someone you respect leaves your careful message on 'Read' for two days.",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel ignored and blown off.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "You draft a frosty follow-up — later learning their parent was in the ER.",
+                  "diagnostic": "'Ignored' and 'blown off' impute deliberate intent to an empty inbox."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"Avoidant attachment playing power games.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "You pull back sharply and write them off before getting any real data.",
+                  "diagnostic": "Diagnosing their psychology to avoid sitting with ordinary uneasiness."
+                }
+              ],
+              "quickTokens": [
+                { "word": "uneasy", "tone": "clean" },
+                { "word": "disappointed", "tone": "clean" },
+                { "word": "ignored", "tone": "trap" },
+                { "word": "blown off", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["uneasy", "anxious", "disappointed", "lonely", "stung", "hollow"],
+              "groundedOpening": "Hold steady — if it's time-sensitive, send one light, neutral bump tomorrow.",
+              "escalationLine": "Your chest tightens and you replay every sentence of the message looking for what you did wrong.",
+              "diagnostic": "Holding 'uneasy' leaves room for benign reality instead of inventing a rejection verdict."
+            },
+            {
+              "id": "w1p2-w3-6",
+              "context": "Work",
+              "prompt": "A boss drops a surprise Friday afternoon rewrite on your desk.",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel exploited and taken advantage of.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "Your email sounds sharp and accusatory — turning a scope trade-off into a loyalty fight.",
+                  "diagnostic": "Fails the 'you' test and turns a capacity check into a moral indictment."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"Fine, fine, I'm totally fine.\"",
+                  "failureTag": "reversibility",
+                  "escalationLine": "You stay up until midnight rewriting it — resentment locks in by Monday morning.",
+                  "diagnostic": "Hollow 'fine' suppresses the capacity signal until it leaks as burnout or sarcasm."
+                }
+              ],
+              "quickTokens": [
+                { "word": "weary", "tone": "clean" },
+                { "word": "flat", "tone": "clean" },
+                { "word": "bad", "tone": "trap" },
+                { "word": "fine", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["weary", "flat", "frustrated", "exasperated", "discouraged", "deflated", "anxious"],
+              "groundedOpening": "\"I can hit this Monday by noon, or drop the deck revision to deliver it tonight — which matters more?\"",
+              "escalationLine": "Your mind spins on 'they never respect weekends' and you fire back a reactive refusal.",
+              "diagnostic": "Naming 'weary' or 'frustrated' clearly points to negotiating scope rather than staging a fight."
+            },
+            {
+              "id": "w1p2-w3-7",
+              "context": "Home",
+              "prompt": "\"You've changed. You never used to push back like this.\"",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"They're trying to control me and keep me small.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "You defend your whole identity and the dinner dissolves into an old family war.",
+                  "diagnostic": "Motive-reading drags an old script into the present room."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"I feel judged.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "They snap: \"I'm not judging you, I just miss how easy things used to be!\"",
+                  "diagnostic": "'Judged' hides an accusation — check what is actually inside your ribs."
+                }
+              ],
+              "quickTokens": [
+                { "word": "uneasy", "tone": "clean" },
+                { "word": "heavy", "tone": "clean" },
+                { "word": "judged", "tone": "trap" },
+                { "word": "patronized", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["uneasy", "heavy", "stung", "sad", "lonely", "tense", "indignant"],
+              "groundedOpening": "\"I know this feels different. I still care about us — I'm just being clearer about my limits now.\"",
+              "escalationLine": "You either fold back into the old role or explode to prove you're independent.",
+              "diagnostic": "Holding 'uneasy' or 'heavy' keeps warmth intact while holding the new boundary."
+            },
+            {
+              "id": "w1p2-w3-8",
+              "context": "Meeting",
+              "prompt": "\"We've seen these numbers already. Move on.\"",
+              "whisperLures": [
+                {
+                  "id": "lure-1",
+                  "text": "\"I feel dismissed and patronized.\"",
+                  "failureTag": "othelloError",
+                  "escalationLine": "Your voice clips upward — the next three slides land tense and defensive.",
+                  "diagnostic": "Story words describe a courtroom attack rather than your momentary flush."
+                },
+                {
+                  "id": "lure-2",
+                  "text": "\"I feel stressed.\"",
+                  "failureTag": "incongruence",
+                  "escalationLine": "Too vague to act on — you rush straight past the one metric leadership actually needed.",
+                  "diagnostic": "'Stressed' is a broad verdict that points nowhere; pinpoint stung, tense, or impatient."
+                }
+              ],
+              "quickTokens": [
+                { "word": "embarrassed", "tone": "clean" },
+                { "word": "deflated", "tone": "clean" },
+                { "word": "dismissed", "tone": "trap" },
+                { "word": "stressed", "tone": "trap" }
+              ],
+              "acceptedFeelings": ["embarrassed", "deflated", "stung", "tense", "impatient", "irritated"],
+              "groundedOpening": "\"Got it — skipping straight to the one variance on slide 8 that changed since Tuesday.\"",
+              "escalationLine": "Your face heats up and you argue that they *haven't* seen this version yet.",
+              "diagnostic": "Separating 'deflated' or 'embarrassed' from 'dismissed' keeps your recovery graceful and sharp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "partId": "W1-P3",
+      "title": "Breath, Two Locks & The Two-Beat Silence",
+      "fsrsLocusId": "KIHON-W1-P3",
+      "salonBuff": {
+        "buffId": "kihon_w1_p3_silence",
+        "description": "Holding silence or withdrawing in ACT reduces incoming Dynamic Friction spikes by 20%."
+      },
+      "salonDeepLink": {
+        "roomId": "pd08-star",
+        "focusLens": "white"
+      },
+      "waves": [
+        {
+          "waveNumber": 1,
+          "title": "Wave 1 — Calibration (Clean Reset vs. Counterfeit)",
+          "template": "RapidClassifier",
+          "timeLimitMs": null,
+          "categories": [
+            {
+              "id": "clean_reset",
+              "label": "Clean Breath / Two Locks / 2-Beat Hold",
+              "hotkey": "1"
+            },
+            {
+              "id": "counterfeit",
+              "label": "Counterfeit Huff / Padding / Overclaim",
+              "hotkey": "2"
+            }
+          ],
+          "items": [
+            {
+              "id": "w1p3-w1-1",
+              "prompt": "Unclenching your back teeth and dropping your shoulders half an inch during a silent nasal exhale.",
+              "correctCategory": "clean_reset",
+              "failureTag": "incongruence",
+              "diagnostic": "Releasing the jaw and shoulders removes the two loudest involuntary tension leaks."
+            },
+            {
+              "id": "w1p3-w1-2",
+              "prompt": "A sharp audible puff of air through pursed lips while slowly blinking at the speaker.",
+              "correctCategory": "counterfeit",
+              "failureTag": "maskCracks",
+              "diagnostic": "Audible huffs read immediately as contempt or exasperation."
+            },
+            {
+              "id": "w1p3-w1-3",
+              "prompt": "Expecting one silent exhale to completely erase a full adrenaline spike like 5 minutes of cyclic sighing.",
+              "correctCategory": "counterfeit",
+              "failureTag": "incongruence",
+              "diagnostic": "Honest claim check: one exhale buys you 1–2 seconds of clearance—it is a wedge, not a spa reset."
+            },
+            {
+              "id": "w1p3-w1-4",
+              "prompt": "Holding two full beats of quiet after a crisp answer without adding 'if that makes sense' or 'sorry.'",
+              "correctCategory": "clean_reset",
+              "failureTag": "incongruence",
+              "diagnostic": "Zero-padding silence lets your actual sentence land with full weight."
+            },
+            {
+              "id": "w1p3-w1-5",
+              "prompt": "Staring in rigid silence for 10 full seconds after a teammate asks a simple clarifying question.",
+              "correctCategory": "counterfeit",
+              "failureTag": "maskCracks",
+              "diagnostic": "2 beats is grounded composure; 10 rigid beats crosses into stonewalling and intimidation."
+            }
+          ]
+        },
+        {
+          "waveNumber": 2,
+          "title": "Wave 2 — Discrimination (Close Neighbors)",
+          "template": "ContrastDuel",
+          "timeLimitMs": null,
+          "items": [
+            {
+              "id": "w1p3-w2-1",
+              "scenario": "You are speaking with a high-involvement partner (fast, warm, overlapping cadence — e.g. Rioplatense Spanish).",
+              "question": "How do you hold a 2-beat pause without seeming cold?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Warm eye contact + slight open-face nod while pausing.",
+                  "isCorrect": true,
+                  "diagnostic": "Visible warmth prevents high-involvement speakers from misreading your pause as withdrawal."
+                },
+                {
+                  "id": "b",
+                  "label": "Drop your gaze with a blank poker face for 3 seconds.",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Blank withdrawal reads as cold punishment in warm, high-involvement registers."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w2-2",
+              "scenario": "During a negotiation, the other person lets out a loud, theatrical huff when you state your rate.",
+              "question": "What is the cleanest counter?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Release Two Locks, hold 2 calm beats unanswered.",
+                  "isCorrect": true,
+                  "diagnostic": "A loud huff is an arousal bid—refusing to justify or match it drains all of its leverage."
+                },
+                {
+                  "id": "b",
+                  "label": "Soften your number or call out their attitude sharply.",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Either response rewards the theatrical huff by handing them control of the tempo."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w2-3",
+              "scenario": "You declined the Saturday shift and they press again: 'Come on, just this once?'",
+              "question": "Which follow-up restates without padding?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "\"I hear you're in a bind — Saturday still isn't open.\"",
+                  "isCorrect": true,
+                  "diagnostic": "Warm acknowledgment + crisp restatement + silence = zero handholds for debate."
+                },
+                {
+                  "id": "b",
+                  "label": "\"Sorry, I have so many errands and I'm exhausted!\"",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Over-explaining invites them to negotiate your errands instead of respecting your 'No.'"
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w2-4",
+              "scenario": "Compare a 2-beat pause against a 10-beat stare during a disagreement.",
+              "question": "What separates a grounded pause from stonewalling?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "2 beats stays soft-jawed and returns to dialogue.",
+                  "isCorrect": true,
+                  "diagnostic": "Pause regulates *your* tempo; stonewalling weaponizes silence against the other person."
+                },
+                {
+                  "id": "b",
+                  "label": "Longer silence always signals higher status.",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "Excessive silence turns into stonewalling—breeding resentment instead of clarity."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w2-5",
+              "scenario": "You feel your shoulders creeping toward your ears mid-sentence during tough feedback.",
+              "question": "What works better than trying to 'look confident'?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Release back teeth and shoulders right on an exhale.",
+                  "isCorrect": true,
+                  "diagnostic": "Concrete physical releases beat vague 'act confident' instructions every time."
+                },
+                {
+                  "id": "b",
+                  "label": "Expand your chest and hold your breath firmly.",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Breath-holding creates stiff, incongruent tension that people spot immediately."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "waveNumber": 3,
+          "title": "Wave 3 — Hold-the-Gap (Literal 2-Second Silence)",
+          "template": "LiveReflexRep",
+          "holdGapMode": true,
+          "holdDurationMs": 2000,
+          "timeLimitMs": 6500,
+          "instructions": "Wait out the 2-second exhale ring before tapping your grounded hold — resist tapping the tempting padding lines early.",
+          "items": [
+            {
+              "id": "w1p3-w3-1",
+              "prompt": "You just said, \"I'm a no on that timeline.\" They stare silently.",
+              "holdDurationMs": 2000,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Keep jaw soft, exhale silently, let the 'No' stand",
+                  "isCorrect": true,
+                  "requiresFullHold": true,
+                  "diagnostic": "Clean 2-beat hold: you let your boundary carry its own weight without diluting it."
+                },
+                {
+                  "id": "b",
+                  "label": "\"Maybe if we shuffle next week, sorry!\"",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Nervous padding fired before 2 seconds elapsed—teaches them silence extracts concessions."
+                },
+                {
+                  "id": "c",
+                  "label": "\"Does that make sense? Hope that's okay.\"",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Seeking permission after stating a boundary undermines congruence."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w3-2",
+              "prompt": "You state your consulting fee. They huff loudly and tap their pen.",
+              "holdDurationMs": 2000,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Drop shoulders, warm gaze, wait for their question",
+                  "isCorrect": true,
+                  "requiresFullHold": true,
+                  "diagnostic": "Clean 2-beat hold neutralized the theatrical huff without discounting your rate."
+                },
+                {
+                  "id": "b",
+                  "label": "\"Of course, there's wiggle room on budget!\"",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "You negotiated against yourself in under 2 seconds."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w3-3",
+              "prompt": "A warm, fast-talking partner finishes a rapid three-part question.",
+              "holdDurationMs": 2000,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Open-face nod during pause, answer core piece",
+                  "isCorrect": true,
+                  "requiresFullHold": true,
+                  "diagnostic": "Paired the 2-beat silence with visible warmth so it landed as thoughtfulness, not distance."
+                },
+                {
+                  "id": "b",
+                  "label": "Jump in fast right over their last word",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Matching frantic pace drops your clarity and vocal ground."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w3-4",
+              "prompt": "\"Come on, why can't you bend the rule just this once?\"",
+              "holdDurationMs": 2000,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Exhale, release jaw, say \"That's my answer.\"",
+                  "isCorrect": true,
+                  "requiresFullHold": true,
+                  "diagnostic": "Crisp restatement without padding or hostility."
+                },
+                {
+                  "id": "b",
+                  "label": "Walk through a 45-second rule justification",
+                  "isCorrect": false,
+                  "failureTag": "reversibility",
+                  "diagnostic": "Over-explaining hands them five new sentences to argue with."
+                }
+              ]
+            },
+            {
+              "id": "w1p3-w3-5",
+              "prompt": "You deliver honest feedback and the room goes completely quiet.",
+              "holdDurationMs": 2000,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Stay relaxed, breathe quietly, let them process",
+                  "isCorrect": true,
+                  "requiresFullHold": true,
+                  "diagnostic": "Letting silence do its work gives the other person dignity and space to actually hear you."
+                },
+                {
+                  "id": "b",
+                  "label": "\"Totally fine either way, don't stress!\"",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Walking back honest feedback to escape 2 seconds of discomfort."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "partId": "W1-P4",
+      "title": "Zero Yourself Before Reading Anyone",
+      "fsrsLocusId": "KIHON-W1-P4",
+      "salonBuff": {
+        "buffId": "kihon_w1_p4_zeroing",
+        "description": "Highlights 1 baseline-noise distractor cue during READ when Unitive Ground >= 50."
+      },
+      "salonDeepLink": {
+        "roomId": "atrium",
+        "focusLens": "blue"
+      },
+      "waves": [
+        {
+          "waveNumber": 1,
+          "title": "Wave 1 — Calibration (Noise / Myth vs. Baseline Shift)",
+          "template": "RapidClassifier",
+          "timeLimitMs": null,
+          "categories": [
+            {
+              "id": "baseline_noise",
+              "label": "Baseline / Environmental Noise",
+              "hotkey": "1"
+            },
+            {
+              "id": "myth_or_distortion",
+              "label": "Pop-Psych Myth / Distortion",
+              "hotkey": "2"
+            },
+            {
+              "id": "real_shift",
+              "label": "Actionable Baseline Shift",
+              "hotkey": "3"
+            }
+          ],
+          "items": [
+            {
+              "id": "w1p4-w1-1",
+              "prompt": "Crossed arms and hunched shoulders in a heavily air-conditioned conference room.",
+              "correctCategory": "baseline_noise",
+              "failureTag": "othelloError",
+              "diagnostic": "Environmental comfort noise—never read cold posture as psychological defensiveness."
+            },
+            {
+              "id": "w1p4-w1-2",
+              "prompt": "\"93% of communication is nonverbal — you glanced left, so you're hiding something.\"",
+              "correctCategory": "myth_or_distortion",
+              "failureTag": "othelloError",
+              "diagnostic": "The 93% Mehrabian myth weaponized as a tactic: isolated gaze shifts do not prove deception."
+            },
+            {
+              "id": "w1p4-w1-3",
+              "prompt": "Normally relaxed ankles suddenly lock tightly behind chair legs the exact second a specific budget line is named.",
+              "correctCategory": "real_shift",
+              "failureTag": "othelloError",
+              "diagnostic": "Time-locked deviation from their established baseline = working hypothesis worth exploring gently (never a verdict)."
+            },
+            {
+              "id": "w1p4-w1-4",
+              "prompt": "Your own elevated heart rate 45 seconds after a tense phone call right before walking into a new room.",
+              "correctCategory": "baseline_noise",
+              "failureTag": "othelloError",
+              "diagnostic": "60-second adrenaline tail (excitation transfer)—if you don't subtract it, benign faces will look hostile."
+            },
+            {
+              "id": "w1p4-w1-5",
+              "prompt": "Walking into a room jaw-clenched and asking: \"Why are you getting so defensive right now?\"",
+              "correctCategory": "myth_or_distortion",
+              "failureTag": "othelloError",
+              "diagnostic": "Observer distortion: your tension creates the exact defensiveness you think you 'detected.'"
+            }
+          ]
+        },
+        {
+          "waveNumber": 2,
+          "title": "Wave 2 — Discrimination (Close Neighbors)",
+          "template": "ContrastDuel",
+          "timeLimitMs": null,
+          "items": [
+            {
+              "id": "w1p4-w2-1",
+              "scenario": "A teammate gives a brief, flat 'Sure' and avoids eye contact as you pitch a timeline change.",
+              "question": "How do you break confirmation bias first?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Generate two benign hypotheses before assuming hostility.",
+                  "isCorrect": true,
+                  "diagnostic": "Two Explanations First breaks confirmation bias and cures the Othello Error."
+                },
+                {
+                  "id": "b",
+                  "label": "Trust the fast gut hit — it spots resentment early.",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Confidence without self-awareness is the #1 driver of false-positive reads."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w2-2",
+              "scenario": "Someone snaps: '93% of communication is body language, admit you're hiding the real numbers.'",
+              "question": "What is the cleanest zeroed response?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Ignore posture bait and walk through line three.",
+                  "isCorrect": true,
+                  "diagnostic": "Refusing to debate your own posture denies the tactic oxygen and restores real ground."
+                },
+                {
+                  "id": "b",
+                  "label": "Uncross arms and correct them on Mehrabian (1967).",
+                  "isCorrect": false,
+                  "failureTag": "incongruence",
+                  "diagnostic": "Snapping into a posture fix or academic lecture makes you look rattled."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w2-3",
+              "scenario": "You're stepping into a high-stakes conversation after a chaotic morning.",
+              "question": "What comes first in the 10-second self-audit?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Check arousal, feeling word, agenda, then exhale.",
+                  "isCorrect": true,
+                  "diagnostic": "Zeroing your own instrument first ensures you measure *their* baseline, not your own noise."
+                },
+                {
+                  "id": "b",
+                  "label": "Scan their shoes and microexpressions in 5 seconds.",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Scanning others while un-zeroed turns your own stress into phantom 'tells.'"
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w2-4",
+              "scenario": "You feel 100% certain a quiet colleague dislikes your proposal after poor sleep and zero questions.",
+              "question": "What is happening?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Overconfidence distorting a neutral baseline.",
+                  "isCorrect": true,
+                  "diagnostic": "Real readers hold hypotheses lightly; amateurs hold verdicts tightly."
+                },
+                {
+                  "id": "b",
+                  "label": "High-calibration pattern recognition.",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Unchecked certainty under fatigue is optical distortion, not calibration."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w2-5",
+              "scenario": "In a harsh HR review room, someone fidgets visibly right as they sit down.",
+              "question": "How do you read it?",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Subtract room stress as baseline setting arousal.",
+                  "isCorrect": true,
+                  "diagnostic": "High-stakes settings elevate everyone's baseline; subtract the room before reading the person."
+                },
+                {
+                  "id": "b",
+                  "label": "Log fidgeting as a strong deception cluster.",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Textbook Othello Error: mistaking innocent setting-stress for guilt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "waveNumber": 3,
+          "title": "Wave 3 — Under Fire (Zeroing Reflex)",
+          "template": "LiveReflexRep",
+          "readGraceMs": 1200,
+          "timeLimitMs": 5500,
+          "items": [
+            {
+              "id": "w1p4-w3-1",
+              "prompt": "4 hours of sleep + double espresso. A colleague replies: \"Got it.\"",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Subtract fatigue + think of two benign reasons",
+                  "isCorrect": true,
+                  "diagnostic": "Zeroing your own noise prevents phantom conflict."
+                },
+                {
+                  "id": "b",
+                  "label": "Ask: \"Is there an issue with what I sent?\"",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Acting on un-zeroed arousal creates tension where none existed."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w3-2",
+              "prompt": "\"You hesitated — body language doesn't lie. What aren't you telling me?\"",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Skip posture debate, answer substance calmly",
+                  "isCorrect": true,
+                  "diagnostic": "Disarms pop-psych intimidation without taking the bait."
+                },
+                {
+                  "id": "b",
+                  "label": "Defend the pause, call out mind games",
+                  "isCorrect": false,
+                  "failureTag": "maskCracks",
+                  "diagnostic": "Taking the mind-reading bait escalates friction immediately."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w3-3",
+              "prompt": "Tense call ended 30s ago. You enter a 1-on-1; your partner looks quiet.",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Tag your own 60-second adrenaline tail first",
+                  "isCorrect": true,
+                  "diagnostic": "Excitation transfer makes neutral faces look cold until you subtract it."
+                },
+                {
+                  "id": "b",
+                  "label": "Ask tightly: \"Why the weird mood today?\"",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Observer distortion: you just injected your phone call into their room."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w3-4",
+              "prompt": "An interview candidate sweats slightly and grips the chair armrest.",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Subtract room stress; wait for topic shift",
+                  "isCorrect": true,
+                  "diagnostic": "Separates room stress from actual signal."
+                },
+                {
+                  "id": "b",
+                  "label": "Flag résumé claims as likely deceptive",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Classic Othello Error—punishing normal interview nerves."
+                }
+              ]
+            },
+            {
+              "id": "w1p4-w3-5",
+              "prompt": "You feel 95% sure a stakeholder is 'stonewalling' after 3 quiet seconds.",
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Downgrade to hypothesis + ask open question",
+                  "isCorrect": true,
+                  "diagnostic": "Replaces overconfident mind-reading with real data."
+                },
+                {
+                  "id": "b",
+                  "label": "Push harder immediately to break resistance",
+                  "isCorrect": false,
+                  "failureTag": "othelloError",
+                  "diagnostic": "Acting on untested certainty creates the resistance you feared."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

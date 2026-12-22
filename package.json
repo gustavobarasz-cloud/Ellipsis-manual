@@ -16,7 +16,9 @@
     "build:power-studio": "node scripts/build-power-studio-data.mjs",
     "test:salon": "node --test scripts/test-salon-engine.mjs",
     "validate:salon-phase2": "node scripts/validate-salon-phase2.mjs",
-    "validate:salon-all": "node scripts/validate-salon-all.mjs"
+    "validate:salon-all": "node scripts/validate-salon-all.mjs",
+    "test:kihon": "node --test scripts/test-kihon-engine.mjs",
+    "test:mirror": "node --test scripts/test-witness-mirror.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

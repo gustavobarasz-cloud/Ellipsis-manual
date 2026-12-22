@@ -1,6 +1,8 @@
 // Pure headless engine for the Phase 1 Unified Nine-Room Salon.
 // Zero React or DOM dependencies so Node tests can execute it directly.
 
+import { classifyPressureBand } from "./witnessMirrorEngine.js";
+
 export const SALON_BEATS = ["GROUND", "READ", "ACT", "WITNESS"];
 
 export const VALID_LENSES = ["white", "blue", "brown", "power", "sovereign"];
@@ -244,6 +246,8 @@ export function createSalonSession({
   encounterId = null,
   worldBible,
   persistentSalon = null,
+  kihonMastery = {},
+  sandboxMode = false,
 }) {
   const encounter = getCurrentEncounter(room, encounterId);
   const startEcon = {
@@ -319,6 +323,15 @@ export function createSalonSession({
     },
     flagsToSet: {},
     guestTrustDelta: {},
+    activeKihonBuffs: {
+      w1p1: Boolean(kihonMastery?.["W1-P1"]?.mastered),
+      w1p2: Boolean(kihonMastery?.["W1-P2"]?.mastered),
+      w1p3: Boolean(kihonMastery?.["W1-P3"]?.mastered),
+      w1p4: Boolean(kihonMastery?.["W1-P4"]?.mastered),
+    },
+    sandboxMode: Boolean(sandboxMode),
+    exhaledThisTurn: false,
+    namedFeelingThisTurn: false,
   };
 }
 
@@ -374,18 +387,52 @@ export function salonReducer(session, action) {
     }
 
     case "EXHALE_ZERO": {
+      if (session.exhaledThisTurn) {
+        return {
+          ...session,
+          lastBark: {
+            speaker: "System",
+            tone: "calm",
+            text: "3-2-1 Exhale already used on this beat — make your read or move.",
+          },
+        };
+      }
+      const groundGain = session.activeKihonBuffs?.w1p1 ? 13 : 8;
       const nextEcon = {
         ...session.economy,
-        unitive_ground: clamp(session.economy.unitive_ground + 8),
+        unitive_ground: clamp(session.economy.unitive_ground + groundGain),
         mask_bleed: clamp(session.economy.mask_bleed - 10),
       };
       return {
         ...session,
         economy: nextEcon,
+        exhaledThisTurn: true,
         lastBark: {
           speaker: "System",
           tone: "calm",
-          text: "3-2-1 Exhale — somatic noise lowered, Ground steadied.",
+          text: session.activeKihonBuffs?.w1p1
+            ? `3-2-1 Exhale (W1·P1 Kihon) — +${groundGain} Ground, -10 Bleed.`
+            : "3-2-1 Exhale — somatic noise lowered, Ground steadied.",
+        },
+      };
+    }
+
+    case "NAME_FEELING": {
+      if (!session.activeKihonBuffs?.w1p2 || session.namedFeelingThisTurn) {
+        return session;
+      }
+      const nextEcon = {
+        ...session.economy,
+        mask_bleed: clamp(session.economy.mask_bleed - 10),
+      };
+      return {
+        ...session,
+        economy: nextEcon,
+        namedFeelingThisTurn: true,
+        lastBark: {
+          speaker: "System",
+          tone: "calm",
+          text: "Clean feeling named (W1·P2 Kihon) — -10 Mask Bleed before Optical Distortion.",
         },
       };
     }
@@ -537,6 +584,8 @@ export function salonReducer(session, action) {
       const tags = move.tags || [];
       const intentKey = String(move.powerIntent || "").toLowerCase();
       const wasPrimed = (nextEcon.primedTurnsRemaining || 0) > 0;
+      const preEcon = { ...session.economy };
+      const prePressureBand = classifyPressureBand(preEcon);
 
       // Apply persistent friction upkeep from prior SHADOW escalations
       if (nextEcon.frictionRatePerTurn > 0) {
@@ -646,6 +695,16 @@ export function salonReducer(session, action) {
           barkTone = isSovereignMove ? "sovereign" : "bright";
         }
 
+        // W1-P3 Kihon passive: holding silence / withdrawing reduces friction spikes by 20%
+        if (
+          session.activeKihonBuffs?.w1p3 &&
+          eff.friction > 0 &&
+          (move.beatRole === "WITHDRAW" ||
+            /m00|doff|pause|still/i.test(String(move.moveId || "")))
+        ) {
+          eff.friction = Math.round(eff.friction * 0.8);
+        }
+
         // Apply deltas
         nextEcon.unitive_ground = clamp(nextEcon.unitive_ground + eff.ground);
         nextEcon.mask_bleed = clamp(nextEcon.mask_bleed + eff.bleed);
@@ -731,12 +790,30 @@ export function salonReducer(session, action) {
       const sovereignSealEarned =
         session.sovereignSealEarned || Boolean(move.unlocksSovereignSeal);
 
+      const turnCueIds = new Set((turn.readCues || []).map((c) => c.cueId));
+      const inspectedThisTurn = (session.inspectedCueIds || []).filter((id) =>
+        turnCueIds.has(id)
+      ).length;
+
       const nextLog = [
         ...session.turnLog,
         {
           turnIndex: session.turnIndex,
           turnId: turn.turnId,
+          guestId: turn.speakerId || null,
           speakerName: speaker?.name || turn.speakerId,
+          maskId: preEcon.activeMaskId || "M00",
+          stance: session.stance?.status || "neutral",
+          pressureBand: prePressureBand,
+          beatRole: move.beatRole || null,
+          wasPrimed,
+          inspectedCueCount: inspectedThisTurn,
+          availableCueCount: turnCueIds.size,
+          groundDelta: nextEcon.unitive_ground - preEcon.unitive_ground,
+          frictionDelta: nextEcon.dynamic_friction - preEcon.dynamic_friction,
+          bleedDelta: nextEcon.mask_bleed - preEcon.mask_bleed,
+          bleedAfter: nextEcon.mask_bleed,
+          vitalityDelta: nextEcon.mutual_vitality - preEcon.mutual_vitality,
           moveId: move.moveId,
           moveLabel: move.label,
           tags,
@@ -780,6 +857,8 @@ export function salonReducer(session, action) {
         turnIndex: finished ? session.turnIndex : nextTurnIdx,
         currentTurnId: finished ? null : nextTurnId,
         lureImmune: false,
+        exhaledThisTurn: false,
+        namedFeelingThisTurn: false,
         lastBark: barkText
           ? {
               speaker: speaker?.name || "System",
@@ -827,7 +906,7 @@ export function commitEncounterToSalonState(
   keystoneSubmission = null
 ) {
   const base = mergeSalonState(prevSalon);
-  if (!session) return base;
+  if (!session || session.sandboxMode) return base;
 
   const nextTrust = { ...base.guestTrust };
   for (const [gid, delta] of Object.entries(session.guestTrustDelta || {})) {

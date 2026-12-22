@@ -42,6 +42,7 @@ import {
   getSalonRoom,
 } from "../../lib/salonData";
 import {
+  VALID_LENSES,
   createSalonSession,
   deriveDiegeticState,
   evaluateGalaOutcome,
@@ -49,6 +50,10 @@ import {
   isSovereignWindowUnlocked,
   salonReducer,
 } from "../../lib/salonEngine";
+import {
+  buildWitnessMirrorReport,
+  compareSandboxRuns,
+} from "../../lib/witnessMirrorEngine";
 import {
   SEAL_VERB_DEFS,
   applySealVerb,
@@ -297,6 +302,7 @@ function FloorplanRoomButton({
 export default function SalonShell() {
   const searchParams = useSearchParams();
   const paramRoom = searchParams.get("room");
+  const paramLens = searchParams.get("lens");
 
   const { state, updateMentalism, persistenceMode } = useMentalismState();
   const salon = state?.salon || {};
@@ -313,6 +319,8 @@ export default function SalonShell() {
   const [roomId, setRoomId] = useState(initialRoomId);
   const [encounterId, setEncounterId] = useState(null);
   const [session, setSession] = useState(null);
+  const [sandboxMode, setSandboxMode] = useState(false);
+  const [receiptsOpen, setReceiptsOpen] = useState(false);
   const [freeExplore, setFreeExplore] = useState(false);
   const [backdropErr, setBackdropErr] = useState(false);
   const [activeLocus, setActiveLocus] = useState(null);
@@ -337,6 +345,16 @@ export default function SalonShell() {
   }, [paramRoom]);
 
   useEffect(() => {
+    if (paramLens && VALID_LENSES.includes(paramLens) && salon.activeLens !== paramLens) {
+      updateMentalism((prev) => ({
+        ...prev,
+        salon: { ...prev.salon, activeLens: paramLens },
+      }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paramLens]);
+
+  useEffect(() => {
     const nextEncId =
       encounterId && room.encounters?.some((e) => e.encounterId === encounterId)
         ? encounterId
@@ -345,6 +363,7 @@ export default function SalonShell() {
     setActiveLocus(null);
     setLocusGradedMsg("");
     setWitnessCommitted(false);
+    setReceiptsOpen(false);
     setKeystoneHook(0);
     setKeystoneFlinch("");
     setKeystoneReversible("");
@@ -356,10 +375,12 @@ export default function SalonShell() {
         encounterId: nextEncId,
         worldBible: SALON_WORLD_BIBLE,
         persistentSalon: salon,
+        kihonMastery: state?.kihonMastery || {},
+        sandboxMode,
       })
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId, encounterId]);
+  }, [roomId, encounterId, sandboxMode]);
 
   useEffect(() => {
     if (session?.lastCrack) {
@@ -467,6 +488,7 @@ export default function SalonShell() {
 
   const switchRoom = (nextRoomId, nextEncId = null) => {
     if (!SALON_ROOMS[nextRoomId]) return;
+    setSandboxMode(false);
     setRoomId(nextRoomId);
     setEncounterId(nextEncId);
     updateMentalism((prev) => ({
@@ -514,10 +536,22 @@ export default function SalonShell() {
   };
 
   const handleCommitWitness = () => {
-    if (!session || witnessCommitted) return;
+    if (!session || witnessCommitted || session.sandboxMode) return;
     const hookText = room.keystoneLock?.hookOptions?.[keystoneHook] || "";
     const hookCorrect = keystoneHook === (room.keystoneLock?.correctHookIndex ?? 0);
     if (soundEnabled) playCelebrationChord();
+
+    const sessionTurns = Array.isArray(session.turnLog) ? session.turnLog : [];
+    const baselineSnap = {
+      mutual_vitality: Math.round(session.economy?.mutual_vitality ?? 0),
+      dynamic_friction: Math.round(session.economy?.dynamic_friction ?? 0),
+      unitive_ground: Math.round(session.economy?.unitive_ground ?? 0),
+      mask_bleed: Math.round(session.economy?.mask_bleed ?? 0),
+      maskCracks: session.weakGateDelta?.maskCracks || 0,
+      masksUsed: Array.from(new Set(sessionTurns.map((t) => t.maskId).filter(Boolean))),
+      stancesUsed: Array.from(new Set(sessionTurns.map((t) => t.stance).filter(Boolean))),
+      recordedAt: new Date().toISOString(),
+    };
 
     awardMentalismProgress(updateMentalism, {
       xpGain: session.sovereignSealEarned ? 260 : 180,
@@ -530,6 +564,18 @@ export default function SalonShell() {
           reversible: keystoneReversible,
           hookCorrect,
         }),
+        mirrorTelemetry: {
+          ...(prev.mirrorTelemetry || {}),
+          turnHistory: [
+            ...(prev.mirrorTelemetry?.turnHistory || []),
+            ...sessionTurns.map((t) => ({ ...t, roomId })),
+          ].slice(-120),
+          publishedCards: prev.mirrorTelemetry?.publishedCards || [],
+          baselineByRoom: {
+            ...(prev.mirrorTelemetry?.baselineByRoom || {}),
+            [roomId]: baselineSnap,
+          },
+        },
       }),
     });
     setWitnessCommitted(true);
@@ -564,6 +610,7 @@ export default function SalonShell() {
 
   const restartEncounter = () => {
     setWitnessCommitted(false);
+    setReceiptsOpen(false);
     setKeystoneHook(0);
     setKeystoneFlinch("");
     setKeystoneReversible("");
@@ -575,9 +622,31 @@ export default function SalonShell() {
         encounterId: session?.encounterId || room.encounters?.[0]?.encounterId,
         worldBible: SALON_WORLD_BIBLE,
         persistentSalon: salon,
+        kihonMastery: state?.kihonMastery || {},
+        sandboxMode,
       })
     );
   };
+
+  const mirrorReport = useMemo(
+    () =>
+      session?.finished
+        ? buildWitnessMirrorReport({
+            session,
+            priorTurnHistory: state?.mirrorTelemetry?.turnHistory || [],
+            roomTitle: room.title,
+          })
+        : null,
+    [session, state?.mirrorTelemetry?.turnHistory, room.title]
+  );
+
+  const sandboxComparison = useMemo(
+    () =>
+      session?.finished && session?.sandboxMode
+        ? compareSandboxRuns(state?.mirrorTelemetry?.baselineByRoom?.[roomId], session)
+        : null,
+    [session, state?.mirrorTelemetry?.baselineByRoom, roomId]
+  );
 
   const wingStyle = WING_STYLES[room.wing] || WING_STYLES.hub;
   const activeMask = SALON_WORLD_BIBLE.maskRegistry[diegetic.activeMaskId];
@@ -1085,6 +1154,24 @@ export default function SalonShell() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {sandboxMode && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-violet-300/80 bg-violet-950/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-100 backdrop-blur-md">
+                    Sandbox Experiment — Non-Destructive
+                  </span>
+                )}
+                {Boolean(clearedRooms[roomId]?.standard) && (
+                  <button
+                    type="button"
+                    onClick={() => setSandboxMode((v) => !v)}
+                    className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition ${
+                      sandboxMode
+                        ? "border-amber-300 bg-amber-500 text-slate-950 hover:bg-amber-400"
+                        : "border-white/30 bg-black/55 text-white hover:border-amber-300 hover:text-amber-200"
+                    }`}
+                  >
+                    {sandboxMode ? "Exit Sandbox" : "Sandbox / Experiment"}
+                  </button>
+                )}
                 {session?.roomDynamics && (
                   <span
                     className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${
@@ -1320,14 +1407,71 @@ export default function SalonShell() {
                   </button>
                   <button
                     type="button"
+                    disabled={Boolean(session.exhaledThisTurn)}
                     onClick={() => dispatch({ type: "EXHALE_ZERO" })}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-amber-400"
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-semibold transition ${
+                      session.exhaledThisTurn
+                        ? "border-slate-800 bg-slate-950/60 text-slate-600 cursor-not-allowed"
+                        : "border-slate-700 bg-slate-950 text-slate-200 hover:border-amber-400"
+                    }`}
                   >
-                    <Wind className="h-3.5 w-3.5 text-teal-400" />
-                    3-2-1 Exhale
+                    <Wind className={`h-3.5 w-3.5 ${session.exhaledThisTurn ? "text-slate-600" : "text-teal-400"}`} />
+                    {session.exhaledThisTurn
+                      ? "Exhaled (1×/beat)"
+                      : session.activeKihonBuffs?.w1p1
+                        ? "3-2-1 Exhale (+13G)"
+                        : "3-2-1 Exhale"}
                   </button>
+                  {session.activeKihonBuffs?.w1p2 && (
+                    <button
+                      type="button"
+                      disabled={Boolean(session.namedFeelingThisTurn)}
+                      onClick={() => dispatch({ type: "NAME_FEELING" })}
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-semibold transition ${
+                        session.namedFeelingThisTurn
+                          ? "border-slate-800 bg-slate-950/60 text-slate-600 cursor-not-allowed"
+                          : "border-emerald-500/60 bg-emerald-950/60 text-emerald-200 hover:bg-emerald-900/70"
+                      }`}
+                    >
+                      <Feather className="h-3.5 w-3.5" />
+                      {session.namedFeelingThisTurn
+                        ? "Feeling Named"
+                        : "Name Feeling (-10 Bleed)"}
+                    </button>
+                  )}
                 </div>
               </div>
+
+              {(session.activeKihonBuffs?.w1p1 ||
+                session.activeKihonBuffs?.w1p2 ||
+                session.activeKihonBuffs?.w1p3 ||
+                session.activeKihonBuffs?.w1p4) && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-teal-400 mr-0.5">
+                    Kihon Active:
+                  </span>
+                  {session.activeKihonBuffs?.w1p1 && (
+                    <span className="rounded-md border border-teal-500/40 bg-teal-950/60 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-teal-200">
+                      W1·P1 +5G
+                    </span>
+                  )}
+                  {session.activeKihonBuffs?.w1p2 && (
+                    <span className="rounded-md border border-emerald-500/40 bg-emerald-950/60 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-200">
+                      W1·P2 -10B
+                    </span>
+                  )}
+                  {session.activeKihonBuffs?.w1p3 && (
+                    <span className="rounded-md border border-sky-500/40 bg-sky-950/60 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-sky-200">
+                      W1·P3 -20%F
+                    </span>
+                  )}
+                  {session.activeKihonBuffs?.w1p4 && (
+                    <span className="rounded-md border border-amber-500/40 bg-amber-950/60 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-amber-200">
+                      W1·P4 Noise
+                    </span>
+                  )}
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
                 <div className="flex flex-wrap items-center gap-3">
@@ -1442,8 +1586,15 @@ export default function SalonShell() {
                   <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
                     Inspect Observable Cues
                   </div>
-                  {turn.readCues.map((cue) => {
+                  {(() => {
+                    const highlightedBenignCueId =
+                      session.activeKihonBuffs?.w1p4 &&
+                      (session.economy?.unitive_ground ?? 0) >= 50
+                        ? (turn.readCues || []).find((c) => c.isBenign)?.cueId || null
+                        : null;
+                    return turn.readCues.map((cue) => {
                     const inspected = session.inspectedCueIds.includes(cue.cueId);
+                    const noiseZeroed = cue.cueId === highlightedBenignCueId;
                     return (
                       <button
                         key={cue.cueId}
@@ -1454,15 +1605,24 @@ export default function SalonShell() {
                             ? diegetic.opticalDistortion
                               ? "border-rose-400 bg-rose-50 dark:border-rose-700 dark:bg-rose-950/40"
                               : "border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30"
-                            : "border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-slate-950"
+                            : noiseZeroed
+                              ? "border-teal-300 bg-teal-50/40 hover:border-teal-500 dark:border-teal-700/70 dark:bg-teal-950/20"
+                              : "border-slate-200 bg-slate-50 hover:border-violet-400 dark:border-slate-700 dark:bg-slate-950"
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase text-slate-500">
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase text-slate-500">
                           <span className="inline-flex items-center gap-1">
                             <Eye className="h-3 w-3" />
                             {cue.channel} · {cue.trackTag}
                           </span>
-                          <span>{inspected ? "Inspected" : "Tap to read"}</span>
+                          <span className="inline-flex items-center gap-1.5">
+                            {noiseZeroed && (
+                              <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[9px] font-bold normal-case text-teal-800 dark:bg-teal-900/60 dark:text-teal-200">
+                                Zeroed: Likely Baseline Noise
+                              </span>
+                            )}
+                            <span>{inspected ? "Inspected" : "Tap to read"}</span>
+                          </span>
                         </div>
                         <p className="mt-1 text-xs text-slate-800 dark:text-slate-200">
                           {cue.text}
@@ -1488,7 +1648,8 @@ export default function SalonShell() {
                         )}
                       </button>
                     );
-                  })}
+                  });
+                  })()}
                 </div>
               ) : (
                 <div className="rounded-xl border border-dashed border-slate-200 p-3 text-xs text-slate-500 dark:border-slate-800">
@@ -1584,6 +1745,122 @@ export default function SalonShell() {
               </button>
             </div>
 
+            {/* Witness Mirror v2: 3-Card Confirm -> Contradict -> Continue Deck */}
+            {mirrorReport && (
+              <div className="grid gap-4 md:grid-cols-3">
+                {/* Card 1: Confirm — Center & Compass */}
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2.5 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                      1 · {mirrorReport.card1.cadence}
+                    </span>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
+                      {mirrorReport.card1.dominantCompass}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                    {mirrorReport.card1.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    {mirrorReport.card1.body}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px]">
+                    <span className="rounded-md border border-emerald-200 bg-white px-2 py-0.5 text-emerald-800 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300">
+                      Calm: {mirrorReport.card1.bandCounts.BASELINE_CALM}
+                    </span>
+                    <span className="rounded-md border border-amber-200 bg-white px-2 py-0.5 text-amber-800 dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300">
+                      Contested: {mirrorReport.card1.bandCounts.CONTESTED}
+                    </span>
+                    <span className="rounded-md border border-rose-200 bg-white px-2 py-0.5 text-rose-800 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-300">
+                      Threat: {mirrorReport.card1.bandCounts.THREAT_CRISIS}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card 2: Contradict — Anti-Barnum Gated Pattern */}
+                <div
+                  className={`rounded-2xl border p-4 space-y-2.5 ${
+                    mirrorReport.card2.published
+                      ? "border-amber-300 bg-amber-50/60 dark:border-amber-800 dark:bg-amber-950/25"
+                      : "border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
+                        mirrorReport.card2.published
+                          ? "text-amber-800 dark:text-amber-300"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      2 · {mirrorReport.card2.cadence}
+                    </span>
+                    {mirrorReport.card2.published ? (
+                      <span className="rounded-full bg-amber-200/80 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">
+                        {Math.round(mirrorReport.card2.posterior * 100)}% · n={mirrorReport.card2.qualifyingCount}
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-slate-200/70 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        Anti-Barnum Gate
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-0.5">
+                    {mirrorReport.card2.published && (
+                      <div className="font-mono text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                        {mirrorReport.card2.lens}
+                      </div>
+                    )}
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      {mirrorReport.card2.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    {mirrorReport.card2.body}
+                  </p>
+                  {mirrorReport.card2.published && mirrorReport.card2.receipts.length > 0 && (
+                    <div className="pt-1 space-y-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setReceiptsOpen((o) => !o)}
+                        className="font-mono text-[10px] font-bold text-amber-800 underline underline-offset-2 hover:text-amber-600 dark:text-amber-300"
+                      >
+                        {receiptsOpen ? "Hide Turn Receipts" : `View ${mirrorReport.card2.receipts.length} Turn Receipts`}
+                      </button>
+                      {receiptsOpen && (
+                        <ul className="space-y-1 rounded-lg border border-amber-200/80 bg-white/80 p-2 font-mono text-[10px] text-slate-700 dark:border-amber-900/60 dark:bg-slate-900/80 dark:text-slate-300">
+                          {mirrorReport.card2.receipts.map((r) => (
+                            <li key={`${r.turnId}-${r.turnNumber}`}>{r.summary}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Card 3: Continue — Growth Edge & Kihon Deep-Link */}
+                <div className="flex flex-col justify-between rounded-2xl border border-teal-200 bg-teal-50/50 p-4 space-y-3 dark:border-teal-900/60 dark:bg-teal-950/20">
+                  <div className="space-y-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                      3 · {mirrorReport.card3.cadence}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      {mirrorReport.card3.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                      {mirrorReport.card3.positiveReceipt}
+                    </p>
+                  </div>
+                  <Link
+                    href={mirrorReport.card3.deepLink.href}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2 text-center font-mono text-[11px] font-semibold text-white hover:bg-teal-600 transition"
+                  >
+                    {mirrorReport.card3.deepLink.label}
+                  </Link>
+                </div>
+              </div>
+            )}
+
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="lg:col-span-7 space-y-4">
                 <h3 className="text-xs font-bold uppercase tracking-wider font-mono text-slate-500">
@@ -1643,7 +1920,104 @@ export default function SalonShell() {
                 )}
               </div>
 
-              {/* 3-Tag Keystone Lock */}
+              {/* Sandbox Comparison OR 3-Tag Keystone Lock */}
+              {session.sandboxMode ? (
+                <div className="lg:col-span-5 rounded-2xl border border-violet-300 bg-violet-50/70 p-5 space-y-4 dark:border-violet-800 dark:bg-violet-950/30">
+                  <div className="space-y-1">
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                      Sandbox vs. Baseline Comparison
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                      {sandboxComparison?.summary ||
+                        "Sandbox run complete. Campaign state untouched."}
+                    </p>
+                  </div>
+
+                  {sandboxComparison?.hasBaseline && (
+                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                      {[
+                        { label: "Vitality Δ", val: sandboxComparison.vitalityDelta, goodPos: true },
+                        { label: "Friction Δ", val: sandboxComparison.frictionDelta, goodPos: false },
+                        { label: "Ground Δ", val: sandboxComparison.groundDelta, goodPos: true },
+                        { label: "Bleed Δ", val: sandboxComparison.bleedDelta, goodPos: false },
+                        { label: "Cracks Δ", val: sandboxComparison.crackDelta, goodPos: false },
+                      ].map((m) => {
+                        const isGood = m.val === 0 ? null : m.goodPos ? m.val > 0 : m.val < 0;
+                        return (
+                          <div
+                            key={m.label}
+                            className="rounded-xl border border-violet-200/80 bg-white p-2.5 dark:border-violet-900/60 dark:bg-slate-900/80"
+                          >
+                            <div className="font-mono text-[9px] uppercase text-slate-500">
+                              {m.label}
+                            </div>
+                            <div
+                              className={`mt-0.5 font-mono text-lg font-bold tabular-nums ${
+                                isGood === null
+                                  ? "text-slate-600 dark:text-slate-300"
+                                  : isGood
+                                    ? "text-emerald-600 dark:text-emerald-400"
+                                    : "text-rose-600 dark:text-rose-400"
+                              }`}
+                            >
+                              {m.val > 0 ? `+${m.val}` : m.val}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {(sandboxComparison?.newMasksTried?.length > 0 ||
+                    sandboxComparison?.newStancesTried?.length > 0) && (
+                    <div className="rounded-xl border border-violet-200 bg-white/80 p-3 space-y-1.5 dark:border-violet-900/60 dark:bg-slate-900/80">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                        New Experiments Tested
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(sandboxComparison.newMasksTried || []).map((m) => (
+                          <span
+                            key={`mask-${m}`}
+                            className="rounded-full bg-violet-100 px-2 py-0.5 font-mono text-[10px] font-bold text-violet-900 dark:bg-violet-900/60 dark:text-violet-200"
+                          >
+                            Mask: {m}
+                          </span>
+                        ))}
+                        {(sandboxComparison.newStancesTried || []).map((s) => (
+                          <span
+                            key={`stance-${s}`}
+                            className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-900 dark:bg-amber-900/60 dark:text-amber-200"
+                          >
+                            Stance: {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="rounded-xl border border-emerald-300/70 bg-emerald-50/70 px-3 py-2 font-mono text-[10px] font-semibold text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-200">
+                    Campaign flags, cleared rooms &amp; guest trust untouched.
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={restartEncounter}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-700 px-3 py-2.5 text-xs font-bold text-white hover:bg-violet-600 transition"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Try Another Sandbox Run
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSandboxMode(false)}
+                      className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:border-violet-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                    >
+                      Exit Sandbox
+                    </button>
+                  </div>
+                </div>
+              ) : (
               <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-4 dark:border-slate-800 dark:bg-slate-950/70">
                 <div>
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-400">
@@ -1802,6 +2176,7 @@ export default function SalonShell() {
                   </div>
                 )}
               </div>
+              )}
             </div>
           </section>
         )}

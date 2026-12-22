@@ -37,6 +37,13 @@ export function createDefaultMentalismState() {
     game: createDefaultGameState(),
     // Phase 1 Unified Nine-Room Salon slice
     salon: createDefaultSalonState(),
+    // Phase 4 Kihon Micro-Drills & Witness Mirror v2 telemetry
+    kihonMastery: {},
+    mirrorTelemetry: {
+      turnHistory: [],
+      publishedCards: [],
+      baselineByRoom: {},
+    },
   };
 }
 
@@ -96,6 +103,22 @@ export function mergeMentalismState(incoming) {
         : base.game.unlockedSeals,
     },
     salon: mergeSalonState(incoming.salon),
+    kihonMastery: {
+      ...base.kihonMastery,
+      ...(incoming.kihonMastery || {}),
+    },
+    mirrorTelemetry: {
+      turnHistory: Array.isArray(incoming.mirrorTelemetry?.turnHistory)
+        ? incoming.mirrorTelemetry.turnHistory.slice(-120)
+        : base.mirrorTelemetry.turnHistory,
+      publishedCards: Array.isArray(incoming.mirrorTelemetry?.publishedCards)
+        ? incoming.mirrorTelemetry.publishedCards
+        : base.mirrorTelemetry.publishedCards,
+      baselineByRoom: {
+        ...base.mirrorTelemetry.baselineByRoom,
+        ...(incoming.mirrorTelemetry?.baselineByRoom || {}),
+      },
+    },
   };
 }
 

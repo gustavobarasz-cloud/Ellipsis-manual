@@ -18,6 +18,7 @@ import {
 } from "../src/lib/salonEngine.js";
 import { getDueLociQueue, reviewLocusFSRS } from "../src/lib/mentalismFSRS.js";
 import { SALON_SEALS, evaluateUnlockedSeals } from "../src/lib/mentalismGame.js";
+import { commitSalonEncounterWithVerbs } from "../src/lib/salonPhase2.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -347,3 +348,89 @@ describe("Unified Nine-Room Salon — Phase 3 Multi-Party Extensions", () => {
     );
   });
 });
+
+describe("Unified Nine-Room Salon — Phase 4 Kihon Buffs & Sandbox Guard", () => {
+  it("applies EXHALE_ZERO cap + w1p1 buff, NAME_FEELING gate on w1p2, w1p3 -20% friction, per-turn cue counts, and sandboxMode non-destructive commits", () => {
+    const synthRoom = {
+      roomId: "synth-phase4",
+      encounters: [
+        {
+          encounterId: "enc-1",
+          type: "crucible_boss",
+          startingEconomy: { unitive_ground: 60, mask_bleed: 40, dynamic_friction: 10, mutual_vitality: 50 },
+          turns: [
+            {
+              turnId: "t1",
+              speakerId: "guest-camila",
+              line: "Test line",
+              readCues: [{ cueId: "c1", isBenign: true }, { cueId: "c2", isBenign: false }],
+              moves: [
+                {
+                  moveId: "hold-withdraw",
+                  label: "Hold silence",
+                  beatRole: "WITHDRAW",
+                  tags: ["BRIGHT"],
+                  effects: { friction: 20, ground: 0, bleed: 0, vitality: 5 },
+                  nextTurnId: "END_ENCOUNTER",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    // (a) & (b) Without buffs: EXHALE gives +8 once, NAME_FEELING is a no-op
+    let baseSess = createSalonSession({ room: synthRoom, worldBible });
+    baseSess = salonReducer(baseSess, { type: "EXHALE_ZERO" });
+    assert.equal(baseSess.economy.unitive_ground, 68);
+    assert.equal(baseSess.economy.mask_bleed, 30);
+    baseSess = salonReducer(baseSess, { type: "EXHALE_ZERO" }); // capped 1x/beat
+    assert.equal(baseSess.economy.unitive_ground, 68);
+    baseSess = salonReducer(baseSess, { type: "NAME_FEELING" }); // locked without w1p2
+    assert.equal(baseSess.economy.mask_bleed, 30);
+
+    // With w1p1 + w1p2 + w1p3 buffs
+    let buffSess = createSalonSession({
+      room: synthRoom,
+      worldBible,
+      kihonMastery: {
+        "W1-P1": { mastered: true },
+        "W1-P2": { mastered: true },
+        "W1-P3": { mastered: true },
+      },
+      sandboxMode: true,
+    });
+    buffSess = salonReducer(buffSess, { type: "EXHALE_ZERO" });
+    assert.equal(buffSess.economy.unitive_ground, 73); // +13
+    assert.equal(buffSess.economy.mask_bleed, 30);
+    buffSess = salonReducer(buffSess, { type: "NAME_FEELING" });
+    assert.equal(buffSess.economy.mask_bleed, 20); // -10
+    buffSess = salonReducer(buffSess, { type: "NAME_FEELING" }); // capped 1x/beat
+    assert.equal(buffSess.economy.mask_bleed, 20);
+
+    // (c) w1p3 reduces incoming friction spike on WITHDRAW (primed) by 20%: 20 -> 16
+    baseSess = { ...baseSess, economy: { ...baseSess.economy, primedTurnsRemaining: 1 } };
+    buffSess = { ...buffSess, economy: { ...buffSess.economy, primedTurnsRemaining: 1 } };
+    baseSess = salonReducer(baseSess, { type: "CHOOSE_MOVE", moveId: "hold-withdraw" });
+    buffSess = salonReducer(buffSess, { type: "CHOOSE_MOVE", moveId: "hold-withdraw" });
+    assert.equal(baseSess.economy.dynamic_friction, 30); // 10 + 20
+    assert.equal(buffSess.economy.dynamic_friction, 26); // 10 + 16
+    assert.equal(buffSess.exhaledThisTurn, false);
+    assert.equal(buffSess.namedFeelingThisTurn, false);
+    assert.equal(buffSess.turnLog[0].inspectedCueCount, 0);
+    assert.equal(buffSess.turnLog[0].availableCueCount, 2);
+
+    // (d) sandboxMode commits leave persistent Salon state untouched
+    const prevSalon = mergeSalonState({
+      flags: { existing: true },
+      clearedRooms: { atrium: { standard: true } },
+      guestTrust: { "guest-camila": 10 },
+    });
+    const afterCore = commitEncounterToSalonState(prevSalon, buffSess, { hookCorrect: true });
+    const afterPhase2 = commitSalonEncounterWithVerbs(prevSalon, buffSess, { hookCorrect: true });
+    assert.deepEqual(afterCore, prevSalon);
+    assert.deepEqual(afterPhase2, prevSalon);
+  });
+});
+

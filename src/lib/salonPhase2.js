@@ -167,7 +167,7 @@ export function commitSalonEncounterWithVerbs(
     session,
     keystoneSubmission
   );
-  if (!session) return committed;
+  if (!session || session.sandboxMode) return committed;
 
   const roomId = session.roomId;
   const nextCleared = { ...committed.clearedRooms };

@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Lock, Printer, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Printer, Sparkles } from "lucide-react";
 import whiteBeltData from "../../data/dojo/whiteBelt.json";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { WhiteBeltModel } from "../pictorial/WhiteBeltModels";
@@ -21,6 +21,7 @@ import { WHITE_REBUILD } from "../../data/dojo/whiteBeltRebuild";
 import { WHITE_PART_DIAGRAMS } from "../../data/dojo/whiteBeltRebuild/diagrams";
 import { WhiteP4Labs, getWhiteP4LabSummary } from "./WhiteP4Labs";
 import { InlineRungStepper, PartModeToggle } from "./PartPracticeWidgets";
+import W1PracticeSwitcher from "./W1PracticeSwitcher";
 import {
   DojoDayTabBar,
   DojoPartPager,
@@ -493,6 +494,61 @@ export default function WhiteBeltClient() {
                       </button>
                     </div>
                   </div>
+                ) : activeTab === "W1" ? (
+                  <W1PracticeSwitcher
+                    partId={effectiveDay}
+                    workshopLabel={
+                      effectiveDay === "P2"
+                        ? "Word Lab"
+                        : effectiveDay === "P1"
+                          ? "Friday Workshop"
+                          : "Impulse Lab"
+                    }
+                    workshopContent={
+                      <WhiteBeltPartPractice
+                        weekId={activeTab}
+                        partId={effectiveDay}
+                        onOpenGuardGrid={() => chooseTab("GUARD")}
+                      />
+                    }
+                    stepsContent={
+                      <>
+                        <InlineRungStepper
+                          belt="white"
+                          weekId={activeTab}
+                          partIndex={partIndex}
+                        />
+                        <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
+                          <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                            Personal Field Notes ({moduleLabel} · Part {partIndex + 1})
+                          </label>
+                          {authenticated ? (
+                            <textarea
+                              rows={3}
+                              value={partNoteVal}
+                              onChange={(e) =>
+                                updatePersonalState((prev) => ({
+                                  ...prev,
+                                  partNotes: { ...prev.partNotes, [partNoteKey]: e.target.value },
+                                }))
+                              }
+                              placeholder="Log live tell signals, 3-2-1 resets, or boundary experiments..."
+                              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setPasscodeModalOpen(true)}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                            >
+                              <Lock className="h-3 w-3" />
+                              Unlock Personal Notes to Log Observations
+                            </button>
+                          )}
+                        </div>
+                      </>
+                    }
+                  />
                 ) : (
                   <div className="space-y-6">
                     <WhiteBeltPartPractice
@@ -567,6 +623,102 @@ export default function WhiteBeltClient() {
               diagram={WHITE_PART_DIAGRAMS?.[activeTab]?.[activeExtendedPart.id] || null}
               initialMode={partMode}
               moduleLabel={`${moduleLabel} · ${weekData.title}`}
+              practiceOverrideView={
+                activeTab === "W1" && activeExtendedPart.id === "P4" ? (
+                  <W1PracticeSwitcher
+                    partId="P4"
+                    workshopLabel="Calibration Lab"
+                    workshopContent={<WhiteP4Labs weekId="W1" />}
+                    stepsLabel="Checklist & Notes"
+                    stepsContent={
+                      <>
+                        {(rebuild.p4Practice || []).map((d, di) => {
+                          const drillKey = `white:W1:P4:drill${di}`;
+                          const drillDone = Boolean(personalState?.completedDrills?.[drillKey]);
+                          return (
+                            <div
+                              key={di}
+                              className="rounded-xl border border-teal-200 bg-teal-50/60 p-4 space-y-1.5 dark:border-teal-900 dark:bg-teal-950/30"
+                            >
+                              <div className="flex flex-wrap items-start justify-between gap-2">
+                                <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                                  {d.title}
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (!authenticated) {
+                                      setPasscodeModalOpen(true);
+                                      return;
+                                    }
+                                    updatePersonalState((prev) => ({
+                                      ...prev,
+                                      completedDrills: {
+                                        ...prev.completedDrills,
+                                        [drillKey]: !drillDone,
+                                      },
+                                    }));
+                                  }}
+                                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
+                                    drillDone
+                                      ? "border-teal-400 bg-teal-600 text-white"
+                                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                                  }`}
+                                >
+                                  {authenticated ? (
+                                    <CheckCircle2 className="h-3.5 w-3.5" />
+                                  ) : (
+                                    <Lock className="h-3 w-3" />
+                                  )}
+                                  {drillDone
+                                    ? "Done"
+                                    : authenticated
+                                      ? "Mark done"
+                                      : "Unlock to track"}
+                                </button>
+                              </div>
+                              <p className="text-[14px] leading-6 text-slate-700 dark:text-slate-300">
+                                <RichInline text={d.task} glossaryTerms={glossaryTerms} />
+                              </p>
+                            </div>
+                          );
+                        })}
+                        <div className="border-t border-slate-200 pt-4 space-y-2 dark:border-slate-800">
+                          <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                            Personal Field Notes ({moduleLabel} · Part 4)
+                          </label>
+                          {authenticated ? (
+                            <textarea
+                              rows={3}
+                              value={personalState?.partNotes?.["white:W1:P4"] || ""}
+                              onChange={(e) =>
+                                updatePersonalState((prev) => ({
+                                  ...prev,
+                                  partNotes: {
+                                    ...prev.partNotes,
+                                    "white:W1:P4": e.target.value,
+                                  },
+                                }))
+                              }
+                              placeholder="Log live observations, calibration notes, or book drills..."
+                              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950"
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setPasscodeModalOpen(true)}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                            >
+                              <Lock className="h-3 w-3" />
+                              Unlock Personal Notes to Log Observations
+                            </button>
+                          )}
+                        </div>
+                      </>
+                    }
+                  />
+                ) : null
+              }
             />
           )}
 

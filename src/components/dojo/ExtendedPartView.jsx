@@ -305,6 +305,7 @@ export function ExtendedPartView({
   practiceExtra = null,
   practiceExtraSummary = "",
   diagram = null,
+  practiceOverrideView = null,
 }) {
   const {
     authenticated,
@@ -533,6 +534,8 @@ export function ExtendedPartView({
               </button>
             </div>
           </div>
+        ) : practiceOverrideView ? (
+          <div className="space-y-6">{practiceOverrideView}</div>
         ) : (
           <div className="space-y-6">
             {extraPractice}
