@@ -15,7 +15,7 @@ export const MATH_FORGE_TIERS = [
   {
     tier: 2,
     title: "Multiplication & Reference Numbers",
-    subtitle: "2×1, 3×1 left-to-right & near-base products",
+    subtitle: "2×1, 3×1, near-base & 2×2 strategy",
     gateLabel: "≥90% acc · <5.0s avg",
     minAccuracy: 90,
     maxAvgLatencyMs: 5000,
@@ -58,6 +58,7 @@ export const SKILL_LABELS = {
   "mul-2x1": "2×1 Multiplication",
   "mul-3x1": "3×1 Multiplication",
   "ref-base": "Reference-Base Products",
+  "mul-2x2": "2×2 Multiplication (Strategy)",
   "square-2d": "2-Digit Squaring",
   "div-3x1": "3÷1 Division",
   "cast-9s": "Casting Out Nines",
@@ -535,6 +536,88 @@ export function generateProblemBySkill(skillTag, rng = Math.random) {
       explanation: `Reference base ${base}: (${a} ${db >= 0 ? "+" : ""}${db})×${base} + (${da}×${db}) = ${cross} + ${da * db} = ${a * b}.`,
     };
   }
+  if (skillTag === "mul-2x2") {
+    const strategyIdx = randInt(0, 3, rng);
+    if (strategyIdx === 0) {
+      // Factoring: b is cleanly factored into f1 × f2 (single digits)
+      const factorPairs = [
+        [3, 4], [4, 4], [3, 6], [4, 6], [3, 8], [4, 8], [6, 6], [4, 7], [3, 9], [4, 9],
+      ];
+      const [f1, f2] = factorPairs[randInt(0, factorPairs.length - 1, rng)];
+      const b = f1 * f2;
+      const a = randInt(13, 67, rng);
+      const mid = a * f1;
+      return {
+        tier: 2,
+        skillTag: "mul-2x2",
+        kind: "numeric",
+        prompt: `${a} × ${b}`,
+        answer: String(a * b),
+        steps: [
+          { label: `Factor ${b}=${f1}×${f2}: ${a} × ${f1}`, answer: String(mid) },
+          { label: `Multiply again: ${mid} × ${f2}`, answer: String(a * b) },
+        ],
+        explanation: `Factoring (${b}=${f1}×${f2}): ${a}×${f1} = ${mid}, then ${mid}×${f2} = ${a * b}.`,
+      };
+    }
+    if (strategyIdx === 1) {
+      // Subtraction / Round-Up (b ends in 8 or 9)
+      const roundB = randInt(2, 6, rng) * 10;
+      const gap = randInt(1, 2, rng);
+      const b = roundB - gap;
+      const a = randInt(14, 76, rng);
+      const high = a * roundB;
+      return {
+        tier: 2,
+        skillTag: "mul-2x2",
+        kind: "numeric",
+        prompt: `${a} × ${b}`,
+        answer: String(a * b),
+        steps: [
+          { label: `Round up: ${a} × ${roundB}`, answer: String(high) },
+          { label: `Subtract ${gap}×${a} (${gap * a})`, answer: String(a * b) },
+        ],
+        explanation: `Rounding-Up (${b}=${roundB}−${gap}): ${a}×${roundB} = ${high}, then − ${gap * a} = ${a * b}.`,
+      };
+    }
+    if (strategyIdx === 2) {
+      // Close-Together / Difference of Squares
+      const mid = randInt(2, 8, rng) * 10;
+      const d = randInt(1, 6, rng);
+      const a = mid - d;
+      const b = mid + d;
+      return {
+        tier: 2,
+        skillTag: "mul-2x2",
+        kind: "numeric",
+        prompt: `${a} × ${b}`,
+        answer: String(a * b),
+        steps: [
+          { label: `Midpoint square: ${mid}²`, answer: String(mid * mid) },
+          { label: `Subtract d² (${d * d})`, answer: String(a * b) },
+        ],
+        explanation: `Close-Together / Diff of Squares: (${mid}−${d})(${mid}+${d}) = ${mid * mid} − ${d * d} = ${a * b}.`,
+      };
+    }
+    // Addition Split
+    const a = randInt(21, 79, rng);
+    const bt = randInt(2, 6, rng) * 10;
+    const bo = randInt(2, 6, rng);
+    const b = bt + bo;
+    const p1 = a * bt;
+    return {
+      tier: 2,
+      skillTag: "mul-2x2",
+      kind: "numeric",
+      prompt: `${a} × ${b}`,
+      answer: String(a * b),
+      steps: [
+        { label: `Tens part: ${a} × ${bt}`, answer: String(p1) },
+        { label: `Add ones part: ${p1} + (${a}×${bo})`, answer: String(a * b) },
+      ],
+      explanation: `Addition Split (${b}=${bt}+${bo}): ${p1} + ${a * bo} = ${a * b}.`,
+    };
+  }
   if (skillTag === "square-2d") {
     const a = randInt(14, 96, rng);
     const d = Math.min(a % 10, 10 - (a % 10));
@@ -664,7 +747,7 @@ export function generateTierProblem(tier, rng = Math.random) {
     return generateProblemBySkill(tags[randInt(0, tags.length - 1, rng)], rng);
   }
   if (tier === 2) {
-    const tags = ["mul-2x1", "mul-3x1", "ref-base"];
+    const tags = ["mul-2x1", "mul-3x1", "ref-base", "mul-2x2"];
     return generateProblemBySkill(tags[randInt(0, tags.length - 1, rng)], rng);
   }
   if (tier === 3) {
@@ -792,6 +875,291 @@ export function generateBlitzProblem(mode = "complements", rng = Math.random) {
       prompt: `∛${cube.toLocaleString("en-US")}`,
       answer: String(n),
       explanation: `Drop last 3 digits (${Math.floor(cube / 1000)}) → tens digit ${Math.floor(n / 10)}; last digit ${cube % 10} maps to ${n % 10} → ${n}.`,
+    };
+  }
+  if (mode === "shortcuts") {
+    const pick = randInt(0, 6, rng);
+    if (pick === 0) {
+      // ×11 neighbor-add
+      const a = randInt(12, 94, rng);
+      const t = Math.floor(a / 10);
+      const o = a % 10;
+      return {
+        mode: "shortcuts",
+        patternTag: "×11 Neighbor-Add",
+        kind: "numeric",
+        prompt: `${a} × 11`,
+        answer: String(a * 11),
+        explanation: `${t} (${t}+${o}=${t + o}) ${o}${t + o >= 10 ? " (carry 1 left)" : ""} → ${a * 11}.`,
+      };
+    }
+    if (pick === 1) {
+      // ×5 halve & ×10
+      const a = randInt(12, 98, rng) * 2;
+      return {
+        mode: "shortcuts",
+        patternTag: "×5 (Halve & ×10)",
+        kind: "numeric",
+        prompt: `${a} × 5`,
+        answer: String(a * 5),
+        explanation: `Halve ${a} → ${a / 2}, tack on a 0 (×10) → ${a * 5}.`,
+      };
+    }
+    if (pick === 2) {
+      // ÷5 double & ÷10
+      const q = randInt(13, 97, rng);
+      const dividend = q * 5;
+      return {
+        mode: "shortcuts",
+        patternTag: "÷5 (Double & ÷10)",
+        kind: "numeric",
+        prompt: `${dividend} ÷ 5`,
+        answer: String(q),
+        explanation: `Double ${dividend} → ${dividend * 2}, drop trailing 0 (÷10) → ${q}.`,
+      };
+    }
+    if (pick === 3) {
+      // ×99 Ekanyunena
+      const n = randInt(12, 94, rng);
+      const left = n - 1;
+      const right = 99 - left;
+      return {
+        mode: "shortcuts",
+        patternTag: "×99 (Ekanyunena)",
+        kind: "numeric",
+        prompt: `${n} × 99`,
+        answer: String(n * 99),
+        explanation: `Left: ${n}−1 = ${left}. Right: 99−${left} = ${String(right).padStart(2, "0")} → ${n * 99}.`,
+      };
+    }
+    if (pick === 4) {
+      // Same-tens, ones sum to 10 (including n5²)
+      const t = randInt(1, 9, rng);
+      const o1 = randInt(1, 9, rng);
+      const o2 = 10 - o1;
+      const a = t * 10 + o1;
+      const b = t * 10 + o2;
+      return {
+        mode: "shortcuts",
+        patternTag: o1 === 5 ? "Ending-in-5 Square" : "Same-Tens · Sum-10",
+        kind: "numeric",
+        prompt: o1 === 5 ? `${a}²` : `${a} × ${b}`,
+        answer: String(a * b),
+        explanation: `Ekadhikena: ${t}×${t + 1}=${t * (t + 1)} | ${o1}×${o2}=${String(o1 * o2).padStart(2, "0")} → ${a * b}.`,
+      };
+    }
+    if (pick === 5) {
+      // Doubling & Halving
+      const oddChoices = [15, 25, 35, 45];
+      const b = oddChoices[randInt(0, oddChoices.length - 1, rng)];
+      const k = b === 25 ? randInt(3, 12, rng) * 4 : randInt(4, 18, rng) * 2;
+      return {
+        mode: "shortcuts",
+        patternTag: "Double & Halve",
+        kind: "numeric",
+        prompt: `${k} × ${b}`,
+        answer: String(k * b),
+        explanation: `Halve ${k} → ${k / 2}, double ${b} → ${b * 2} → ${k / 2} × ${b * 2} = ${k * b}.`,
+      };
+    }
+    // Difference of Squares
+    const mid = randInt(2, 9, rng) * 10;
+    const d = randInt(1, 6, rng);
+    const a = mid - d;
+    const b = mid + d;
+    return {
+      mode: "shortcuts",
+      patternTag: "Difference of Squares",
+      kind: "numeric",
+      prompt: `${a} × ${b}`,
+      answer: String(a * b),
+      explanation: `(${mid}−${d})(${mid}+${d}) = ${mid * mid} − ${d * d} = ${a * b}.`,
+    };
+  }
+  if (mode === "divdec") {
+    const kindIdx = randInt(0, 3, rng);
+    if (kindIdx === 0) {
+      // Cyclic sevenths
+      const wheel = [
+        [1, ".1428"],
+        [2, ".2857"],
+        [3, ".4285"],
+        [4, ".5714"],
+        [5, ".7142"],
+        [6, ".8571"],
+      ];
+      const [n, ans] = wheel[randInt(0, wheel.length - 1, rng)];
+      const opts = shuffleArray(
+        [ans, ...shuffleArray(wheel.map((w) => w[1]).filter((x) => x !== ans), rng).slice(0, 3)],
+        rng
+      );
+      return {
+        mode: "divdec",
+        kind: "choice",
+        prompt: `First 4 digits of ${n}/7?`,
+        options: opts,
+        answer: ans,
+        explanation: `Cyclic 142857 wheel: ${n} × .14 ≈ .${String(n * 14).padStart(2, "0")} → starts at ${ans}…`,
+      };
+    }
+    if (kindIdx === 1) {
+      // Elevenths repeating decimal
+      const n = randInt(2, 9, rng);
+      const ans = `.${n * 9}${n * 9}…`;
+      const wrongs = [];
+      for (const offset of [-1, 1, 2]) {
+        const w = Math.max(1, Math.min(10, n + offset));
+        const str = `.${String(w * 9).padStart(2, "0")}${String(w * 9).padStart(2, "0")}…`;
+        if (str !== ans && !wrongs.includes(str)) wrongs.push(str);
+      }
+      const fallback = `.${n}${n}…`;
+      if (!wrongs.includes(fallback) && fallback !== ans) wrongs.push(fallback);
+      return {
+        mode: "divdec",
+        kind: "choice",
+        prompt: `Decimal form of ${n}/11?`,
+        options: shuffleArray([ans, ...wrongs.slice(0, 3)], rng),
+        answer: ans,
+        explanation: `For elevenths, multiply numerator by 9 and repeat: ${n} × 9 = ${n * 9} → ${ans}.`,
+      };
+    }
+    if (kindIdx === 2) {
+      // Divisible by 7 check (pick the ONE divisible number among 4)
+      const base = randInt(21, 130, rng) * 7;
+      const d1 = base + randInt(1, 3, rng);
+      const d2 = base - randInt(1, 3, rng);
+      const d3 = base + randInt(4, 6, rng);
+      const ans = String(base);
+      return {
+        mode: "divdec",
+        kind: "choice",
+        prompt: "Which number is evenly divisible by 7?",
+        options: shuffleArray([ans, String(d1), String(d2), String(d3)], rng),
+        answer: ans,
+        explanation: `Test ${base}: subtract 2×(last digit) from prefix: ${Math.floor(base / 10)} − ${2 * (base % 10)} = ${Math.floor(base / 10) - 2 * (base % 10)} (divisible by 7!).`,
+      };
+    }
+    // Divisible by 11 check
+    const k = randInt(14, 89, rng);
+    const mult11 = k * 11;
+    const d1 = mult11 + randInt(1, 4, rng);
+    const d2 = mult11 - randInt(1, 4, rng);
+    const d3 = mult11 + randInt(5, 8, rng);
+    const ans = String(mult11);
+    return {
+      mode: "divdec",
+      kind: "choice",
+      prompt: "Which number is evenly divisible by 11?",
+      options: shuffleArray([ans, String(d1), String(d2), String(d3)], rng),
+      answer: ans,
+      explanation: `${mult11} passes the alternating digit-sum test (difference is 0 or a multiple of 11).`,
+    };
+  }
+  if (mode === "squareroot") {
+    let n = randInt(11, 99, rng);
+    if (n % 10 === 0) n += 3;
+    const sq = n * n;
+    const t = Math.floor(n / 10);
+    const u = n % 10;
+    const uAlt = u === 5 ? 5 : 10 - u;
+    const mid = (t * 10 + 5) * (t * 10 + 5);
+    return {
+      mode: "squareroot",
+      kind: "numeric",
+      prompt: `√${sq.toLocaleString("en-US")}`,
+      answer: String(n),
+      explanation: `${Math.floor(sq / 100)} ∈ [${t * t}, ${(t + 1) * (t + 1)}) → ${t}0s. Last digit ${sq % 10} → ${Math.min(u, uAlt)} or ${Math.max(u, uAlt)}. Compare to ${t}5²=${mid.toLocaleString("en-US")} → ${n}.`,
+    };
+  }
+  if (mode === "estimation") {
+    const typeIdx = randInt(0, 3, rng);
+    if (typeIdx === 0) {
+      // Heron Divide-and-Average √N
+      const g = randInt(5, 11, rng);
+      const delta = randInt(1, g, rng) * (rng() < 0.5 ? 1 : -1);
+      const n = Math.max(18, g * g + delta);
+      const exact = Math.sqrt(n);
+      const est = Number(exact.toFixed(1));
+      const ans = `≈ ${est.toFixed(1)}`;
+      const opts = shuffleArray(
+        [
+          ans,
+          `≈ ${(est + 0.6).toFixed(1)}`,
+          `≈ ${Math.max(1, est - 0.6).toFixed(1)}`,
+          `≈ ${(est + 1.3).toFixed(1)}`,
+        ],
+        rng
+      );
+      const heron = ((g + n / g) / 2).toFixed(2);
+      return {
+        mode: "estimation",
+        kind: "choice",
+        prompt: `Estimate √${n} (nearest 0.1)?`,
+        options: opts,
+        answer: ans,
+        explanation: `Heron: g=${g}, ${n}÷${g}=${(n / g).toFixed(2)}, avg = ${heron} (exact ${exact.toFixed(2)} → ${ans}).`,
+      };
+    }
+    if (typeIdx === 1) {
+      // Rule of 72
+      const rates = [3, 4, 6, 8, 9, 12, 18, 24];
+      const r = rates[randInt(0, rates.length - 1, rng)];
+      const yrs = 72 / r;
+      const ans = `${yrs} yrs`;
+      const wrongs = [yrs - 2, yrs + 3, yrs * 2].filter((x) => x > 0 && x !== yrs);
+      while (wrongs.length < 3) wrongs.push(yrs + wrongs.length + 4);
+      return {
+        mode: "estimation",
+        kind: "choice",
+        prompt: `Rule of 72: years to double at ${r}%/yr?`,
+        options: shuffleArray([ans, ...wrongs.slice(0, 3).map((x) => `${x} yrs`)], rng),
+        answer: ans,
+        explanation: `72 ÷ ${r} = ${yrs} years to roughly double.`,
+      };
+    }
+    if (typeIdx === 2) {
+      // Hourly ↔ Annual wage
+      const hourly = randInt(18, 95, rng);
+      const annualK = hourly * 2;
+      const ans = `$${annualK},000/yr`;
+      const opts = shuffleArray(
+        [
+          ans,
+          `$${Math.round(annualK * 0.75)},000/yr`,
+          `$${Math.round(annualK * 1.25)},000/yr`,
+          `$${annualK + 18},000/yr`,
+        ],
+        rng
+      );
+      return {
+        mode: "estimation",
+        kind: "choice",
+        prompt: `$${hourly}/hr full-time ≈ annual salary?`,
+        options: opts,
+        answer: ans,
+        explanation: `Double hourly rate and add 3 zeros (×2,000 hrs/yr): ${hourly} × 2 = ${annualK} → ${ans}.`,
+      };
+    }
+    // Celsius → Fahrenheit quick conversion
+    const c = randInt(0, 40, rng);
+    const fExact = Math.round(c * 1.8 + 32);
+    const ans = `≈ ${fExact}°F`;
+    const opts = shuffleArray(
+      [
+        ans,
+        `≈ ${fExact + 14}°F`,
+        `≈ ${fExact - 12}°F`,
+        `≈ ${fExact + 28}°F`,
+      ],
+      rng
+    );
+    return {
+      mode: "estimation",
+      kind: "choice",
+      prompt: `${c}°C in Fahrenheit?`,
+      options: opts,
+      answer: ans,
+      explanation: `Quick rule: ${c} × 2 + 30 = ${c * 2 + 30}°F (exact: ${c} × 1.8 + 32 = ${fExact}°F).`,
     };
   }
   // Default: complements to 100 or 1000
@@ -946,3 +1314,360 @@ export function getPalaceReviewStatus(roomState = null, nowMs = Date.now()) {
     dueInLabel,
   };
 }
+
+// ---------- Mental Math Curriculum Practice Lab Generators (MM00–MM08) ----------
+
+export const STRATEGY_LABELS = [
+  "Difference of Squares",
+  "×11 Neighbor-Add",
+  "Double & Halve",
+  "Same-Tens · Ones-Sum-10",
+  "Near-Base 100",
+  "Round-Up Subtraction",
+  "Factoring",
+];
+
+export function generateStrategySelectorProblem(rng = Math.random) {
+  const idx = randInt(0, 6, rng);
+  let a;
+  let b;
+  let correctStrategy;
+  let steps;
+  let explanation;
+  let moduleId = "MM02";
+
+  if (idx === 0) {
+    // Difference of Squares: (m-d)(m+d)
+    const mid = randInt(2, 8, rng) * 10;
+    const d = randInt(1, 5, rng);
+    a = mid - d;
+    b = mid + d;
+    correctStrategy = "Difference of Squares";
+    steps = [
+      `Midpoint m = ${mid}, gap d = ${d} → ${mid}² = ${mid * mid}`,
+      `Subtract d² (${d * d}) → ${a * b}`,
+    ];
+    explanation = `Equidistant ±${d} around ${mid}: ${mid}² − ${d}² = ${mid * mid} − ${d * d} = ${a * b}.`;
+  } else if (idx === 1) {
+    // ×11 Neighbor-Add
+    a = randInt(23, 88, rng);
+    b = 11;
+    correctStrategy = "×11 Neighbor-Add";
+    const t = Math.floor(a / 10);
+    const o = a % 10;
+    steps = [
+      `Sum inner digits: ${t} + ${o} = ${t + o}`,
+      `Place between ${t} and ${o}${t + o >= 10 ? " (carry 1)" : ""} → ${a * 11}`,
+    ];
+    explanation = `×11 adds each digit to its neighbor: ${t} (${t + o}) ${o} → ${a * 11}.`;
+  } else if (idx === 2) {
+    // Double & Halve (even × ending in 5 like 15, 25, 35, 45)
+    const oddTargets = [15, 25, 35, 45];
+    b = oddTargets[randInt(0, oddTargets.length - 1, rng)];
+    a = b === 25 ? randInt(3, 12, rng) * 4 : randInt(4, 18, rng) * 2;
+    correctStrategy = "Double & Halve";
+    steps = [
+      `Halve ${a} → ${a / 2}, double ${b} → ${b * 2}`,
+      `Multiply clean pair: ${a / 2} × ${b * 2} = ${a * b}`,
+    ];
+    explanation = `Doubling ${b} produces a clean multiple of 10 (${b * 2}), halving ${a} keeps the product identical.`;
+  } else if (idx === 3) {
+    // Same-Tens · Ones-Sum-10 (Ekadhikena)
+    const t = randInt(2, 9, rng);
+    const o1 = randInt(1, 4, rng);
+    const o2 = 10 - o1;
+    a = t * 10 + o1;
+    b = t * 10 + o2;
+    correctStrategy = "Same-Tens · Ones-Sum-10";
+    steps = [
+      `Tens: ${t} × ${t + 1} = ${t * (t + 1)}`,
+      `Ones (2 digits): ${o1} × ${o2} = ${String(o1 * o2).padStart(2, "0")} → ${a * b}`,
+    ];
+    explanation = `Both start with ${t} and ones add to 10 (${o1}+${o2}=10): ${t * (t + 1)} | ${String(o1 * o2).padStart(2, "0")} = ${a * b}.`;
+  } else if (idx === 4) {
+    // Near-Base 100
+    moduleId = "MM03";
+    const da = randInt(-8, 8, rng) || 3;
+    const db = randInt(-8, 8, rng) || -4;
+    a = 100 + da;
+    b = 100 + db;
+    // Avoid accidental diff-of-squares mirror
+    if (a + b === 200) b += 2;
+    const adjB = b - 100;
+    const cross = (a + adjB) * 100;
+    correctStrategy = "Near-Base 100";
+    steps = [
+      `Offsets from 100: ${da >= 0 ? "+" : ""}${da}, ${adjB >= 0 ? "+" : ""}${adjB}`,
+      `Cross-add ×100: ${cross} + (${da * adjB}) = ${a * b}`,
+    ];
+    explanation = `Both numbers hug 100: (${a}${adjB >= 0 ? "+" : ""}${adjB})×100 + (${da}×${adjB}) = ${a * b}.`;
+  } else if (idx === 5) {
+    // Round-Up Subtraction (factor ends in 9, non-11/29/etc.)
+    moduleId = "MM03";
+    const baseA = randInt(3, 8, rng) * 10;
+    const unitsA = [1, 2, 3, 4, 6, 7][randInt(0, 5, rng)];
+    a = baseA + unitsA;
+    b = [19, 29, 39, 49, 59][randInt(0, 4, rng)];
+    const r = b + 1;
+    correctStrategy = "Round-Up Subtraction";
+    steps = [
+      `Round ${b} up to ${r}: ${a} × ${r} = ${a * r}`,
+      `Subtract 1×${a}: ${a * r} − ${a} = ${a * b}`,
+    ];
+    explanation = `Because ${b} = ${r} − 1, multiplying by ${r} and subtracting ${a} avoids carrying.`;
+  } else {
+    // Factoring (37×18, 43×24, etc.)
+    moduleId = "MM03";
+    const pairs = [
+      [3, 6],
+      [4, 6],
+      [3, 8],
+      [4, 8],
+      [4, 7],
+      [3, 7],
+    ];
+    const [f1, f2] = pairs[randInt(0, pairs.length - 1, rng)];
+    b = f1 * f2;
+    const aPool = [23, 27, 31, 37, 41, 43, 53, 61, 67];
+    a = aPool[randInt(0, aPool.length - 1, rng)];
+    correctStrategy = "Factoring";
+    steps = [
+      `Factor ${b} = ${f1} × ${f2}: ${a} × ${f1} = ${a * f1}`,
+      `Multiply again: ${a * f1} × ${f2} = ${a * b}`,
+    ];
+    explanation = `No single shortcut fits, so split ${b} into ${f1}×${f2} to chain two clean 2×1/3×1 steps.`;
+  }
+
+  const distractors = shuffleArray(
+    STRATEGY_LABELS.filter((s) => s !== correctStrategy),
+    rng
+  ).slice(0, 3);
+
+  return {
+    id: `strat-${a}x${b}-${idx}`,
+    prompt: `${a} × ${b}`,
+    a,
+    b,
+    answer: String(a * b),
+    correctStrategy,
+    strategyOptions: shuffleArray([correctStrategy, ...distractors], rng),
+    steps,
+    explanation,
+    moduleId,
+  };
+}
+
+export const DEFENSIVE_VERDICTS = [
+  "Plausible (Passes All Checks)",
+  "Fails Last Digit",
+  "Fails Mod-9 (Casting Out Nines)",
+  "Fails Magnitude",
+];
+
+export function generateDefensiveAuditProblem(rng = Math.random) {
+  const verdictIdx = randInt(0, 3, rng);
+  const verdict = DEFENSIVE_VERDICTS[verdictIdx];
+  const isAdd = rng() < 0.35;
+
+  let expr;
+  let exact;
+  let drInput;
+  if (isAdd) {
+    const a = randInt(234, 889, rng);
+    const b = randInt(145, 768, rng);
+    expr = `${a} + ${b}`;
+    exact = a + b;
+    drInput = `dr(${a})=${digitalRoot(a)}, dr(${b})=${digitalRoot(b)}`;
+  } else {
+    const a = randInt(24, 94, rng);
+    const b = randInt(16, 89, rng);
+    expr = `${a} × ${b}`;
+    exact = a * b;
+    drInput = `dr(${a})=${digitalRoot(a)}, dr(${b})=${digitalRoot(b)}`;
+  }
+
+  let shown = exact;
+  let explanation = "";
+
+  if (verdictIdx === 0) {
+    shown = exact;
+    explanation = `Passes all 3 gates: ballpark size fits, last digit is ${exact % 10}, and Mod-9 digital root is ${digitalRoot(exact)} (${drInput}). Exact!`;
+  } else if (verdictIdx === 1) {
+    const shift = randInt(1, 4, rng) * (exact % 10 >= 5 ? -1 : 1);
+    shown = exact + shift;
+    explanation = `Gate 2 (Last Digit) catches it immediately: true answer ends in ${exact % 10}, shown ends in ${shown % 10}. (Exact: ${exact.toLocaleString("en-US")}.)`;
+  } else if (verdictIdx === 2) {
+    // Shift by a non-multiple of 9 ending in 0 (±10, ±20, ±30, ±40) so units & magnitude stay plausible while Mod-9 fails!
+    const k = randInt(1, 4, rng);
+    const sign = exact > 300 ? (rng() < 0.5 ? -1 : 1) : 1;
+    shown = exact + sign * k * 10;
+    explanation = `Units digit (${shown % 10}) and magnitude both look plausible, so Gate 3 (Mod-9) catches it: ${drInput} → expected root ${digitalRoot(exact)}, but shown root is ${digitalRoot(shown)}. (Exact: ${exact.toLocaleString("en-US")}.)`;
+  } else {
+    // Shift by a multiple of 90 large enough to wildly break magnitude while preserving BOTH last digit AND Mod-9!
+    const minShift = Math.max(900, Math.round(exact * 0.6));
+    const mult90 = Math.ceil(minShift / 90) + randInt(0, 6, rng);
+    shown = exact + mult90 * 90;
+    explanation = `Trap! Last digit (${shown % 10}) AND Mod-9 root (${digitalRoot(shown)}) both match ${exact.toLocaleString("en-US")}, so ONLY Gate 1 (Magnitude) catches this wild inflation.`;
+  }
+
+  return {
+    prompt: `${expr} = ${shown.toLocaleString("en-US")}`,
+    expr,
+    shownAnswer: shown,
+    exactAnswer: exact,
+    verdict,
+    options: DEFENSIVE_VERDICTS,
+    explanation,
+  };
+}
+
+const MONTH_ANCHOR_INFO = [
+  { key: "Jan (Common)", month: 1, leap: false, day: 3, hint: "Common year: Jan 3 (3 of 4 years)" },
+  { key: "Jan (Leap Year)", month: 1, leap: true, day: 4, hint: "Leap year: shifts +1 to Jan 4" },
+  { key: "Feb (Common)", month: 2, leap: false, day: 28, hint: "Last day of Feb (common): Feb 28" },
+  { key: "Feb (Leap Year)", month: 2, leap: true, day: 29, hint: "Last day of Feb (leap): Feb 29" },
+  { key: "March", month: 3, leap: false, day: 14, hint: "Pi Day: 3/14" },
+  { key: "April", month: 4, leap: false, day: 4, hint: "Matching even pair: 4/4" },
+  { key: "May", month: 5, leap: false, day: 9, hint: "Working 9-to-5: 5/9" },
+  { key: "June", month: 6, leap: false, day: 6, hint: "Matching even pair: 6/6" },
+  { key: "July", month: 7, leap: false, day: 11, hint: "at 7-Eleven: 7/11" },
+  { key: "August", month: 8, leap: false, day: 8, hint: "Matching even pair: 8/8" },
+  { key: "September", month: 9, leap: false, day: 5, hint: "Working 9-to-5: 9/5" },
+  { key: "October", month: 10, leap: false, day: 10, hint: "Matching even pair: 10/10" },
+  { key: "November", month: 11, leap: false, day: 7, hint: "at 7-Eleven: 11/7" },
+  { key: "December", month: 12, leap: false, day: 12, hint: "Matching even pair: 12/12" },
+];
+
+export function generateCalendarAnchorProblem(focus = "mixed", rng = Math.random) {
+  const mode = focus === "mixed" ? (rng() < 0.5 ? "month" : "year") : focus;
+  if (mode === "month") {
+    const entry = MONTH_ANCHOR_INFO[randInt(0, MONTH_ANCHOR_INFO.length - 1, rng)];
+    const ans = String(entry.day);
+    const pool = [...new Set(MONTH_ANCHOR_INFO.map((m) => String(m.day)).filter((d) => d !== ans))];
+    const distractors = shuffleArray(pool, rng).slice(0, 3);
+    return {
+      mode: "month",
+      prompt: `Doomsday date for ${entry.key}?`,
+      options: shuffleArray([ans, ...distractors], rng).sort((x, y) => Number(x) - Number(y)),
+      answer: ans,
+      explanation: `${entry.key} anchor is the ${entry.day}th — ${entry.hint}.`,
+    };
+  }
+  const year = randInt(1900, 2099, rng);
+  const yy = year % 100;
+  const anchor = getCenturyAnchor(year);
+  const dozens = Math.floor(yy / 12);
+  const rem = yy % 12;
+  const fours = Math.floor(rem / 4);
+  const sum = anchor + dozens + rem + fours;
+  const dowIdx = sum % 7;
+  const ans = DAYS_OF_WEEK[dowIdx];
+  const centuryName = year < 2000 ? "1900s (Wed=3)" : "2000s (Tue=2)";
+  return {
+    mode: "year",
+    prompt: `Doomsday weekday for ${year}?`,
+    options: DAYS_OF_WEEK,
+    answer: ans,
+    explanation: `${centuryName}: ${anchor} + ⌊${yy}/12⌋(${dozens}) + rem(${rem}) + ⌊${rem}/4⌋(${fours}) = ${sum} ≡ ${dowIdx} (${ans}).`,
+  };
+}
+
+export const MAGIC_SQUARE_BASE_34 = [
+  [8, 11, 14, 1],
+  [13, 2, 7, 12],
+  [3, 16, 9, 6],
+  [10, 5, 4, 15],
+];
+
+export function verifyMagicSquare(grid, target) {
+  if (!Array.isArray(grid) || grid.length !== 4) {
+    return { valid: false, passedGroups: 0, totalGroups: 16, groups: [] };
+  }
+  const n = (r, c) => Number(grid[r]?.[c]);
+  const allFilled = grid.every(
+    (row) => Array.isArray(row) && row.length === 4 && row.every((v) => v !== "" && v !== null && Number.isFinite(Number(v)))
+  );
+  const sumOf = (coords) =>
+    coords.every(([r, c]) => Number.isFinite(n(r, c)) && grid[r][c] !== "" && grid[r][c] !== null)
+      ? coords.reduce((acc, [r, c]) => acc + n(r, c), 0)
+      : null;
+
+  const groupDefs = [
+    { label: "R1", coords: [[0, 0], [0, 1], [0, 2], [0, 3]] },
+    { label: "R2", coords: [[1, 0], [1, 1], [1, 2], [1, 3]] },
+    { label: "R3", coords: [[2, 0], [2, 1], [2, 2], [2, 3]] },
+    { label: "R4", coords: [[3, 0], [3, 1], [3, 2], [3, 3]] },
+    { label: "C1", coords: [[0, 0], [1, 0], [2, 0], [3, 0]] },
+    { label: "C2", coords: [[0, 1], [1, 1], [2, 1], [3, 1]] },
+    { label: "C3", coords: [[0, 2], [1, 2], [2, 2], [3, 2]] },
+    { label: "C4", coords: [[0, 3], [1, 3], [2, 3], [3, 3]] },
+    { label: "Diag ↘", coords: [[0, 0], [1, 1], [2, 2], [3, 3]] },
+    { label: "Diag ↙", coords: [[0, 3], [1, 2], [2, 1], [3, 0]] },
+    { label: "TL 2×2", coords: [[0, 0], [0, 1], [1, 0], [1, 1]] },
+    { label: "TR 2×2", coords: [[0, 2], [0, 3], [1, 2], [1, 3]] },
+    { label: "BL 2×2", coords: [[2, 0], [2, 1], [3, 0], [3, 1]] },
+    { label: "BR 2×2", coords: [[2, 2], [2, 3], [3, 2], [3, 3]] },
+    { label: "Center", coords: [[1, 1], [1, 2], [2, 1], [2, 2]] },
+    { label: "Corners", coords: [[0, 0], [0, 3], [3, 0], [3, 3]] },
+  ];
+
+  const groups = groupDefs.map((g) => {
+    const sum = sumOf(g.coords);
+    return { label: g.label, sum, ok: sum === target };
+  });
+  const passedGroups = groups.filter((g) => g.ok).length;
+  return {
+    valid: allFilled && passedGroups === groups.length,
+    passedGroups,
+    totalGroups: groups.length,
+    groups,
+  };
+}
+
+export function generateMagicSquareChallenge(targetSum = null, rng = Math.random) {
+  const safeTarget =
+    targetSum !== null && Number.isFinite(Number(targetSum))
+      ? Math.max(34, Math.min(120, Math.round(Number(targetSum))))
+      : randInt(38, 98, rng);
+  const diff = safeTarget - 34;
+  const magicA = Math.floor(diff / 4);
+  const rem = diff % 4;
+  const magicB = magicA + rem;
+  const solution = MAGIC_SQUARE_BASE_34.map((row) =>
+    row.map((base) => (base >= 13 ? base + magicB : base + magicA))
+  );
+  return {
+    targetSum: safeTarget,
+    diff,
+    magicA,
+    magicB,
+    remainder: rem,
+    baseGrid: MAGIC_SQUARE_BASE_34,
+    solution,
+    explanation: `diff = ${safeTarget} − 34 = ${diff} → ${diff} ÷ 4 = ${magicA} R${rem} → add ${magicA} to cells 1–12 and ${magicB} to cells 13–16.`,
+  };
+}
+
+export function generatePao3DigitSquareProblem(rng = Math.random) {
+  const baseHundred = randInt(1, 9, rng) * 100;
+  const d = randInt(4, 24, rng);
+  const sign = baseHundred === 100 ? 1 : rng() < 0.5 ? 1 : -1;
+  const a = baseHundred + sign * d;
+  const realOther = a + sign * d;
+  const baseProduct = baseHundred * realOther;
+  const dSq = d * d;
+  const ans = a * a;
+  const parkDigits = String(baseProduct / 100);
+  return {
+    a,
+    d,
+    roundBase: baseHundred,
+    other: realOther,
+    baseProduct,
+    parkDigits,
+    dSq,
+    answer: String(ans),
+    explanation: `Round ${a} by d=${d} to ${baseHundred} and ${realOther}. Multiply: ${baseHundred} × ${realOther} = ${baseProduct.toLocaleString("en-US")} (park "${parkDigits}" visually). Add d²=${dSq} → ${ans.toLocaleString("en-US")}.`,
+  };
+}
+

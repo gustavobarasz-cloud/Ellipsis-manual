@@ -6,20 +6,32 @@ import { fileURLToPath } from "node:url";
 import {
   NAMES_FACES_DECK,
   SKILL_LABELS,
+  MAGIC_SQUARE_BASE_34,
   computeDayOfWeek,
   evaluateSprintGate,
   generateBlitzProblem,
   generateBossDeck,
+  generateCalendarAnchorProblem,
+  generateDefensiveAuditProblem,
   generateFlashAnzanStream,
+  generateMagicSquareChallenge,
+  generatePao3DigitSquareProblem,
+  generateProblemBySkill,
   generateSpeedCards,
   generateSpeedNumbers,
   generateSpeedWords,
   generateSprintDeck,
+  generateStrategySelectorProblem,
   generateTargetedDeck,
   generateTierProblem,
   getMajorHint,
   getPalaceReviewStatus,
+  verifyMagicSquare,
 } from "../src/lib/mentalismForge.js";
+import {
+  MATH_CURRICULUM_MODULES,
+  METHOD_CHEAT_CARDS,
+} from "../src/data/mathCurriculum.js";
 import {
   computeRetrievability,
   getDueLociQueue,
@@ -411,3 +423,183 @@ describe("Wing 3 Cognitive Forge v2 math & memory helpers", () => {
     );
   });
 });
+
+describe("Wing 3 Mental Math Curriculum (MM00–MM08) & Practice Labs", () => {
+  const digitalRoot = (n) => {
+    const v = Math.abs(Math.trunc(n));
+    return v === 0 ? 0 : 1 + ((v - 1) % 9);
+  };
+
+  it("contains 9 valid modules (MM00–MM08) with zero raw LaTeX and zero forbidden refs", () => {
+    assert.equal(MATH_CURRICULUM_MODULES.length, 9);
+    const expectedIds = Array.from({ length: 9 }, (_, i) => `MM0${i}`);
+    assert.deepEqual(
+      MATH_CURRICULUM_MODULES.map((m) => m.id),
+      expectedIds
+    );
+
+    const forbidden = /beneath-the-mask|\bMaren_|\bV\d\d_|\bM0\d_|\bSanctuary_bg|\bW0\d_bg|\bW10_bg/i;
+    const rawLatexTokens = ["$$", "\\text{", "\\quad", "\\rightarrow", "\\times", "\\approx", "\\%"];
+    const serialized = JSON.stringify(MATH_CURRICULUM_MODULES);
+    assert.equal(forbidden.test(serialized), false);
+    for (const tok of rawLatexTokens) {
+      assert.equal(serialized.includes(tok), false, `Found raw LaTeX token "${tok}" in mathCurriculum.js`);
+    }
+
+    for (const mod of MATH_CURRICULUM_MODULES) {
+      assert.ok(mod.title && mod.subtitle && mod.mveRule && mod.feynmanPrompt);
+      assert.ok(Array.isArray(mod.mentalModel) && mod.mentalModel.length >= 2);
+      assert.ok(Array.isArray(mod.sections) && mod.sections.length >= 3);
+      assert.ok(Array.isArray(mod.practiceLinks) && mod.practiceLinks.length >= 2);
+      assert.equal(mod.microChecks.length, 3, `${mod.id} should have 3 microChecks`);
+      for (const q of mod.microChecks) {
+        assert.ok(q.options.includes(q.answer), `${mod.id} ${q.id} answer not in options`);
+      }
+    }
+
+    const promptGuide = fs.readFileSync(
+      path.join(REPO_ROOT, "docs/MATH_FORGE_GEMINI_ART_PROMPT_GUIDE.md"),
+      "utf8"
+    );
+    assert.equal(forbidden.test(promptGuide), false, "Forbidden legacy ref in MATH_FORGE_GEMINI_ART_PROMPT_GUIDE.md");
+  });
+
+  it("maps every skillTag, blitz mode, flash-anzan, and lab mode in METHOD_CHEAT_CARDS", () => {
+    const validIds = new Set(MATH_CURRICULUM_MODULES.map((m) => m.id));
+    const requiredKeys = [
+      ...Object.keys(SKILL_LABELS),
+      "complements",
+      "percentages",
+      "calendar",
+      "cuberoot",
+      "shortcuts",
+      "divdec",
+      "squareroot",
+      "estimation",
+      "flash-anzan",
+      "strategy",
+      "defensive",
+      "calendar-anchors",
+      "magic-square",
+      "pao-3d-square",
+    ];
+    for (const key of requiredKeys) {
+      const card = METHOD_CHEAT_CARDS[key];
+      assert.ok(card, `Missing METHOD_CHEAT_CARDS entry for "${key}"`);
+      assert.ok(validIds.has(card.moduleId), `Invalid moduleId "${card.moduleId}" for "${key}"`);
+      assert.ok(card.rule && card.example && card.trap && card.steps.length >= 2);
+    }
+  });
+
+  it("generates mathematically exact mul-2x2 and all 8 blitz modes across 35 iterations each", () => {
+    for (let i = 0; i < 35; i++) {
+      const p = generateProblemBySkill("mul-2x2");
+      const [a, b] = p.prompt.split("×").map((s) => Number(s.trim()));
+      assert.equal(Number(p.answer), a * b, `mul-2x2 mismatch: ${p.prompt} != ${p.answer}`);
+      assert.ok(Array.isArray(p.steps) && p.steps.length >= 2);
+    }
+
+    const modes = [
+      "complements",
+      "percentages",
+      "calendar",
+      "cuberoot",
+      "shortcuts",
+      "divdec",
+      "squareroot",
+      "estimation",
+    ];
+    for (const mode of modes) {
+      for (let i = 0; i < 35; i++) {
+        const bp = generateBlitzProblem(mode);
+        assert.ok(bp.prompt && bp.answer && bp.explanation);
+        if (bp.kind === "choice") {
+          assert.ok(bp.options.includes(bp.answer), `${mode}: answer missing from options`);
+          assert.equal(new Set(bp.options).size, bp.options.length, `${mode}: duplicate options`);
+        }
+        if (mode === "squareroot") {
+          const root = Number(bp.answer);
+          const rad = Number(bp.prompt.replace(/[^\d]/g, ""));
+          assert.equal(root * root, rad);
+        }
+        if (mode === "cuberoot") {
+          const root = Number(bp.answer);
+          const cube = Number(bp.prompt.replace(/[^\d]/g, ""));
+          assert.equal(root * root * root, cube);
+        }
+        if (mode === "shortcuts") {
+          const clean = bp.prompt.replace(/,/g, "");
+          if (clean.includes("×")) {
+            const [x, y] = clean.split("×").map((s) => Number(s.trim()));
+            assert.equal(Number(bp.answer), x * y, `shortcuts mismatch: ${bp.prompt}`);
+          } else if (clean.includes("÷")) {
+            const [x, y] = clean.split("÷").map((s) => Number(s.trim()));
+            assert.equal(Number(bp.answer), x / y, `shortcuts mismatch: ${bp.prompt}`);
+          } else if (clean.endsWith("²")) {
+            const x = Number(clean.replace("²", "").trim());
+            assert.equal(Number(bp.answer), x * x, `shortcuts mismatch: ${bp.prompt}`);
+          }
+        }
+      }
+    }
+  });
+
+  it("verifies invariants for all 5 Practice Lab generators", () => {
+    // 1. Strategy Selector
+    for (let i = 0; i < 40; i++) {
+      const p = generateStrategySelectorProblem();
+      assert.equal(Number(p.answer), p.a * p.b);
+      assert.ok(p.strategyOptions.includes(p.correctStrategy));
+      assert.equal(new Set(p.strategyOptions).size, 4);
+    }
+
+    // 2. Defensive Audit (unambiguous single-gate failure or exact)
+    const seenVerdicts = new Set();
+    for (let i = 0; i < 80; i++) {
+      const d = generateDefensiveAuditProblem();
+      seenVerdicts.add(d.verdict);
+      assert.ok(d.options.includes(d.verdict));
+      if (d.verdict === "Plausible (Passes All Checks)") {
+        assert.equal(d.shownAnswer, d.exactAnswer);
+      } else if (d.verdict === "Fails Last Digit") {
+        assert.notEqual(Math.abs(d.shownAnswer) % 10, Math.abs(d.exactAnswer) % 10);
+      } else if (d.verdict === "Fails Mod-9 (Casting Out Nines)") {
+        assert.equal(Math.abs(d.shownAnswer) % 10, Math.abs(d.exactAnswer) % 10);
+        assert.notEqual(digitalRoot(d.shownAnswer), digitalRoot(d.exactAnswer));
+      } else if (d.verdict === "Fails Magnitude") {
+        assert.equal(Math.abs(d.shownAnswer) % 10, Math.abs(d.exactAnswer) % 10);
+        assert.equal(digitalRoot(d.shownAnswer), digitalRoot(d.exactAnswer));
+        assert.ok(Math.abs(d.shownAnswer - d.exactAnswer) >= 900);
+      }
+    }
+    assert.equal(seenVerdicts.size, 4);
+
+    // 3. Calendar Anchors
+    for (let i = 0; i < 30; i++) {
+      const m = generateCalendarAnchorProblem("month");
+      assert.ok(m.options.includes(m.answer));
+      const y = generateCalendarAnchorProblem("year");
+      assert.ok(y.options.includes(y.answer));
+      const yearNum = Number(y.prompt.match(/\d{4}/)[0]);
+      assert.equal(y.answer, computeDayOfWeek(yearNum, 4, 4));
+    }
+
+    // 4. Magic Square (Base-34 + every target 34..99)
+    assert.equal(verifyMagicSquare(MAGIC_SQUARE_BASE_34, 34).valid, true);
+    for (let target = 34; target <= 99; target++) {
+      const ch = generateMagicSquareChallenge(target);
+      const res = verifyMagicSquare(ch.solution, target);
+      assert.equal(res.valid, true, `Magic square invalid for target=${target}`);
+      assert.equal(res.passedGroups, 16);
+    }
+
+    // 5. PAO 3-Digit Squaring
+    for (let i = 0; i < 40; i++) {
+      const p = generatePao3DigitSquareProblem();
+      assert.equal(Number(p.answer), p.a * p.a);
+      assert.equal(p.baseProduct + p.dSq, p.a * p.a);
+      assert.equal(Number(p.parkDigits) * 100, p.baseProduct);
+    }
+  });
+});
+

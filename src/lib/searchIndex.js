@@ -9,6 +9,7 @@ import { BLACK_REBUILD } from "../data/dojo/blackBeltRebuild";
 import { SANCTUARY_STAGES, SANCTUARY_PART_IDS } from "../data/sanctuaryRebuild";
 import mentalismData from "../data/mentalism.json";
 import powerStudioData from "../data/power-studio.json";
+import { MATH_CURRICULUM_MODULES } from "../data/mathCurriculum";
 import {
   BELT_STAGE_FOR_BLACK_CODEX_ID,
   BLACK_BELT_EXTREME_EPISTEMIC_REFERENCE,
@@ -260,10 +261,19 @@ export function getSearchIndex() {
       wing: "Mentalism · Engine",
       code: "MATH",
       title: "Mental Math",
-      subtitle: "Mastery Sprints (T1–T5), Flash Anzan streaming, and 60s Speed Blitzes (incl. Doomsday & Cube Roots)",
+      subtitle: "9-module curriculum (MM00–MM08), Mastery Sprints (T1–T5), 5 Practice Labs, Flash Anzan, and 8 Speed Blitzes",
       href: "/mentalism/forge?tab=math",
-      keywords: "mental math sprints flash anzan blitz complements percentages calendar doomsday cube roots".toLowerCase(),
+      keywords: "mental math curriculum mm00 mm08 sprints labs flash anzan blitz shortcuts complements percentages divdec estimation calendar doomsday squareroot cube roots magic square pao".toLowerCase(),
     },
+    ...MATH_CURRICULUM_MODULES.map((mod) => ({
+      id: `mentalism-math-${mod.id}`,
+      wing: "Mentalism · Math Curriculum",
+      code: mod.id,
+      title: mod.title,
+      subtitle: `${mod.pillar} — ${mod.subtitle}`,
+      href: `/mentalism/forge?tab=math&sub=curriculum&lesson=${mod.id}`,
+      keywords: `mental math curriculum ${mod.id} ${mod.pillar} ${mod.title} ${mod.subtitle} ${mod.mveRule} ${(mod.sources || []).join(" ")}`.toLowerCase(),
+    })),
     {
       id: "mentalism-engine-memory",
       wing: "Mentalism · Engine",

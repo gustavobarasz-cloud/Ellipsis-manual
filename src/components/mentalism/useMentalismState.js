@@ -44,6 +44,13 @@ export function createDefaultMentalismState() {
       publishedCards: [],
       baselineByRoom: {},
     },
+    // Mental Math Curriculum (MM00–MM08) & Practice Labs telemetry
+    mathCurriculum: {
+      completedModules: {},
+      microChecks: {},
+      feynmanNotes: {},
+      labBests: {},
+    },
   };
 }
 
@@ -117,6 +124,24 @@ export function mergeMentalismState(incoming) {
       baselineByRoom: {
         ...base.mirrorTelemetry.baselineByRoom,
         ...(incoming.mirrorTelemetry?.baselineByRoom || {}),
+      },
+    },
+    mathCurriculum: {
+      completedModules: {
+        ...base.mathCurriculum.completedModules,
+        ...(incoming.mathCurriculum?.completedModules || {}),
+      },
+      microChecks: {
+        ...base.mathCurriculum.microChecks,
+        ...(incoming.mathCurriculum?.microChecks || {}),
+      },
+      feynmanNotes: {
+        ...base.mathCurriculum.feynmanNotes,
+        ...(incoming.mathCurriculum?.feynmanNotes || {}),
+      },
+      labBests: {
+        ...base.mathCurriculum.labBests,
+        ...(incoming.mathCurriculum?.labBests || {}),
       },
     },
   };

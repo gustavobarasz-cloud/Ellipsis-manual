@@ -14,7 +14,7 @@ const ENGINE_TABS = [
     id: "math",
     label: "Mental Math",
     description:
-      "Left-to-right arithmetic sprints (T1–T5), Flash Anzan streaming, and 60-second speed blitzes.",
+      "9-module Mental Math Curriculum (MM00–MM08), Mastery Sprints (T1–T5), 5 Practice Labs, Flash Anzan, and 8 Speed Blitzes.",
     icon: Calculator,
   },
   {
@@ -47,12 +47,19 @@ export default function CognitiveForgeClient() {
   const searchParams = useSearchParams();
   const paramTab = searchParams.get("tab");
   const paramSub = searchParams.get("sub");
+  const paramLesson = searchParams.get("lesson");
 
   const { state, updateMentalism, persistenceMode } = useMentalismState();
   const [activeTab, setActiveTab] = useState(
     VALID_TABS.includes(paramTab) ? paramTab : "math"
   );
   const [memorySub, setMemorySub] = useState(paramSub || "queue");
+  const [mathSub, setMathSub] = useState(
+    ["curriculum", "sprints", "labs", "anzan", "blitz"].includes(paramSub)
+      ? paramSub
+      : "curriculum"
+  );
+  const [lessonId, setLessonId] = useState(paramLesson || "MM00");
 
   useEffect(() => {
     if (VALID_TABS.includes(paramTab)) {
@@ -61,8 +68,17 @@ export default function CognitiveForgeClient() {
   }, [paramTab]);
 
   useEffect(() => {
-    if (paramSub) setMemorySub(paramSub);
+    if (paramSub) {
+      setMemorySub(paramSub);
+      if (["curriculum", "sprints", "labs", "anzan", "blitz"].includes(paramSub)) {
+        setMathSub(paramSub);
+      }
+    }
   }, [paramSub]);
+
+  useEffect(() => {
+    if (paramLesson) setLessonId(paramLesson);
+  }, [paramLesson]);
 
   const selectTab = (tabId) => {
     setActiveTab(tabId);
@@ -127,7 +143,13 @@ export default function CognitiveForgeClient() {
         </header>
 
         {activeTab === "math" && (
-          <MathForgePanel state={state} updateMentalism={updateMentalism} />
+          <MathForgePanel
+            state={state}
+            updateMentalism={updateMentalism}
+            initialSubMode={mathSub}
+            initialLessonId={lessonId}
+            onSwitchEngineTab={selectTab}
+          />
         )}
         {activeTab === "memory" && (
           <MemoryForgePanel

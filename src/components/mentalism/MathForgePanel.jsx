@@ -4,9 +4,12 @@ import {
   Activity,
   Calculator,
   Clock,
+  Compass,
   Eye,
   EyeOff,
   Flame,
+  GraduationCap,
+  HelpCircle,
   ListChecks,
   Lock,
   Play,
@@ -37,34 +40,64 @@ import {
   stopMathSpeech,
 } from "../../lib/forgeAudio";
 import { awardMentalismProgress } from "./useMentalismState";
+import MathCurriculumPanel from "./MathCurriculumPanel";
+import MathPracticeLabsPanel from "./MathPracticeLabsPanel";
+import MathMethodDrawer from "./MathMethodDrawer";
 
 const SPRINT_COUNT = 20;
 const CHALKBOARD_HIDE_MS = 2500;
 
 const BLITZ_MODES = [
   { id: "complements", title: "Complements to 100 / 1,000", desc: "Instant 9s-from-left, 10s-on-last subtraction", icon: "100" },
+  { id: "shortcuts", title: "Pattern Shortcuts", desc: "×11, ×5/÷5, ×99, n5², Sum-10, D&H & Diff-Sq", icon: "×11" },
   { id: "percentages", title: "Executive Percentages", desc: "10% / 5% / 1% splits on live quantities", icon: "%" },
+  { id: "divdec", title: "Divisibility & Decimals", desc: "Rules 7 & 11, /7 wheel (142857) & /11 pairs", icon: "1/7" },
+  { id: "estimation", title: "Executive Estimation", desc: "Heron √N, Rule of 72, hourly↔annual & °C/°F", icon: "≈" },
   { id: "calendar", title: "Calendar 60s Blitz", desc: "Memoriad-style 1900–2099 weekday speed (keys 0–6)", icon: "CAL" },
+  { id: "squareroot", title: "Exact Square Roots (√)", desc: "2-digit exact roots via x5² midpoint check", icon: "√" },
   { id: "cuberoot", title: "Mentalist Cube Roots (∛)", desc: "Instant 2-digit roots from 1³–9³ + last-digit rule", icon: "∛" },
 ];
 
+const TIER_DEFAULT_METHOD = {
+  1: "add-3d",
+  2: "mul-2x2",
+  3: "square-2d",
+  4: "doomsday-2000s",
+  5: "dual-task",
+};
+
 const CUBE_REF = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ n, c: n * n * n }));
+const SQ_MID_REF = [15, 25, 35, 45, 55, 65, 75, 85, 95].map((n) => ({ n, s: n * n }));
 
 function formatMs(ms) {
   if (!Number.isFinite(ms) || ms <= 0) return "0.0s";
   return `${(ms / 1000).toFixed(2)}s`;
 }
 
-function SprintsSubMode({ state, updateMentalism }) {
+function SprintsSubMode({
+  state,
+  updateMentalism,
+  initialTier = 1,
+  initialGuidedSteps = false,
+  onOpenMethod,
+}) {
   const mathForge = state?.mathForge || { unlockedTier: 1, bestByTier: {}, history: [] };
   const skillStats = state?.skillStats || {};
   const soundEnabled = state?.game?.soundEnabled !== false;
 
-  const [selectedTier, setSelectedTier] = useState(1);
+  const [selectedTier, setSelectedTier] = useState(initialTier);
   const [practiceAny, setPracticeAny] = useState(false);
   const [chalkboardMode, setChalkboardMode] = useState(false);
-  const [guidedStepsMode, setGuidedStepsMode] = useState(false);
+  const [guidedStepsMode, setGuidedStepsMode] = useState(initialGuidedSteps);
   const [audioMode, setAudioMode] = useState(false);
+
+  useEffect(() => {
+    if (initialTier >= 1 && initialTier <= 5) setSelectedTier(initialTier);
+  }, [initialTier]);
+
+  useEffect(() => {
+    if (initialGuidedSteps) setGuidedStepsMode(true);
+  }, [initialGuidedSteps]);
 
   const [phase, setPhase] = useState("setup"); // setup | active | summary
   const [isTargeted, setIsTargeted] = useState(false);
@@ -460,8 +493,24 @@ function SprintsSubMode({ state, updateMentalism }) {
           </label>
         </div>
 
-        <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-          20 problems · {selectedTier === 1 ? "100% T1" : "75% frontier / 25% anti-decay"}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() =>
+              onOpenMethod?.(
+                (phase === "active" && currentProblem?.skillTag) ||
+                  TIER_DEFAULT_METHOD[selectedTier] ||
+                  "add-3d"
+              )
+            }
+            className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
+          >
+            <HelpCircle className="h-3.5 w-3.5" />
+            Method
+          </button>
+          <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            20 problems · {selectedTier === 1 ? "100% T1" : "75% frontier / 25% anti-decay"}
+          </span>
         </div>
       </div>
 
@@ -840,7 +889,7 @@ function SprintsSubMode({ state, updateMentalism }) {
   );
 }
 
-function FlashAnzanSubMode({ state, updateMentalism }) {
+function FlashAnzanSubMode({ state, updateMentalism, onOpenMethod }) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const [digits, setDigits] = useState(2);
   const [count, setCount] = useState(6);
@@ -931,7 +980,7 @@ function FlashAnzanSubMode({ state, updateMentalism }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         {phase === "setup" && (
           <div className="mx-auto max-w-2xl space-y-5">
-            <div className="text-center space-y-1">
+            <div className="text-center space-y-1.5">
               <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-violet-700 dark:text-violet-400">
                 Mental Abacus · Visuospatial Working Memory
               </div>
@@ -941,6 +990,16 @@ function FlashAnzanSubMode({ state, updateMentalism }) {
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 Maintain a live running total as numbers flash past on your Mental Screen.
               </p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => onOpenMethod?.("flash-anzan")}
+                  className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
+                >
+                  <HelpCircle className="h-3.5 w-3.5" />
+                  Method Guide (MM01)
+                </button>
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
@@ -1144,11 +1203,19 @@ function FlashAnzanSubMode({ state, updateMentalism }) {
   );
 }
 
-function BlitzSubMode({ state, updateMentalism }) {
+function BlitzSubMode({
+  state,
+  updateMentalism,
+  initialMode = "complements",
+  onOpenMethod,
+}) {
   const soundEnabled = state?.game?.soundEnabled !== false;
   const blitzBests = state?.blitzBests || {};
+  const validModes = BLITZ_MODES.map((b) => b.id);
 
-  const [mode, setMode] = useState("complements");
+  const [mode, setMode] = useState(
+    validModes.includes(initialMode) ? initialMode : "complements"
+  );
   const [phase, setPhase] = useState("setup"); // setup | active | summary
   const [timeLeft, setTimeLeft] = useState(60);
   const [problem, setProblem] = useState(null);
@@ -1158,6 +1225,13 @@ function BlitzSubMode({ state, updateMentalism }) {
   const [streak, setStreak] = useState(0);
   const [lastFlash, setLastFlash] = useState(null);
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (validModes.includes(initialMode)) {
+      setMode(initialMode);
+      setPhase("setup");
+    }
+  }, [initialMode]);
 
   const startBlitz = (nextMode = mode) => {
     setMode(nextMode);
@@ -1220,13 +1294,21 @@ function BlitzSubMode({ state, updateMentalism }) {
     setTimeout(() => inputRef.current?.focus(), 10);
   };
 
-  // 0-6 hotkey for Calendar 60s Blitz
+  // Hotkeys: 0-6 strictly for Calendar weekday blitz; 1-4 for 4-option choice blitzes (divdec, estimation)
   useEffect(() => {
     if (phase !== "active" || problem?.kind !== "choice") return undefined;
     const onKey = (e) => {
-      if (/^[0-6]$/.test(e.key) && DAYS_OF_WEEK[Number(e.key)]) {
-        e.preventDefault();
-        submitBlitz(DAYS_OF_WEEK[Number(e.key)]);
+      if (mode === "calendar") {
+        if (/^[0-6]$/.test(e.key) && DAYS_OF_WEEK[Number(e.key)]) {
+          e.preventDefault();
+          submitBlitz(DAYS_OF_WEEK[Number(e.key)]);
+        }
+      } else if (/^[1-4]$/.test(e.key)) {
+        const opt = problem.options?.[Number(e.key) - 1];
+        if (opt !== undefined) {
+          e.preventDefault();
+          submitBlitz(opt);
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -1295,50 +1377,101 @@ function BlitzSubMode({ state, updateMentalism }) {
                 </span>
               </div>
             )}
-            <button
-              type="button"
-              onClick={() => startBlitz(mode)}
-              className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-500"
-            >
-              <Clock className="h-4 w-4" />
-              Start 60-Second Blitz
-            </button>
+            {mode === "squareroot" && (
+              <div className="flex flex-wrap justify-center gap-1.5 font-mono text-[10px]">
+                {SQ_MID_REF.map((r) => (
+                  <span
+                    key={r.n}
+                    className="rounded border border-slate-200 bg-slate-50 px-2 py-1 dark:border-slate-700 dark:bg-slate-950"
+                  >
+                    {r.n}²={r.s.toLocaleString("en-US")}
+                  </span>
+                ))}
+                <span className="w-full pt-1 text-slate-500">
+                  Bracket hundreds → last-digit pair (1/9, 2/8, 3/7, 4/6) → compare to x5² midpoint!
+                </span>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => startBlitz(mode)}
+                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-500"
+              >
+                <Clock className="h-4 w-4" />
+                Start 60-Second Blitz
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenMethod?.(mode)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-xs font-semibold text-violet-800 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
+              >
+                <HelpCircle className="h-4 w-4" />
+                Method Card
+              </button>
+            </div>
           </div>
         )}
 
         {phase === "active" && problem && (
           <div className="mx-auto max-w-xl space-y-5">
-            <div className="flex items-center justify-between font-mono text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm">
               <span className={`font-bold tabular-nums ${timeLeft <= 10 ? "text-rose-600" : "text-violet-700 dark:text-violet-300"}`}>
                 {timeLeft}s
               </span>
               <span className="tabular-nums text-slate-700 dark:text-slate-200">
                 Score: <strong>{score}</strong> / {attempts}
               </span>
-              {lastFlash && (
-                <span className={`text-xs font-bold ${lastFlash.ok ? "text-emerald-600" : "text-rose-600"}`}>
-                  {lastFlash.text}
-                </span>
-              )}
+              <div className="flex items-center gap-2">
+                {lastFlash && (
+                  <span className={`text-xs font-bold ${lastFlash.ok ? "text-emerald-600" : "text-rose-600"}`}>
+                    {lastFlash.text}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onOpenMethod?.(mode)}
+                  className="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-800 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200"
+                >
+                  <HelpCircle className="h-3 w-3" />
+                  Method
+                </button>
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 py-10 text-center font-mono text-4xl font-bold tabular-nums text-slate-950 dark:border-slate-800 dark:bg-slate-950 dark:text-white">
-              {problem.prompt}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 py-10 text-center space-y-2 dark:border-slate-800 dark:bg-slate-950">
+              {problem.patternTag && (
+                <div className="inline-block rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-violet-700 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-300">
+                  {problem.patternTag}
+                </div>
+              )}
+              <div className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-slate-950 dark:text-white px-4">
+                {problem.prompt}
+              </div>
             </div>
 
             {problem.kind === "choice" ? (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {problem.options.map((day, idx) => (
-                  <button
-                    key={day}
-                    type="button"
-                    onClick={() => submitBlitz(day)}
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold hover:border-violet-400 dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <span>{day}</span>
-                    <kbd className="font-mono text-[10px] text-slate-400">{idx}</kbd>
-                  </button>
-                ))}
+              <div className="space-y-2">
+                <div className={`grid gap-2 ${mode === "calendar" ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1 sm:grid-cols-2"}`}>
+                  {problem.options.map((opt, idx) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => submitBlitz(opt)}
+                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold hover:border-violet-400 dark:border-slate-700 dark:bg-slate-900"
+                    >
+                      <span>{opt}</span>
+                      <kbd className="font-mono text-[10px] text-slate-400">
+                        {mode === "calendar" ? idx : idx + 1}
+                      </kbd>
+                    </button>
+                  ))}
+                </div>
+                <div className="text-center font-mono text-[10px] text-slate-400">
+                  {mode === "calendar"
+                    ? "Hotkeys: 0 (Sunday) – 6 (Saturday)"
+                    : "Hotkeys: press 1–4 for instant selection"}
+                </div>
               </div>
             ) : (
               <form
@@ -1394,8 +1527,69 @@ function BlitzSubMode({ state, updateMentalism }) {
   );
 }
 
-export default function MathForgePanel({ state, updateMentalism }) {
-  const [subMode, setSubMode] = useState("sprints"); // sprints | anzan | blitz
+const VALID_SUB_MODES = ["curriculum", "sprints", "labs", "anzan", "blitz"];
+
+export default function MathForgePanel({
+  state,
+  updateMentalism,
+  initialSubMode = "curriculum",
+  initialLessonId = "MM00",
+  onSwitchEngineTab,
+}) {
+  const [subMode, setSubMode] = useState(
+    VALID_SUB_MODES.includes(initialSubMode) ? initialSubMode : "curriculum"
+  );
+  const [lessonId, setLessonId] = useState(initialLessonId || "MM00");
+  const [sprintPreset, setSprintPreset] = useState({ tier: 1, guidedSteps: false });
+  const [blitzPreset, setBlitzPreset] = useState("complements");
+  const [labPreset, setLabPreset] = useState("strategy");
+  const [methodKey, setMethodKey] = useState(null);
+
+  useEffect(() => {
+    if (VALID_SUB_MODES.includes(initialSubMode)) setSubMode(initialSubMode);
+  }, [initialSubMode]);
+
+  useEffect(() => {
+    if (initialLessonId) setLessonId(initialLessonId);
+  }, [initialLessonId]);
+
+  const handleLaunchPractice = (target = {}) => {
+    if (target.engineTab) {
+      onSwitchEngineTab?.(target.engineTab);
+      return;
+    }
+    if (target.subMode === "sprints") {
+      setSprintPreset({
+        tier: target.tier || 1,
+        guidedSteps: Boolean(target.guidedSteps),
+      });
+      setSubMode("sprints");
+      return;
+    }
+    if (target.subMode === "blitz") {
+      setBlitzPreset(target.blitzMode || "complements");
+      setSubMode("blitz");
+      return;
+    }
+    if (target.subMode === "labs") {
+      setLabPreset(target.labMode || "strategy");
+      setSubMode("labs");
+      return;
+    }
+    if (target.subMode === "anzan") {
+      setSubMode("anzan");
+      return;
+    }
+    if (target.subMode === "curriculum") {
+      if (target.lessonId) setLessonId(target.lessonId);
+      setSubMode("curriculum");
+    }
+  };
+
+  const handleOpenLesson = (moduleId) => {
+    setLessonId(moduleId);
+    setSubMode("curriculum");
+  };
 
   return (
     <div className="space-y-5">
@@ -1405,9 +1599,11 @@ export default function MathForgePanel({ state, updateMentalism }) {
         className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-900/80"
       >
         {[
+          { id: "curriculum", label: "Curriculum (MM00–MM08)", icon: GraduationCap },
           { id: "sprints", label: "Mastery Sprints (T1–T5)", icon: Calculator },
+          { id: "labs", label: "Practice Labs (5)", icon: Compass },
           { id: "anzan", label: "Flash Anzan", icon: Zap },
-          { id: "blitz", label: "60s Speed Blitzes", icon: Clock },
+          { id: "blitz", label: "60s Speed Blitzes (8)", icon: Clock },
         ].map((item) => {
           const Icon = item.icon;
           const active = subMode === item.id;
@@ -1431,15 +1627,55 @@ export default function MathForgePanel({ state, updateMentalism }) {
         })}
       </div>
 
+      {subMode === "curriculum" && (
+        <MathCurriculumPanel
+          state={state}
+          updateMentalism={updateMentalism}
+          selectedModuleId={lessonId}
+          onSelectModule={setLessonId}
+          onLaunchPractice={handleLaunchPractice}
+        />
+      )}
       {subMode === "sprints" && (
-        <SprintsSubMode state={state} updateMentalism={updateMentalism} />
+        <SprintsSubMode
+          state={state}
+          updateMentalism={updateMentalism}
+          initialTier={sprintPreset.tier}
+          initialGuidedSteps={sprintPreset.guidedSteps}
+          onOpenMethod={setMethodKey}
+        />
+      )}
+      {subMode === "labs" && (
+        <MathPracticeLabsPanel
+          state={state}
+          updateMentalism={updateMentalism}
+          initialLab={labPreset}
+          onOpenMethod={setMethodKey}
+        />
       )}
       {subMode === "anzan" && (
-        <FlashAnzanSubMode state={state} updateMentalism={updateMentalism} />
+        <FlashAnzanSubMode
+          state={state}
+          updateMentalism={updateMentalism}
+          onOpenMethod={setMethodKey}
+        />
       )}
       {subMode === "blitz" && (
-        <BlitzSubMode state={state} updateMentalism={updateMentalism} />
+        <BlitzSubMode
+          state={state}
+          updateMentalism={updateMentalism}
+          initialMode={blitzPreset}
+          onOpenMethod={setMethodKey}
+        />
       )}
+
+      <MathMethodDrawer
+        cardKey={methodKey}
+        open={Boolean(methodKey)}
+        onClose={() => setMethodKey(null)}
+        onOpenLesson={handleOpenLesson}
+      />
     </div>
   );
 }
+
