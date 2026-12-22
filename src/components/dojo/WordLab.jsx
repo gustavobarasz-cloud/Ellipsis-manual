@@ -83,7 +83,7 @@ function FamilyPicker({ value, onPick, fits = [], first = null }) {
     <div className="space-y-3">
       {rest.length > 0 && (
         <p className={body}>
-          <b>Right now I&apos;m ___.</b> Start in the {FAMILIES.find((f) => f.id === first)?.label.toLowerCase()} family.
+          Start in the {FAMILIES.find((f) => f.id === first)?.label.toLowerCase()} family.
         </p>
       )}
       {fams.map((f) => (
