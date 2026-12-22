@@ -3,11 +3,14 @@ import React, { useEffect, useState } from "react";
 import { useWorkstation } from "../../context/WorkstationContext";
 import { FAMILIES, WORDS, DOUBLE, HANDLES, NEIGHBORS, SCENES } from "../../data/dojo/whiteBeltRebuild/wordLab";
 import { classify, shuffle, nextCard, rate, emptyLab, mergeLab, buildSortDeck } from "../../lib/wordLab";
+import { POCKET, BEATS, DIRECTIONS, TEN, POINTS_TO, KINDS_OF_WORD, UNHOOKS, WHY, TRAPS, WEEK, EXAMPLE } from "../../data/dojo/whiteBeltRebuild/namingSheet";
+import { EvidenceFlag } from "./EvidenceFlag";
 
 const LOCAL_KEY = "bi_wordlab_v1";
 const MODES = [
+  { id: "sheet", n: 0, label: "Cheat sheet", hint: "The whole method on one page. Read it first, come back to it any time." },
   { id: "sort", n: 1, label: "Sort", hint: "Feeling, position or story?" },
-  { id: "unhook", n: 2, label: "Unhook", hint: "Get from their story to your state." },
+  { id: "unhook", n: 2, label: "Unhook", hint: "Get from their story to your state in three beats: body, family, word." },
   { id: "neighbors", n: 3, label: "Neighbors", hint: "Tell close words apart." },
   { id: "words", n: 4, label: "Words", hint: "Build the range before you need it." },
   { id: "mine", n: 5, label: "My moment", hint: "Run it on something real." },
@@ -73,10 +76,17 @@ function WordDetail({ word }) {
   );
 }
 
-function FamilyPicker({ value, onPick, fits = [] }) {
+function FamilyPicker({ value, onPick, fits = [], first = null }) {
+  const fams = first ? FAMILIES.filter((f) => f.id === first) : FAMILIES;
+  const rest = first ? FAMILIES.filter((f) => f.id !== first) : [];
   return (
     <div className="space-y-3">
-      {FAMILIES.map((f) => (
+      {rest.length > 0 && (
+        <p className={body}>
+          <b>Right now I&apos;m ___.</b> Start in the {FAMILIES.find((f) => f.id === first)?.label.toLowerCase()} family.
+        </p>
+      )}
+      {fams.map((f) => (
         <div key={f.id} className="space-y-1.5">
           <div className={eyebrow}>{f.label}</div>
           <div className="flex flex-wrap gap-2">
@@ -89,6 +99,12 @@ function FamilyPicker({ value, onPick, fits = [] }) {
           </div>
         </div>
       ))}
+      {rest.length > 0 && (
+        <details className={card}>
+          <summary className="cursor-pointer text-sm font-semibold">Other families</summary>
+          <div className="mt-3"><FamilyPicker value={value} onPick={onPick} fits={fits} /></div>
+        </details>
+      )}
     </div>
   );
 }
@@ -165,10 +181,12 @@ function UnhookMode({ save }) {
   const [step, setStep] = useState(0);
   const [bodyNote, setBodyNote] = useState([]);
   const [word, setWord] = useState("");
+  const [dir, setDir] = useState(null);
   const s = order[i % order.length];
   const r = classify(word);
   const ok = r && (r.kind === "feeling" || r.kind === "handle");
-  const reset = () => { setI(i + 1); setStep(0); setWord(""); setBodyNote([]); };
+  const reset = () => { setI(i + 1); setStep(0); setWord(""); setBodyNote([]); setDir(null); };
+  const d = DIRECTIONS.find((x) => x.id === dir);
   return (
     <div className="space-y-4">
       <div className={card}>
@@ -191,7 +209,7 @@ function UnhookMode({ save }) {
 
       {step === 1 && (
         <>
-          <p className={body}>Where do you notice it? Tap any.</p>
+          <p className={body}><b>Beat 1 · Body fact.</b> Where do you notice it? Tap any.</p>
           <div className="flex flex-wrap gap-2">
             {["jaw", "throat", "chest", "stomach", "shoulders", "face", "hands", "breath"].map((z) => (
               <button key={z} type="button" aria-pressed={bodyNote.includes(z)}
@@ -199,27 +217,46 @@ function UnhookMode({ save }) {
                 className={`${chip} ${bodyNote.includes(z) ? on : idle}`}>{z}</button>
             ))}
           </div>
-          <button type="button" className={primary} onClick={() => setStep(2)}>Name it</button>
+          <button type="button" className={primary} onClick={() => setStep(2)}>Next beat</button>
         </>
       )}
 
       {step === 2 && (
         <>
-          <p className={body}>One word for your state. Pick one, or type your own.</p>
-          <input className={field} value={word} onChange={(e) => setWord(e.target.value)} placeholder="Type a word" aria-label="Your word" />
-          <Verdict text={word} onPick={setWord} />
-          <FamilyPicker value={word} onPick={setWord} />
-          <button type="button" className={primary} disabled={!ok}
-            onClick={() => { setWord(word.trim().toLowerCase().replace(/^(i am|i'm|i feel|feeling)\s+/, "")); setStep(3); save((l) => ({ ...l, unhooked: l.unhooked + 1 })); }}>
-            That fits
-          </button>
+          <p className={body}>
+            <b>Beat 2 · Family.</b> Do you want to push, flee or shrink? <EvidenceFlag flag="heuristic" className="ml-1" />
+          </p>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {DIRECTIONS.map((x) => (
+              <button key={x.id} type="button" aria-pressed={dir === x.id} onClick={() => setDir(x.id)}
+                className={`min-h-[56px] rounded-xl border px-3 py-2 text-left text-sm ${dir === x.id ? on : idle}`}>
+                <span className="block font-semibold">{x.label} · {x.family}</span>
+                <span className="block text-[12px] opacity-80">{x.meaning} {x.body}</span>
+              </button>
+            ))}
+          </div>
+          <p className={body}>Can&apos;t tell? Continue anyway and look across all the families.</p>
+          <button type="button" className={primary} onClick={() => setStep(3)}>Name it</button>
         </>
       )}
 
       {step === 3 && (
         <>
+          <p className={body}><b>Beat 3 · Word.</b> Finish the sentence “Right now I&apos;m ___.” Pick the closest word, or type your own.</p>
+          <input className={field} value={word} onChange={(e) => setWord(e.target.value)} placeholder="Right now I'm…" aria-label="Your word" />
+          <Verdict text={word} onPick={setWord} />
+          <FamilyPicker value={word} onPick={setWord} first={d ? d.f : null} />
+          <button type="button" className={primary} disabled={!ok}
+            onClick={() => { setWord(word.trim().toLowerCase().replace(/^(right now,?\s+)?(i am|i['’]m|i feel|feeling)\s+/, "")); setStep(4); save((l) => ({ ...l, unhooked: l.unhooked + 1 })); }}>
+            That fits
+          </button>
+        </>
+      )}
+
+      {step === 4 && (
+        <>
           <p className={body}>
-            You named <b>{word.toLowerCase()}</b>{bodyNote.length ? ` and noticed it in your ${bodyNote.join(", ")}` : ""}. There is no single right answer here, because people differ. Others that often fit this moment: <b>{s.fits.join(", ")}</b>.
+            Right now you&apos;re <b>{word.toLowerCase()}</b>{bodyNote.length ? ` and noticed it in your ${bodyNote.join(", ")}` : ""}. There is no single right answer here, because people differ. Others that often fit this moment: <b>{s.fits.join(", ")}</b>.
           </p>
           <WordDetail word={word.trim().toLowerCase()} />
           <button type="button" className={primary} onClick={reset}>Next moment</button>
@@ -403,11 +440,135 @@ function MineMode({ lab, save, authenticated }) {
   );
 }
 
+function SheetPart({ title, flag, open = false, children }) {
+  return (
+    <details open={open} className={`${card} group`}>
+      <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+        <span>
+          {title}
+          {flag && <EvidenceFlag flag={flag} className="ml-2 -translate-y-px" />}
+        </span>
+        <span aria-hidden="true" className="font-mono text-xs text-slate-400 transition group-open:rotate-90">›</span>
+      </summary>
+      <div className="mt-3 space-y-3">{children}</div>
+    </details>
+  );
+}
+
+function SheetMode() {
+  return (
+    <div className="space-y-3">
+      <div className="rounded-xl border border-teal-300 bg-teal-50 p-4 dark:border-teal-800 dark:bg-teal-950/30">
+        <div className={eyebrow}>Pocket version</div>
+        <dl className="mt-2 space-y-1.5">
+          {POCKET.map(([k, v]) => (
+            <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-2 text-sm leading-relaxed">
+              <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">{k}</dt>
+              <dd className="text-slate-800 dark:text-slate-200">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <SheetPart title="The one question and the frame" open>
+        <p className={body}>Step two asks one question: <b>What is happening inside me right now?</b> Three skills sit on top of it: telling a feeling from a story, picking the exact word inside a family, and knowing what to do when no word fits.</p>
+        <p className={body}>Say the word inside a frame: <b>“Right now I&apos;m ___.”</b> A single word floats, and the mind supplies a context for it: a person, a scene, someone else&apos;s feeling. “Right now” keeps the word in the present. “I&apos;m” keeps it inside you. Start with the full frame every time; it shrinks on its own until the word comes alone.</p>
+      </SheetPart>
+
+      <SheetPart title="The three beats" open>
+        <ol className="space-y-2">
+          {BEATS.map((b) => (
+            <li key={b.n} className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+              <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{b.n} · {b.name}: {b.ask}</div>
+              <p className={`${body} mt-0.5`}><span className="italic">{b.example}</span> {b.note}</p>
+            </li>
+          ))}
+        </ol>
+      </SheetPart>
+
+      <SheetPart title="Beat 2: find the family by direction" flag="heuristic">
+        <p className={body}>Ask: <b>do I want to push, flee or shrink?</b> The direction names the family before you need a word.</p>
+        {DIRECTIONS.map((d) => (
+          <p key={d.id} className={body}><b>{d.label} = {d.family}.</b> {d.meaning} {d.body}</p>
+        ))}
+        <p className={body}>Body signs differ from person to person. Your Tell List replaces these with your own.</p>
+      </SheetPart>
+
+      <SheetPart title="Beat 3: the ten words">
+        <p className={body}>Each family has its own sorting question. The Spanish pair is the closest match; use whichever language gives you the more exact word.</p>
+        {TEN.map((g) => (
+          <div key={g.f} className="space-y-1.5">
+            <div className={eyebrow}>{FAMILIES.find((f) => f.id === g.f).label}: {g.ask}</div>
+            <ul className="space-y-1">
+              {g.words.map((w) => (
+                <li key={w.w} className={body}>
+                  <b className="capitalize">{w.w}</b> <span className="text-slate-500 dark:text-slate-400">({w.es})</span>: {w.means}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="space-y-1 border-t border-slate-200 pt-3 dark:border-slate-800">
+          <div className={eyebrow}>What each word tells you</div>
+          {POINTS_TO.map(([k, v]) => (
+            <p key={k} className={body}><b>{k}</b> {v}</p>
+          ))}
+        </div>
+        <p className={body}><b>Closest word, not perfect.</b> The fit check is the body: a small settling, or a breath that comes on its own. If nothing shifts, try the neighbor word.</p>
+      </SheetPart>
+
+      <SheetPart title="Feeling, position or story: the you test">
+        {KINDS_OF_WORD.map((k) => (
+          <p key={k.kind} className={body}><b>{k.kind}.</b> {k.gist} <span className="italic">{k.eg}.</span></p>
+        ))}
+        <p className={body}><b>The you test:</b> does the word need someone doing something to you? Then it is a story. Strip the other person out until only your own state is left.</p>
+        <ul className="space-y-1">
+          {UNHOOKS.map(([from, to]) => (
+            <li key={from} className={body}><span className="line-through decoration-slate-400">{from}</span> → <b>{to}</b></li>
+          ))}
+        </ul>
+      </SheetPart>
+
+      <SheetPart title="The English -ed trap">
+        <p className={body}>In English, story words and feeling words often share the same -ed ending: <b>irritated</b> is a feeling, <b>ignored</b> is a story. The spelling won&apos;t tell you which is which; the you test will.</p>
+        <p className={body}>Spanish often shows the difference in the grammar. <b>“Estoy molesto”</b> describes a state. <b>“Me ignoraron”</b> describes who did what to whom.</p>
+      </SheetPart>
+
+      <SheetPart title="When no word fits">
+        <p className={body}>Sometimes there is only a murky, whole-body sense of the situation. Give it a handle word instead: heavy, tight, sticky, jittery, like being in a box. Try it like a key. When it fits, something loosens. A handle is a legitimate step two, and the emotion word often follows a few seconds later.</p>
+      </SheetPart>
+
+      <SheetPart title="Worked example">
+        <p className={`${body} italic`}>{EXAMPLE.line}</p>
+        {EXAMPLE.runs.map((r) => (
+          <p key={r.who} className={body}><b>{r.who}:</b> {r.steps.join(" → ")} → <b>“Right now I&apos;m {r.word}.”</b></p>
+        ))}
+        <p className={body}>{EXAMPLE.close}</p>
+      </SheetPart>
+
+      <SheetPart title="Why naming works">
+        {WHY.map((t) => <p key={t} className={body}>{t}</p>)}
+      </SheetPart>
+
+      <SheetPart title="Traps">
+        {TRAPS.map(([k, v]) => <p key={k} className={body}><b>{k}.</b> {v}</p>)}
+      </SheetPart>
+
+      <SheetPart title="One-week practice">
+        <ol className="list-decimal space-y-1 pl-5">
+          {WEEK.map((t) => <li key={t} className={body}>{t}</li>)}
+        </ol>
+        <p className={body}>Step 5 of this lab, My moment, keeps the log for you.</p>
+      </SheetPart>
+    </div>
+  );
+}
+
 export function WordLab() {
-  const [mode, setMode] = useState("sort");
+  const [mode, setMode] = useState("sheet");
   const [lab, save, authenticated] = useLab();
   const props = { lab, save, authenticated };
-  const View = { sort: SortMode, unhook: UnhookMode, neighbors: NeighborsMode, words: WordsMode, mine: MineMode }[mode];
+  const View = { sheet: SheetMode, sort: SortMode, unhook: UnhookMode, neighbors: NeighborsMode, words: WordsMode, mine: MineMode }[mode];
   return (
     <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
       <div>

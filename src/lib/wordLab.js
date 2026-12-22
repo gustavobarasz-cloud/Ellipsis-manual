@@ -7,7 +7,8 @@ const GAPS = [0, 1, 3, 7, 21]; // days, by box
 const known = (under) => WORDS.map((w) => w.w).filter((w) => new RegExp(`\\b${w}\\b`).test(under));
 
 export function classify(text) {
-  const t = String(text || "").trim().toLowerCase().replace(/[.!?]+$/, "")
+  const t = String(text || "").trim().toLowerCase().replace(/[’]/g, "'").replace(/[.!?]+$/, "")
+    .replace(/^right now,?\s+/, "")
     .replace(/^(i am|i'm|im|i feel|i felt|feeling|feel)\s+(like\s+i'?m\s+|so\s+|really\s+|very\s+|a bit\s+)?/, "");
   if (!t) return null;
   const make = (kind, message, suggest = []) => ({ kind, message, suggest });
