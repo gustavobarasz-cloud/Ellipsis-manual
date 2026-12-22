@@ -114,6 +114,15 @@ export default function AtlasHomeClient({ telemetry }) {
             </kbd>
           </button>
 
+          <Link
+            href="/study-plan"
+            className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3 text-sm font-semibold text-blue-800 hover:bg-blue-100/80 transition dark:border-blue-800/70 dark:bg-blue-950/60 dark:text-blue-200 dark:hover:bg-blue-950"
+          >
+            <Compass className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <span>Study Plan Key</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+
           <button
             type="button"
             onClick={() => setPasscodeModalOpen(true)}

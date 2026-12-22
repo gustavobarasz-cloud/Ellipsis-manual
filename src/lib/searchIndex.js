@@ -32,7 +32,19 @@ function getBeltForWeekId(wkId) {
 export function getSearchIndex() {
   if (cachedIndex) return cachedIndex;
 
-  const items = [];
+  const items = [
+    {
+      id: "study-plan-key",
+      wing: "Atlas · Master Key",
+      code: "KEY",
+      title: "Unified Study Plan (All 5 Tracks · 75 Lessons)",
+      subtitle:
+        "75-lesson checklist pairing Belts, Sanctuary (S1.1–S4.4), Mentalist (CM00–CM12), Mental Math (MM00–MM08), and Power Studio (PD00–PD12).",
+      href: "/study-plan",
+      keywords:
+        "study plan key checklist roadmap reading order belts sanctuary mentalist mental math power studio progress done",
+    },
+  ];
   const db = loadDefaultCurriculum();
 
   // 1. White Belt Modules & Parts (W1-W6 + 18 Parts)

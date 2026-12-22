@@ -188,6 +188,9 @@ export function createDefaultPersonalState() {
       },
       salon: createDefaultSalonState(),
     },
+    studyPlan: {
+      completed: {}, // { W1: true, CM00: true, PD00: true, ... }
+    },
   };
 }
 
@@ -339,6 +342,12 @@ function mergePersonalState(incoming) {
           : base.mentalism.game.unlockedSeals,
       },
       salon: mergeSalonState(ment.salon),
+    },
+    studyPlan: {
+      completed: {
+        ...base.studyPlan.completed,
+        ...(incoming.studyPlan?.completed || {}),
+      },
     },
   };
 }

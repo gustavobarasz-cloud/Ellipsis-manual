@@ -25,6 +25,11 @@ import { ReadAloudPlayer } from "../shared/ReadAloudPlayer";
 
 const NAV_ITEMS = [
   { href: "/", label: "Atlas", match: (p) => p === "/" },
+  {
+    href: "/study-plan",
+    label: "Study Plan",
+    match: (p) => p.startsWith("/study-plan"),
+  },
   { href: "/dojo", label: "Belts", match: (p) => p.startsWith("/dojo") },
   {
     href: "/sanctuary",
