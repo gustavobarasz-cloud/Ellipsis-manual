@@ -112,6 +112,8 @@ Gus: "Go with all seven" on the overview page's decisions. That settles:
 ## Blue's own frameworks (not from a source book)
 Live Blue introduced three frameworks of its own: **currency of the moment** (four currencies: Advantage, Standing, Accuracy, Results), **the four channels**, and **need collisions**. They are homed in live Blue (Modules 3 to 6; the four channels and need collisions in Module 4). No other track teaches them. They are flagged here only so the writer knows they come from the draft and not from a book. Live Blue already marks the unverified items in its own notes.
 
+Decided (Gus, Dec 22, 2026: "Keep them with a purple tag"): all three stay as written in live Blue, each section tagged `flag: "heuristic"` (B4 P1 "Four channels of evidence", B4 P2 "Two needs pulling against each other", B6 P2 "The currency of the moment"). Later belts may refer to them as Blue's own terms.
+
 ## Live-site leftovers to raise later (outside this task)
 - White capstone: debriefPrompt, readiness and artifacts are in the data but not rendered.
 - White labs: the relationship line in the personal sparring and dialect labs (repeat with Sanctuary S3.2), and the sparring labels (rule break).
